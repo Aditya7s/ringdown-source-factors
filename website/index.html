@@ -42,7 +42,8 @@
     <div class="nav-tabbar">
       <div class="container nav-tabbar-inner">
         <div class="tablist nav-tablist" role="tablist" aria-label="Research fields">
-          <button class="tab-btn" role="tab" id="tab-ringdown" data-tab="ringdown" aria-controls="panel-ringdown" aria-selected="true">Ringdown</button>
+          <button class="tab-btn" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+          <button class="tab-btn" role="tab" id="tab-ringdown" data-tab="ringdown" aria-controls="panel-ringdown" aria-selected="false" tabindex="-1">Ringdown</button>
           <button class="tab-btn" role="tab" id="tab-excitation" data-tab="excitation" aria-controls="panel-excitation" aria-selected="false" tabindex="-1">Excitation</button>
           <button class="tab-btn" role="tab" id="tab-nonlinear" data-tab="nonlinear" aria-controls="panel-nonlinear" aria-selected="false" tabindex="-1">Nonlinear</button>
           <button class="tab-btn" role="tab" id="tab-horizons" data-tab="horizons" aria-controls="panel-horizons" aria-selected="false" tabindex="-1">Horizons</button>
@@ -61,6 +62,11 @@
   </header>
 
   <main id="main">
+    <!-- Overview tab panel: the landing (hero + story) IS this tab's page.
+         Activating any field tab hides this panel and swaps the whole main
+         view; activating Overview shows it again (js/tabs.js). Inner ids,
+         classes and hooks (.hero, #bh-canvas, #bh-*, #story) are unchanged. -->
+    <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" class="overview-panel" tabindex="0">
     <!-- Hero: scholarly plate layout — title block on paper, then the
          (still dark, procedural) black-hole canvas framed as a plate,
          animated by hero/blackhole.js. The canvas keeps a definite
@@ -188,17 +194,20 @@
         </ul>
       </div>
     </section>
+    </section><!-- /#panel-overview -->
 
-    <!-- Research-field tabs: hero + story above stay as the landing;
+    <!-- Research-field tabs: hero + story above are the Overview panel;
          the explorers that used to be numbered sections 02–06 now live
-         inside these panels (js/tabs.js). Legacy anchors (#overtones,
-         #mismatch, #spectrum, #factorization, #binary) are kept as
-         in-panel spans so old links still land in the right field. -->
+         inside these panels (js/tabs.js), shown one at a time in place of
+         the overview. This wrapper (#research-fields) is hidden while
+         Overview is active. Legacy anchors (#overtones, #mismatch,
+         #spectrum, #factorization, #binary) are kept as in-panel spans so
+         old links still land in the right field. -->
     <section class="section section--alt tabs-section" id="research-fields" aria-label="Research fields">
       <div class="container">
         <p class="section-kicker">Research fields</p>
         <div class="tabs" id="tabs">
-          <section class="tab-panel" role="tabpanel" id="panel-ringdown" aria-labelledby="tab-ringdown" tabindex="0">
+          <section class="tab-panel" role="tabpanel" id="panel-ringdown" aria-labelledby="tab-ringdown" tabindex="0" hidden>
             <p class="section-kicker">Ringdown &amp; overtones</p>
             <h2 id="ringdown-title">Early overtones, with the controls to believe them</h2>
             <p class="section-lede">
@@ -342,6 +351,41 @@
           (see Detector spectroscopy). What would settle it: the full
           <span class="math-var math-unit">t<sub>0</sub> × N</span> mismatch grid with a greedy
           (Gao-style) mode-selection cross-check against <code>qnmfits</code>.
+        </div>
+
+        <div class="card chart-card">
+          <h3>Gao et al.: greedy mode selection, stage-05 <span class="paper-status status-partial">PARTIAL</span></h3>
+          <canvas id="gao-greedy-canvas" class="tab-chart" role="img" aria-label="Log chart of mismatch versus fit start time from minus 5M to plus 40M comparing a greedy mode-selection ladder against the fixed N equals 7 ladder. The two agree at 0M with mismatch 6.73 times 10 to the minus 7; circles mark 8 selected modes at 0M and 1 selected mode at 40M."></canvas>
+          <p>
+            Gao et al.&rsquo;s greedy discipline, applied to BBH:0305&rsquo;s (2,2) only
+            (hence PARTIAL, h22-scoped): at <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 0M</span>
+            the greedy ladder selects exactly the fixed prograde ladder
+            <span class="math-unit">220+…227+</span> — mirrors are rejected (first rejected:
+            <span class="math-unit">220m</span>) — and both give
+            <span class="math-unit">ℳ = 6.73×10<sup>−7</sup></span>. The selected count then
+            falls away as the overtones die: <span class="math-unit">10</span> selected at
+            <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = −5M</span>
+            (mirrors included pre-peak), <span class="math-unit">8</span> at 0M,
+            <span class="math-unit">5</span> at 5M, and just
+            <span class="math-unit">1</span> (the fundamental) by 40M.
+          </p>
+          <p>
+            The paper-faithful robustness targets (B2) are stricter: only
+            <span class="math-unit">220+</span> is robust (<span class="math-unit">Δ<sub>min</sub> ≈ 5×10<sup>−4</sup></span>);
+            <span class="math-unit">221+</span> is borderline (<span class="math-unit">Δ<sub>min</sub> = 0.0103</span>
+            vs the <span class="math-unit">0.01</span> criterion) and
+            <span class="math-unit">222+</span> tentative (<span class="math-unit">Δ ≈ 0.040</span>).
+            Cross-check: the independent <code>qnmfits</code> package reproduces our fixed-N7
+            mismatch at 0M to <span class="math-unit">−0.08%</span>, with a detected mirror
+            amplitude of <span class="math-unit">1.1×10<sup>−4</sup></span>.
+          </p>
+          <p class="chart-caption">
+            Greedy-selected (rust) vs fixed <span class="math-unit"><span class="math-var">N</span> = 7</span>
+            (dashed) mismatch vs start time <span class="math-var">t<sub>0</sub></span> for BBH:0305
+            (2,2); circled points mark the selected counts at 0M (8) and 40M (1) — the full
+            selected-count ladder is in the data file. Provenance:
+            <code>data/more_papers.json</code> (<code>gao_greedy</code>, stage-05).
+          </p>
         </div>
 
         <div class="tab-papers-wrap">
@@ -519,6 +563,43 @@
               compete for the same early-time excess. On the theory side, first-principles
               Kerr coupling coefficients (Khera &amp; Yang 2026) are only now appearing to
               check fitted amplitudes against.
+            </div>
+
+            <div class="card chart-card">
+              <h3>Mitman et al. (2023): the (4,4) quadratic mode <span class="paper-status status-partial">PARTIAL</span></h3>
+              <canvas id="mitman44-canvas" class="tab-chart" role="img" aria-label="Log chart of (4,4) mismatch versus fit start time from minus 10M to plus 20M for three BBH:0305 models: a linear Mitman-like model, the same plus the quadratic mode, and a task 440 plus quadratic model. The fair equal-parameter quadratic gain at plus 20M is 23.7 times."></canvas>
+              <p>
+                Stage-05 reproduction on BBH:0305&rsquo;s (4,4) harmonic. At
+                <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 20M</span> the fitted
+                coupling ratio is <span class="math-unit"><span class="math-var">R</span> = 0.188·e<sup>−0.008i</sup></span> —
+                inside Mitman et al.&rsquo;s band <span class="math-unit">0.15–0.20</span> with phase
+                within <span class="math-unit">0.4 rad</span> of zero. Against Bucciotti et al.&rsquo;s
+                Schwarzschild value <span class="math-unit">0.154·e<sup>−0.068i</sup></span> that is
+                <span class="math-unit">+22%</span> in magnitude, with
+                Kerr-vs-Schwarzschild and amplitude-definition caveats (Mitman et al. factor
+                spheroidal–spherical mixing out of the parent amplitude; this reproduction does not).
+              </p>
+              <p>
+                Peak-referenced, the quadratic amplitude dominates the linear (4,4,0):
+                <span class="math-unit">|A<sub>quad</sub>/A<sub>440</sub>| = 4.83</span>. The honest
+                mismatch gain is smaller than the paper&rsquo;s headline, though: the fair
+                equal-parameter comparison (Mitman-like quadratic vs linear
+                <span class="math-unit">440+441+442</span>) improves the mismatch by only
+                <strong><span class="math-unit">23.7×</span></strong> at
+                <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 20M</span>, not the
+                paper&rsquo;s ~100× — hence PARTIAL: coupling ratio and phase reproduce, the full
+                mismatch improvement does not.
+              </p>
+              <p class="chart-caption">
+                (4,4) mismatch vs start time <span class="math-var">t<sub>0</sub></span> (window
+                <span class="math-unit">[t<sub>0</sub>, t<sub>0</sub>+80M]</span>): solid black,
+                Mitman-like linear <span class="math-unit">440+441+442</span>; solid rust, the same
+                plus the quadratic mode; dashed blue, the task <span class="math-unit">440</span>+quad
+                model for reference. Dotted line marks <span class="math-unit">t<sub>0</sub> = 20M</span>,
+                where the fair gain is 23.7× and peak-referenced
+                <span class="math-unit">|A<sub>quad</sub>/A<sub>440</sub>| = 4.83</span>.
+                Provenance: <code>data/more_papers.json</code> (<code>mitman_44_quadratic</code>, stage-05).
+              </p>
             </div>
 
             <div class="tab-papers-wrap">
@@ -797,6 +878,44 @@
               “supported, model-conditional” overstates the 2026 state of play.
             </div>
 
+            <div class="card chart-card">
+              <h3>Baibhav et al.: how early-time systematics bias the fundamental <span class="paper-status status-partial">PARTIAL</span></h3>
+              <canvas id="baibhav-bias-canvas" class="tab-chart" role="img" aria-label="Chart of fundamental-only real-frequency bias percent versus fit start time from 0M to 40M for SNR RMS 10, SNR RMS 100 and a noiseless fit. All three curves start near minus 12.8 percent at 0M and minus 4.3 percent at 10M, then converge to zero by about 30M."></canvas>
+              <p>
+                Fit only the fundamental to BBH:0305 starting early, and the recovered
+                real frequency is badly biased: <span class="math-unit">−12.8%</span> at
+                <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 0M</span>,
+                <span class="math-unit">−4.3%</span> at 10M, <span class="math-unit">−0.2%</span>
+                at 30M — nearly identically at every SNR (10, 20, 50, 100 and noiseless), because
+                the bias is omitted-overtone contamination, not noise. Including overtones
+                (multimode fits) fixes the real-frequency bias early, but hurts late and at low
+                SNR, where the extra tones mostly fit noise.
+              </p>
+              <p>
+                Recoverable overtones shrink fast: at <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 0M</span>
+                up to <span class="math-unit"><span class="math-var">n</span> ≤ 6</span> at
+                <span class="math-unit">SNR<sub>rms</sub> = 100</span>, by 10M only
+                <span class="math-unit"><span class="math-var">n</span> ≤ 1</span>, and from 20M on
+                <span class="math-unit"><span class="math-var">n</span> ≤ 0</span> (strict
+                RMS-relative-error <span class="math-unit">&lt; 0.5</span> criterion).
+              </p>
+              <p>
+                <strong>Explicit caveat:</strong> SNR<sub>rms</sub> here is a time-domain
+                RMS(signal)/RMS(noise) ratio, <em>not</em> a matched-filter ρ, and the noise is
+                white — not an aLIGO PSD. The coloured-PSD / GLRT horizons of Baibhav et al.
+                (arXiv:1809.03500) are therefore <strong>not</strong> reproduced; this is a
+                simplified white-noise bridge to their systematics story.
+              </p>
+              <p class="chart-caption">
+                Fundamental-only Re-frequency bias
+                <span class="math-unit">(Re ω<sub>rec</sub> − Re ω<sub>220</sub>)/Re ω<sub>220</sub></span>
+                vs start time <span class="math-var">t<sub>0</sub></span>: SNR<sub>rms</sub> = 10
+                (rust), 100 (blue) and noiseless NR (dashed); dashed grey line is zero bias.
+                Provenance: <code>data/more_papers.json</code>
+                (<code>baibhav_systematics</code>, stage-05).
+              </p>
+            </div>
+
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>
               <div class="tab-papers" data-field="detector"></div>
@@ -841,6 +960,95 @@
                 exploration; also in the Animations gallery below. The photon-orbit radii chart that quantifies the barrier-peak location lives in the <a href="#tab-shadows">Shadows &amp; geodesics</a> tab.
               </figcaption>
             </figure>
+
+            <div class="card chart-card">
+              <h3>Dhani &amp; Sathyaprakash: mirror modes in (2,2) <span class="paper-status status-partial">PARTIAL</span></h3>
+              <canvas id="dhani-mirror-canvas" class="tab-chart" role="img" aria-label="Log chart of (2,2) mismatch versus fit start time from minus 10M to plus 20M for three models: prograde modes only up to n equals 7, prograde plus a single retrograde mirror mode, and the full prograde plus mirror set. At minus 10M the full set lowers the mismatch by a factor of 419."></canvas>
+              <p>
+                A single retrograde mirror mode is negligible on its own: at
+                <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 0M</span> its
+                peak-referenced amplitude ratio to the prograde fundamental is only
+                <span class="math-unit">1.08×10<sup>−4</sup></span> in the
+                <span class="math-unit"><span class="math-var">N</span> = 7</span> model, so adding
+                it alone barely moves the mismatch (dashed ≈ solid in the chart). The full mirror
+                set matters before the peak, though: at
+                <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = −10M</span> it
+                lowers the mismatch <strong><span class="math-unit">419×</span></strong>
+                (<span class="math-unit">6.44×10<sup>−4</sup> → 1.54×10<sup>−6</sup></span>).
+              </p>
+              <p>
+                Against Dhani&rsquo;s Table II, the fitted prograde amplitudes agree within
+                ~3% across <span class="math-unit"><span class="math-var">n</span> = 0…7</span>;
+                mirror amplitudes agree to within ~16% (worst for the smallest amplitudes).
+              </p>
+              <p class="chart-caption">
+                (2,2) mismatch vs start time <span class="math-var">t<sub>0</sub></span> (window
+                <span class="math-unit">[t<sub>0</sub>, t<sub>0</sub>+80M]</span>): prograde
+                <span class="math-unit"><span class="math-var">N</span> = 0…7</span> only, plus the
+                single retrograde mirror <span class="math-unit">220−</span>, and the full
+                prograde-plus-mirror set. Provenance:
+                <code>data/more_papers.json</code> (<code>dhani_mirrors_mixing</code>, stage-05).
+              </p>
+            </div>
+
+            <div class="card chart-card">
+              <h3>Dhani &amp; Sathyaprakash: the spherical–spheroidal mixing test <span class="paper-status status-partial">PARTIAL</span></h3>
+              <canvas id="dhani-mixing-canvas" class="tab-chart" role="img" aria-label="Chart of the ratio of the fitted spherical (3,2) amplitude magnitude to its mixing prediction versus fit start time at 0M, 10M and 20M, with a dashed reference line at a ratio of 1. The ratio is 1.006 at 10M and 0.9995 at 20M."></canvas>
+              <p>
+                The mixing prediction says the spherical (3,2) harmonic should inherit
+                <span class="math-unit"><span class="math-var">μ</span><sub>32←220</sub>·C<sub>220</sub></span>
+                from the spheroidal (2,2,0) tone. The fitted-to-predicted magnitude ratio reaches
+                <span class="math-unit">1.006</span> at <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 10M</span>
+                and <span class="math-unit">0.9995</span> at <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 20M</span>,
+                and the phase matches the conjugate-μ prediction to within
+                <span class="math-unit">+2.9°</span> at 20M.
+              </p>
+              <p>
+                <strong>Channel check:</strong> the as-specified (3,3)←(2,2,0) test is
+                <em>m</em>-forbidden — mixing preserves <span class="math-var">m</span>, so (3,2),
+                not (3,3), is the correct channel for the (2,2,0) contribution (in the forbidden
+                channel the ratio collapses to <span class="math-unit">0.038</span> by 20M).
+              </p>
+              <p class="chart-caption">
+                |fit|/|predicted| for the spherical (3,2) amplitude vs start time
+                <span class="math-var">t<sub>0</sub></span>; the dashed line at 1 is the
+                <span class="math-unit"><span class="math-var">μ</span><sub>32←220</sub>·C<sub>220</sub></span>
+                prediction with no free amplitude. Provenance:
+                <code>data/more_papers.json</code> (<code>dhani_mirrors_mixing.h32_mcorrect_rows</code>, stage-05).
+              </p>
+            </div>
+
+            <div class="card chart-card">
+              <h3>BMS frames &amp; CCE: which waveform can be trusted? <span class="paper-status status-partial">PARTIAL</span></h3>
+              <canvas id="bms-cce-canvas" class="tab-chart" role="img" aria-label="Log chart of N equals 7 mismatch versus fit start time from minus 25M to plus 60M for five waveforms: SXS v3 extrapolated raw and memory-removed, and GW150914 Lev6 CCE raw, constant-subtracted and superrest-frame. The superrest CCE reaches 6.29 times 10 to the minus 6 at 60M, below the extrapolated no-memory curve."></canvas>
+              <p>
+                <strong>Inventory verdicts first:</strong> SXS v3 <code>ExtraWaveforms</code> and
+                the v2 Lev6 file contain extrapolated-family groups only — no CCE; the public
+                <code>ExtCCE</code> catalog (0001–0013) lists no BBH:0305 counterpart. The CCE
+                curves here are therefore <strong>GW150914 Lev6 R0267</strong>
+                (<code>rhOverM_BondiCce_R0267.h5</code>), not BBH:0305 — a waveform/frame
+                comparison, not a same-simulation CCE-vs-extrapolated test.
+              </p>
+              <p>
+                In the superrest (BMS-fixed) frame the CCE mismatch stays low late:
+                <span class="math-unit">6.29×10<sup>−6</sup></span> at
+                <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 60M</span> vs
+                <span class="math-unit">2.16×10<sup>−5</sup></span> for extrapolated v3 with memory
+                removed. Removing memory is <strong>not</strong> frame fixing: raw CCE carries a
+                large late constant offset (<span class="math-unit">|d| ≈ 0.0301</span>) that
+                persists essentially unchanged under <code>remove_memory(540)</code> — that
+                variant is therefore not plotted; the constant-subtracted curve (green) shows
+                what subtracting the offset does instead.
+              </p>
+              <p class="chart-caption">
+                <span class="math-unit"><span class="math-var">N</span> = 7</span> mismatch vs start
+                time <span class="math-var">t<sub>0</sub></span>: SXS v3 extrapolated (raw; memory
+                removed) for BBH:0305, and GW150914 Lev6 CCE (raw; late constant subtracted;
+                superrest frame, dashed plum) — different simulations, same fit protocol.
+                Provenance: <code>data/more_papers.json</code>
+                (<code>bms_cce_frames.scans_N7</code>, stage-05).
+              </p>
+            </div>
 
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>

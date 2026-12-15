@@ -6,7 +6,8 @@
  * files (data/lo_comparison.json, data/fn_coeffs.json,
  * data/quadratic.json, data/photon_orbit.json, data/mixing.json,
  * data/surrogate_pacilio.json, data/qnm_spectrum.json,
- * data/horizons.json, data/chirp_track.json — paths relative to the
+ * data/horizons.json, data/chirp_track.json,
+ * data/more_papers.json (stage-05 paper reproductions) — paths relative to the
  * page, with a ../data/ fallback for pages below the root) and draws,
  * when the canvases exist:
  *   #lo-canvas, #fn-canvas          (excitation tab)
@@ -17,6 +18,11 @@
  *   #mixing-canvas                  (foundations tab)
  *   #surrogate-canvas               (surrogates tab)
  *   #detector-canvas                (detector tab, slider #gw-mass)
+ *   #mitman44-canvas                (nonlinear tab, data/more_papers.json)
+ *   #dhani-mirror-canvas, #dhani-mixing-canvas, #bms-cce-canvas
+ *                                   (foundations tab, more_papers.json)
+ *   #gao-greedy-canvas              (ringdown tab, more_papers.json)
+ *   #baibhav-bias-canvas            (detector tab, more_papers.json)
  *
  * Charts are lazy-drawn: hidden canvases (display:none panels) have zero
  * size and are skipped. Drawing happens on first tab activation
@@ -40,7 +46,8 @@
     surrogate: 'data/surrogate_pacilio.json',
     qnm: 'data/qnm_spectrum.json',
     horizons: 'data/horizons.json',
-    chirp: 'data/chirp_track.json'
+    chirp: 'data/chirp_track.json',
+    morepapers: 'data/more_papers.json'
   };
 
   /* ------------------------------------------------------------ utilities */
@@ -328,7 +335,8 @@
    * cfg: {dataKey, title, xLabel, yLabel, xMin, xMax, xTicks, xFmt,
    *       xLog?, yLog?, yMin, yMax, yTicks, yFmt,
    *       series:[{xs, ys, color, dash?, width?, markers?, markerR?, label}],
-   *       vlines?:[{x, color, label}], annotate?(ctx, box, xFn, yFn, cols, size)}
+   *       vlines?:[{x, color, label}], hlines?:[{y, color, label}],
+   *       annotate?(ctx, box, xFn, yFn, cols, size)}
    * Points outside the axis range (or <= 0 on a log axis, or below a log
    * floor) break the line instead of being clamped. */
 
@@ -367,8 +375,10 @@
       return box.t + (cfg.yMax - y) / (cfg.yMax - cfg.yMin) * box.h;
     }
     function inRange(x, y) {
+      // y > 0 is only required on a log axis; linear axes may carry
+      // negative values (e.g. the Baibhav frequency-bias chart).
       return isFinite(x) && isFinite(y) && x >= cfg.xMin && x <= cfg.xMax &&
-             y >= cfg.yMin && y <= cfg.yMax && y > 0;
+             y >= cfg.yMin && y <= cfg.yMax && (!cfg.yLog || y > 0);
     }
 
     drawGrid(ctx, box, cols, cfg.xTicks, cfg.yTicks, xFn, yFn,
@@ -396,6 +406,26 @@
         } else {
           ctx.textAlign = 'left';
           ctx.fillText(vl.label, xFn(vl.x) + 5, box.t + 12);
+        }
+        ctx.restore();
+      });
+    }
+
+    if (cfg.hlines) {
+      cfg.hlines.forEach(function (hl) {
+        ctx.save();
+        ctx.strokeStyle = hl.color || cols.muted;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(box.l, yFn(hl.y)); ctx.lineTo(box.r, yFn(hl.y));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (hl.label) {
+          ctx.fillStyle = hl.color || cols.muted;
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(hl.label, box.r - 5, yFn(hl.y) - 5);
         }
         ctx.restore();
       });
@@ -898,6 +928,335 @@
     });
   }
 
+  /* ------------------------------------------- 10. Mitman (4,4) quadratic
+   * Stage-05 reproduction (data/more_papers.json: mitman_44_quadratic):
+   * (4,4) mismatch vs fit start time for the equal-parameter Mitman-like
+   * linear vs quadratic models, plus the task 440+quad model for reference. */
+
+  function drawMitman44() {
+    var d = DATA.morepapers;
+    if (!d) { drawXY('mitman44-canvas', { dataKey: 'morepapers', title: 'h44 mismatch vs start time — Mitman quadratic test' }); return; }
+    var cols = colors();
+    var mp = d.mitman_44_quadratic || {};
+    var rows = mp.rows || [];
+    var hl = mp.headline_t0_20 || {};
+    function col(key) { return rows.map(function (r) { return r[key]; }); }
+    var xs = rows.map(function (r) { return r.t0; });
+    var fair = hl.factor_suppDL_over_suppDQ_mitman_fair;
+    var peakref = hl.peakref_abs_Aquad_over_A440_suppDQ;
+    drawXY('mitman44-canvas', {
+      dataKey: 'morepapers',
+      title: 'h44 mismatch vs start time — Mitman quadratic test',
+      titleShort: 'h44 mismatch — Mitman quadratic test',
+      xLabel: 'fit start time t0 (M)',
+      yLabel: 'h44 mismatch (log scale)',
+      xMin: -12, xMax: 22,
+      xTicks: [-10, -5, 0, 5, 10, 20],
+      yLog: true, yMin: Math.pow(10, -5.3), yMax: 1,
+      yTicks: logTicks(-5, 0), yFmt: logFmt,
+      series: [
+        { xs: xs, ys: col('mitman_like_linear_440_441_442'), color: cols.fg,
+          width: 2.2, markers: true, markerR: 3.4,
+          label: 'linear 440+441+442' },
+        { xs: xs, ys: col('mitman_like_quad_440_441_quad'), color: cols.accent,
+          width: 2.2, markers: true, markerR: 3.4,
+          label: 'linear + quad (Mitman-like)' },
+        { xs: xs, ys: col('task_440_quad'), color: cols.sky, width: 1.8,
+          dash: [6, 4], markers: true, markerR: 3, label: '440+quad (task model)' }
+      ],
+      vlines: [{ x: 20, color: cols.muted, label: 't0 = 20M' }],
+      annotate: function (ctx, box, xFn, yFn, c) {
+        var lines = [
+          { text: 'fair gain at t0=20M: ' + (isFinite(fair) ? fair.toFixed(1) + '×' : '—'),
+            color: c.accent },
+          { text: 'peak-ref. |Aquad/A440| = ' +
+                  (isFinite(peakref) ? peakref.toFixed(2) : '—'), color: c.fg }
+        ];
+        var pw = Math.min(panelWidth(ctx, lines), box.w - 16);
+        drawPanel(ctx, box.r - pw - 8, box.t + box.h * 0.30, pw, lines, c);
+      }
+    });
+  }
+
+  /* --------------------------------------- 11. Dhani mirror modes (foundations)
+   * Stage-05 reproduction (dhani_mirrors_mixing.mirror_mismatch_rows):
+   * prograde-only vs +single retrograde mirror vs full mirror set. */
+
+  function drawDhaniMirror() {
+    var d = DATA.morepapers;
+    if (!d) { drawXY('dhani-mirror-canvas', { dataKey: 'morepapers', title: 'Dhani mirror modes: (2,2) mismatch vs start time' }); return; }
+    var cols = colors();
+    var dm = d.dhani_mirrors_mixing || {};
+    var rows = dm.mirror_mismatch_rows || [];
+    function col(key) { return rows.map(function (r) { return r[key]; }); }
+    var xs = rows.map(function (r) { return r.t0; });
+    var improve = dm.full_mirror_improvement_at_t0_minus10;
+    var retro0 = NaN;
+    rows.forEach(function (r) {
+      if (r.t0 === 0) retro0 = r.single_retro_mirror_ratio_at_peak_c;
+    });
+    drawXY('dhani-mirror-canvas', {
+      dataKey: 'morepapers',
+      title: 'Dhani mirror modes: (2,2) mismatch vs start time',
+      titleShort: 'Mirror modes: (2,2) mismatch vs t0',
+      xLabel: 'fit start time t0 (M)',
+      yLabel: 'mismatch (log scale)',
+      xMin: -12, xMax: 22,
+      xTicks: [-10, 0, 10, 20],
+      yLog: true, yMin: 1e-7, yMax: 1e-3,
+      yTicks: logTicks(-7, -3), yFmt: logFmt,
+      series: [
+        { xs: xs, ys: col('prograde_N0_7'), color: cols.fg, width: 2.2,
+          markers: true, markerR: 3.4, label: 'prograde N0–7' },
+        { xs: xs, ys: col('N0_7_plus_retro_mirror0'), color: cols.sky,
+          width: 2, dash: [6, 4], markers: true, markerR: 3.2,
+          label: 'N0–7 + retro mirror (220−)' },
+        { xs: xs, ys: col('full_prograde_and_mirrors_N0_7'), color: cols.accent,
+          width: 2.2, markers: true, markerR: 3.4,
+          label: 'full prograde + mirrors' }
+      ],
+      annotate: function (ctx, box, xFn, yFn, c) {
+        var lines = [
+          { text: 'full mirror set at t0=−10M: ' +
+                  (isFinite(improve) ? Math.round(improve) + '× lower' : '—'),
+            color: c.accent },
+          { text: 'single retro mirror (peak-ref.) at t0=0M: ' +
+                  (isFinite(retro0) ? fmtSciSup(retro0) : '—'), color: c.fg }
+        ];
+        var pw = Math.min(panelWidth(ctx, lines), box.w - 16);
+        drawPanel(ctx, box.r - pw - 8, box.t + 8, pw, lines, c);
+      }
+    });
+  }
+
+  /* --------------------------------------- 12. Dhani mixing test (foundations)
+   * Stage-05 reproduction (dhani_mirrors_mixing.h32_mcorrect_rows): fitted
+   * spherical (3,2) amplitude over the μ32←220 · C220 prediction vs t0. */
+
+  function drawDhaniMixing() {
+    var d = DATA.morepapers;
+    if (!d) { drawXY('dhani-mixing-canvas', { dataKey: 'morepapers', title: 'Mixing test: (3,2) amplitude vs μ32←220 prediction' }); return; }
+    var cols = colors();
+    var dm = d.dhani_mirrors_mixing || {};
+    var rows = dm.h32_mcorrect_rows || [];
+    var xs = rows.map(function (r) { return r.t0; });
+    var ys = rows.map(function (r) { return r.fit_over_pred_mag_ratio; });
+    function at(t0) {
+      var found = null;
+      rows.forEach(function (r) { if (r.t0 === t0) found = r; });
+      return found || {};
+    }
+    var r10 = at(10), r20 = at(20);
+    drawXY('dhani-mixing-canvas', {
+      dataKey: 'morepapers',
+      title: 'Mixing test: (3,2) amplitude vs μ32←220 prediction',
+      titleShort: '(3,2) amplitude vs μ32 prediction',
+      xLabel: 'fit start time t0 (M)',
+      yLabel: '|fit| / |predicted|',
+      xMin: -1, xMax: 21,
+      xTicks: [0, 10, 20],
+      yMin: 0, yMax: 1.15,
+      yTicks: [0, 0.25, 0.5, 0.75, 1],
+      series: [
+        { xs: xs, ys: ys, color: cols.accent, width: 2.2, markers: true,
+          markerR: 4, label: 'h32 fit / predicted |A|' }
+      ],
+      hlines: [{ y: 1, color: cols.muted, label: 'prediction = 1' }],
+      annotate: function (ctx, box, xFn, yFn, c) {
+        var ph = r20.phase_diff_minus_conjpred_deg;
+        var lines = [
+          { text: 'ratio: ' + (isFinite(r10.fit_over_pred_mag_ratio)
+                    ? r10.fit_over_pred_mag_ratio.toFixed(3) : '—') + ' @10M, ' +
+                  (isFinite(r20.fit_over_pred_mag_ratio)
+                    ? r20.fit_over_pred_mag_ratio.toFixed(4) : '—') + ' @20M',
+            color: c.fg },
+          { text: 'phase vs conj(pred) @20M: ' +
+                  (isFinite(ph) ? (ph >= 0 ? '+' : '') + ph.toFixed(1) + '°' : '—'),
+            color: c.muted }
+        ];
+        var pw = Math.min(panelWidth(ctx, lines), box.w - 16);
+        var phgt = lines.length * 15 + 12;
+        drawPanel(ctx, box.l + 8, box.b - phgt - 8, pw, lines, c);
+      }
+    });
+  }
+
+  /* --------------------------------------- 13. BMS / CCE frames (foundations)
+   * Stage-05 reproduction (bms_cce_frames.scans_N7): N=7 mismatch vs t0 for
+   * extrapolated v3 (raw / no-memory) and GW150914 Lev6 CCE variants.
+   * cce_remove_memory_540 is deliberately not plotted (see HTML text). */
+
+  function drawBmsCce() {
+    var d = DATA.morepapers;
+    if (!d) { drawXY('bms-cce-canvas', { dataKey: 'morepapers', title: 'BMS frames: N=7 mismatch vs start time' }); return; }
+    var cols = colors();
+    var bms = d.bms_cce_frames || {};
+    var scans = bms.scans_N7 || {};
+    function pts(key) {
+      var p = (scans[key] || {}).points_N7 || [];
+      return {
+        xs: p.map(function (q) { return q[0]; }),
+        ys: p.map(function (q) { return q[1]; })
+      };
+    }
+    function seriesOf(key, color, dash, width, label) {
+      var p = pts(key);
+      var sr = { xs: p.xs, ys: p.ys, color: color, width: width, label: label };
+      if (dash) sr.dash = dash;
+      return sr;
+    }
+    var sup = pts('cce_superrest');
+    var nomem = pts('extrapolated_v3_nomemory');
+    var sup60 = sup.ys.length ? sup.ys[sup.ys.length - 1] : NaN;
+    var nom60 = nomem.ys.length ? nomem.ys[nomem.ys.length - 1] : NaN;
+    drawXY('bms-cce-canvas', {
+      dataKey: 'morepapers',
+      title: 'BMS frames: N=7 mismatch vs start time',
+      titleShort: 'Frames: N=7 mismatch vs t0',
+      xLabel: 'fit start time t0 (M)',
+      yLabel: 'N=7 mismatch (log scale)',
+      xMin: -27, xMax: 62,
+      xTicks: [-20, 0, 20, 40, 60],
+      yLog: true, yMin: 1e-7, yMax: 1,
+      yTicks: logTicks(-7, 0), yFmt: logFmt,
+      series: [
+        seriesOf('extrapolated_v3_raw', cols.fg, null, 2, 'v3 extrapolated raw'),
+        seriesOf('extrapolated_v3_nomemory', cols.sky, null, 2,
+                 'v3 extrapolated, no memory'),
+        seriesOf('cce_raw', cols.accent, null, 2, 'CCE raw'),
+        seriesOf('cce_const_subtracted', cols.green, null, 2,
+                 'CCE const-subtracted'),
+        seriesOf('cce_superrest', cols.plum, [6, 4], 2, 'CCE superrest')
+      ],
+      annotate: function (ctx, box, xFn, yFn, c) {
+        var lines = [
+          { text: 'superrest @60M: ' + (isFinite(sup60) ? fmtSciSup(sup60) : '—') +
+                  ' vs v3 no-memory ' + (isFinite(nom60) ? fmtSciSup(nom60) : '—'),
+            color: c.plum },
+          { text: 'CCE here is GW150914 Lev6, not BBH:0305 (see text)', color: c.muted }
+        ];
+        var pw = Math.min(panelWidth(ctx, lines), box.w * 0.62);
+        drawPanel(ctx, box.l + box.w * 0.30, box.t + box.h * 0.42, pw, lines, c);
+      }
+    });
+  }
+
+  /* --------------------------------------- 14. Gao greedy selection (ringdown)
+   * Stage-05 reproduction (gao_greedy.scan): greedy-selected vs fixed N=7
+   * mismatch vs t0, with the selected count annotated at t0=0 and t0=40. */
+
+  function drawGaoGreedy() {
+    var d = DATA.morepapers;
+    if (!d) { drawXY('gao-greedy-canvas', { dataKey: 'morepapers', title: 'Gao greedy selection vs fixed N=7 mismatch' }); return; }
+    var cols = colors();
+    var gao = d.gao_greedy || {};
+    var rows = gao.scan || [];
+    var xs = rows.map(function (r) { return r.t0; });
+    function col(key) { return rows.map(function (r) { return r[key]; }); }
+    function at(t0) {
+      var found = null;
+      rows.forEach(function (r) { if (r.t0 === t0) found = r; });
+      return found || {};
+    }
+    var r0 = at(0), r40 = at(40);
+    drawXY('gao-greedy-canvas', {
+      dataKey: 'morepapers',
+      title: 'Gao greedy selection vs fixed N=7 mismatch',
+      titleShort: 'Greedy vs fixed N=7 mismatch',
+      xLabel: 'fit start time t0 (M)',
+      yLabel: 'mismatch (log scale)',
+      xMin: -7, xMax: 42,
+      xTicks: [-5, 0, 10, 20, 30, 40],
+      yLog: true, yMin: 1e-7, yMax: 1e-4,
+      yTicks: logTicks(-7, -4), yFmt: logFmt,
+      series: [
+        { xs: xs, ys: col('mismatch_greedy'), color: cols.accent, width: 2.2,
+          markers: true, markerR: 3.2, label: 'greedy (selected modes)' },
+        { xs: xs, ys: col('mismatch_fixed_N7'), color: cols.fg, width: 2,
+          dash: [6, 4], markers: true, markerR: 3, label: 'fixed N=7' }
+      ],
+      annotate: function (ctx, box, xFn, yFn, c) {
+        [[0, r0.mismatch_greedy], [40, r40.mismatch_greedy]].forEach(function (p) {
+          if (!isFinite(p[1])) return;
+          ctx.save();
+          ctx.strokeStyle = c.accent;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(xFn(p[0]), yFn(p[1]), 7, 0, 2 * Math.PI);
+          ctx.stroke();
+          ctx.restore();
+        });
+        var lines = [
+          { text: 't0=0M: ' + (isFinite(r0.n_selected) ? r0.n_selected : '—') +
+                  ' selected (= fixed N=7 ladder)', color: c.accent },
+          { text: 't0=40M: ' + (isFinite(r40.n_selected) ? r40.n_selected : '—') +
+                  ' selected (fundamental only)', color: c.fg },
+          { text: 'mirrors rejected at t0=0 (first rejected: ' +
+                  (r0.first_rejected || '—') + ')', color: c.muted }
+        ];
+        var pw = Math.min(panelWidth(ctx, lines), box.w - 16);
+        drawPanel(ctx, box.l + 8, box.t + 8, pw, lines, c);
+      }
+    });
+  }
+
+  /* --------------------------------------- 15. Baibhav systematics (detector)
+   * Stage-05 reproduction (baibhav_systematics): fundamental-only
+   * Re-frequency bias (%) vs t0 at SNR_rms 10 / 100 and noiseless.
+   * SNR_rms is a time-domain RMS ratio, NOT matched-filter ρ (see HTML). */
+
+  function drawBaibhavBias() {
+    var d = DATA.morepapers;
+    if (!d) { drawXY('baibhav-bias-canvas', { dataKey: 'morepapers', title: 'Fundamental-only Re-frequency bias vs start time' }); return; }
+    var cols = colors();
+    var bai = d.baibhav_systematics || {};
+    var fund = bai.fundamental_NR || {};
+    function pairsToSeries(pairs) {
+      return {
+        xs: (pairs || []).map(function (q) { return q[0]; }),
+        ys: (pairs || []).map(function (q) { return q[1]; })
+      };
+    }
+    var s10 = pairsToSeries((fund['10'] || {}).bias_re_percent);
+    var s100 = pairsToSeries((fund['100'] || {}).bias_re_percent);
+    var sInf = pairsToSeries(bai.fundamental_noiseless_NR);
+    var b0 = sInf.ys.length ? sInf.ys[0] : NaN;
+    var b10 = NaN;
+    sInf.xs.forEach(function (x, i) { if (x === 10) b10 = sInf.ys[i]; });
+    drawXY('baibhav-bias-canvas', {
+      dataKey: 'morepapers',
+      title: 'Fundamental-only Re-frequency bias vs start time',
+      titleShort: 'Re-frequency bias vs t0',
+      xLabel: 'fit start time t0 (M)',
+      yLabel: 'Re-frequency bias (%)',
+      xMin: -2, xMax: 42,
+      xTicks: [0, 10, 20, 30, 40],
+      yMin: -14, yMax: 2,
+      yTicks: [-10, -5, 0],
+      series: [
+        { xs: s10.xs, ys: s10.ys, color: cols.accent, width: 2.2,
+          markers: true, markerR: 3.4, label: 'SNR_rms = 10' },
+        { xs: s100.xs, ys: s100.ys, color: cols.sky, width: 2.2,
+          markers: true, markerR: 3.4, label: 'SNR_rms = 100' },
+        { xs: sInf.xs, ys: sInf.ys, color: cols.fg, width: 2,
+          dash: [6, 4], markers: true, markerR: 3.2, label: 'noiseless NR' }
+      ],
+      hlines: [{ y: 0, color: cols.muted }],
+      annotate: function (ctx, box, xFn, yFn, c) {
+        var lines = [
+          { text: (isFinite(b0) ? b0.toFixed(1) + '% @0M' : '—') +
+                  ' at every SNR — omitted-overtone bias', color: c.accent },
+          { text: (isFinite(b10) ? b10.toFixed(1) + '% @10M' : '—') +
+                  ', → 0 by ≈30M', color: c.fg },
+          { text: 'dashed line = zero bias (true frequency)', color: c.muted }
+        ];
+        var pw = Math.min(panelWidth(ctx, lines), box.w - 16);
+        var phgt = lines.length * 15 + 12;
+        drawPanel(ctx, box.r - pw - 8, box.b - phgt - 8, pw, lines, c);
+      }
+    });
+  }
+
   /* ------------------------------------------------------------- data loading */
 
   function fetchJson(file) {
@@ -938,18 +1297,26 @@
     'surrogate-canvas': drawSurrogate,
     'detector-canvas': drawDetector,
     'horizons-canvas': drawHorizons,
-    'chirp-canvas': drawChirp
+    'chirp-canvas': drawChirp,
+    'mitman44-canvas': drawMitman44,
+    'dhani-mirror-canvas': drawDhaniMirror,
+    'dhani-mixing-canvas': drawDhaniMixing,
+    'bms-cce-canvas': drawBmsCce,
+    'gao-greedy-canvas': drawGaoGreedy,
+    'baibhav-bias-canvas': drawBaibhavBias
   };
 
   var TAB_CANVASES = {
     excitation: ['lo-canvas', 'fn-canvas'],
-    nonlinear: ['quadratic-canvas'],
+    ringdown: ['gao-greedy-canvas'],
+    nonlinear: ['quadratic-canvas', 'mitman44-canvas'],
     horizons: ['horizons-canvas'],
     binary: ['chirp-canvas'],
-    foundations: ['mixing-canvas'],
+    foundations: ['mixing-canvas', 'dhani-mirror-canvas',
+                  'dhani-mixing-canvas', 'bms-cce-canvas'],
     shadows: ['photon-canvas'],
     surrogates: ['surrogate-canvas'],
-    detector: ['detector-canvas']
+    detector: ['detector-canvas', 'baibhav-bias-canvas']
   };
 
   function redrawAll() {

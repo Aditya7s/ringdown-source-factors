@@ -2,22 +2,54 @@
  * tabs.js — research-field tabs for the ringdown site.
  *
  * Behaviour (ARIA tabs pattern, automatic activation):
- *   - activate(field) unhides one panel, sets aria-selected / roving
- *     tabindex on the tab buttons, updates location.hash to #tab-<field>
- *     via history.replaceState (no jump), then — in requestAnimationFrame,
- *     i.e. AFTER the panel is visible and has layout — dispatches
- *     window 'rd-tab-change' ({detail:{tab, tabId, panelId}}) and calls
+ *   - Thirteen tabs, living in the sticky header's second row
+ *     (role=tablist): Overview first — its panel (#panel-overview) wraps
+ *     the hero + story landing — then the nine research realms
+ *     (Ringdown, Excitation, Nonlinear, Horizons, Binary, Detector,
+ *     Foundations, Shadows, Surrogates), a visual divider, then
+ *     Animations, Papers and Data as smaller utility tabs
+ *     (class tab--utility, same mechanics).
+ *   - Exactly one panel is visible at a time, Overview included:
+ *     activating a field tab hides #panel-overview (and shows the
+ *     #research-fields wrapper that holds the field panels); activating
+ *     Overview hides every field panel (and that wrapper). Header and
+ *     footer are always visible.
+ *   - activate(field) unhides one panel, hides the rest, sets
+ *     aria-selected / roving tabindex on the tab buttons, updates
+ *     location.hash to #tab-<field> via history.replaceState (no jump),
+ *     then — synchronously (rect reads force layout of the just-unhidden
+ *     panel) and again in requestAnimationFrame, i.e. AFTER the panel is
+ *     visible and has layout — (a) instant-scrolls the newly shown panel to the
+ *     top of the viewport directly below the sticky header (measured
+ *     header offsetHeight; Overview scrolls to 0, or to an in-panel
+ *     target such as #story when one is given), (b) when Overview is
+ *     shown, dispatches a window 'resize' event so hero/blackhole.js
+ *     re-measures its canvas (it also has a ResizeObserver +
+ *     IntersectionObserver resume path), and (c) dispatches window
+ *     'rd-tab-change' ({detail:{tab, tabId, panelId}}) and calls
  *     window.RingdownCharts.redrawAll() if present (js/charts.js also
- *     listens for the event; both are idempotent). The parallel
- *     js/tabcharts.js canvases redraw off the same event.
+ *     listens for the event; both are idempotent, and hidden canvases
+ *     no-op). The parallel js/tabcharts.js canvases redraw off the
+ *     same event; Overview has no charts and never errors it.
  *   - Click activates; ArrowLeft/ArrowRight/Home/End on the tablist move
- *     focus AND activate (wrap-around).
- *   - Nav links (#tab-*) are intercepted: activate the tab, then scroll
- *     to the tabs region (the buttons' own ids would otherwise be the
- *     scroll target).
+ *     focus AND activate (wrap-around). Every activation path (click,
+ *     keyboard, nav utility links, hashchange/deep-link) scrolls the
+ *     new panel to the top — there is no persistent landing to scroll
+ *     past any more.
+ *   - Nav links (#tab-*, #panel-*) are intercepted: activate the tab
+ *     (buttons' own ids would otherwise be the scroll target). The
+ *     row-1 Story link, hero scroll cue, brand and footer
+ *     "Back to top" (#story / #top) activate Overview and scroll to
+ *     #story / the page top respectively.
  *   - On load, #tab-*, #panel-* and legacy anchors (#binary, #overtones,
- *     #mismatch, #spectrum, #factorization) activate the mapped tab and
- *     then scroll (to the legacy in-panel anchor when there is one).
+ *     #mismatch, #spectrum, #factorization, #story, #top) activate the
+ *     mapped tab and then scroll (to the legacy in-panel anchor, or
+ *     #story, when there is one). A load with NO hash activates
+ *     Overview without touching the URL and without scrolling (the
+ *     browser's own load position stands — forcing #tab-overview or a
+ *     scroll there would fight native anchor/restore behaviour for no
+ *     gain); explicit activations and deep links keep the replaceState
+ *     normalisation to #tab-<field>.
  *   - Populates each panel's .tab-papers[data-field] row from
  *     data/papers.json using FIELD_MAP below. Unknown arXiv ids fall
  *     back to a title-keyword guess, then to 'ringdown', so every paper
@@ -27,28 +59,20 @@
  *     dark via html[data-theme="dark"], persisted in localStorage
  *     'ringdown-theme' (stored > system > light). Toggling dispatches
  *     'rd-theme-change' and redraws charts for the active tab.
- *   Twelve tabs total, living in the sticky header's second row
- *   (role=tablist): the nine research realms — Ringdown, Excitation,
- *   Nonlinear, Horizons, Binary, Detector, Foundations, Shadows,
- *   Surrogates — then a visual divider, then Animations, Papers and
- *   Data as smaller utility tabs (class tab--utility, same mechanics).
- *   Panels (one visible at a time) sit in the #tabs wrapper below the
- *   story; the header tab bar is sticky, so switching tabs never
- *   scrolls, while the row-1 utility links (#tab-animations etc.) are
- *   intercepted like the old nav links: activate + scroll to #tabs.
  */
 (function () {
   'use strict';
 
   if (typeof document === 'undefined') return;
 
-  var FIELDS = ['ringdown', 'excitation', 'nonlinear', 'horizons',
+  var FIELDS = ['overview', 'ringdown', 'excitation', 'nonlinear', 'horizons',
                 'binary', 'detector', 'foundations', 'shadows',
                 'surrogates', 'animations', 'papers', 'data'];
 
   /* Legacy section anchors -> owning field (pre-tabs URLs). The old
    * standalone sections #gallery/#papers/#data are now the animations/
-   * papers/data panels; #story stays a plain landing anchor (no tab). */
+   * papers/data panels; #story and #top (hero) belong to the overview
+   * panel, which wraps the landing they used to anchor into. */
   var LEGACY = {
     binary: 'binary',
     overtones: 'ringdown',
@@ -58,7 +82,9 @@
     factorisation: 'excitation',
     gallery: 'animations',
     papers: 'papers',
-    data: 'data'
+    data: 'data',
+    story: 'overview',
+    top: 'overview'
   };
 
   /*
@@ -126,7 +152,10 @@
     '2610.25176': ['detector', 'foundations'],      /* Dyer et al. light-ring reinterpretation (A8) */
     '2611.26591': ['detector', 'foundations'],      /* Abedi & Afshordi horizon modes (A8) */
     '2511.00834': ['detector'],                     /* Lai gap-filling ringdown reconstruction */
-    '2605.27225': ['detector', 'binary']            /* GWTC-5.0 catalog context (A8) */
+    '2605.27225': ['detector', 'binary'],            /* GWTC-5.0 catalog context (A8) */
+    /* --- Stage-05 additions: Baibhav et al. systematics --- */
+    '1710.02156': ['detector', 'ringdown'],          /* Baibhav et al.: spectroscopy systematics, overtone horizons */
+    '1809.03500': ['detector']                       /* Baibhav et al.: multimode spectroscopy */
   };
 
   var PAPERS_URL = 'data/papers.json';
@@ -138,13 +167,9 @@
     return node;
   }
 
-  function prefersReducedMotion() {
-    try {
-      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    } catch (e) { return false; }
-  }
-
-  /* Accept 'ringdown', 'tab-ringdown', 'panel-ringdown' or a legacy id. */
+  /* Accept 'ringdown', 'tab-ringdown', 'panel-ringdown' or a legacy id.
+   * Panel-top landings are always instant scrolls (no animated travel),
+   * which is also the reduced-motion-friendly behaviour. */
   function normalizeField(value) {
     if (!value) return null;
     var v = String(value).replace(/^#/, '');
@@ -162,26 +187,46 @@
   var panelsByField = {};
   var currentField = null;
 
-  function tabsRegion() {
-    return document.getElementById('tabs') ||
-      document.querySelector('.tablist') ||
-      document.querySelector('.tabs-section');
+  /* Sticky-header height, measured live (two-row header: the value
+   * differs between desktop and wrapped mobile widths, so never hardcode). */
+  function headerHeight() {
+    var h = document.querySelector('.site-nav') || document.querySelector('header');
+    return h ? h.offsetHeight : 0;
   }
 
-  function scrollToEl(target, behavior) {
-    if (!target || !target.scrollIntoView) return;
-    var b = behavior || (prefersReducedMotion() ? 'auto' : 'smooth');
+  function instantScrollTo(y) {
+    var top = Math.max(0, Math.round(y) || 0);
     try {
-      target.scrollIntoView({ block: 'start', behavior: b });
+      window.scrollTo({ top: top, left: 0, behavior: 'instant' });
     } catch (e) {
-      target.scrollIntoView();
+      window.scrollTo(0, top); /* engines without 'instant': positional fallback */
     }
   }
+
+  /* Document Y that puts `el` directly below the sticky header. */
+  function scrollYFor(el) {
+    return el.getBoundingClientRect().top + window.scrollY - headerHeight();
+  }
+
+  var activationSeq = 0;
 
   function activate(fieldOrId, opts) {
     var field = normalizeField(fieldOrId);
     if (!field || !panelsByField[field]) return false;
     opts = opts || {};
+    /* Scroll the newly shown panel to the top by default (every caller
+     * path: click, keyboard, nav links, hashchange, deep-link). Opt out
+     * with {scroll:false} (clean no-hash load); aim at an in-panel
+     * element (#story, legacy anchors) with {scrollTarget: el}. A
+     * string opts.scroll other than 'top' is still accepted as a
+     * selector for such a target. */
+    var wantScroll = opts.scroll !== false;
+    var scrollTarget = null;
+    if (opts.scrollTarget) scrollTarget = opts.scrollTarget;
+    else if (opts.scroll && typeof opts.scroll === 'object') scrollTarget = opts.scroll;
+    else if (typeof opts.scroll === 'string' && opts.scroll !== 'top' && opts.scroll !== 'tabs') {
+      scrollTarget = document.querySelector(opts.scroll);
+    }
     currentField = field;
 
     tabs.forEach(function (btn) {
@@ -194,6 +239,10 @@
       var panel = panelsByField[f];
       if (panel) panel.hidden = f !== field;
     });
+    /* The field panels' wrapper must not linger as an empty band below
+     * the story while Overview is active (print CSS overrides this). */
+    var tabsSection = document.getElementById('research-fields');
+    if (tabsSection) tabsSection.hidden = field === 'overview';
 
     if (opts.focus) {
       var btn = document.getElementById('tab-' + field);
@@ -214,8 +263,42 @@
       } catch (e) { /* sandboxed iframe: leave the hash alone */ }
     }
 
-    /* Redraw AFTER the panel is visible (hidden canvases measure 0). */
+    /* Panel-top scroll + hero resize. Applied twice: once synchronously
+     * right after unhiding (the getBoundingClientRect reads force a
+     * layout of the now-visible panel, so the landing is already correct
+     * before first paint — this also keeps the landing correct in
+     * frame-starved environments), and again in the rAF below (the
+     * prescribed post-layout point; idempotent, and it re-lands if
+     * anything shifted layout in between). */
+    function applyScrollAndHeroFit() {
+      if (wantScroll) {
+        if (scrollTarget) instantScrollTo(scrollYFor(scrollTarget));
+        else if (field === 'overview') instantScrollTo(0); /* hero is first content */
+        else instantScrollTo(scrollYFor(panelsByField[field]));
+      }
+      if (field === 'overview') {
+        /* Hero canvas correctness across hide/show: hero/blackhole.js
+         * sizes from canvas clientWidth/Height (0 while hidden) and has
+         * a ResizeObserver on the canvas+parent plus an
+         * IntersectionObserver that pauses offscreen and resumes on
+         * re-entry — that path re-measures on unhide. Dispatching a
+         * window resize anyway is a cheap belt-and-braces re-fit: its
+         * onResize refits the backing store when the size changed and
+         * invalidates a frame (playing loop resumes via the observer,
+         * a paused hero redraws its deferred dirty frame). Harmless
+         * when the size is unchanged (no draw). */
+        try { window.dispatchEvent(new Event('resize')); } catch (e4) { /* best-effort */ }
+      }
+    }
+    applyScrollAndHeroFit();
+
+    /* Redraw AFTER the panel is visible (hidden canvases measure 0). The
+     * seq guard drops callbacks superseded by a rapid re-activation so an
+     * older panel never wins the final scroll/redraw. */
+    var seq = ++activationSeq;
     requestAnimationFrame(function () {
+      if (seq !== activationSeq) return;
+      applyScrollAndHeroFit();
       try {
         window.dispatchEvent(new CustomEvent('rd-tab-change', {
           detail: { tab: field, tabId: 'tab-' + field, panelId: 'panel-' + field }
@@ -232,12 +315,6 @@
         }
       } catch (e3) { /* tabcharts.js is optional/parallel-owned */ }
     });
-
-    if (opts.scroll) {
-      var target = opts.scroll === 'tabs' ? tabsRegion()
-        : (typeof opts.scroll === 'string' ? document.querySelector(opts.scroll) : opts.scroll);
-      scrollToEl(target, opts.behavior);
-    }
     return true;
   }
 
@@ -448,15 +525,32 @@
       });
     }
 
-    /* Nav (and any in-page) links to #tab-* / #panel-*: activate the tab,
-     * then scroll to the tabs region instead of to the button itself. */
+    /* Nav (and any in-page) links to #tab-* / #panel-*: activate the tab
+     * and land on the panel top (the buttons' own ids would otherwise
+     * be the scroll target). */
     var navAnchors = document.querySelectorAll('a[href^="#tab-"], a[href^="#panel-"]');
     Array.prototype.forEach.call(navAnchors, function (a) {
       a.addEventListener('click', function (ev) {
         var field = fieldFromHash(a.getAttribute('href') || '');
         if (!field) return;
         ev.preventDefault();
-        activate(field, { scroll: 'tabs' });
+        activate(field);
+      });
+    });
+
+    /* Landing anchors: row-1 Story + hero scroll cue (#story), brand and
+     * footer "Back to top" (#top). From a field tab these must bring the
+     * Overview panel back first, then land on #story / the page top. */
+    var landingAnchors = document.querySelectorAll('a[href="#story"], a[href="#top"]');
+    Array.prototype.forEach.call(landingAnchors, function (a) {
+      a.addEventListener('click', function (ev) {
+        var raw = (a.getAttribute('href') || '').replace(/^#/, '');
+        var field = fieldFromHash(raw);
+        if (!field) return;
+        ev.preventDefault();
+        activate(field, {
+          scrollTarget: raw === 'story' ? document.getElementById('story') : null
+        });
       });
     });
 
@@ -464,11 +558,8 @@
       var raw = (window.location.hash || '').replace(/^#/, '');
       var field = fieldFromHash(raw);
       if (!field || field === currentField && !LEGACY[raw]) return;
-      var target = LEGACY[raw] ? document.getElementById(raw) : null;
-      activate(field, { scroll: false });
-      requestAnimationFrame(function () {
-        scrollToEl(target || tabsRegion(), 'auto');
-      });
+      var target = LEGACY[raw] && raw !== 'top' ? document.getElementById(raw) : null;
+      activate(field, { scrollTarget: target });
     });
   }
 
@@ -488,21 +579,18 @@
 
     /* Initial tab from the URL hash, then scroll. The hash is normalised
      * to #tab-<field> (replaceState, no jump); a legacy sub-anchor
-     * (#overtones etc.) is captured first and scrolled to after the
-     * panel is visible. */
+     * (#overtones etc., #story) is captured first and scrolled to after
+     * the panel is visible. Deep links land on the panel top directly
+     * below the sticky header via activate()'s instant scroll. */
     var raw = (window.location.hash || '').replace(/^#/, '');
     var fromHash = fieldFromHash(raw);
     if (fromHash) {
-      var legacyTarget = LEGACY[raw] ? document.getElementById(raw) : null;
-      activate(fromHash, { updateHash: true });
-      requestAnimationFrame(function () {
-        setTimeout(function () {
-          scrollToEl(legacyTarget || tabsRegion(), 'auto');
-        }, 0);
-      });
+      var legacyTarget = LEGACY[raw] && raw !== 'top' ? document.getElementById(raw) : null;
+      activate(fromHash, { updateHash: true, scrollTarget: legacyTarget });
     } else {
-      /* Clean landing: first field selected, URL left untouched. */
-      activate(tabs[0].getAttribute('data-tab'), { updateHash: false });
+      /* Clean landing (no hash): Overview selected, URL left untouched
+       * and no scroll forced — the browser's load position stands. */
+      activate(tabs[0].getAttribute('data-tab'), { updateHash: false, scroll: false });
     }
   }
 

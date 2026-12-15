@@ -20,6 +20,66 @@
     "blurb": "They caution that a Kerr-like ringdown proves a light ring rather than an event horizon by itself: only precision late-time ringdown can distinguish a horizon from other very compact objects."
   },
   {
+    "year": 2018,
+    "title": "Black hole spectroscopy: Systematic errors and ringdown energy estimates",
+    "authors": "Vishal Baibhav, Emanuele Berti, Vitor Cardoso & Gaurav Khanna",
+    "arxiv": "1710.02156",
+    "doi": "10.1103/PhysRevD.97.044048",
+    "url": "https://arxiv.org/abs/1710.02156",
+    "status": "PARTIAL",
+    "blurb": "They show that a 1% fundamental-mode determination requires at least the first overtone (preferably two or three), and that omitted modes bias early-time fits. This site's seeded white-noise injections reproduce the −12.8% Re(ω220) bias at t0 = 0M and its collapse by t0 = 30M."
+  },
+  {
+    "year": 2019,
+    "title": "Multi-mode black hole spectroscopy",
+    "authors": "Vishal Baibhav & Emanuele Berti",
+    "arxiv": "1809.03500",
+    "doi": "10.1103/PhysRevD.99.024005",
+    "url": "https://arxiv.org/abs/1809.03500",
+    "status": "PARTIAL",
+    "blurb": "They use a GLRT-style ρcrit = 8 criterion with coloured detector PSDs to map which (l, m) ringdown modes are detectable to what redshift. Our simplified bridge does not reproduce their PSD horizons; it tests the companion paper's start-time systematics instead."
+  },
+  {
+    "year": 2021,
+    "title": "Importance of mirror modes in binary black hole ringdown waveform",
+    "authors": "Arnab Dhani",
+    "arxiv": "2010.08602",
+    "doi": "10.1103/PhysRevD.103.104048",
+    "url": "https://arxiv.org/abs/2010.08602",
+    "status": "PARTIAL",
+    "blurb": "He shows that retrograde mirror modes can extend early-time linear fits. This site's full prograde + mirror n = 0..7 fit improves the t0 = −10M mismatch by 419× and matches Dhani Table II amplitudes to a few percent."
+  },
+  {
+    "year": 2021,
+    "title": "Overtones, mirror modes, and mode-mixing in binary black hole mergers",
+    "authors": "Arnab Dhani & B. S. Sathyaprakash",
+    "arxiv": "2107.14195",
+    "doi": "10.48550/arXiv.2107.14195",
+    "url": "https://arxiv.org/abs/2107.14195",
+    "status": "PARTIAL",
+    "blurb": "They show overtones dominate the leading mode for each m, mirror modes matter most for m = 1 and high mass ratio, and spherical–spheroidal mixing dominates sub-leading modes. Here the m-correct h32 mixing amplitude matches μ32←220 × C220 to 0.05% at t0 = 20M."
+  },
+  {
+    "year": 2022,
+    "title": "High precision ringdown modeling: Multimode fits and BMS frames",
+    "authors": "L. Magaña Zertuche, K. Mitman, N. Khera, L. C. Stein, M. M. Boyle et al.",
+    "arxiv": "2110.15922",
+    "doi": "10.1103/PhysRevD.105.104015",
+    "url": "https://arxiv.org/abs/2110.15922",
+    "status": "PARTIAL",
+    "blurb": "They show CCE waveforms must be mapped to a superrest BMS frame before multimode fits: all-mode mismatch improves by ~10⁵ vs unfixed frames. This site's (2,2)-only audit finds superrest CCE beats memory-removed extrapolated fits by ×1.4–3.4 at late t0."
+  },
+  {
+    "year": 2023,
+    "title": "Nonlinearities in black hole ringdowns",
+    "authors": "K. Mitman, M. Lagos, L. C. Stein, S. Ma, L. Hui, Y. Chen et al.",
+    "arxiv": "2208.07380",
+    "doi": "10.1103/PhysRevLett.130.081402",
+    "url": "https://arxiv.org/abs/2208.07380",
+    "status": "PARTIAL",
+    "blurb": "They fit the (4,4) harmonic and find the quadratic (2,2,0)×(2,2,0) mode can exceed the linear (4,4,0). Here R = Aquad/A220² = 0.188e^(−0.008i) at t0 = 20M, inside their 0.15–0.20 band, though the ~100× mismatch gain is only 23.7× in our equal-parameter comparison."
+  },
+  {
     "year": 2023,
     "title": "Extracting linear and nonlinear quasinormal modes from black hole merger simulations",
     "authors": "Cheung, Berti, Baibhav & Cotesta",
@@ -38,6 +98,26 @@
     "url": "https://arxiv.org/abs/2411.11269",
     "status": "PARTIAL",
     "blurb": "They revisit the thesis overtone program with second-order modes included and start-time stability tests, confirming early linear overtones while identifying quadratic content inside the (2,2) mode itself."
+  },
+  {
+    "year": 2024,
+    "title": "Quadratic quasi-normal modes of a Schwarzschild black hole",
+    "authors": "B. Bucciotti, L. Juliano, A. Kuntz & E. Trincherini",
+    "arxiv": "2405.06012",
+    "doi": "10.1103/PhysRevD.110.104048",
+    "url": "https://arxiv.org/abs/2405.06012",
+    "status": "PARTIAL",
+    "blurb": "Second-order perturbation theory for Schwarzschild predicts quadratic-QNM amplitudes; for ℓ = 4, R ≈ 0.154e^(−0.068i). Our Kerr BBH:0305 fit gives R = 0.188e^(−0.008i) at t0 = 20M (+22% magnitude), with the spin/definition caveat included."
+  },
+  {
+    "year": 2024,
+    "title": "Amplitudes and polarizations of quadratic quasi-normal modes for a Schwarzschild black hole",
+    "authors": "B. Bucciotti, L. Juliano, A. Kuntz & E. Trincherini",
+    "arxiv": "2406.14611",
+    "doi": "10.1007/JHEP09(2024)119",
+    "url": "https://arxiv.org/abs/2406.14611",
+    "status": "PARTIAL",
+    "blurb": "The full amplitudes, polarizations and selection rules for Schwarzschild quadratic QNMs — the theory companion to the letter above, used here as the R benchmark."
   },
   {
     "year": 2024,
@@ -87,7 +167,7 @@
     "doi": "10.48550/arXiv.2502.15921",
     "url": "https://arxiv.org/abs/2502.15921",
     "status": "PARTIAL",
-    "blurb": "They show that reliable QNM extraction from merger waveforms requires scanning start times and model orders and checking coefficient stability, formalizing the robustness discipline behind the thesis mismatch scan."
+    "blurb": "They show that reliable QNM extraction from merger waveforms requires scanning start times and model orders and checking coefficient stability, formalizing the robustness discipline behind the thesis mismatch scan. This site implements their greedy extraction on h22: only (2,2,0,+) passes both robustness criteria single-mode, with (2,2,1,+) borderline at Δmin = 0.0103."
   },
   {
     "year": 2025,
@@ -96,8 +176,8 @@
     "arxiv": "2502.03155",
     "doi": "10.1088/1361-6382/ae0233",
     "url": "https://arxiv.org/abs/2502.03155",
-    "status": "SCAFFOLD",
-    "blurb": "They release two cross-verified greedy fitters (Python qnmfits, Mathematica KerrRingdown) for extracting quasinormal amplitudes, demonstrated on SXS:BBH:0305 — the reusable tooling counterpart to this site's fixed-mode fits."
+    "status": "PARTIAL",
+    "blurb": "They release two cross-verified greedy fitters (Python qnmfits, Mathematica KerrRingdown) for extracting quasinormal amplitudes, demonstrated on SXS:BBH:0305 — the reusable tooling counterpart to this site's fixed-mode fits. Audited here against this site's fitter at t0 = 0M: qnmfits mismatch 6.725×10⁻⁷ vs ours 6.730×10⁻⁷ (−0.08%), same ladder order."
   },
   {
     "year": 2025,

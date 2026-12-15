@@ -1,0 +1,14 @@
+extcce_id,alt_name,q,chi1z,chi2z,n_orbits,zenodo_old_doi,zenodo_v2_record,preferred_R,remnant_mass_verified,remnant_spin_verified,notes
+SXS:BBH_ExtCCE:0001,q1_nospin,1.0,0.0,0.0,20.78,10.5281/zenodo.4734835,https://zenodo.org/records/10783245,292,0.951619189699,0.686441922817,Lev5/metadata.json fetched
+SXS:BBH_ExtCCE:0002,q1_aligned_chi0_2,1.0,0.2,0.2,18.99,10.5281/zenodo.4734901,https://zenodo.org/records/10783515,261,,,remnant UNVERIFIED in this audit
+SXS:BBH_ExtCCE:0003,q1_aligned_chi0_4,1.0,0.4,0.4,19.26,10.5281/zenodo.4734941,https://zenodo.org/records/10783526,250,,,remnant UNVERIFIED in this audit
+SXS:BBH_ExtCCE:0004,q1_aligned_chi0_6,1.0,0.6,0.6,19.35,10.5281/zenodo.4735037,https://zenodo.org/records/10783534,236,,,remnant UNVERIFIED in this audit
+SXS:BBH_ExtCCE:0005,q1_antialigned_chi0_2,1.0,0.2,-0.2,18.84,10.5281/zenodo.4735070,https://zenodo.org/records/10783547,274,0.951587720863,0.686299702021,Lev5/metadata.json fetched
+SXS:BBH_ExtCCE:0006,q1_antialigned_chi0_4,1.0,0.4,-0.4,18.84,10.5281/zenodo.4735114,https://zenodo.org/records/10783566,273,,,remnant UNVERIFIED in this audit
+SXS:BBH_ExtCCE:0007,q1_antialigned_chi0_6,1.0,0.6,-0.6,18.77,10.5281/zenodo.4735162,https://zenodo.org/records/10783575,270,,,remnant UNVERIFIED in this audit
+SXS:BBH_ExtCCE:0008,q1_precessing,1.0,-0.327,-0.227,20.47,10.5281/zenodo.4735212,https://zenodo.org/records/10783582,305,,,remnant UNVERIFIED in this audit
+SXS:BBH_ExtCCE:0009,q1_superkick,1.0,0.0,0.0,18.78,10.5281/zenodo.4735278,https://zenodo.org/records/10783596,270,,,remnant UNVERIFIED in this audit
+SXS:BBH_ExtCCE:0010,q4_nospin,4.0,0.0,0.0,20.07,10.5281/zenodo.4735321,https://zenodo.org/records/10783609,235,,,remnant UNVERIFIED in this audit
+SXS:BBH_ExtCCE:0011,q4_aligned_chi0_4,4.0,0.4,0.4,19.0,10.5281/zenodo.4735373,https://zenodo.org/records/10783616,222,,,remnant UNVERIFIED in this audit
+SXS:BBH_ExtCCE:0012,q4_antialigned_chi0_4,4.0,0.4,-0.4,18.76,10.5281/zenodo.4735423,https://zenodo.org/records/10783631,223,,,remnant UNVERIFIED in this audit
+SXS:BBH_ExtCCE:0013,q4_precessing,4.0,-0.327,-0.227,17.43,10.5281/zenodo.4735477,https://zenodo.org/records/10783640,237,,,remnant UNVERIFIED in this audit

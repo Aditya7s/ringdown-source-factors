@@ -66,3 +66,21 @@ forced fetch-failure paths passed.
   mixing, Pacilio surrogate, detector f–tau with mass slider).
 - Binary GIFs recaptured disk-free with slim caption bar (panel-fix
   marker protocol); gallery/lightbox verified with 15 media cards.
+
+## Realms, Overview-as-tab, and stage-05 papers (2026-12-15)
+
+- 12 realm/utility tabs + **Overview** (hero+story in `panel-overview`); exactly one
+  panel visible; every activation lands the panel top directly below the measured
+  sticky header (114px desktop). Hero pause/resume across hide/show verified
+  (`__BH_STATS__` playing + frames resume; canvas restores to 809×606 client).
+- Flat paper backgrounds (notebook ruling removed), 1360px container, 4/3 hero plate
+  (disk ~58% of plate width), tab bar shares the container inset (Δx=0 vs brand).
+- Stage-05 integration: six new charts from `data/more_papers.json` — Mitman (4,4)
+  quadratic (Nonlinear), Dhani mirrors + h32 mixing + BMS/CCE frames (Foundations),
+  Gao greedy (Ringdown), Baibhav bias (Detector). papers.json now 24 entries;
+  per-tab papers rows verified populated (detector 8, foundations 11, ringdown 9,
+  nonlinear 5 links).
+- Verified in-app browser this session: fresh load, tab clicks, deep links,
+  keyboard, theme toggle spot-checks — **zero console errors**.
+  `python tests/check_assets.py` **ALL PASS**; `node tests/test_core.js` **7/7**;
+  top-level stage1/stage2/stage3/mathematica suites **ALL PASS** (re-run Dec 15).

@@ -1,0 +1,90 @@
+sxs 2026.0.8  cache=/home/adi/.cache/sxs config=/home/adi/astroproject/reproduce/.sxs-cache
+sim=Simulation_v3("SXS:BBH:0305v3.0/Lev6")
+# n_orbits=15.2 q=1.22 chi1=[5.95e-08, -9.07e-09, 0.33] chi2=[-1.06e-09, 9.89e-08, -0.44] e=0.000961 simulation  Mf=0.9520329397043087 chif=[5.253958683511938e-08, -2.4567336559285058e-08, 0.6920851868170271]
+relaxation_time(v3 catalog)=1375.5
+
+v3 Lev6 files (6):
+  Lev6:ExtraWaveforms.h5  16673898 B  md5=fcc563529f8aced120a29575f353bf49
+  Lev6:ExtraWaveforms.json  17442 B  md5=62cfada4240855619f2b2339123af01f
+  Lev6:Horizons.h5  1483971 B  md5=13a181e9d1c87478c4a1be76c5c5d546
+  Lev6:Strain_N2.h5  1793186 B  md5=14922ac28898967cfe56ffc769738488
+  Lev6:Strain_N2.json  2229 B  md5=a66bc217e3ac175ef3ba414827038c39
+  Lev6:metadata.json  3341 B  md5=0217071352f64284b14400ae4338f5c7
+
+Strain_N2 (sim.h): t (13746,) 0.4802..3844.4210 data (13746, 77) ell 2..8 index22=4
+
+ExtraWaveforms.h5 found: /home/adi/.cache/sxs/SXS:BBH:0305v3.0/Lev6:ExtraWaveforms.h5  16673898 B  md5=fcc563529f8aced120a29575f353bf49
+  group   Psi4_N2.dir 
+  dataset Psi4_N2.dir/data ()
+  group   Psi4_N3.dir 
+  dataset Psi4_N3.dir/data ()
+  group   Psi4_N4.dir 
+  dataset Psi4_N4.dir/data ()
+  group   Psi4_Outer.dir 
+  dataset Psi4_Outer.dir/data ()
+  group   Strain_N3.dir 
+  dataset Strain_N3.dir/data ()
+  group   Strain_N4.dir 
+  dataset Strain_N4.dir/data ()
+  group   Strain_Outer.dir 
+  dataset Strain_Outer.dir/data ()
+  json sidecar groups: ['/Psi4_N2.dir', '/Psi4_N3.dir', '/Psi4_N4.dir', '/Psi4_Outer.dir', '/Strain_N3.dir', '/Strain_N4.dir', '/Strain_Outer.dir']
+
+v2 file: /mnt/d/Adi ASUS PC Files/Documents/College/Research/2022 Summer Fellowship/SXS_BBH_0305v2/Lev6/rhOverM_Asymptotic_GeometricUnits_CoM.h5  76649191 B
+  top-level: ['Extrapolated_N2.dir', 'Extrapolated_N3.dir', 'Extrapolated_N4.dir', 'OutermostExtraction.dir', 'VersionHist.ver']  total entries=317
+  Extrapolated_N2.dir: space_translation=[-0.000157648855, -0.0381182374, 3.21417134e-06] boost=[-3.81713812e-07, 5.07850704e-06, -2.25136206e-08]
+  Extrapolated_N3.dir: space_translation=[-0.000157648855, -0.0381182374, 3.21417134e-06] boost=[-3.81713812e-07, 5.07850704e-06, -2.25136206e-08]
+  Extrapolated_N4.dir: space_translation=[-0.000157648855, -0.0381182374, 3.21417134e-06] boost=[-3.81713812e-07, 5.07850704e-06, -2.25136206e-08]
+  OutermostExtraction.dir: space_translation=[-0.000157648855, -0.0381182374, 3.21417134e-06] boost=[-3.81713812e-07, 5.07850704e-06, -2.25136206e-08]
+  VersionHist.ver: space_translation= boost=
+
+CCE rhOverM loaded via sxs: t (148554,) -267.000..4188.818 data (148554, 81) ell 0..8
+  CCE peak raw t=3697.9437 |h22|=0.407035 phase=77.76 deg
+    h22 bin -25..0: |mean|=1.199e-02 rms=3.362e-01 n=1551
+    h22 bin 0..10: |mean|=2.134e-01 rms=3.744e-01 n=1082
+    h22 bin 10..30: |mean|=7.958e-02 rms=2.685e-01 n=2561
+    h22 bin 30..60: |mean|=1.691e-02 rms=6.257e-02 n=2301
+    h22 bin 60..90: |mean|=3.059e-02 rms=3.086e-02 n=959
+    h22 bin 90..120: |mean|=3.012e-02 rms=3.012e-02 n=961
+    h22 bin 120..200: |mean|=3.012e-02 rms=3.012e-02 n=2560
+    h22 bin 200..400: |mean|=3.013e-02 rms=3.013e-02 n=6401
+
+CCE superrest npz loaded: peak |h22|=0.389211
+    SR h22 bin 0..10: |mean|=1.404e-01 rms=3.664e-01
+    SR h22 bin 30..60: |mean|=4.577e-03 rms=3.232e-02
+    SR h22 bin 60..90: |mean|=3.611e-04 rms=2.513e-03
+    SR h22 bin 200..400: |mean|=3.492e-06 rms=4.290e-06
+
+CCE remove_memory(540) cached npz loaded (see EXPLANATION §5.2).
+
+--- stage-1 convention scans ---
+
+headline t0=60 N=7: {
+  "extrapolated_v3_raw": {
+    "mismatch_N7_t0_60": 0.0007963723445573168,
+    "ratio_vs_extrapolated_raw_at_60": 1.0
+  },
+  "extrapolated_v3_nomemory": {
+    "mismatch_N7_t0_60": 2.15873424824764e-05,
+    "ratio_vs_extrapolated_raw_at_60": 36.890707839734084
+  },
+  "cce_raw": {
+    "mismatch_N7_t0_60": 0.34296644840596724,
+    "ratio_vs_extrapolated_raw_at_60": 0.0023220123958442016
+  },
+  "cce_const_subtracted": {
+    "mismatch_N7_t0_60": 2.762950836787681e-06,
+    "ratio_vs_extrapolated_raw_at_60": 288.23254252443076
+  },
+  "cce_superrest": {
+    "mismatch_N7_t0_60": 6.290153253041275e-06,
+    "ratio_vs_extrapolated_raw_at_60": 126.60619106096858
+  },
+  "cce_remove_memory_540": {
+    "mismatch_N7_t0_60": 0.34309561746618034,
+    "ratio_vs_extrapolated_raw_at_60": 0.002321138201760379
+  }
+}
+
+[errors]
+{}

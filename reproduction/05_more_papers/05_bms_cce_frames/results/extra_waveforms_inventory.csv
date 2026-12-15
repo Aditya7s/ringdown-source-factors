@@ -1,0 +1,15 @@
+path,kind,shape,dtype,ell_min,ell_max,n_times,sxs_format
+Psi4_N2.dir,group,,,2,8,13869,rotating_paired_diff_multishuffle_bzip2
+Psi4_N2.dir/data,dataset,(),|V2500485,,,,
+Psi4_N3.dir,group,,,2,8,13869,rotating_paired_diff_multishuffle_bzip2
+Psi4_N3.dir/data,dataset,(),|V2718859,,,,
+Psi4_N4.dir,group,,,2,8,13869,rotating_paired_diff_multishuffle_bzip2
+Psi4_N4.dir/data,dataset,(),|V3010587,,,,
+Psi4_Outer.dir,group,,,2,8,13869,rotating_paired_diff_multishuffle_bzip2
+Psi4_Outer.dir/data,dataset,(),|V2415188,,,,
+Strain_N3.dir,group,,,2,8,13869,rotating_paired_diff_multishuffle_bzip2
+Strain_N3.dir/data,dataset,(),|V2009540,,,,
+Strain_N4.dir,group,,,2,8,13869,rotating_paired_diff_multishuffle_bzip2
+Strain_N4.dir/data,dataset,(),|V2266696,,,,
+Strain_Outer.dir,group,,,2,8,13869,rotating_paired_diff_multishuffle_bzip2
+Strain_Outer.dir/data,dataset,(),|V1707487,,,,

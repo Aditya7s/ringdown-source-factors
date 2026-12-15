@@ -1481,7 +1481,7 @@ html[data-theme="dark"] .status-unknown {
   /* Same .container track as row 1 and the page content, so the brand
      left edge, the tab bar's left edge and the content left edge align
      at every viewport width. The tablist inside scrolls horizontally
-     (starting at this same container inset) when the twelve tabs do
+     (starting at this same container inset) when the thirteen tabs do
      not fit the container. */
   padding: 0.3rem 0;
 }
@@ -1564,6 +1564,24 @@ html[data-theme="dark"] .status-unknown {
 }
 
 .tab-panel[hidden] {
+  display: none !important;
+}
+
+/* Overview tab panel = hero + story landing (no extra padding of its own:
+   the inner .hero/#story sections carry theirs). Hidden whenever a field
+   tab is active, exactly like the field panels. */
+#panel-overview {
+  scroll-margin-top: calc(var(--nav-height) + 8px);
+}
+
+#panel-overview[hidden] {
+  display: none !important;
+}
+
+/* The field-panels wrapper is hidden while Overview is active (js/tabs.js
+   toggles its hidden attribute) so no empty alt band+kicker remains below
+   the story; print overrides this back to block below. */
+#research-fields[hidden] {
   display: none !important;
 }
 
@@ -1770,8 +1788,12 @@ html[data-theme="dark"] .status-unknown {
 
   /* .tab-panel[hidden] (screen rule above) has higher specificity than
      the attribute selector alone, so hidden panels need this explicit
-     print override — otherwise only the active panel would print. */
-  .tab-panel[hidden] {
+     print override — otherwise only the active panel would print. The
+     overview panel (hero+story, not .tab-panel) and its field-wrapper
+     counterpart get the same treatment so ALL panels print. */
+  .tab-panel[hidden],
+  #panel-overview[hidden],
+  #research-fields[hidden] {
     display: block !important;
   }
 

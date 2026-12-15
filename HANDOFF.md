@@ -1,7 +1,7 @@
 # HANDOFF — ringdown-source-factors (fresh-session context)
 
-Written 2026-12-14 23:29 local from repo files + `git log/status`. Anything
-not found on disk is marked **verify:**. Start here, then `README.md`.
+Written 2026-12-14; updated 2026-12-15 (realms redesign, Overview-as-tab, stage-05 papers
+integrated). Anything not found on disk is marked **verify:**. Start here, then `README.md`.
 
 ## 1. What this is
 
@@ -10,7 +10,7 @@ Source Factors from the Ringdown of BBH Mergers* (`C=E×T`, thesis Eq. 24):
 Stage 1 Python+Mathematica → Stage 2 Python-only → Stage 3 modern papers
 (2022–26) → visuals → static website. Root:
 `C:\Users\adiso\Documents\Projects\Opencode\ringdown-source-factors\`
-(git repo, branch `main`, **no remote**, 5 local commits).
+(git repo, branch `main`, **no remote**, local checkpoint commits — see §7).
 
 | Hash | Commit |
 |---|---|
@@ -96,6 +96,17 @@ Stage 1 Python+Mathematica → Stage 2 Python-only → Stage 3 modern papers
 | 3.9 | LVK GW250114 2509.08099 | PARTIAL (scaffold) | Kerr freqs at remnant only: f220=270.03 Hz, τ220=3.789 ms, τ221=1.253 ms (Mf=62.7M☉, χf=0.68). No detector data/pipeline rerun |
 | 3.10 | Scheel SXS v3 2505.13378 | REPRODUCED | Counts: 4,170 all rows / **3,756 non-deprecated** ✓; χf∈[0.65,0.75] BHBH 1,341 (1,188 non-depr.); +initial q∈[1,2] **597**; +ref q∈[1,2]&ecc≤0.01 **590 exactly** = thesis filter |
 
+### Stage 5 — more papers (`reproduction/05_more_papers/`, integrated on website)
+| # | Paper | Status | Headline number |
+|---|---|---|---|
+| 5.1 | Mitman 2208.07380 + Bucciotti 2405.06012/2406.14611 | PARTIAL | (4,4) quad coupling R=0.188e^(−0.008i) @t0=20M (Mitman band 0.15–0.20; Bucciotti Schwarzschild 0.154e^(−0.068i)); fair mismatch gain 23.7× not ~100× |
+| 5.2 | Dhani 2010.08602 + Dhani & Sathyaprakash 2107.14195 | REPRODUCED (full mirror set) / PARTIAL (phase conv.) | Full mirror set 419× @t0=−10M; prograde Table-II amps ≤3%, mirrors ≤15.6%; h32 mixing ratio 0.9995 @20M. (3,3)←(2,2,0) is m-forbidden — correct channel is (3,2) |
+| 5.3 | Gao 2502.15921 greedy + qnmfits 2502.03155 audit | PARTIAL (h22-scoped) | Greedy @t0=0 = fixed N=7 ladder (6.73e-7); B2 single-mode: only 220+ robust, 221+ Δmin=0.0103 borderline; qnmfits −0.08% |
+| 5.4 | Baibhav 1710.02156 + 1809.03500 | PARTIAL (white-noise bridge) | Fundamental-only Re bias −12.8% @0M → −0.2% @30M, ~SNR-independent; recoverable n≤6@0M/SNR100, ≤1@10M, ≤0@≥20M. SNR_rms ≠ ρ; coloured-PSD/GLRT NOT reproduced |
+| 5.5 | Magaña Zertuche 2110.15922 (BMS/CCE) | PARTIAL ((2,2)-only quantitative) | Superrest CCE 6.29e-6 @60M beats EXT-nomemory 2.16e-5; raw CCE offset \|d\|≈0.0301 persists under remove_memory. BBH:0305 has no public ExtCCE; CCE used = GW150914 Lev6 R0267 |
+
+Website data for stage 5: `website/data/more_papers.json` (generator `generate_more_papers_data.py`).
+
 ## 4. Hard-won lessons / gotchas (do not re-fall-in)
 
 1. **Mathematica kernel pin (fatal if missed):** bare `wolframscript` defaults to unactivated
@@ -173,42 +184,42 @@ S2 `run_stage2.py` (~13 min WSL bbh-simulation), `recompute_EO_pchip.py` (fast, 
 03b `results/investigation/investigate_mismatch.py` (~30 s + loads, WSL ringdown-review);
 visuals `visuals/scripts/*.py` (Windows; QA stills → `visuals/frames/`).
 
-## 7. Current status & in-flight work (as of writing, 2026-12-14 23:29)
+## 7. Current status (updated 2026-12-15)
 
-**Committed (HEAD `10bfc03`):** stages 1–3, visuals, website incl. hero GPU opt, binary showcase
-(disk version + GIFs), audit fixes, memory-removed mismatch plot. Working tree otherwise clean
-except below.
+**Committed through `83ac78a`, plus this checkpoint:** stages 1–3 + stage 5, visuals, website
+(realms tabs, Overview-tab restructure, light/dark scholar themes, math typography, flat paper,
+1360px container). Recent commits: `fa5fa75` realms redesign · `4833c54` math typography ·
+`83ac78a` remove ruling/enlarge hero/align tabs · this checkpoint (Overview-as-tab + stage-05
+integration + papers.json 24 entries).
 
-| Item | State on disk | Committed? |
-|---|---|---|
-| Binary **no-disk** revision (`website/binary/binary-shader.js` −277/+82 lines, `index.html` captions: disk shading removed, photon-ring/starlight only) | Present; QA stills `website/binary/qa-nodisk/{t015,t050,t066,t085}.png` written 23:28 (untracked) | **No — `M` uncommitted.** `NO_DISK_DONE.txt` marker **absent**; `website/binary/README.md` still describes disks (stale, needs append per contract); GIF recapture v2 (contract step) not on disk — committed `assets/binary_*.gif` still show disks (**verify** before shipping) |
-| Website v2 tabs redesign | `website/TABS_CONTRACT.md` untracked (23:26). **Moving target — agents active during writing:** at 23:29 check `docs/04-current-research-and-web-patterns.md`, `website/data/generate_tab_data.py`, `reproduction/04_foundations_mathematica/photon_orbit.wls` and JSONs `mixing/surrogate_pacilio/chirp_track/quadratic/lo_comparison.json` had just appeared; `fn_coeffs.json`/`photon_orbit.json` not yet seen. **Verify current state first.** | **No — redesign (phase 2) not started**; committed `index.html` is still single-page (contract defers redesign until research+datasets return) |
-| Mismatch residual-rise follow-up | `reproduction/01_…/results/investigation2/probe_env_v2file.py` appeared untracked 23:28 (in-flight probe, likely docs/03c work). **No `docs/03c*` file exists** | **No — spec not yet written** (**verify:** active subagent) |
-| Mobile screenshots | `website/tests/screenshot_mobile420.png`, `…420b.png` untracked (22:58–22:59) | No (scratch QA; cf. gotcha 9) |
-| Hero perf (`10bfc03`) | On-demand rendering + adaptive tiers **committed & measured** under SwiftShader: paused +0 frames/2 s, slider +1 frame, Low = tier3/32 steps/0.55 scale. **Offscreen IntersectionObserver pause + adaptive step-down/up NOT empirically driven** (headless hidden-flip invalidated run; uncapped rAF >55 fps) — code-inspected only (`website/hero/README.md:164-173`, `TEST_REPORT.md:47-56`) | Committed; real-GPU verification outstanding |
+| Item | State |
+|---|---|
+| Binary no-disk shader + GIFs | **Done, committed** (`3aff140`, `ec4143c`); `website/binary/README.md` disk wording was scrubbed in `fa5fa75` |
+| Website realms/tabs | **Done**: 12 realm/utility tabs + Overview = 13 panels; two-row header; panel-top landings; hero pause/resume across hide/show verified |
+| Mismatch residual-rise | **Done**: docs/03a–c; website curve is memory-removed v3 (Giesler convention) |
+| Stage-05 papers | **Done + integrated**: 6 new charts (Mitman44, Dhani mirror/mixing, BMS-CCE, Gao greedy, Baibhav bias); see §3 stage-5 table |
+| Hero perf | Committed & measured under SwiftShader (paused +0 frames, slider +1, Low tier). Offscreen IO + adaptive step-down still only code-inspected headless; real-GPU drive outstanding |
+| Known minor defects | Headless-only: hidden hero backing store falls back to window size (corrected on return); 1280px tab bar scrolls (by design); print hero canvas may be blank (pre-existing) |
 
-## 8. Next steps / open items (priority order)
+## 8. Next steps / open items (priority order, 2026-12-15)
 
-1. **Finish binary no-disk (§7):** QA the 4 `qa-nodisk` stills at t=0.15/0.50/0.66/0.85, write
-   `website/binary/NO_DISK_DONE.txt`, update `website/binary/README.md`, recapture GIFs+posters
-   (contract: `capture_gifs.py`, `assets/binary_*.gif`, `visuals/binary_*.gif`, posters, `qa-capture-v2/`), then commit.
-2. **Mismatch residual-rise final plot:** implement spec from `docs/03c` **when it lands** (not on
-   disk at writing — verify). Inputs ready: docs/03b §7 annotation text + `mismatch_scan_nomemory_v3.csv`;
-   shade/cap t0≳30M interpretation; never extend windows past t_rel=90M.
-3. **Website tabs phase 2** (`website/TABS_CONTRACT.md`): research/datasets/Mathematica agents
-   were landing files at writing time (§7 — verify what's missing, esp. `fn_coeffs.json`,
-   `photon_orbit.json`); then redesign agent rewires `index.html/css/js` to 7 tab panels — must redraw charts *after*
-   panel visible (hidden canvases are 0-size); keep all existing JS hooks working.
-4. **E_228 (ordinary branch) + full spin grid E(a)** (stage-2 README): needs ordinary ω228 in
+Done since the Dec-14 handoff: binary no-disk + GIF recapture; mismatch residual-rise plot
+(docs/03c spec); realms/tabs redesign + Overview-as-tab; stage-05 papers + website integration.
+
+1. **E_228 (ordinary branch) + full spin grid E(a)** (stage-2 README): needs ordinary ω228 in
    `qnm_omega_A`; cache ν(ω) per (a,n) or a=0.8-class modes cost ~500 s each. Compare vs Oshita
    Table I |E228|=1.48 (j=0.7), 1.92 (j=0.8).
-5. **Sweep refit on v3.0.0 IDs:** rerun thesis 590-filter fits on v3 (with per-sim `remove_memory`),
+2. **Sweep refit on v3.0.0 IDs:** rerun thesis 590-filter fits on v3 (with per-sim `remove_memory`),
    replacing thesis-era v2 sweep coefficients (stage-3.10 EXPLANATION). Budget remove_memory ~18 s/sim.
-6. **GW250114 full reanalysis scaffold** (stage-3.9): currently Kerr-freq table only. Needs Zenodo
+3. **GW250114 full reanalysis** (stage-3.9): currently Kerr-freq table only. Needs Zenodo
    strain (DOI 10.5281/zenodo.17018009) + Bayesian pipeline; apply Gao supported-mode logic;
    mirror-pair (2,2,n)+(2,2,−n) handling is open (EXPLANATION next-steps).
-7. **Kubota iterative extraction** (stage-3.6): replace plain-LSQ baseline; target <10% through n=3.
-8. **Hero real-GPU verification:** drive offscreen pause + 45/55 fps adaptive windows on hardware
+4. **Kubota iterative extraction** (stage-3.6): replace plain-LSQ baseline; target <10% through n=3.
+5. **Gao multimode B2** (stage-5.3): extend the h22-scoped greedy to (2–4,2) spheroidal multimode
+   fits as in the paper; test (3,2,1,+) marginality and quadratic (2,1,0)² in (4,2).
+6. **BMS all-mode reproduction** (stage-5.5): 100-mode all-angle mismatch on ExtCCE:0001 (closest
+   public CCE sim); BBH:0305 itself has no public CCE counterpart.
+7. **Hero real-GPU verification:** drive offscreen pause + 45/55 fps adaptive windows on hardware
    GPU via CDP `__BH_STATS__` (SwiftShader evidence insufficient, §7).
 
 ## 9. Conventions
