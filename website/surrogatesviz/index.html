@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surrogate Parameter Space — |A221/A220| (Pacilio postmerger)</title>
+<meta name="description" content="Interactive 3D parameter-space surface of the Pacilio et al. postmerger GP surrogate: |A221/A220| at 20M after the (2,2) peak versus mass ratio q and effective spin chi_eff on the chi1z=chi2z=chi_eff slice, with a BBH:0305 marker. Surrogate output, not numerical-relativity data.">
+<style>
+  :root {
+    --ink: #0a1120;
+    --panel: rgba(8, 14, 28, 0.78);
+    --panel-edge: rgba(140, 180, 255, 0.22);
+    --text: #e8eefc;
+    --muted: #a9b8d8;
+    --accent: #ffb35c;
+    --accent2: #8ec5ff;
+    --focus: #ffd28a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .canvas-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  #surrogates-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #surr-labels {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .surr-label {
+    position: absolute;
+    left: 0; top: 0;
+    font-size: 11px;
+    line-height: 1.2;
+    color: var(--muted);
+    background: rgba(6, 10, 20, 0.62);
+    border-radius: 999px;
+    padding: 1px 6px;
+    white-space: nowrap;
+    will-change: transform;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+  .surr-label.axis {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .surr-label.marker {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffd28a;
+    background: rgba(46, 28, 6, 0.88);
+    border: 1px solid rgba(255, 179, 92, 0.75);
+    padding: 3px 8px;
+  }
+  .overlay { position: absolute; z-index: 5; }
+  .title-panel {
+    top: 18px; left: 20px;
+    max-width: min(520px, calc(100vw - 170px));
+    pointer-events: none;
+  }
+  .title-panel h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3.2vw, 38px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.85);
+  }
+  .title-panel p {
+    margin: 0;
+    font-size: clamp(12px, 1.5vw, 15px);
+    line-height: 1.45;
+    color: var(--muted);
+    text-shadow: 0 1px 10px rgba(0,0,0,0.95);
+  }
+  .back-link {
+    top: 18px; right: 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 999px;
+    padding: 8px 14px;
+  }
+  .back-link:hover { border-color: var(--accent2); }
+  .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .colorbar {
+    right: 16px; top: 54%;
+    transform: translateY(-50%);
+    display: flex; align-items: stretch; gap: 6px;
+    background: rgba(8, 14, 28, 0.72);
+    border: 1px solid var(--panel-edge);
+    border-radius: 10px;
+    padding: 8px 8px 8px 10px;
+    pointer-events: none;
+  }
+  .colorbar-bar {
+    width: 13px; height: 168px;
+    border-radius: 4px;
+    background: linear-gradient(to top, #440154 0%, #414487 25%, #21918c 50%, #5ec962 75%, #fde725 100%);
+  }
+  .colorbar-ticks {
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-size: 11px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    padding: 1px 0;
+  }
+  .colorbar-title {
+    max-width: 44px;
+    font-size: 10.5px; line-height: 1.35; color: var(--text);
+    writing-mode: sideways-lr;
+    transform: rotate(180deg);
+    text-align: center;
+  }
+  .bottom-stack {
+    flex: 0 0 auto;
+    width: min(960px, calc(100vw - 32px));
+    margin: 10px auto 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .stage-bar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 9px 14px 10px;
+    border-bottom: 1px solid rgba(140, 180, 255, 0.16);
+  }
+  .stage-pill {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: baseline; gap: 7px;
+    padding: 6px 12px;
+    background: rgba(30, 46, 78, 0.55);
+    border: 1px solid rgba(150, 185, 255, 0.35);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .stage-kicker {
+    font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent2); margin: 0;
+  }
+  .stage-sep { color: var(--muted); font-size: 12px; }
+  #surrogates-stage-name {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 17px; line-height: 1.1; font-style: italic;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  #surrogates-stage-text {
+    flex: 1 1 auto; min-width: 0;
+    margin: 0;
+    font-size: 13px; line-height: 1.45; color: var(--text);
+    min-height: calc(1.45em * 2);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .about-details { flex: 0 0 auto; position: relative; }
+  .about-details summary {
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+    font-size: 12px; color: var(--muted);
+    padding: 6px 2px;
+  }
+  .about-details summary::-webkit-details-marker { display: none; }
+  .about-details summary::after { content: " \25B8"; }
+  .about-details summary:hover { color: var(--text); }
+  .about-details summary:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 2px;
+  }
+  .honest-note {
+    position: absolute; right: 0; bottom: calc(100% + 12px);
+    width: min(470px, calc(100vw - 48px));
+    margin: 0; padding: 12px 14px;
+    background: rgba(8, 14, 28, 0.96);
+    border: 1px solid var(--panel-edge);
+    border-radius: 12px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+    font-size: 11.5px; line-height: 1.5; color: var(--muted);
+    z-index: 20;
+  }
+  .transport { padding: 10px 14px 11px; }
+  .transport-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  button, select {
+    font: inherit; font-size: 13.5px;
+    color: var(--text);
+    background: rgba(30, 46, 78, 0.85);
+    border: 1px solid rgba(150, 185, 255, 0.35);
+    border-radius: 9px;
+    padding: 7px 12px;
+    cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--accent2); }
+  #surrogates-playpause {
+    min-width: 86px;
+    background: rgba(122, 72, 20, 0.85);
+    border-color: rgba(255, 179, 92, 0.6);
+    font-weight: 600;
+  }
+  .surrogates-stage-btn.is-active {
+    background: rgba(122, 72, 20, 0.9);
+    border-color: var(--accent);
+    color: #ffe3bb;
+  }
+  label.scrub-label { font-size: 13px; color: var(--muted); }
+  #surrogates-scrub {
+    flex: 1 1 180px;
+    accent-color: var(--accent);
+    height: 22px;
+    cursor: pointer;
+  }
+  #surrogates-readout {
+    font-size: 12.5px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .hint { margin: 7px 0 0; font-size: 11.5px; color: var(--muted); }
+  @media (max-width: 720px) {
+    html, body { height: auto; }
+    body { min-height: 100dvh; overflow: visible; }
+    .canvas-wrap { flex: 0 0 auto; height: 54dvh; min-height: 300px; }
+    .bottom-stack { width: calc(100vw - 20px); margin: 10px auto 12px; }
+    .stage-bar { flex-direction: column; align-items: stretch; gap: 7px; padding: 10px 12px; }
+    .stage-pill { align-self: flex-start; }
+    #surrogates-stage-text { font-size: 12.5px; }
+    .about-details { align-self: stretch; }
+    .about-details summary { padding: 2px 0; }
+    .honest-note { position: static; width: auto; margin-top: 8px; box-shadow: none; }
+    .back-link { top: 12px; right: 12px; }
+    #surrogates-readout { white-space: normal; }
+    .colorbar { top: auto; bottom: 12px; transform: none; }
+    .colorbar-bar { height: 110px; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas-wrap">
+<canvas id="surrogates-canvas" role="img"
+  aria-label="Interactive 3D surface of the overtone-to-fundamental amplitude ratio |A221/A220| at 20M after the peak, predicted by the Pacilio postmerger Gaussian-process surrogate on the chi1z=chi2z=chi_eff slice over mass ratio q and effective spin, coloured viridis. An amber pulsing marker shows BBH:0305 projected onto the slice. Surrogate output, not numerical-relativity data."></canvas>
+
+<div id="surr-labels" aria-hidden="true"></div>
+
+<header class="overlay title-panel">
+  <h1>Surrogate Parameter Space</h1>
+  <p>The Pacilio <strong>postmerger</strong> GP surrogate, on the slice
+     &chi;<sub>1z</sub> = &chi;<sub>2z</sub> = &chi;<sub>eff</sub>: how the first
+     overtone compares to the fundamental, |A<sub>221</sub>/A<sub>220</sub>| at 20M,
+     across mass ratio and effective spin. Drag to orbit; double-click resets.</p>
+</header>
+
+<a class="overlay back-link" href="../index.html#tab-surrogates">&larr; Back to site</a>
+
+<div class="overlay colorbar" aria-label="Colour scale for |A221/A220|">
+  <div class="colorbar-title">|A<sub>221</sub>/A<sub>220</sub>| @20M</div>
+  <div class="colorbar-bar"></div>
+  <div class="colorbar-ticks">
+    <span id="surr-cmax">0.257</span>
+    <span id="surr-cmid">0.152</span>
+    <span id="surr-cmin">0.046</span>
+  </div>
+</div>
+</div>
+
+<div class="bottom-stack">
+<section class="stage-panel stage-bar" aria-live="polite" aria-label="Current camera segment">
+  <div class="stage-pill">
+    <span class="stage-kicker">Camera</span><span class="stage-sep" aria-hidden="true">&middot;</span><span id="surrogates-stage-name">Orbit — wide view</span>
+  </div>
+  <p id="surrogates-stage-text">The camera orbits the full (q, &chi;eff) slice of |A221/A220| at 20M. Height and colour both encode the ratio.</p>
+  <details class="about-details">
+    <summary>About this visualisation</summary>
+    <p class="honest-note"><strong>Pacilio postmerger GP surrogate</strong> (<code>3dq8_20M</code>, Pacilio et al.
+       2408.05276), evaluated at its native time <strong>20M after the (2,2) peak</strong> on the
+       <strong>&chi;<sub>1z</sub> = &chi;<sub>2z</sub> = &chi;<sub>eff</sub></strong> slice &mdash; <strong>surrogate
+       output, not NR data</strong> (the GP was trained on non-precessing SXS simulations). The
+       amber marker is <strong>BBH:0305 projected onto this slice</strong>: q = 1.2212 and
+       &chi;<sub>eff</sub> = &minus;0.01665 (mass-weighted from the true progenitors
+       &chi;<sub>1z</sub> = +0.330, &chi;<sub>2z</sub> = &minus;0.440, which share that &chi;<sub>eff</sub> but not this
+       spin split). Slice value &asymp; 0.120 vs 0.125 at the true progenitors. Note: the GP pickles
+       were serialised with scikit-learn 1.3.2 while this environment uses 1.8
+       (InconsistentVersionWarning); the stage-3.7 sanity value 0.1252 is reproduced. Surface
+       height is mapped from the ratio range 0.046&ndash;0.257 (exaggerated); colour is the same quantity.</p>
+  </details>
+</section>
+
+<div class="transport" role="group" aria-label="Surrogate surface controls">
+  <div class="transport-row">
+    <button id="surrogates-playpause" type="button" aria-pressed="true">Pause</button>
+    <label class="scrub-label" for="surrogates-scrub">Scrub</label>
+    <input id="surrogates-scrub" type="range" min="0" max="1000" step="1" value="0"
+           aria-label="Timeline position, 0 to 1000">
+    <span id="surrogates-readout">t = 0.00</span>
+    <label class="scrub-label" for="surrogates-speed">Speed</label>
+    <select id="surrogates-speed" aria-label="Playback speed">
+      <option value="0.5">0.5&times;</option>
+      <option value="1" selected>1&times;</option>
+      <option value="2">2&times;</option>
+    </select>
+  </div>
+  <div class="transport-row" style="margin-top:8px;">
+    <button type="button" class="surrogates-stage-btn" data-stage="orbit" data-t="0.2" aria-pressed="true">Wide orbit</button>
+    <button type="button" class="surrogates-stage-btn" data-stage="zoom" data-t="0.7" aria-pressed="false">Zoom to marker</button>
+    <button type="button" class="surrogates-stage-btn" data-stage="marker" data-t="0.9" aria-pressed="false">Marker close-up</button>
+    <span class="hint">URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for GIF capture).</span>
+  </div>
+</div>
+</div>
+
+<script src="surrogatesviz.js"></script>
+</body>
+</html>

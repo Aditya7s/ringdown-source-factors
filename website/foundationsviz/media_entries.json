@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Scattering off the potential barrier: approach and split",
+    "src": "assets/foundationsviz_scattering.gif",
+    "caption": "A schematic wavepacket falls in from infinity (right) across the real scalar (s=0, l=m=2) tortoise barrier at remnant spin a=0.6921, then splits at the peak near the light ring (gold band, r_ph=2.03 Mf): part reflects back to infinity, part transmits over the peak toward the horizon (left edge, r_+=1.72 Mf), and part stays trapped ringing on the peak. The terrain's left shelf is the true shape of the source formula, whose V_* tends to 0.363 Mf^-2 at the horizon and 0 at infinity, peaking at 0.490 Mf^-2 just outside the light ring.",
+    "details": "Captured from the interactive foundationsviz page (Foundations tab, or fullscreen at foundationsviz/index.html), t=0.02-0.60 of the 24s loop compressed to 7.1s (59 frames, 120ms each). The 3D heightfield is the exact s=0 scalar tortoise potential V_*(r) from visuals/scripts/teukolsky_potential.py (v_scalar), evaluated at the scalar fundamental frequency from visuals/data/qnm_scalar_fundamental.csv (a=0.692085: Re Mf*omega=0.6527, lambda=5.971), extruded along a second axis; the horizontal axis is the tortoise coordinate r*/Mf (horizon at the left edge, barrier peak at r*=0 by construction of the arbitrary additive constant). The wavepacket and its split are SCHEMATIC (pure functions of t, not a time-domain Teukolsky evolution): shown energy split 50% reflected / 30% transmitted / 20% trapped (amplitudes 0.71/0.55/0.45) is illustrative. Camera slowly orbits; drag to orbit manually. Honest caption: schematic wavepacket on the real scalar barrier shape at a=0.6921; not a time-domain Teukolsky evolution.",
+    "kind": "animation"
+  },
+  {
+    "title": "Trapped ringing leaks away to infinity and the horizon",
+    "src": "assets/foundationsviz_leakage.gif",
+    "caption": "The part of the wave trapped on the barrier peak (just outside the gold light-ring band at r_ph=2.03 Mf) rings with damped oscillation while faint leakage bands escape both ways — right to infinity and left down the horizon (r_+=1.72 Mf at the left edge): the leak rates are Im omega_QNM. The on-screen readout tracks the trapped energy percentage as it decays.",
+    "details": "Captured from t=0.55-0.98 compressed to 6.6s (44 frames, 150ms each). Same real scalar s=0 barrier terrain as the scattering clip (a=0.692085, peak V_max=0.490 Mf^-2 at r=2.27 Mf, r*=0 at the peak). The leakage phase is a schematic damped oscillation standing in for quasinormal-mode leakage: its period and decay time are illustrative pacing choices, NOT a computed Im omega_QNM, and the trapped packet is not the output of any evolution equation. Shown split at the peak (50/30/20 energy, illustrative) and the slow camera orbit are likewise schematic; only the barrier shape is computed from the source formula.",
+    "kind": "animation"
+  },
+  {
+    "title": "The potential barrier: full sequence",
+    "src": "assets/foundationsviz_full_sequence.gif",
+    "caption": "The whole barrier-scattering story in one clip (~12.6s): approach from infinity, scattering and split at the peak near the light ring (r_ph=2.03 Mf, gold), then trapped ringing leaking to infinity and down the horizon (r_+=1.72 Mf), with the phase caption narrating each stage.",
+    "details": "Full 24s loop (97 captured stills, t=0.02-0.98, 135ms per frame) on the real scalar (s=0, l=m=2) tortoise barrier at a=0.692085 (visuals/scripts/teukolsky_potential.py v_scalar; peak 0.490 Mf^-2 at r=2.27 Mf, horizon shelf 0.363 Mf^-2). Approach 0-0.30, scattering/split 0.30-0.55 (illustrative 50/30/20 energy split), leakage ringing 0.55-1 (schematic damped oscillation; leak rates are Im omega_QNM in the physical picture). Schematic wavepacket on the real scalar barrier shape — not a time-domain Teukolsky evolution; split ratio and ringing decay illustrative.",
+    "kind": "animation"
+  }
+]

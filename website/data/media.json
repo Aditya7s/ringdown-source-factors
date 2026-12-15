@@ -28,6 +28,27 @@
     "kind": "animation"
   },
   {
+    "title": "Excitation factors: a perturbation strikes the remnant (visualisation)",
+    "src": "assets/excitationviz_pulse.gif",
+    "caption": "Live visualisation capture: an incoming perturbation wavefront (expanding arc from the left) strikes the BBH:0305 remnant at t = 0.15 of the loop, and the remnant then rings — its surface glow follows the real stage-1 fitted overtone amplitudes |Σ Cₙ e^(−iωₙτ)| (gold while overtone-rich, fading toward the sky-blue fundamental as the overtones decay, τ₂₂₁ ≈ 4.08 Mf vs τ₂₂₀ ≈ 12.33 Mf).",
+    "details": "Captured from the interactive excitation-factor visualisation (fullscreen at excitationviz/index.html): a ray-marched oblate Kerr-like spheroid (schematic stand-in for the remnant horizon/photon region of SXS:BBH:0305, Mf = 0.952M, χf = 0.692, fit spin a = 0.6921) slowly rotating — no accretion disk, a vacuum remnant has none. The wavefront is an expanding spherical shell centred far left; it reaches the spheroid at t = 0.15 (strike flash). Thereafter the surface-glow brightness follows |h(τ)| of the stage-1 joint N=7 fit at t0 = 0 (h(τ) = Σ Cₙ e^(−iωₙτ), thesis tables coeffs_0305.csv / qnm_omegas_0305.csv; |h(0)| = 0.389, the NR peak), its tint mixes gold→sky with the incoherent overtone share Σ|Cₙ e^(−iωₙτ)|, and its m=2/diagonal surface pattern rotates with arg h(τ) and the spheroid spin (pattern shape schematic; brightness follows the fitted amplitude). Ringing time runs τ = 0 → 9.4 Mf over t = 0.15 → 0.55 (24 s loop at 1×, so ~1 s on screen per Mf). 54 frames over t = 0.02–0.55, 640 px wide, ~7.0 s, captured as deterministic stills (?t=&still=1).",
+    "kind": "animation"
+  },
+  {
+    "title": "Excitation ladder: C = E × T, tone by tone (visualisation)",
+    "src": "assets/excitationviz_ladder.gif",
+    "caption": "The last third of the loop factorises every fitted tone on one shared 0–35 scale: gold E (universal — Kerr only), cream C (the fitted amplitude), sky T (this merger's source factor, staying O(1)). At the peak, n=4: C = E × T — 34.62 ≈ 23.30 × 1.486.",
+    "details": "Captured from the same visualisation, t = 0.50–0.98: from t = 0.55 the on-canvas ladder panel cycles the highlighted overtone n = 0…7 (eight equal slices; n=4 spans t = 0.775–0.83125) while the remnant keeps ringing faintly behind it (τ → 20 Mf). All ratios are exact from data/factorization.json (BBH:0305, a = 0.6921, t0 = 0, joint N=7 fit), normalised to n=0: |Cₙ|/|C₀| (stage-1 fitted amplitudes, cream bar — the 'ink' of the C = E×T identity, drawn ivory on the dark panel) peaks at n=4 with 34.617…; |Eₙ|/|E₀| (gold, thesis-era stage-2 MST excitation factors E^(ZB)) rises to 23.3 at n=4 and 24.6 at n=5; |Tₙ|/|T₀| (sky, this merger's source factor C/E) stays O(1) — 1.00 → 1.08 → 1.27 → 1.47 → 1.49 → 1.25 through n=5 — then falls to 0.73 at n=6 and 0.20 at n=7. E×T reproduces C at every n to the displayed precision (e.g. 23.30 × 1.486 = 34.62). The punchline the shared scale makes visible: the ×35 rise-and-fall of the fitted amplitudes is mostly the universal Kerr excitation factor; the merger-specific T only modulates it. Caveat: this is the t0 = 0 slice — at later fit start times the T ratios change shape. No accretion disk. 49 frames, 640 px wide, ~6.9 s.",
+    "kind": "animation"
+  },
+  {
+    "title": "Excitation factors: full sequence, pulse to ladder (visualisation)",
+    "src": "assets/excitationviz_full_sequence.gif",
+    "caption": "The whole story in one clip (12.6 s): wavefront approach from the left, strike at t = 0.15, overtone ringing with glow following the fitted |h(τ)|, then the C = E × T ladder cycling n = 0…7 — 34.62 ≈ 23.30 × 1.486 at n=4.",
+    "details": "Captured from the interactive excitation-factor visualisation over the full timeline t = 0.02–0.98 (24 s loop at 1× compressed to ~12.6 s): approach (0–0.15, expanding shell arc from the left), ringing (0.15–0.55, surface glow/tint/pattern following the stage-1 N=7 BBH:0305 fit at t0 = 0 with a = 0.6921, τ₂₂₀ = 12.33 Mf, τ₂₂₁ = 4.08 Mf, τ running 0 → 20 Mf across t = 0.15 → 1), and the factorisation ladder (0.55–1, exact ratios from data/factorization.json: |C₄|/|C₀| = 34.617… ≈ |E₄|/|E₀| × |T₄|/|T₀| = 23.3 × 1.4857…, with |T| O(1) until n=5 and 0.20 at n=7). E is universal (remnant Kerr only, thesis-era E^(ZB) values); T is this merger's source factor. Schematic spheroid — not a ray-traced Kerr shadow and not NR data; no accretion disk (vacuum remnant), no geodesic lensing. 97 frames, 560 px wide.",
+    "kind": "animation"
+  },
+  {
     "title": "Spectrogram: chirp sweeps up, ringdown locks onto one tone",
     "src": "assets/detector_spectrogram.gif",
     "caption": "Time-frequency spectrogram of SXS:BBH:0305 h22 from t=-120M to +90M: the power sweeps from f~0.016/M up to the remnant (2,2,0) tone at Re omega_220/2pi=0.0885/M, where the white instantaneous-frequency track settles after merger at t=0; the track stops at +58M, where |h_22| reaches the NR noise floor.",
@@ -84,6 +105,27 @@
     "kind": "animation"
   },
   {
+    "title": "Nonlinear ringdown: linear (4,4) only (visualisation)",
+    "src": "assets/nonlinearviz_linear.gif",
+    "caption": "The newborn BBH:0305 remnant deformed by the linear (4,4,0) mode alone (teal bands, omega_440 = 1.19294 - 0.08886i /M, tau_440 = 11.25 M): the surface pulses in and out with the schematic cos4phi sin^2theta pattern while bright teal ripples expand at omega_440 and faint blue rings mark the (2,2) reference frequency.",
+    "details": "Captured from the interactive nonlinear-ringdown visualisation (mode 'Linear (4,4) only', t = 0.02-0.48 of the 24 s loop; 47 frames at 130 ms = 6.11 s, 760 px wide, 5,218,244 bytes). A sphere-traced remnant surface (M_f = 0.952M, chi_f = 0.692, BBH:0305; no accretion disk — a vacuum remnant has none) is deformed by Re[A_440 e^(-i omega_440 t)] cos(4phi) sin^2(theta) with omega_440 = 1.19294 - 0.08886i per total mass M (tau_440 = 11.25 M) and the peak-referenced amplitude |A_440| = 0.03724 from the stage-05 Mitman/Bucciotti (4,4) suppDQ fit at t0 = 20M. The angular pattern is schematic (the true (4,4) pattern is proportional to sin^4(theta) e^(i4phi)), the pattern phase at replay start (0.90 rad) is a display choice, and the deformation is exaggerated (linear peak 7.4% of the radius). Mitman et al. factor out spheroidal-spherical mixing; this visualisation does not. Times are stretched: one 15 M_f replay plays over this half-loop at 0.8 s per M_f at 1x. Poster: assets/posters/nonlinearviz_linear.png (t = 0.25).",
+    "kind": "animation"
+  },
+  {
+    "title": "Nonlinear ringdown: + quadratic 220x220 mode (visualisation)",
+    "src": "assets/nonlinearviz_quadratic.gif",
+    "caption": "Adding the quadratic 220x220 mode (gold): peak-referenced |A_quad|/|A_440| = 4.83, so the gold deformation dominates early in the replay, but tau_quad = 5.87 M is half of tau_440 = 11.25 M, so the on-page Aq/A440 envelope ratio falls from 4.83x to about 1.6x by the clip end and the ripples fade twice as fast.",
+    "details": "Captured from the interactive nonlinear-ringdown visualisation (mode '+ Quadratic 220x220', t = 0.50-0.98; 49 frames at 130 ms = 6.37 s, 760 px wide, 4,997,531 bytes). The quadratic term has omega_quad = 2 omega_220 = 1.11156 - 0.17034i /M (tau_quad = 5.87 M, versus tau_440 = 11.25 M for the linear (4,4,0)) and peak-referenced |A_quad| = 0.17990 versus |A_440| = 0.03724 — a ratio of 4.83 referred to the |h22| peak, from the stage-05 suppDQ fit at t0 = 20M (the t0 coefficients themselves have ratio 0.947; R_suppDQ = A_quad/(A_220)^2 = 0.1878 e^(-0.0075i) in the same fit). The bright equatorial ripples are now at 2 omega_220, still shown against the faint blue (2,2) reference rings at omega_220 = 0.55578 - 0.08517i /M. Surface tint blends teal (linear) and gold (quadratic) by their local amplitude share; deformation exaggerated (quadratic peak 36.0% of the radius); schematic cos4phi sin^2theta pattern and display phases; spheroidal mixing not factored out; the (4,4,1) overtone is omitted. No accretion disk. Poster: assets/posters/nonlinearviz_quadratic.png (t = 0.62, readout Aq/A440 env 3.65x).",
+    "kind": "animation"
+  },
+  {
+    "title": "Nonlinear ringdown: full sequence, linear to quadratic (visualisation)",
+    "src": "assets/nonlinearviz_full_sequence.gif",
+    "caption": "The whole comparison in one clip (13.6 s): linear (4,4) only in teal for the first half, then at t = 0.5 the quadratic 220x220 term switches on in gold, dominating the deformation early in its replay before dying about twice as fast (stage pill, mode button and readout switch on-page).",
+    "details": "Captured from the interactive nonlinear-ringdown visualisation in auto mode (t = 0.02-0.98; 97 frames at 140 ms = 13.58 s, 620 px wide, 7,673,249 bytes). Each half of the loop replays the same 15 M_f window from the stage-05 suppDQ fit point at t0 = 20M (0.8 s per M_f at 1x): first the linear (4,4,0) alone (omega_440 = 1.19294 - 0.08886i /M, tau_440 = 11.25 M, |A_440| = 0.03724 peak-referenced), then plus the quadratic 220x220 (omega_quad = 2 omega_220 = 1.11156 - 0.17034i /M, tau_quad = 5.87 M, |A_quad| = 0.17990 peak-referenced, ratio 4.83; R_suppDQ = 0.1878 e^(-0.0075i)). The switch at t = 0.5 is a model comparison, not a physical event — the replay clock and amplitudes reset there, as the readout (replay M_f, Aq/A440 envelope ratio) shows. Bright ripples track the active frequency (omega_440, then 2 omega_220) against faint blue (2,2) reference rings at omega_220 = 0.55578 - 0.08517i /M. Schematic cos4phi sin^2theta deformation (peak 7.4% linear / 36.0% quadratic of the radius), display phases, no spheroidal-mixing factoring, (4,4,1) omitted, no accretion disk — not NR data and not a ray-traced Kerr shadow. Poster: assets/posters/nonlinearviz_full_sequence.png (auto mode, t = 0.75).",
+    "kind": "animation"
+  },
+  {
     "title": "Photon geodesics: capture, escape, and the critical ray",
     "src": "assets/photon_critical_rays.gif",
     "caption": "Live capture from the equatorial Kerr ray diagram (default spin a=0.692085): rust rays with impact parameter below b_crit=3.580M fall into the horizon (r_+=1.722M), sky-blue rays above it bend around the hole and escape, and the gold rays within a fraction of a percent of b_crit wind around the prograde photon ring at r_ph=2.028M before their fate is decided.",
@@ -119,10 +161,52 @@
     "kind": "figure"
   },
   {
+    "title": "Scattering off the potential barrier: approach and split",
+    "src": "assets/foundationsviz_scattering.gif",
+    "caption": "A schematic wavepacket falls in from infinity (right) across the real scalar (s=0, l=m=2) tortoise barrier at remnant spin a=0.6921, then splits at the peak near the light ring (gold band, r_ph=2.03 Mf): part reflects back to infinity, part transmits over the peak toward the horizon (left edge, r_+=1.72 Mf), and part stays trapped ringing on the peak. The terrain's left shelf is the true shape of the source formula, whose V_* tends to 0.363 Mf^-2 at the horizon and 0 at infinity, peaking at 0.490 Mf^-2 just outside the light ring.",
+    "details": "Captured from the interactive foundationsviz page (Foundations tab, or fullscreen at foundationsviz/index.html), t=0.02-0.60 of the 24s loop compressed to 7.1s (59 frames, 120ms each). The 3D heightfield is the exact s=0 scalar tortoise potential V_*(r) from visuals/scripts/teukolsky_potential.py (v_scalar), evaluated at the scalar fundamental frequency from visuals/data/qnm_scalar_fundamental.csv (a=0.692085: Re Mf*omega=0.6527, lambda=5.971), extruded along a second axis; the horizontal axis is the tortoise coordinate r*/Mf (horizon at the left edge, barrier peak at r*=0 by construction of the arbitrary additive constant). The wavepacket and its split are SCHEMATIC (pure functions of t, not a time-domain Teukolsky evolution): shown energy split 50% reflected / 30% transmitted / 20% trapped (amplitudes 0.71/0.55/0.45) is illustrative. Camera slowly orbits; drag to orbit manually. Honest caption: schematic wavepacket on the real scalar barrier shape at a=0.6921; not a time-domain Teukolsky evolution.",
+    "kind": "animation"
+  },
+  {
+    "title": "Trapped ringing leaks away to infinity and the horizon",
+    "src": "assets/foundationsviz_leakage.gif",
+    "caption": "The part of the wave trapped on the barrier peak (just outside the gold light-ring band at r_ph=2.03 Mf) rings with damped oscillation while faint leakage bands escape both ways — right to infinity and left down the horizon (r_+=1.72 Mf at the left edge): the leak rates are Im omega_QNM. The on-screen readout tracks the trapped energy percentage as it decays.",
+    "details": "Captured from t=0.55-0.98 compressed to 6.6s (44 frames, 150ms each). Same real scalar s=0 barrier terrain as the scattering clip (a=0.692085, peak V_max=0.490 Mf^-2 at r=2.27 Mf, r*=0 at the peak). The leakage phase is a schematic damped oscillation standing in for quasinormal-mode leakage: its period and decay time are illustrative pacing choices, NOT a computed Im omega_QNM, and the trapped packet is not the output of any evolution equation. Shown split at the peak (50/30/20 energy, illustrative) and the slow camera orbit are likewise schematic; only the barrier shape is computed from the source formula.",
+    "kind": "animation"
+  },
+  {
+    "title": "The potential barrier: full sequence",
+    "src": "assets/foundationsviz_full_sequence.gif",
+    "caption": "The whole barrier-scattering story in one clip (~12.6s): approach from infinity, scattering and split at the peak near the light ring (r_ph=2.03 Mf, gold), then trapped ringing leaking to infinity and down the horizon (r_+=1.72 Mf), with the phase caption narrating each stage.",
+    "details": "Full 24s loop (97 captured stills, t=0.02-0.98, 135ms per frame) on the real scalar (s=0, l=m=2) tortoise barrier at a=0.692085 (visuals/scripts/teukolsky_potential.py v_scalar; peak 0.490 Mf^-2 at r=2.27 Mf, horizon shelf 0.363 Mf^-2). Approach 0-0.30, scattering/split 0.30-0.55 (illustrative 50/30/20 energy split), leakage ringing 0.55-1 (schematic damped oscillation; leak rates are Im omega_QNM in the physical picture). Schematic wavepacket on the real scalar barrier shape — not a time-domain Teukolsky evolution; split ratio and ringing decay illustrative.",
+    "kind": "animation"
+  },
+  {
     "title": "Horizon area theorem: the remnant horizon is larger",
     "src": "assets/horizons_area_theorem.gif",
     "caption": "The two BBH:0305 horizon areas A1=14.77M^2 and A2=9.67M^2 (total Ai=24.44M^2) merge into a remnant of Af=39.22M^2, ratio Af/Ai=1.605x, consistent with Hawking's area theorem; the inset shows the same growth for GW250114 (108,865 -> 171,248 Msun^2, x1.573).",
     "details": "Areas are isolated-Kerr estimates A=4pi(r_+^2+a^2)m^2 evaluated per black hole from the SXS:BBH:0305 Lev6 metadata (initial mass fractions 0.5498/0.4502, chi_z=+0.33/-0.44; remnant M_f=0.9520M, chi_f=0.6921), as tabulated in website/data/area_theorem.json (Ai=24.437M^2, Af=39.222M^2, ratio 1.605x). They are analytic initial-data estimates, NOT apparent-horizon areas measured from Horizons.h5 in the simulation, so Af>Ai is a consistency check of Hawking's area theorem for this estimate, not a measurement. Disks are drawn to area scale (r=sqrt(A/pi): 2.17M, 1.75M -> 3.53M) but orbital separations are compressed and the merger crossfade is schematic. GW250114 inset: m1=33.6, m2=32.2, M_f=62.7 Msun, chi_f=0.68, areas in geometric Msun^2 with baseline chi_i=0 because the component spins are unknown (sensitivity case |chi_i|=0.25 gives Ai=107,137 Msun^2, ratio 1.598x), also analytic estimates rather than measured horizon areas. Poster PNG is the final (settled-remnant) frame.",
+    "kind": "animation"
+  },
+  {
+    "title": "Horizons in 3D: inspiral (visualisation)",
+    "src": "assets/horizonsviz_inspiral.gif",
+    "caption": "Live visualisation capture: the two BBH:0305 holes drawn as area-equivalent spheres (r = sqrt(A/(4*pi)) = 1.084M and 0.877M for A1 = 14.768M^2 and A2 = 9.668M^2) inspiral toward merger, with no accretion disk in this vacuum merger.",
+    "details": "Captured from the interactive 3D horizons visualisation (Horizons tab, or fullscreen at horizonsviz/index.html). Each horizon is drawn as an area-equivalent sphere, r = sqrt(A/(4*pi)), so 4*pi*r^2 equals the isolated-Kerr area A = 4*pi*(r_+^2+a^2)*m^2 evaluated per hole from the SXS:BBH:0305 Lev6 metadata (initial mass fractions 0.5498/0.4502, chi_z = +0.33/-0.44; website/data/area_theorem.json): A1 = 14.768M^2, A2 = 9.668M^2, Ai = 24.437M^2 in initial-total-mass units. These are analytic isolated-Kerr estimates, NOT apparent-horizon areas measured from Horizons.h5 in the simulation. The sphere radius is sqrt(r_+^2+a^2) by construction and is not a horizon extent in any direction: the true Kerr horizon is oblate, not a sphere. The orbit, separation and timescale are schematic (illustrative visualisation, not numerical-relativity data), and there is no accretion disk, because a vacuum binary merger has no matter to shine. Compare the existing 2D horizons_area_theorem.gif, which draws the same areas as flat disks of radius sqrt(A/pi) (twice the sphere radii here). Captured as 79 deterministic stills (?t=&still=1) over t = 0.02-0.55, 640 px wide, ~9.5 s (3,112,244 bytes); poster is the t = 0.20 frame.",
+    "kind": "animation"
+  },
+  {
+    "title": "Horizons in 3D: merger into the remnant (visualisation)",
+    "src": "assets/horizonsviz_merger.gif",
+    "caption": "Coalescence: the two area-equivalent spheres merge through a smooth neck into a single remnant sphere (r = 1.767M, Af = 39.222M^2, Af/Ai = 1.605) — larger in area than the two initial holes combined, as Hawking's area theorem requires.",
+    "details": "Captured from the interactive 3D horizons visualisation (Horizons tab, or fullscreen at horizonsviz/index.html). At coalescence the two area-equivalent spheres (r = sqrt(A/(4*pi)) = 1.084M and 0.877M) are replaced by one remnant sphere of radius 1.767M, from the isolated-Kerr remnant area Af = 39.222M^2 at Mf = 0.95203M, chi_f = 0.692085 (website/data/area_theorem.json), against an initial total Ai = 24.437M^2: Af/Ai = 1.605, so the remnant area exceeds the sum of the initial areas even though gravitational waves carry mass-energy away (Mf < M). The areas are analytic isolated-Kerr estimates, NOT apparent-horizon areas measured from Horizons.h5, so Af > Ai is a consistency check of Hawking's area theorem for this estimate, not a measurement — and not the Abac et al. (LVK, arXiv:2509.08054) 4.4-sigma result, which comes from independently inferring pre- and post-merger (m, chi) for GW250114 (Detector tab). The common-horizon transition, the A(t) interpolation between Ai and Af, and the merger timescale are schematic stand-ins, not numerical-relativity dynamics; the remnant sphere radius is sqrt(r_+^2+a^2) = 1.767M, an area-equivalent size, not the Kerr horizon's equatorial radius (r_+ = 1.639M in total-mass units) or its oblate shape — a = chi_f*Mf is the spin length parameter, not a polar radius, and the true horizon embedding has equatorial extent 2Mf = 1.904M and polar extent ~1.476M. No accretion disk: a vacuum remnant has none. Captured as 71 deterministic stills (?t=&still=1) over t = 0.50-0.85, 640 px wide, ~7.8 s (2,592,260 bytes); poster is the t = 0.62 neck frame.",
+    "kind": "animation"
+  },
+  {
+    "title": "Horizons in 3D: full sequence (visualisation)",
+    "src": "assets/horizonsviz_full_sequence.gif",
+    "caption": "The complete sequence in one clip: two area-equivalent spheres inspiral slowly, touch, merge through a smooth neck, and settle to a single remnant sphere (1.084M and 0.877M -> 1.767M; areas 24.437M^2 -> 39.222M^2, x1.605), with no accretion disk.",
+    "details": "Captured from the interactive 3D horizons visualisation in auto mode (fullscreen at horizonsviz/index.html). Sphere radii follow the area-equivalent convention r = sqrt(A/(4*pi)) throughout: 1.084M (A1 = 14.768M^2) and 0.877M (A2 = 9.668M^2) inspiral, then a single remnant sphere of 1.767M (Af = 39.222M^2) at Mf = 0.95203M, chi_f = 0.692085 (kappa-hat ~0.2096, website/data/horizons.json), so Af/Ai = 39.222/24.437 = 1.605 (website/data/area_theorem.json, SXS:BBH:0305 Lev6 metadata; initial mass fractions 0.5498/0.4502, chi_z = +0.33/-0.44). All areas are isolated-Kerr estimates A = 4*pi*(r_+^2+a^2)*m^2, NOT apparent-horizon areas measured from Horizons.h5, and Af > Ai is a consistency check of Hawking's area theorem for this analytic estimate, not a measurement and not the independent-inference significance reported for GW250114 by Abac et al. (Detector tab). The spheres are area-equivalent stand-ins (r_sphere = sqrt(r_+^2+a^2); a is the spin length parameter, not a polar radius), not the oblate Kerr horizon shape; the orbit, A(t) interpolation and common-horizon transition are schematic, with stretched timescales — this is an illustrative visualisation, not numerical-relativity data. There is no accretion disk at any stage, because a vacuum merger has none. See also the existing two-dimensional horizons_area_theorem.gif (flat area-scaled disks, r = sqrt(A/pi)), kept in the Horizons tab. Captured as 157 deterministic stills (?t=&still=1) over t = 0.02-0.98, 560 px wide, ~15.7 s (4,613,508 bytes); poster is the t = 0.85 settled-remnant frame.",
     "kind": "animation"
   },
   {
@@ -159,5 +243,26 @@
     "caption": "Stage-1 reproduction of thesis Fig. 5: fitted |C_22n|/|C_220| at start times t0=0, +10M and +20M compared with Oshita (2021) excitation-factor ratios, whose rise and fall the fitted amplitudes largely follow.",
     "details": "The fitted ratios |C_22n|/|C_220| rise steeply with overtone number n and then fall, and they largely follow the shape of Oshita's universal Kerr excitation-factor ratios |E_22n|/|E_220| at all three start times t0 = 0, +10M and +20M. That agreement is the empirical motivation for the factorisation C = E x T: after dividing out the universal factor E, the merger-specific remainder T is of order unity for this source. The remaining start-time dependence shows how much of the apparent amplitude hierarchy is fit-window artefact rather than source physics.",
     "kind": "figure"
+  },
+  {
+    "title": "Surrogate parameter space: wide orbit (visualisation)",
+    "src": "assets/surrogatesviz_orbit.gif",
+    "caption": "The camera orbits the Pacilio postmerger surrogate surface: |A221/A220| at 20M after the peak over mass ratio q (1–4) and effective spin χeff (−0.5–0.5), on the χ1z = χ2z = χeff slice. The first overtone is strongest (yellow, up to 0.257) at high spin and equal masses, weakest (purple, 0.046) at high q and counter-aligned spin.",
+    "details": "Captured from the interactive surrogate-surface visualisation (surrogatesviz/index.html): the surface is the Pacilio et al. (2408.05276) postmerger Gaussian-process surrogate (3dq8_20M) evaluated at its native time 20M after the (2,2) peak on the slice chi1z = chi2z = chi_eff, q in [1,4], chi_eff in [-0.5,0.5], stored in surrogatesviz/surrogate_grid.json (ratio range 0.046499–0.257443; A220 grid also stored). This is surrogate output, not NR data. Height and viridis colour both encode |A221/A220|; height is mapped from the ratio range (exaggerated) over an extended grid floor with axis tick labels. The amber marker is BBH:0305 projected onto the slice (q = 1.2212, chi_eff = -0.01665, mass-weighted from the true progenitors chi1z = +0.330, chi2z = -0.440 in data/sxs/metadata_0305.json); its slice value is 0.120 vs 0.125 at the true progenitors. 59 frames, t = 0.02–0.60, ~6.5 s, captured as deterministic stills (?t=&still=1), camera azimuth sweeping about 89 degrees through the front corner.",
+    "kind": "animation"
+  },
+  {
+    "title": "Surrogate parameter space: zoom to the BBH:0305 marker (visualisation)",
+    "src": "assets/surrogatesviz_marker.gif",
+    "caption": "The camera zooms from the wide orbit onto the pulsing amber BBH:0305 marker: q = 1.22, χeff = −0.017 on the χ1z = χ2z = χeff slice, where |A221/A220| ≈ 0.120 (0.125 at the true χ1z = +0.330, χ2z = −0.440 progenitors).",
+    "details": "Captured from the same interactive visualisation: between t = 0.55 and 0.84 the (pure function of t) camera dollies from the wide orbit (distance ~7.0, azimuth -46 degrees) to a marker close-up (distance ~4.65, azimuth -60 degrees) targeted slightly into the surface from the marker (q = 1.2212024489714988; chi_eff = -0.016647778975730318 = (m1*chi1z + m2*chi2z)/(m1+m2) with reference masses m1 = 0.5498023658, m2 = 0.4502139397 from data/sxs/metadata_0305.json, which also lists reference_chi_eff = -0.016647778975730318). The marker sphere pulses (3 cycles per 24 s loop, stronger when zoomed) with an expanding ring on the surface; axis tick labels dim but stay readable, and the colourbar (0.046–0.257) remains. The on-slice marker uses chi1z = chi2z = chi_eff = -0.01665, not the true asymmetric spins; bilinear interpolation of the grid there gives 0.120180 vs 0.125196 queried at the true progenitors (stage-3.7 sanity, reproduced despite the scikit-learn 1.8 vs pickled-1.3.2 InconsistentVersionWarning). Surrogate output, not NR data. 44 frames, t = 0.55–0.98, ~5.7 s, deterministic stills (?t=&still=1).",
+    "kind": "animation"
+  },
+  {
+    "title": "Surrogate parameter space: full sequence, orbit to marker close-up (visualisation)",
+    "src": "assets/surrogatesviz_full_sequence.gif",
+    "caption": "The whole timeline in one clip: a wide maturing orbit of the |A221/A220| surrogate surface, then a zoom onto the pulsing BBH:0305 marker (q = 1.22, χeff = −0.017, slice value ≈ 0.120).",
+    "details": "Captured from the interactive visualisation over the full 24 s loop timeline (t = 0.02–0.98): wide orbit with azimuth sweeping from about -135 degrees to -46 degrees (t < 0.55), smooth zoom to the BBH:0305 slice marker (0.55–0.84), then a held close-up with slow drift and marker pulse (sphere scale + expanding surface ring, 3 pulse cycles per loop). Surface: Pacilio postmerger 3dq8_20M GP surrogate at 20M after the (2,2) peak, slice chi1z = chi2z = chi_eff, q in [1,4], chi_eff in [-0.5,0.5], |A221/A220| range 0.046499–0.257443, viridis colour + exaggerated height, extended grid floor, tick-labelled axes and colourbar. Marker: BBH:0305 projected to (q = 1.2212, chi_eff = -0.01665); true progenitors chi1z = +0.330, chi2z = -0.440 give 0.125196. Surrogate output — not NR data; the GP pickles carry the documented scikit-learn 1.3.2-vs-1.8 version warning. 65 frames, ~9.1 s, deterministic stills (?t=&still=1).",
+    "kind": "animation"
   }
 ]

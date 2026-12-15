@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Potential Barrier — Scattering, Trapping &amp; QNM Leakage</title>
+<meta name="description" content="Interactive 3D heightfield of the real scalar (s=0) tortoise potential barrier at a=0.6921: a schematic wavepacket reflects, transmits and rings on the peak near the light ring. Not a time-domain Teukolsky evolution.">
+<style>
+  :root {
+    --ink: #0a1120;
+    --panel: rgba(8, 14, 28, 0.78);
+    --panel-edge: rgba(140, 180, 255, 0.22);
+    --text: #e8eefc;
+    --muted: #a9b8d8;
+    --accent: #ffc95e;
+    --accent2: #8ec5ff;
+    --focus: #ffd28a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .canvas-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  #foundations-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+  }
+  #foundations-labels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+  #foundations-fade {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .overlay { position: absolute; z-index: 3; }
+  .title-panel {
+    top: 18px; left: 20px;
+    max-width: min(430px, calc(100vw - 170px));
+    pointer-events: none;
+    /* solid panel: the bright terrain passes behind this corner,
+       so the title text sits on an opaque backing to stay legible */
+    background: rgba(8, 14, 28, 0.86);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    padding: 12px 16px 13px;
+  }
+  .title-panel h1 {
+    margin: 0 0 6px;
+    font-size: clamp(21px, 3.0vw, 34px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.8);
+  }
+  .title-panel p {
+    margin: 0;
+    font-size: clamp(12px, 1.5vw, 15px);
+    line-height: 1.45;
+    color: var(--muted);
+    text-shadow: 0 1px 10px rgba(0,0,0,0.9);
+  }
+  .back-link {
+    top: 18px; right: 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 999px;
+    padding: 8px 14px;
+  }
+  .back-link:hover { border-color: var(--accent2); }
+  .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  /* Slim caption bar + transport share one docked stack below the canvas,
+     so the bar can never cover the canvas centre or the barrier peak. */
+  .bottom-stack {
+    flex: 0 0 auto;
+    width: min(980px, calc(100vw - 32px));
+    margin: 10px auto 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .stage-bar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 9px 14px 10px;
+    border-bottom: 1px solid rgba(140, 180, 255, 0.16);
+  }
+  .stage-pill {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: baseline; gap: 7px;
+    padding: 6px 12px;
+    background: rgba(30, 46, 78, 0.55);
+    border: 1px solid rgba(150, 185, 255, 0.35);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .stage-kicker {
+    font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent2); margin: 0;
+  }
+  .stage-sep { color: var(--muted); font-size: 12px; }
+  #foundations-stage-name {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 17px; line-height: 1.1; font-style: italic;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  #foundations-stage-text {
+    flex: 1 1 auto; min-width: 0;
+    margin: 0;
+    font-size: 13px; line-height: 1.45; color: var(--text);
+    min-height: calc(1.45em * 2);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .about-details { flex: 0 0 auto; position: relative; }
+  .about-details summary {
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+    font-size: 12px; color: var(--muted);
+    padding: 6px 2px;
+  }
+  .about-details summary::-webkit-details-marker { display: none; }
+  .about-details summary::after { content: " \25B8"; }
+  .about-details[open] summary::after { content: " \25BE"; }
+  .about-details summary:hover { color: var(--text); }
+  .about-details summary:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 2px;
+  }
+  .honest-note {
+    position: absolute; right: 0; bottom: calc(100% + 12px);
+    width: min(450px, calc(100vw - 48px));
+    margin: 0; padding: 12px 14px;
+    background: rgba(8, 14, 28, 0.96);
+    border: 1px solid var(--panel-edge);
+    border-radius: 12px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+    font-size: 11.5px; line-height: 1.5; color: var(--muted);
+    z-index: 20;
+  }
+  .transport {
+    padding: 10px 14px 11px;
+  }
+  .transport-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  button, select {
+    font: inherit; font-size: 13.5px;
+    color: var(--text);
+    background: rgba(30, 46, 78, 0.85);
+    border: 1px solid rgba(150, 185, 255, 0.35);
+    border-radius: 9px;
+    padding: 7px 12px;
+    cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--accent2); }
+  #foundations-playpause {
+    min-width: 86px;
+    background: rgba(122, 72, 20, 0.85);
+    border-color: rgba(255, 179, 92, 0.6);
+    font-weight: 600;
+  }
+  .foundations-stage-btn.is-active {
+    background: rgba(122, 72, 20, 0.9);
+    border-color: var(--accent);
+    color: #ffe3bb;
+  }
+  label.scrub-label { font-size: 13px; color: var(--muted); }
+  #foundations-scrub {
+    flex: 1 1 180px;
+    accent-color: var(--accent);
+    height: 22px;
+    cursor: pointer;
+  }
+  #foundations-readout {
+    font-size: 12.5px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .hint {
+    margin: 7px 0 0;
+    font-size: 11.5px; color: var(--muted);
+  }
+  @media (max-width: 720px) {
+    html, body { height: auto; }
+    body { min-height: 100dvh; overflow: visible; }
+    .canvas-wrap { flex: 0 0 auto; height: 54dvh; min-height: 300px; }
+    .bottom-stack { width: calc(100vw - 20px); margin: 10px auto 12px; }
+    .stage-bar {
+      flex-direction: column; align-items: stretch; gap: 7px;
+      padding: 10px 12px;
+    }
+    .stage-pill { align-self: flex-start; }
+    #foundations-stage-text { font-size: 12.5px; }
+    .about-details { align-self: stretch; }
+    .about-details summary { padding: 2px 0; }
+    .honest-note {
+      position: static; width: auto;
+      margin-top: 8px; box-shadow: none;
+    }
+    .back-link { top: 12px; right: 12px; }
+    #foundations-readout { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas-wrap">
+<canvas id="foundations-canvas" tabindex="0" role="img"
+  aria-label="3D heightfield landscape of the scalar tortoise potential barrier at spin a=0.6921, peak near the light ring r_ph=2.03 Mf, horizon at the left edge. A schematic wavepacket falls in, splits into reflected, transmitted and trapped parts, then rings and leaks away. Drag to orbit the camera."></canvas>
+<canvas id="foundations-labels" aria-hidden="true"></canvas>
+<div id="foundations-fade"></div>
+
+<header class="overlay title-panel">
+  <h1>The Potential Barrier</h1>
+  <p>The scalar (s=0) tortoise barrier at a&asymp;0.6921 &mdash; a wavepacket falls in,
+     splits at the peak near the light ring, then leaks away. Drag to orbit.</p>
+</header>
+
+<a class="overlay back-link" href="../index.html#tab-foundations">&larr; Back to site</a>
+</div>
+
+<div class="bottom-stack">
+<section class="stage-panel stage-bar" aria-live="polite" aria-label="Current phase">
+  <div class="stage-pill">
+    <span class="stage-kicker">Phase</span><span class="stage-sep" aria-hidden="true">&middot;</span><span id="foundations-stage-name">Approach</span>
+  </div>
+  <p id="foundations-stage-text">A wavepacket falls in from infinity (right) toward the barrier peak near the light ring.</p>
+  <details class="about-details">
+    <summary>About this visualisation</summary>
+    <p class="honest-note">Schematic wavepacket on the <strong>real scalar barrier shape</strong> at a=0.6921
+       &mdash; <strong>not a time-domain Teukolsky evolution</strong>.
+       The terrain is the exact s=0, (l,m)=(2,2) tortoise potential V<sub>*(r)</sub> from
+       <code>visuals/scripts/teukolsky_potential.py</code> (scalar-cache &omega;, &lambda; at a=0.692085;
+       peak V<sub>max</sub>&asymp;0.490&nbsp;M<sub>f</sub><sup>-2</sup> at r&asymp;2.27&nbsp;M<sub>f</sub>, just outside the light ring).
+       Split ratio illustrative: 50% reflected / 30% transmitted / 20% trapped (energy).
+       Trapped ringing is a schematic damped oscillation standing in for QNM leakage
+       &mdash; its decay here is illustrative, not a computed Im&nbsp;&omega;.</p>
+  </details>
+</section>
+
+<div class="transport" role="group" aria-label="Barrier scattering animation controls">
+  <div class="transport-row">
+    <button id="foundations-playpause" type="button" aria-pressed="true">Pause</button>
+    <label class="scrub-label" for="foundations-scrub">Scrub</label>
+    <input id="foundations-scrub" type="range" min="0" max="1000" step="1" value="0"
+           aria-label="Timeline position, 0 to 1000">
+    <span id="foundations-readout">t = 0.00</span>
+    <label class="scrub-label" for="foundations-speed">Speed</label>
+    <select id="foundations-speed" aria-label="Playback speed">
+      <option value="0.5">0.5&times;</option>
+      <option value="1" selected>1&times;</option>
+      <option value="2">2&times;</option>
+    </select>
+  </div>
+  <div class="transport-row" style="margin-top:8px;">
+    <button type="button" class="foundations-stage-btn" data-stage="approach" data-t="0.15" aria-pressed="false">Approach</button>
+    <button type="button" class="foundations-stage-btn" data-stage="scattering" data-t="0.45" aria-pressed="false">Scattering</button>
+    <button type="button" class="foundations-stage-btn" data-stage="leakage" data-t="0.78" aria-pressed="false">Leakage</button>
+    <button type="button" class="foundations-stage-btn" data-stage="full" data-t="0" aria-pressed="false">Full</button>
+    <span class="hint">URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for GIF capture).</span>
+  </div>
+</div>
+</div>
+
+<script src="foundationsviz.js"></script>
+</body>
+</html>

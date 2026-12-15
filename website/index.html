@@ -548,6 +548,31 @@
           (known <span class="math-var">E</span> by construction) to better than 10%.
         </div>
 
+        <h3 id="excitationviz-title">See a perturbation strike the remnant, then factorise its tones</h3>
+        <p>
+          The live render below sends an incoming wavefront into the BBH:0305 remnant
+          (strike at <span class="math-unit">t = 0.15</span> of the loop), then lets it ring:
+          the surface glow follows the real stage-1 fitted overtone amplitudes, fading from
+          gold to sky-blue as the fast-dying overtones decay
+          (<span class="math-unit">τ<sub>220</sub> = 12.33 M<sub>f</sub></span> vs
+          <span class="math-unit">τ<sub>221</sub> = 4.08 M<sub>f</sub></span>). In the final
+          third, the <span class="math-var math-unit">C<sub>22n</sub> = E<sub>22n</sub> × T<sub>22n</sub></span>
+          ladder cycles <span class="math-unit">n = 0…7</span> on one shared scale — at the
+          peak, <span class="math-unit"><span class="math-var">n</span> = 4</span>:
+          <span class="math-unit">34.62 ≈ 23.30 × 1.486</span>.
+        </p>
+        <div class="card binary-card">
+          <iframe class="binary-frame" src="excitationviz/index.html" title="Interactive excitation-factor visualisation: a perturbation strikes the BBH:0305 remnant, which rings in its overtones before the C = E × T ladder cycles tone by tone" loading="lazy"></iframe>
+          <p class="chart-caption">
+            Live excitation-factor visualisation — the same sequence captured as GIFs in the
+            Animations tab. The glow follows the real stage-1 amplitudes
+            <span class="math-var math-unit">|Σ C<sub>n</sub> e<sup>−iω<sub>n</sub>τ</sup>|</span>
+            (the spheroid&rsquo;s surface pattern is schematic); <span class="math-var">E</span> is
+            universal — remnant Kerr only — while <span class="math-var">T</span> is this
+            merger&rsquo;s source factor. <a href="excitationviz/index.html">Open it fullscreen</a>.
+          </p>
+        </div>
+
         <div class="tab-papers-wrap">
           <h3 class="tab-papers-title">Key papers in this field</h3>
           <div class="tab-papers" data-field="excitation"></div>
@@ -625,6 +650,30 @@
                 where the fair gain is 23.7× and peak-referenced
                 <span class="math-unit">|A<sub>quad</sub>/A<sub>440</sub>| = 4.83</span>.
                 Provenance: <code>data/more_papers.json</code> (<code>mitman_44_quadratic</code>, stage-05).
+              </p>
+            </div>
+
+            <h3 id="nonlinearviz-title">Watch the (4,4) harmonic go nonlinear</h3>
+            <p>
+              The live render below first deforms the remnant by the linear (4,4,0) mode alone
+              (<span class="math-unit">ω<sub>440</sub> = 1.19294 − 0.08886i /M</span>,
+              <span class="math-unit">τ<sub>440</sub> = 11.25 M</span>), then — at the
+              mid-timeline switch, <span class="math-unit">t = 0.5</span> of the loop — adds the
+              quadratic 220×220 mode
+              (<span class="math-unit">ω<sub>quad</sub> = 2ω<sub>220</sub> = 1.11156 − 0.17034i /M</span>,
+              <span class="math-unit">τ<sub>quad</sub> = 5.87 M</span>), which dominates early in
+              its replay (<span class="math-unit">|A<sub>quad</sub>|/|A<sub>440</sub>| = 4.83</span>,
+              peak-referenced) before dying about twice as fast.
+            </p>
+            <div class="card binary-card">
+              <iframe class="binary-frame" src="nonlinearviz/index.html" title="Interactive nonlinear ringdown visualisation: the BBH:0305 remnant deformed by the linear (4,4) mode, then by the quadratic 220×220 mode from mid-timeline" loading="lazy"></iframe>
+              <p class="chart-caption">
+                Live nonlinear-ringdown visualisation — the same sequence captured as GIFs in the
+                Animations tab. The deformation pattern is schematic
+                (<span class="math-var math-unit">cos 4φ sin<sup>2</sup>θ</span>), but the amplitudes
+                are the fitted stage-05 ones (<span class="math-unit">R = 0.188</span>; Mitman et al. factor
+                spheroidal–spherical mixing out of the parent amplitude — this visualisation does not).
+                <a href="nonlinearviz/index.html">Open it fullscreen</a>.
               </p>
             </div>
 
@@ -789,6 +838,48 @@
                 Also in the <a href="#tab-animations">Animations</a> gallery.
               </figcaption>
             </figure>
+
+            <h3 id="horizonsviz-title">The same merger as area-equivalent spheres, in 3D</h3>
+            <p>
+              The 3D render below shows the same merger as two area-equivalent spheres — each
+              drawn with radius <span class="math-var math-unit">r = √(A/(4π))</span>, so that
+              <span class="math-var math-unit">4πr<sup>2</sup></span> equals the hole&rsquo;s
+              isolated-Kerr horizon area — orbiting, coalescing, and settling to a single
+              remnant sphere, with no accretion disk because this is a vacuum merger. The
+              remnant sphere is larger in area than the two initial spheres combined
+              (<span class="math-unit">A<sub>i</sub> = 24.437M<sup>2</sup></span> to
+              <span class="math-unit">A<sub>f</sub> = 39.222M<sup>2</sup></span>, ratio
+              <span class="math-unit">1.605</span>) even though the remnant mass is only
+              <span class="math-unit">M<sub>f</sub> = 0.95203M</span>: Hawking&rsquo;s area theorem
+              forbids the total horizon area from decreasing, so the area must grow while
+              gravitational waves carry mass-energy away. The existing two-dimensional area
+              animation is kept above this embed, where the same areas are shown as area-scaled
+              disks (<span class="math-var math-unit">r = √(A/π)</span>, twice the sphere radii
+              here) with the GW250114 inset. The areas are isolated-Kerr plug-in estimates from
+              the SXS:BBH:0305 metadata (<code>data/area_theorem.json</code>), not
+              apparent-horizon areas measured from SXS <code>Horizons.h5</code>, and the orbit,
+              the <span class="math-var">A(t)</span> interpolation between the initial and final
+              areas, and the common-horizon transition are schematic — only the initial and
+              remnant areas are the tabulated estimates.
+            </p>
+            <div class="card binary-card">
+              <iframe class="binary-frame" src="horizonsviz/index.html" title="Interactive 3D horizon visualisation: two area-equivalent spheres for the BBH:0305 holes coalescing into the remnant sphere" loading="lazy"></iframe>
+              <p class="chart-caption">
+                Live 3D horizons visualisation — the same sequence captured as GIFs in the
+                Animations tab. Two area-equivalent spheres of radii
+                <span class="math-unit">1.084M</span> and <span class="math-unit">0.877M</span>
+                (<span class="math-unit">A<sub>1</sub> = 14.768M<sup>2</sup></span>,
+                <span class="math-unit">A<sub>2</sub> = 9.668M<sup>2</sup></span>) coalesce into a
+                remnant sphere of radius <span class="math-unit">1.767M</span>
+                (<span class="math-unit">A<sub>f</sub> = 39.222M<sup>2</sup></span>); the sphere
+                radius is the area-equivalent <span class="math-var math-unit">√(r<sub>+</sub><sup>2</sup>+a<sup>2</sup>)</span>
+                — <span class="math-var">a</span> is the spin length parameter, not a polar radius.
+                Areas are isolated-Kerr estimates, not <code>Horizons.h5</code> measurements, and
+                the spheres stand in for the oblate Kerr horizons. Schematic merger dynamics and
+                <span class="math-var">A(t)</span> interpolation; no accretion disk in this vacuum
+                merger. <a href="horizonsviz/index.html">Open it fullscreen</a>.
+              </p>
+            </div>
 
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>
@@ -1120,6 +1211,30 @@
               </p>
             </div>
 
+            <h3 id="foundationsviz-title">Watch a wavepacket scatter off the barrier</h3>
+            <p>
+              The live render below drops a schematic wavepacket onto the real scalar
+              (<span class="math-unit">s = 0</span>, <span class="math-unit">ℓ = m = 2</span>)
+              tortoise barrier at remnant spin
+              <span class="math-unit">a = 0.692085</span>: it splits at the peak near the
+              light ring (<span class="math-unit">r<sub>ph</sub> = 2.03 M<sub>f</sub></span>,
+              gold band), part reflecting to infinity, part transmitting toward the horizon
+              (<span class="math-unit">r<sub>+</sub> = 1.72 M<sub>f</sub></span>), part staying
+              trapped and leaking away both ways — the leakage rates are
+              <span class="math-var math-unit">Im ω<sub>QNM</sub></span> in the physical picture.
+            </p>
+            <div class="card binary-card">
+              <iframe class="binary-frame" src="foundationsviz/index.html" title="Interactive potential-barrier visualisation: a schematic wavepacket scattering off the real scalar barrier at the BBH:0305 remnant spin, splitting and leaking away" loading="lazy"></iframe>
+              <p class="chart-caption">
+                Live barrier-scattering visualisation — the same sequence captured as GIFs in the
+                Animations tab. The barrier terrain is the computed scalar tortoise potential
+                (peak <span class="math-unit">0.490 M<sub>f</sub><sup>−2</sup></span>), but the
+                wavepacket and its illustrative 50/30/20 reflected/transmitted/trapped split are
+                schematic — this is <strong>not</strong> a Teukolsky evolution.
+                <a href="foundationsviz/index.html">Open it fullscreen</a>.
+              </p>
+            </div>
+
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>
               <div class="tab-papers" data-field="foundations"></div>
@@ -1307,6 +1422,33 @@
               superrest-frame waveforms are the reference standard for precision ringdown
               work; extrapolated waveforms need the frame corrections stated.
             </p>
+
+            <h3 id="surrogatesviz-title">Orbit the surrogate surface, then zoom to BBH:0305</h3>
+            <p>
+              The live render below orbits Pacilio et al.&rsquo;s postmerger Gaussian-process
+              surrogate at its native time (<span class="math-unit">20M</span> after the peak),
+              on the slice <span class="math-var math-unit">χ<sub>1z</sub> = χ<sub>2z</sub> = χ<sub>eff</sub></span>
+              over <span class="math-unit">q ∈ [1, 4]</span> and
+              <span class="math-unit">χ<sub>eff</sub> ∈ [−0.5, 0.5]</span>: the surface is
+              <span class="math-var math-unit">|Ã<sub>221</sub>/Ã<sub>220</sub>|</span>
+              (range <span class="math-unit">0.046–0.257</span>). The amber marker is BBH:0305
+              projected onto that slice — <span class="math-unit">q = 1.22</span>,
+              <span class="math-unit">χ<sub>eff</sub> = −0.0166</span> (mass-weighted from
+              <span class="math-unit">χ<sub>1z</sub> = +0.330</span>,
+              <span class="math-unit">χ<sub>2z</sub> = −0.440</span>) — with slice value
+              ≈<span class="math-unit">0.120</span> (value <span class="math-unit">0.125</span> at
+              the true progenitors).
+            </p>
+            <div class="card binary-card">
+              <iframe class="binary-frame" src="surrogatesviz/index.html" title="Interactive surrogate parameter-space visualisation: the Pacilio postmerger |A221/A220| surface on the chi1z = chi2z = chieff slice, zooming to the BBH:0305 marker" loading="lazy"></iframe>
+              <p class="chart-caption">
+                Live surrogate-surface visualisation — the same sequence captured as GIFs in the
+                Animations tab. This is surrogate output, <strong>not</strong> numerical-relativity
+                data (the gallery details note the scikit-learn 1.8 vs pickled-1.3.2 version warning
+                on the GP pickles).
+                <a href="surrogatesviz/index.html">Open it fullscreen</a>.
+              </p>
+            </div>
 
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>

@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Excitation factors: a perturbation strikes the remnant (visualisation)",
+    "src": "assets/excitationviz_pulse.gif",
+    "caption": "Live visualisation capture: an incoming perturbation wavefront (expanding arc from the left) strikes the BBH:0305 remnant at t = 0.15 of the loop, and the remnant then rings — its surface glow follows the real stage-1 fitted overtone amplitudes |Σ Cₙ e^(−iωₙτ)| (gold while overtone-rich, fading toward the sky-blue fundamental as the overtones decay, τ₂₂₁ ≈ 4.08 Mf vs τ₂₂₀ ≈ 12.33 Mf).",
+    "details": "Captured from the interactive excitation-factor visualisation (fullscreen at excitationviz/index.html): a ray-marched oblate Kerr-like spheroid (schematic stand-in for the remnant horizon/photon region of SXS:BBH:0305, Mf = 0.952M, χf = 0.692, fit spin a = 0.6921) slowly rotating — no accretion disk, a vacuum remnant has none. The wavefront is an expanding spherical shell centred far left; it reaches the spheroid at t = 0.15 (strike flash). Thereafter the surface-glow brightness follows |h(τ)| of the stage-1 joint N=7 fit at t0 = 0 (h(τ) = Σ Cₙ e^(−iωₙτ), thesis tables coeffs_0305.csv / qnm_omegas_0305.csv; |h(0)| = 0.389, the NR peak), its tint mixes gold→sky with the incoherent overtone share Σ|Cₙ e^(−iωₙτ)|, and its m=2/diagonal surface pattern rotates with arg h(τ) and the spheroid spin (pattern shape schematic; brightness follows the fitted amplitude). Ringing time runs τ = 0 → 9.4 Mf over t = 0.15 → 0.55 (24 s loop at 1×, so ~1 s on screen per Mf). 54 frames over t = 0.02–0.55, 640 px wide, ~7.0 s, captured as deterministic stills (?t=&still=1).",
+    "kind": "animation"
+  },
+  {
+    "title": "Excitation ladder: C = E × T, tone by tone (visualisation)",
+    "src": "assets/excitationviz_ladder.gif",
+    "caption": "The last third of the loop factorises every fitted tone on one shared 0–35 scale: gold E (universal — Kerr only), cream C (the fitted amplitude), sky T (this merger's source factor, staying O(1)). At the peak, n=4: C = E × T — 34.62 ≈ 23.30 × 1.486.",
+    "details": "Captured from the same visualisation, t = 0.50–0.98: from t = 0.55 the on-canvas ladder panel cycles the highlighted overtone n = 0…7 (eight equal slices; n=4 spans t = 0.775–0.83125) while the remnant keeps ringing faintly behind it (τ → 20 Mf). All ratios are exact from data/factorization.json (BBH:0305, a = 0.6921, t0 = 0, joint N=7 fit), normalised to n=0: |Cₙ|/|C₀| (stage-1 fitted amplitudes, cream bar — the 'ink' of the C = E×T identity, drawn ivory on the dark panel) peaks at n=4 with 34.617…; |Eₙ|/|E₀| (gold, thesis-era stage-2 MST excitation factors E^(ZB)) rises to 23.3 at n=4 and 24.6 at n=5; |Tₙ|/|T₀| (sky, this merger's source factor C/E) stays O(1) — 1.00 → 1.08 → 1.27 → 1.47 → 1.49 → 1.25 through n=5 — then falls to 0.73 at n=6 and 0.20 at n=7. E×T reproduces C at every n to the displayed precision (e.g. 23.30 × 1.486 = 34.62). The punchline the shared scale makes visible: the ×35 rise-and-fall of the fitted amplitudes is mostly the universal Kerr excitation factor; the merger-specific T only modulates it. Caveat: this is the t0 = 0 slice — at later fit start times the T ratios change shape. No accretion disk. 49 frames, 640 px wide, ~6.9 s.",
+    "kind": "animation"
+  },
+  {
+    "title": "Excitation factors: full sequence, pulse to ladder (visualisation)",
+    "src": "assets/excitationviz_full_sequence.gif",
+    "caption": "The whole story in one clip (12.6 s): wavefront approach from the left, strike at t = 0.15, overtone ringing with glow following the fitted |h(τ)|, then the C = E × T ladder cycling n = 0…7 — 34.62 ≈ 23.30 × 1.486 at n=4.",
+    "details": "Captured from the interactive excitation-factor visualisation over the full timeline t = 0.02–0.98 (24 s loop at 1× compressed to ~12.6 s): approach (0–0.15, expanding shell arc from the left), ringing (0.15–0.55, surface glow/tint/pattern following the stage-1 N=7 BBH:0305 fit at t0 = 0 with a = 0.6921, τ₂₂₀ = 12.33 Mf, τ₂₂₁ = 4.08 Mf, τ running 0 → 20 Mf across t = 0.15 → 1), and the factorisation ladder (0.55–1, exact ratios from data/factorization.json: |C₄|/|C₀| = 34.617… ≈ |E₄|/|E₀| × |T₄|/|T₀| = 23.3 × 1.4857…, with |T| O(1) until n=5 and 0.20 at n=7). E is universal (remnant Kerr only, thesis-era E^(ZB) values); T is this merger's source factor. Schematic spheroid — not a ray-traced Kerr shadow and not NR data; no accretion disk (vacuum remnant), no geodesic lensing. 97 frames, 560 px wide.",
+    "kind": "animation"
+  }
+]

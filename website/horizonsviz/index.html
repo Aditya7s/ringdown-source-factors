@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon Merger — Two Horizons Become One</title>
+<meta name="description" content="Interactive schematic visualisation of two black-hole horizons merging (BBH:0305 isolated-Kerr areas A1=14.768, A2=9.668, Af=39.222 M², ratio 1.605): two sphere-convention horizons inspiral, touch, merge through a neck and settle. Not numerical-relativity Horizons.h5 data. No accretion disk.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ink: #0a1120;
+    --panel: rgba(8, 14, 28, 0.78);
+    --panel-edge: rgba(140, 180, 255, 0.22);
+    --text: #e8eefc;
+    --muted: #a9b8d8;
+    --accent: #ffb35c;
+    --accent2: #8ec5ff;
+    --focus: #ffd28a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .canvas-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  #horizonsviz-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+  #horizonsviz-canvas:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .overlay { position: absolute; z-index: 3; }
+  .title-panel {
+    top: 18px; left: 20px;
+    max-width: min(520px, calc(100vw - 170px));
+    pointer-events: none;
+  }
+  .title-panel h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3.4vw, 40px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.8);
+  }
+  .title-panel p {
+    margin: 0;
+    font-size: clamp(12px, 1.5vw, 15px);
+    line-height: 1.45;
+    color: var(--muted);
+    text-shadow: 0 1px 10px rgba(0,0,0,0.9);
+  }
+  .back-link {
+    top: 18px; right: 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 999px;
+    padding: 8px 14px;
+  }
+  .back-link:hover { border-color: var(--accent2); }
+  .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  /* Slim caption bar + transport share one docked stack below the canvas,
+     so the bar can never cover the canvas centre or the horizons. */
+  .bottom-stack {
+    flex: 0 0 auto;
+    width: min(920px, calc(100vw - 32px));
+    margin: 10px auto 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .stage-bar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 9px 14px 10px;
+    border-bottom: 1px solid rgba(140, 180, 255, 0.16);
+  }
+  .stage-pill {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: baseline; gap: 7px;
+    padding: 6px 12px;
+    background: rgba(30, 46, 78, 0.55);
+    border: 1px solid rgba(150, 185, 255, 0.35);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .stage-kicker {
+    font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent2); margin: 0;
+  }
+  .stage-sep { color: var(--muted); font-size: 12px; }
+  #horizonsviz-stage-name {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 17px; line-height: 1.1; font-style: italic;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  #horizonsviz-stage-text {
+    flex: 1 1 auto; min-width: 0;
+    margin: 0;
+    font-size: 13px; line-height: 1.45; color: var(--text);
+    min-height: calc(1.45em * 2);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .about-details { flex: 0 0 auto; position: relative; }
+  .about-details summary {
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+    font-size: 12px; color: var(--muted);
+    padding: 6px 2px;
+  }
+  .about-details summary::-webkit-details-marker { display: none; }
+  .about-details summary::after { content: " \25B8"; }
+  .about-details[open] summary::after { content: " \25BE"; }
+  .about-details summary:hover { color: var(--text); }
+  .about-details summary:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 2px;
+  }
+  .honest-note {
+    position: absolute; right: 0; bottom: calc(100% + 12px);
+    width: min(450px, calc(100vw - 48px));
+    margin: 0; padding: 12px 14px;
+    background: rgba(8, 14, 28, 0.96);
+    border: 1px solid var(--panel-edge);
+    border-radius: 12px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+    font-size: 11.5px; line-height: 1.5; color: var(--muted);
+    z-index: 20;
+  }
+  .transport {
+    padding: 10px 14px 11px;
+  }
+  .transport-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  button, select {
+    font: inherit; font-size: 13.5px;
+    color: var(--text);
+    background: rgba(30, 46, 78, 0.85);
+    border: 1px solid rgba(150, 185, 255, 0.35);
+    border-radius: 9px;
+    padding: 7px 12px;
+    cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--accent2); }
+  #horizonsviz-playpause {
+    min-width: 86px;
+    background: rgba(122, 72, 20, 0.85);
+    border-color: rgba(255, 179, 92, 0.6);
+    font-weight: 600;
+  }
+  .horizonsviz-stage-btn.is-active {
+    background: rgba(122, 72, 20, 0.9);
+    border-color: var(--accent);
+    color: #ffe3bb;
+  }
+  label.scrub-label { font-size: 13px; color: var(--muted); }
+  #horizonsviz-scrub {
+    flex: 1 1 150px;
+    accent-color: var(--accent);
+    height: 22px;
+    cursor: pointer;
+  }
+  #horizonsviz-readout, #horizonsviz-area-readout {
+    font-size: 12.5px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  #horizonsviz-area-readout { color: var(--text); }
+  .hint {
+    margin: 7px 0 0;
+    font-size: 11.5px; color: var(--muted);
+  }
+  @media (max-width: 720px) {
+    html, body { height: auto; }
+    body { min-height: 100dvh; overflow: visible; }
+    .canvas-wrap { flex: 0 0 auto; height: 54dvh; min-height: 300px; }
+    .bottom-stack { width: calc(100vw - 20px); margin: 10px auto 12px; }
+    .stage-bar {
+      flex-direction: column; align-items: stretch; gap: 7px;
+      padding: 10px 12px;
+    }
+    .stage-pill { align-self: flex-start; }
+    #horizonsviz-stage-text { font-size: 12.5px; }
+    .about-details { align-self: stretch; }
+    .about-details summary { padding: 2px 0; }
+    .honest-note {
+      position: static; width: auto;
+      margin-top: 8px; box-shadow: none;
+    }
+    .back-link { top: 12px; right: 12px; }
+    #horizonsviz-readout, #horizonsviz-area-readout { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas-wrap">
+<canvas id="horizonsviz-canvas" tabindex="0" role="img"
+  aria-label="Ray-marched schematic visualisation of two black-hole horizon spheres inspiralling, touching, merging into a single horizon through a smooth neck, and settling with a damped wobble. No accretion disk and no matter: a vacuum merger has none. Arrow keys orbit the camera."></canvas>
+
+<header class="overlay title-panel">
+  <h1>Horizon Merger</h1>
+  <p>Orbit &middot; Inspiral &middot; Touch &middot; Merge &middot; Settling &mdash; two horizon
+     spheres sized by area, r&thinsp;=&thinsp;&radic;(A/4&pi;): 1.084M + 0.877M &rarr; 1.767M.
+     Drag to orbit the camera; double-click to reset.</p>
+</header>
+
+<a class="overlay back-link" href="../index.html#tab-horizons">&larr; Ringdown site</a>
+</div>
+
+<div class="bottom-stack">
+<section class="stage-panel stage-bar" aria-live="polite" aria-label="Current stage">
+  <div class="stage-pill">
+    <span class="stage-kicker">Stage</span><span class="stage-sep" aria-hidden="true">&middot;</span><span id="horizonsviz-stage-name">Orbit</span>
+  </div>
+  <p id="horizonsviz-stage-text">Two horizon spheres circle their common centre of mass on a wide orbit.</p>
+  <details class="about-details">
+    <summary>About this visualisation</summary>
+    <p class="honest-note">Schematic visualisation &mdash; <strong>not numerical-relativity data</strong> and
+       <strong>not measured Horizons.h5 apparent-horizon areas</strong>. Endpoints are the isolated-Kerr
+       area estimates for BBH:0305 (website/data/area_theorem.json): A1&thinsp;=&thinsp;14.768&thinsp;M&sup2;,
+       A2&thinsp;=&thinsp;9.668&thinsp;M&sup2;, Ai&thinsp;=&thinsp;24.437&thinsp;M&sup2; &rarr;
+       Af&thinsp;=&thinsp;39.222&thinsp;M&sup2;, ratio Af/Ai&thinsp;=&thinsp;1.605. The A(t) readout is a
+       <strong>schematic interpolation</strong> (monotonic Ai&rarr;Af during the merger); its endpoints are the
+       isolated-Kerr estimates above. Sphere convention: each horizon is drawn as a sphere of radius
+       r&thinsp;=&thinsp;&radic;(A/4&pi;) &mdash; r1&thinsp;=&thinsp;1.084M, r2&thinsp;=&thinsp;0.877M,
+       remnant 1.767M. The remnant sphere radius equals &radic;(r+&sup2;+a&sup2;) exactly (an area-equivalent
+       sphere, not a horizon extent in any direction): for the real Kerr remnant
+       (Mf&thinsp;=&thinsp;0.952M, &chi;f&thinsp;=&thinsp;0.692085) r+&thinsp;=&thinsp;1.722&thinsp;Mf&thinsp;=&thinsp;1.639M
+       in total-mass units, a&thinsp;=&thinsp;&chi;f&thinsp;Mf is the spin length parameter (not a polar radius),
+       and the true horizon embedding has equatorial extent 2Mf&thinsp;=&thinsp;1.904M and polar extent
+       &asymp;1.476M (&kappa;&#770;&asymp;0.210 from website/data/horizons.json). No accretion disk and
+       no matter anywhere: a vacuum merger has none. For comparison, GW250114 (analytic estimates,
+       &chi;i&thinsp;=&thinsp;0 baseline assumed): 108,865 &rarr; 171,248&thinsp;M&#9737;&sup2;, &times;1.573.
+       Timescales, separations and the settling wobble are stretched for visibility; the real
+       (2,2,0) damping time is &tau;220&asymp;12.33&thinsp;Mf.</p>
+  </details>
+</section>
+
+<div class="transport" role="group" aria-label="Horizon merger animation controls">
+  <div class="transport-row">
+    <button id="horizonsviz-playpause" type="button" aria-pressed="true">Pause</button>
+    <label class="scrub-label" for="horizonsviz-scrub">Scrub</label>
+    <input id="horizonsviz-scrub" type="range" min="0" max="1000" step="1" value="0"
+           aria-label="Timeline position, 0 to 1000">
+    <span id="horizonsviz-readout">t = 0.00</span>
+    <span id="horizonsviz-area-readout">A(t) &asymp; 24.44 M&sup2;</span>
+    <label class="scrub-label" for="horizonsviz-speed">Speed</label>
+    <select id="horizonsviz-speed" aria-label="Playback speed">
+      <option value="0.5">0.5&times;</option>
+      <option value="1" selected>1&times;</option>
+      <option value="2">2&times;</option>
+    </select>
+  </div>
+  <div class="transport-row" style="margin-top:8px;">
+    <button type="button" class="horizonsviz-stage-btn" data-stage="orbit" data-t="0.05" aria-pressed="false">Orbit</button>
+    <button type="button" class="horizonsviz-stage-btn" data-stage="inspiral" data-t="0.25" aria-pressed="false">Inspiral</button>
+    <button type="button" class="horizonsviz-stage-btn" data-stage="touch" data-t="0.50" aria-pressed="false">Touch</button>
+    <button type="button" class="horizonsviz-stage-btn" data-stage="merge" data-t="0.62" aria-pressed="false">Merge</button>
+    <button type="button" class="horizonsviz-stage-btn" data-stage="settling" data-t="0.85" aria-pressed="false">Settling</button>
+    <button type="button" class="horizonsviz-stage-btn" data-stage="full" data-t="0" aria-pressed="false">Full</button>
+    <span class="hint">URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for GIF capture).</span>
+  </div>
+</div>
+</div>
+
+<script src="horizonsviz.js"></script>
+</body>
+</html>

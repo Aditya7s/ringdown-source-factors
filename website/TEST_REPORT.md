@@ -98,3 +98,17 @@ forced fetch-failure paths passed.
 - Known cosmetic: 640px panel GIFs displayed ~1300px wide are soft (sharp in gallery);
   raw QA capture frames under `photon/qa*/`, `ringdownviz/qa*/` are regenerable via
   each folder's `capture_gifs.py` and intentionally not committed.
+
+## Five more 3D showcases (2026-12-15)
+
+- Live WebGL pages embedded like Binary: `horizonsviz/` (3D horizon merger,
+  Horizons tab below the kept 2D area GIF), `excitationviz/` (wavefront strike →
+  ringing → C=E×T ladder), `nonlinearviz/` ((4,4) deformation, linear→quadratic),
+  `foundationsviz/` (wavepacket on the real scalar barrier), `surrogatesviz/`
+  (postmerger GP surface, BBH:0305 χeff marker) — each with 3 captured GIFs <8 MB.
+- Gallery 23 → **38 entries** with posters; lightbox verified.
+- Verified in-app browser + agent CDP: all five embeds render on scroll, dark-theme
+  spot-check, deep links OK, **zero console errors**;
+  `python tests/check_assets.py` **ALL PASS** (media n=38). 8 shader iframes total
+  (binary, photon, ringdownviz, + these five… minus overlaps = binary/photon/
+  ringdownviz/horizons/excitation/nonlinear/foundations/surrogates).

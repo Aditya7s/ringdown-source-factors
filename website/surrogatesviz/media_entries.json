@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Surrogate parameter space: wide orbit (visualisation)",
+    "src": "assets/surrogatesviz_orbit.gif",
+    "caption": "The camera orbits the Pacilio postmerger surrogate surface: |A221/A220| at 20M after the peak over mass ratio q (1–4) and effective spin χeff (−0.5–0.5), on the χ1z = χ2z = χeff slice. The first overtone is strongest (yellow, up to 0.257) at high spin and equal masses, weakest (purple, 0.046) at high q and counter-aligned spin.",
+    "details": "Captured from the interactive surrogate-surface visualisation (surrogatesviz/index.html): the surface is the Pacilio et al. (2408.05276) postmerger Gaussian-process surrogate (3dq8_20M) evaluated at its native time 20M after the (2,2) peak on the slice chi1z = chi2z = chi_eff, q in [1,4], chi_eff in [-0.5,0.5], stored in surrogatesviz/surrogate_grid.json (ratio range 0.046499–0.257443; A220 grid also stored). This is surrogate output, not NR data. Height and viridis colour both encode |A221/A220|; height is mapped from the ratio range (exaggerated) over an extended grid floor with axis tick labels. The amber marker is BBH:0305 projected onto the slice (q = 1.2212, chi_eff = -0.01665, mass-weighted from the true progenitors chi1z = +0.330, chi2z = -0.440 in data/sxs/metadata_0305.json); its slice value is 0.120 vs 0.125 at the true progenitors. 59 frames, t = 0.02–0.60, ~6.5 s, captured as deterministic stills (?t=&still=1), camera azimuth sweeping about 89 degrees through the front corner.",
+    "kind": "animation"
+  },
+  {
+    "title": "Surrogate parameter space: zoom to the BBH:0305 marker (visualisation)",
+    "src": "assets/surrogatesviz_marker.gif",
+    "caption": "The camera zooms from the wide orbit onto the pulsing amber BBH:0305 marker: q = 1.22, χeff = −0.017 on the χ1z = χ2z = χeff slice, where |A221/A220| ≈ 0.120 (0.125 at the true χ1z = +0.330, χ2z = −0.440 progenitors).",
+    "details": "Captured from the same interactive visualisation: between t = 0.55 and 0.84 the (pure function of t) camera dollies from the wide orbit (distance ~7.0, azimuth -46 degrees) to a marker close-up (distance ~4.65, azimuth -60 degrees) targeted slightly into the surface from the marker (q = 1.2212024489714988; chi_eff = -0.016647778975730318 = (m1*chi1z + m2*chi2z)/(m1+m2) with reference masses m1 = 0.5498023658, m2 = 0.4502139397 from data/sxs/metadata_0305.json, which also lists reference_chi_eff = -0.016647778975730318). The marker sphere pulses (3 cycles per 24 s loop, stronger when zoomed) with an expanding ring on the surface; axis tick labels dim but stay readable, and the colourbar (0.046–0.257) remains. The on-slice marker uses chi1z = chi2z = chi_eff = -0.01665, not the true asymmetric spins; bilinear interpolation of the grid there gives 0.120180 vs 0.125196 queried at the true progenitors (stage-3.7 sanity, reproduced despite the scikit-learn 1.8 vs pickled-1.3.2 InconsistentVersionWarning). Surrogate output, not NR data. 44 frames, t = 0.55–0.98, ~5.7 s, deterministic stills (?t=&still=1).",
+    "kind": "animation"
+  },
+  {
+    "title": "Surrogate parameter space: full sequence, orbit to marker close-up (visualisation)",
+    "src": "assets/surrogatesviz_full_sequence.gif",
+    "caption": "The whole timeline in one clip: a wide maturing orbit of the |A221/A220| surrogate surface, then a zoom onto the pulsing BBH:0305 marker (q = 1.22, χeff = −0.017, slice value ≈ 0.120).",
+    "details": "Captured from the interactive visualisation over the full 24 s loop timeline (t = 0.02–0.98): wide orbit with azimuth sweeping from about -135 degrees to -46 degrees (t < 0.55), smooth zoom to the BBH:0305 slice marker (0.55–0.84), then a held close-up with slow drift and marker pulse (sphere scale + expanding surface ring, 3 pulse cycles per loop). Surface: Pacilio postmerger 3dq8_20M GP surrogate at 20M after the (2,2) peak, slice chi1z = chi2z = chi_eff, q in [1,4], chi_eff in [-0.5,0.5], |A221/A220| range 0.046499–0.257443, viridis colour + exaggerated height, extended grid floor, tick-labelled axes and colourbar. Marker: BBH:0305 projected to (q = 1.2212, chi_eff = -0.01665); true progenitors chi1z = +0.330, chi2z = -0.440 give 0.125196. Surrogate output — not NR data; the GP pickles carry the documented scikit-learn 1.3.2-vs-1.8 version warning. 65 frames, ~9.1 s, deterministic stills (?t=&still=1).",
+    "kind": "animation"
+  }
+]
