@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photon Orbits &amp; the Kerr Light Ring — Equatorial Geodesics</title>
+<meta name="description" content="Interactive equatorial-plane Kerr photon geodesics: rays with impact parameters below, at and above b_crit, the prograde photon ring, horizon and ISCO vs spin. Illustrative numerical integration — not a radiative-transfer image.">
+<style>
+  :root {
+    --ink: #0a1120;
+    --panel: rgba(8, 14, 28, 0.78);
+    --panel-edge: rgba(140, 180, 255, 0.22);
+    --text: #e8eefc;
+    --muted: #a9b8d8;
+    --accent: #ffc95e;
+    --accent2: #8ec5ff;
+    --focus: #ffd28a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .canvas-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  #photon-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .overlay { position: absolute; z-index: 3; }
+  .title-panel {
+    top: 18px; left: 20px;
+    max-width: min(500px, calc(100vw - 190px));
+    pointer-events: none;
+    /* solid panel: incoming rays pass behind this corner of the diagram,
+       so the title text must sit on an opaque backing to stay legible */
+    background: rgba(8, 14, 28, 0.86);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    padding: 12px 16px 13px;
+  }
+  .title-panel h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3.4vw, 40px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.8);
+  }
+  .title-panel p {
+    margin: 0;
+    font-size: clamp(12px, 1.5vw, 15px);
+    line-height: 1.45;
+    color: var(--muted);
+    text-shadow: 0 1px 10px rgba(0,0,0,0.9);
+  }
+  .back-link {
+    top: 18px; right: 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 999px;
+    padding: 8px 14px;
+  }
+  .back-link:hover { border-color: var(--accent2); }
+  .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .bottom-stack {
+    flex: 0 0 auto;
+    width: min(980px, calc(100vw - 32px));
+    margin: 10px auto 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .stage-bar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 9px 14px 10px;
+    border-bottom: 1px solid rgba(140, 180, 255, 0.16);
+  }
+  .stage-pill {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: baseline; gap: 7px;
+    padding: 6px 12px;
+    background: rgba(30, 46, 78, 0.55);
+    border: 1px solid rgba(150, 185, 255, 0.35);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .stage-kicker {
+    font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent2); margin: 0;
+  }
+  .stage-sep { color: var(--muted); font-size: 12px; }
+  #photon-stage-name {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 17px; line-height: 1.1; font-style: italic;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  #photon-stage-text {
+    flex: 1 1 auto; min-width: 0;
+    margin: 0;
+    font-size: 13px; line-height: 1.45; color: var(--text);
+    min-height: calc(1.45em * 2);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .about-details { flex: 0 0 auto; position: relative; }
+  .about-details summary {
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+    font-size: 12px; color: var(--muted);
+    padding: 6px 2px;
+  }
+  .about-details summary::-webkit-details-marker { display: none; }
+  .about-details summary::after { content: " \25B8"; }
+  .about-details[open] summary::after { content: " \25BE"; }
+  .about-details summary:hover { color: var(--text); }
+  .about-details summary:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 2px;
+  }
+  .honest-note {
+    position: absolute; right: 0; bottom: calc(100% + 12px);
+    width: min(450px, calc(100vw - 48px));
+    margin: 0; padding: 12px 14px;
+    background: rgba(8, 14, 28, 0.96);
+    border: 1px solid var(--panel-edge);
+    border-radius: 12px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+    font-size: 11.5px; line-height: 1.5; color: var(--muted);
+    z-index: 20;
+  }
+  .transport { padding: 10px 14px 11px; }
+  .transport-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .transport-row + .transport-row { margin-top: 8px; }
+  button, select {
+    font: inherit; font-size: 13.5px;
+    color: var(--text);
+    background: rgba(30, 46, 78, 0.85);
+    border: 1px solid rgba(150, 185, 255, 0.35);
+    border-radius: 9px;
+    padding: 7px 12px;
+    cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--accent2); }
+  #photon-playpause {
+    min-width: 86px;
+    background: rgba(122, 72, 20, 0.85);
+    border-color: rgba(255, 179, 92, 0.6);
+    font-weight: 600;
+  }
+  .photon-stage-btn.is-active {
+    background: rgba(122, 72, 20, 0.9);
+    border-color: var(--accent);
+    color: #ffe3bb;
+  }
+  label.scrub-label { font-size: 13px; color: var(--muted); }
+  #photon-scrub {
+    flex: 1 1 180px;
+    accent-color: var(--accent);
+    height: 22px;
+    cursor: pointer;
+  }
+  #photon-spin {
+    flex: 0 1 200px;
+    accent-color: var(--accent);
+    height: 22px;
+    cursor: pointer;
+  }
+  #photon-readout, #photon-spin-val {
+    font-size: 12.5px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .readouts {
+    display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap;
+    font-size: 12.5px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .readouts strong { color: var(--text); font-weight: 600; }
+  .readouts .ro-gold strong { color: var(--accent); }
+  .legend { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .chip .sw {
+    display: inline-block; width: 18px; height: 4px; border-radius: 2px;
+    background: var(--sw, #888);
+  }
+  .sw-rust { --sw: #e0653a; }
+  .sw-sky { --sw: #6db9ff; }
+  .sw-gold { --sw: #ffc95e; }
+  .hint {
+    margin: 7px 0 0;
+    font-size: 11.5px; line-height: 1.5; color: var(--muted);
+  }
+  @media (max-width: 720px) {
+    html, body { height: auto; }
+    body { min-height: 100dvh; overflow-x: hidden; }
+    .canvas-wrap { flex: 0 0 auto; height: 54dvh; min-height: 300px; width: 100%; max-width: 100vw; }
+    .bottom-stack { width: auto; max-width: calc(100vw - 20px); margin: 10px auto 12px; }
+    .stage-bar {
+      flex-direction: column; align-items: stretch; gap: 7px;
+      padding: 10px 12px;
+    }
+    .stage-pill { align-self: flex-start; }
+    #photon-stage-text { font-size: 12.5px; }
+    .about-details { align-self: stretch; }
+    .about-details summary { padding: 2px 0; }
+    .honest-note {
+      position: static; width: auto;
+      margin-top: 8px; box-shadow: none;
+    }
+    .back-link { top: 12px; right: 12px; }
+    #photon-readout, #photon-spin-val { white-space: normal; }
+    .title-panel { max-width: calc(100vw - 170px); }
+  }
+</style>
+</head>
+<body>
+<div class="canvas-wrap">
+<canvas id="photon-canvas" tabindex="0" role="img"
+  aria-label="Equatorial-plane diagram of Kerr photon geodesics: a family of rays fired from the left, bending around a black hole. Rust rays are captured by the horizon, sky-blue rays escape, and gold near-critical rays wind around the prograde photon ring before their fate is decided. A bright photon circulates on the photon ring. Arrow keys scrub the timeline."></canvas>
+
+<header class="overlay title-panel">
+  <h1>Photon Orbits &amp; the Kerr Light Ring</h1>
+  <p>Equatorial null geodesics from the left: rays with impact parameter below
+     <em>b</em><sub>crit</sub> fall in, rays above it escape, and rays at
+     <em>b</em><sub>crit</sub> wind around the light ring. Default spin
+     <em>a</em> = 0.692085 (BBH:0305-like remnant).</p>
+</header>
+
+<a class="overlay back-link" href="../index.html#tab-shadows">&larr; Ringdown site</a>
+</div>
+
+<div class="bottom-stack">
+<section class="stage-panel stage-bar" aria-live="polite" aria-label="Current phase">
+  <div class="stage-pill">
+    <span class="stage-kicker">Phase</span><span class="stage-sep" aria-hidden="true">&middot;</span><span id="photon-stage-name">Ready</span>
+  </div>
+  <p id="photon-stage-text">The horizon, photon ring and ISCO are marked; the ray family fires next.</p>
+  <details class="about-details">
+    <summary>About this visualisation</summary>
+    <p class="honest-note"><strong>Illustrative equatorial geodesics integrated numerically; not a
+       radiative-transfer image.</strong> <em>b</em><sub>crit</sub>(<em>a</em>&gt;0) is the equatorial
+       critical impact parameter, not the shadow diameter. Rays are true equatorial Kerr null
+       geodesics (M=1, E=1, signed L<sub>z</sub>=b, Carter Q=0) integrated in the affine parameter;
+       the black disc is the horizon r<sub>+</sub> in this plane diagram, the gold circle the
+       prograde photon ring r<sub>ph</sub>, the dashed circle the prograde ISCO. Northern rays are
+       retrograde — frame dragging gives them a larger critical impact parameter
+       (|b<sub>crit,ret</sub>| &asymp; 6.48M at the default spin) and their own photon orbit.
+       Radii and b<sub>crit</sub> vs spin are interpolated from
+       <code>website/data/photon_orbit.json</code> (embedded copy; Bardeen formulae + numeric
+       R=R&prime;=0 solve). There is no accretion disk and no lensing of the background stars —
+       this is a ray diagram, not a telescope image. At a=0: r<sub>ph</sub>=3M,
+       b<sub>crit</sub>=3&radic;3&asymp;5.196M; at a=0.692085: r<sub>+</sub>=1.722M,
+       r<sub>ph</sub>=2.028M, r<sub>ISCO</sub>=3.429M, b<sub>crit</sub>=3.580M.</p>
+  </details>
+</section>
+
+<div class="transport" role="group" aria-label="Photon geodesic animation controls">
+  <div class="transport-row">
+    <button id="photon-playpause" type="button" aria-pressed="true">Pause</button>
+    <button id="photon-fire" type="button">Fire ray family</button>
+    <label class="scrub-label" for="photon-scrub">Scrub</label>
+    <input id="photon-scrub" type="range" min="0" max="1000" step="1" value="0"
+           aria-label="Timeline position, 0 to 1000">
+    <span id="photon-readout">t = 0.00</span>
+    <label class="scrub-label" for="photon-speed">Speed</label>
+    <select id="photon-speed" aria-label="Playback speed">
+      <option value="0.5">0.5&times;</option>
+      <option value="1" selected>1&times;</option>
+      <option value="2">2&times;</option>
+    </select>
+  </div>
+  <div class="transport-row">
+    <label class="scrub-label" for="photon-spin">Spin a</label>
+    <input id="photon-spin" type="range" min="0" max="0.95" step="0.001" value="0.692085"
+           aria-label="Black hole spin a, 0 to 0.95. Moving this slider turns off the timeline spin sweep.">
+    <span id="photon-spin-val">a = 0.692</span>
+    <button type="button" class="photon-stage-btn" data-stage="launch" data-t="0.05" aria-pressed="false">Launch</button>
+    <button type="button" class="photon-stage-btn" data-stage="winding" data-t="0.5" aria-pressed="false">Winding</button>
+    <button type="button" class="photon-stage-btn" data-stage="sweep" data-t="0.72" aria-pressed="false">Spin sweep</button>
+    <button type="button" class="photon-stage-btn" data-stage="full" data-t="0" aria-pressed="false">Full</button>
+  </div>
+  <div class="transport-row readouts" aria-label="Orbit radii at the current spin">
+    <span>a <strong id="ro-a">0.692</strong></span>
+    <span>r<sub>+</sub> <strong id="ro-rplus">1.722M</strong></span>
+    <span>r<sub>ph</sub> <strong id="ro-rph">2.028M</strong></span>
+    <span>r<sub>ISCO</sub> <strong id="ro-risco">3.429M</strong></span>
+    <span class="ro-gold">b<sub>crit</sub> <strong id="ro-bcrit">3.580M</strong></span>
+    <span>&Omega;<sub>ph</sub> <strong id="ro-omega">0.279</strong></span>
+    <span class="legend" aria-label="Ray colours">
+      <span class="chip"><i class="sw sw-rust"></i>captured</span>
+      <span class="chip"><i class="sw sw-sky"></i>escaped</span>
+      <span class="chip"><i class="sw sw-gold"></i>near-critical</span>
+    </span>
+  </div>
+  <p class="hint">Illustrative equatorial geodesics integrated numerically; not a radiative-transfer
+     image. b<sub>crit</sub>(a&gt;0) is the equatorial critical impact parameter, not the shadow
+     diameter. &middot; URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for
+     GIF capture); <code>?a=0</code> sets the spin. Canvas is keyboard-focusable: &larr;/&rarr; scrub,
+     Home/End jump.</p>
+</div>
+</div>
+
+<script src="photon-viz.js"></script>
+</body>
+</html>

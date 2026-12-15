@@ -84,3 +84,17 @@ forced fetch-failure paths passed.
   keyboard, theme toggle spot-checks — **zero console errors**.
   `python tests/check_assets.py` **ALL PASS**; `node tests/test_core.js` **7/7**;
   top-level stage1/stage2/stage3/mathematica suites **ALL PASS** (re-run Dec 15).
+
+## New graphics: photon geodesics, ringdown modes, spectrogram, area theorem (2026-12-15)
+
+- Live shader-style pages (binary `?t=&still=1` contract, GIF capture <8 MB each):
+  `photon/` equatorial Kerr geodesics (Shadows tab iframe) and `ringdownviz/`
+  remnant-mode modulation from the real stage-1 BBH:0305 fit (Ringdown tab iframe).
+- GIFs: `detector_spectrogram.gif` (Detector tab), `horizons_area_theorem.gif`
+  (Horizons tab); gallery 15 → **23 entries** with derived posters; lightbox verified.
+- Verified in-app browser: Shadows/Ringdown embeds render (lazy iframes load on
+  scroll), dark theme spot-check, **zero console errors**;
+  `python tests/check_assets.py` **ALL PASS** (media n=23).
+- Known cosmetic: 640px panel GIFs displayed ~1300px wide are soft (sharp in gallery);
+  raw QA capture frames under `photon/qa*/`, `ringdownviz/qa*/` are regenerable via
+  each folder's `capture_gifs.py` and intentionally not committed.

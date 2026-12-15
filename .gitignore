@@ -21,3 +21,8 @@ Thumbs.db
 website/tests/screenshot_shot_*.png
 website/binary/qa-capture/frames_raw/
 website/binary/qa-capture-v2/frames_raw/
+# Regenerable QA stills for the photon/ringdownviz showcases (capture_gifs.py)
+website/photon/qa/
+website/photon/qa-capture/
+website/ringdownviz/qa/
+website/ringdownviz/qa-capture/

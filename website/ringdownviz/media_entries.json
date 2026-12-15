@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Ringdown modes: the (2,2,0) fundamental (visualisation)",
+    "src": "assets/ringdownviz_fundamental.gif",
+    "caption": "Live visualisation capture: the newborn BBH:0305 remnant rings in its least-damped (2,2,0) mode alone (tau_220 = 12.33 M_f) — photon ring breathing and ripples following the real stage-1 fitted waveform, slowed for visibility.",
+    "details": "Captured from the interactive ringdown visualisation (fullscreen at ringdownviz/index.html, mode '220 only'): a bare Kerr shadow (M_f = 0.952M, chi_f = 0.692) with no accretion disk — a vacuum remnant has none. The photon-ring radius/brightness and the gravitational-wave ripple amplitude follow |h(t)| of the stage-1 N=7 fit to SXS:BBH:0305 at t0 = 0 (C_220 = 0.038 + 0.975i, omega_220 = 0.5558 - 0.0852i per total mass M), truncated to its fundamental term. The strip below plots Re h: cream total over teal (2,2,0) — identical in this mode — with a playhead synced to the remnant modulation and the real tau_220 = 12.33 M_f marked. Times are stretched: 30 M_f plays over 24 s at 1x (0.8 s per M_f), so the 12.33 M_f e-folding takes ~10 s on screen. Schematic modulation of a schematic remnant driven by the real fitted waveform — not NR data and not a ray-traced Kerr shadow. 49 frames, 640 px wide, ~6.4 s, captured as deterministic stills (?t=&still=1&mode=fundamental).",
+    "kind": "animation"
+  },
+  {
+    "title": "Ringdown modes: (2,2,0) + (2,2,1) overtone beating (visualisation)",
+    "src": "assets/ringdownviz_overtones.gif",
+    "caption": "Adding the first overtone (tau_221 = 4.08 M_f): the total waveform (cream) beats against its components early on, then the overtone (dashed rust) dies away and only the fundamental survives.",
+    "details": "Captured from the interactive ringdown visualisation (mode '220+221'): the same stage-1 N=7 fit components C_220 and C_221 (|C_221|/|C_220| = 4.38 at t0 = 0 in that combined fit, so the two terms mostly cancel in the total early on) summed live. Omega_221 = 0.5435 - 0.2575i per M (tau_221 = 4.08 M_f, about three times faster damping than the 12.33 M_f fundamental), so the beating is an early-time phenomenon: by ~15 M_f the rust dashed (2,2,1) curve has decayed and the remnant is a single tone. These are truncations of the one N=7 fit, not separate refits, which is why the total starts large (|h| ~ 3.8 at t = 0 in this truncation vs 0.39 for the full N=7 sum) — the strip scale is set from t >= 2 M_f and the early spike is clipped, as labelled. No accretion disk: vacuum remnant. 49 frames over t/M_f = 0.6-15, 640 px wide, ~5.9 s.",
+    "kind": "animation"
+  },
+  {
+    "title": "Ringdown modes: full sequence, quad to fundamental (visualisation)",
+    "src": "assets/ringdownviz_full_sequence.gif",
+    "caption": "The whole ringdown in one clip: quadratic 220x220 + overtones early, the pure (2,2,0) tone in the middle, and the full N=7 sum settling to the same single tone late (9 s, mode switches annotated on-page).",
+    "details": "Captured from the interactive ringdown visualisation in auto mode (?mode=auto): t < 0.35 (0-10.5 M_f) shows 220+221+quad, where the quadratic 220x220 term is the stage-3 Cheung et al. h22 fit at t0 = 0 (A_quad = -0.00057 + 0.00217i, |A_quad|/|C_220| = 0.23%, omega_quad = 2 omega_220) — drawn x200 amplified in gold dashes so it can be seen at all, but summed at its true, negligible size; the much larger stage-5 quadratic amplitude belongs to the (4,4) mode and is not used in this h22 sum. Then fundamental alone (0.35-0.65), then the full stage-1 N=7 sum (n = 0..7, t >= 0.65), which converges to the same single (2,2,0) tone as the overtones decay (tau_221 = 4.08 M_f vs tau_220 = 12.33 M_f; remnant M_f = 0.952M, chi_f = 0.692). Photon-ring modulation and ripple amplitude follow the summed |h(t)| throughout; times stretched (30 M_f over 24 s at 1x). No accretion disk — vacuum remnant. 65 frames, 560 px wide, ~9.1 s.",
+    "kind": "animation"
+  }
+]

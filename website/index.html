@@ -388,6 +388,32 @@
           </p>
         </div>
 
+        <h3 id="ringdownviz-title">Watch the remnant ring, mode by mode</h3>
+        <p>
+          The bare remnant below (no disk — a vacuum remnant has none) breathes with the
+          <em>summed</em> waveform, not a steady cartoon sinusoid. At 1&times; speed
+          <span class="math-unit">30 M<sub>f</sub></span> plays over 24&nbsp;s — 0.8&nbsp;s per
+          <span class="math-unit">M<sub>f</sub></span> — so the fundamental&rsquo;s
+          <span class="math-unit">τ<sub>220</sub> = 12.33 M<sub>f</sub></span> e-folding takes
+          ~10&nbsp;s on screen, and the first overtone
+          (<span class="math-unit">τ<sub>221</sub> = 4.08 M<sub>f</sub></span>) only matters early.
+        </p>
+        <div class="card binary-card">
+          <iframe class="binary-frame" src="ringdownviz/index.html" title="Interactive ringdown visualisation: the BBH:0305 remnant ringing in its (2,2,0) fundamental and overtones" loading="lazy"></iframe>
+          <p class="chart-caption">
+            Live remnant ringdown visualisation — the same sequence captured as GIFs in the
+            Animations tab. The remnant modulation follows the real stage-1 BBH:0305 fit
+            (the joint <span class="math-unit">N = 7</span> fit at
+            <span class="math-unit">t<sub>0</sub> = 0</span>, truncated to the modes shown), and the
+            strip below draws Re&nbsp;<span class="math-var">h</span> with a playhead synced to the
+            remnant. Honesty note: the quadratic 220&times;220 term in
+            <span class="math-var">h<sub>22</sub></span> is only 0.23% of the fundamental
+            (<span class="math-unit">|A<sub>quad</sub>|/|C<sub>220</sub>| = 0.23%</span>), so it is
+            drawn &times;200 amplified in the strip while being summed at its true, negligible size.
+            <a href="ringdownviz/index.html">Open it fullscreen</a>.
+          </p>
+        </div>
+
         <div class="tab-papers-wrap">
           <h3 class="tab-papers-title">Key papers in this field</h3>
           <div class="tab-papers" data-field="ringdown"></div>
@@ -743,6 +769,27 @@
               local) add to the plug-in check above?
             </div>
 
+            <h3 id="horizons-area-title">Watch the area grow</h3>
+            <figure class="card chart-card teukolsky-fig">
+              <img src="assets/horizons_area_theorem.gif" alt="Animation of the horizon area theorem: the two BBH:0305 horizon areas, 14.77 and 9.67 in total-mass squared units, merge into a remnant area of 39.22, with a GW250114 inset showing the same growth.">
+              <figcaption class="chart-caption">
+                Two holes become one larger hole: for SXS:BBH:0305 the initial areas
+                <span class="math-unit">A<sub>1</sub> = 14.77M<sup>2</sup></span> and
+                <span class="math-unit">A<sub>2</sub> = 9.67M<sup>2</sup></span>
+                (<span class="math-unit">A<sub>i</sub> = 24.44M<sup>2</sup></span>) merge into a remnant of
+                <span class="math-unit">A<sub>f</sub> = 39.22M<sup>2</sup></span> — a ratio
+                <span class="math-unit">A<sub>f</sub>/A<sub>i</sub> = 1.605</span> (BBH:0305 &times;1.605);
+                the inset shows GW250114 growing from 108,865 to 171,248&nbsp;M<sub>&#9737;</sub><sup>2</sup>
+                (&times;1.573, baseline <span class="math-unit">χ<sub>i</sub> = 0</span>). The areas are
+                isolated-Kerr estimates
+                <span class="math-unit">A = 4π(r<sub>+</sub><sup>2</sup>+a<sup>2</sup>)m<sup>2</sup></span>
+                from the simulation metadata, <strong>not</strong> measured apparent-horizon areas from
+                SXS <code>Horizons.h5</code>, so <span class="math-unit">A<sub>f</sub> &gt; A<sub>i</sub></span>
+                is a consistency check of Hawking&rsquo;s area theorem for this estimate, not a measurement.
+                Also in the <a href="#tab-animations">Animations</a> gallery.
+              </figcaption>
+            </figure>
+
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>
               <div class="tab-papers" data-field="horizons"></div>
@@ -915,6 +962,29 @@
                 (<code>baibhav_systematics</code>, stage-05).
               </p>
             </div>
+
+            <h3 id="spectrogram-title">The chirp as a spectrogram: sweep up, then lock on</h3>
+            <figure class="card chart-card teukolsky-fig">
+              <img src="assets/detector_spectrogram.gif" alt="Time-frequency spectrogram of the BBH:0305 waveform: coloured power sweeps upward in frequency through merger at t=0 and then settles onto the remnant tone, with a white instantaneous-frequency track and a dashed remnant-frequency line.">
+              <figcaption class="chart-caption">
+                Time-frequency spectrogram of SXS:BBH:0305
+                <span class="math-var">h<sub>22</sub></span> from
+                <span class="math-unit">t = −120M</span> to <span class="math-unit">+90M</span>: power sweeps
+                from <span class="math-unit">f ~ 0.016/M</span> up to the remnant (2,2,0) tone. The STFT
+                Hann window is 1024 samples = 102.4M (a 102M window), needed to resolve such low
+                frequencies at all, but it smears time by &plusmn;51M and broadens the coloured ridge by
+                ~<span class="math-unit">0.02/M</span>, especially near merger at <span class="math-unit">t = 0</span>
+                — so the white curve is <em>not</em> that ridge: it is the exact
+                <span class="math-var">f<sub>inst</sub></span> track from
+                <code>data/chirp_track.json</code>, truncated at
+                <span class="math-unit">+58M</span> where <span class="math-var">|h<sub>22</sub>|</span> reaches
+                the NR noise floor. The dashed line is the remnant mode at
+                <span class="math-unit">Re ω<sub>220</sub>/2π = 0.0885/M</span>
+                (<span class="math-unit">M<sub>f</sub>ω<sub>220</sub> = 0.5291 − 0.0811i</span>,
+                <span class="math-unit">M<sub>f</sub> = 0.9520M</span>), which the white track settles onto.
+                <a href="#tab-animations">See in Animations</a> to enlarge it.
+              </figcaption>
+            </figure>
 
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>
@@ -1133,6 +1203,34 @@
               <span class="math-var">b<sub>crit</sub></span>(a) from inclination? And jointly, what does
               imaging a shadow plus measuring its light-ring ringdown tones add beyond
               either observable alone?
+            </div>
+
+            <h3 id="photon-title">See rays fall in, escape, or linger on the light ring</h3>
+            <p>
+              Every ray below is a genuine equatorial Kerr null geodesic
+              (<span class="math-unit">M = 1</span>, <span class="math-unit">E = 1</span>, signed
+              <span class="math-unit">L<sub>z</sub> = b</span>, <span class="math-unit">Q = 0</span>) integrated
+              numerically — not a drawn schematic. At the default spin
+              <span class="math-unit">a = 0.692085</span> the separator is the prograde equatorial critical
+              impact parameter <span class="math-unit">b<sub>crit</sub> = 3.580M</span>: rays below it fall into
+              the horizon (<span class="math-unit">r<sub>+</sub> = 1.722M</span>), rays above it escape, and rays
+              within a fraction of a percent of it wind around the photon ring at
+              <span class="math-unit">r<sub>ph</sub> = 2.028M</span> before their fate is decided. Guardrail, as
+              in the caption above: at <span class="math-unit">a &gt; 0</span> this
+              <span class="math-unit">b<sub>crit</sub></span> is the equatorial critical impact parameter,
+              <strong>not</strong> the shadow diameter — only at <span class="math-unit">a = 0</span> is
+              <span class="math-unit">2b<sub>crit</sub> = 6&radic;3 M</span> a shadow diameter.
+            </p>
+            <div class="card binary-card">
+              <iframe class="binary-frame" src="photon/index.html" title="Interactive equatorial Kerr photon geodesics: capture, escape and the critical ray at the light ring" loading="lazy"></iframe>
+              <p class="chart-caption">
+                Live equatorial geodesics — the same sequence captured as GIFs in the Animations tab.
+                Rust rays fall in, sky-blue rays escape, and gold near-critical rays wind on the light ring;
+                the sweep then runs the spin through <span class="math-unit">a = 0</span> and
+                <span class="math-unit">a = 0.9</span> and back. There is no accretion disk and no radiative
+                transfer — the dim points are a schematic starfield.
+                <a href="photon/index.html">Open it fullscreen</a>.
+              </p>
             </div>
 
             <div class="tab-papers-wrap">

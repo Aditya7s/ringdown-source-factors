@@ -198,6 +198,7 @@ integration + papers.json 24 entries).
 | Website realms/tabs | **Done**: 12 realm/utility tabs + Overview = 13 panels; two-row header; panel-top landings; hero pause/resume across hide/show verified |
 | Mismatch residual-rise | **Done**: docs/03a–c; website curve is memory-removed v3 (Giesler convention) |
 | Stage-05 papers | **Done + integrated**: 6 new charts (Mitman44, Dhani mirror/mixing, BMS-CCE, Gao greedy, Baibhav bias); see §3 stage-5 table |
+| New graphics (photon/ringdownviz/spectrogram/area) | **Done + integrated**: live pages `website/photon/`, `website/ringdownviz/` (?t=&still=1), 8 GIFs+posters, gallery 23 entries; QA raw frames regenerable, not committed |
 | Hero perf | Committed & measured under SwiftShader (paused +0 frames, slider +1, Low tier). Offscreen IO + adaptive step-down still only code-inspected headless; real-GPU drive outstanding |
 | Known minor defects | Headless-only: hidden hero backing store falls back to window size (corrected on return); 1280px tab bar scrolls (by design); print hero canvas may be blank (pre-existing) |
 

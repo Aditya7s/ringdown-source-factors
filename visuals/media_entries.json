@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Spectrogram: chirp sweeps up, ringdown locks onto one tone",
+    "src": "assets/detector_spectrogram.gif",
+    "caption": "Time-frequency spectrogram of SXS:BBH:0305 h22 from t=-120M to +90M: the power sweeps from f~0.016/M up to the remnant (2,2,0) tone at Re omega_220/2pi=0.0885/M, where the white instantaneous-frequency track settles after merger at t=0; the track stops at +58M, where |h_22| reaches the NR noise floor.",
+    "details": "Data: SXS:BBH:0305 Lev6 (SXS v3.0.0); fits: stage-1 reproduction. The panel is an STFT of conj(h22) interpolated onto a uniform dt=0.1M grid (so positive frequency is f_inst = -(1/2pi) d(arg h22)/dt in the SXS phase convention), Hann window 1024 samples = 102.4M, hop 64 samples = 6.4M (93.75% overlap), nfft=2048, power shown as 10*log10(P/Pmax) clipped 28 dB below the peak, frequency axis 0-0.25/M in total-mass units. The long window is needed to resolve frequencies down to 0.016/M at all, but it smears time by +-51M and broadens the ridge by ~0.02/M (Hann main lobe), so the coloured ridge is a broad band especially near merger; the white curve is not that ridge but the exact f_inst track from website/data/chirp_track.json (unwrapped-phase Savitzky-Golay derivative, with a 5-point running median applied to the plotted curve to remove single-sample glitches such as the 0.0265/M spike at t=-113M; values at sample times elsewhere are unchanged), truncated at +58M where f_inst=0.0894/M and |h22| reaches the NR noise floor. The dashed line is the remnant (2,2,0) mode from qnm_omegas_0305.csv (M_f omega_220=0.5291-0.0811i, M_f=0.9520M, Re omega_220/2pi=0.0885/M); merger is the |h22| peak (|h22|=0.389) at t=0. Poster PNG is the final (complete-reveal) frame.",
+    "kind": "animation"
+  },
+  {
+    "title": "Horizon area theorem: the remnant horizon is larger",
+    "src": "assets/horizons_area_theorem.gif",
+    "caption": "The two BBH:0305 horizon areas A1=14.77M^2 and A2=9.67M^2 (total Ai=24.44M^2) merge into a remnant of Af=39.22M^2, ratio Af/Ai=1.605x, consistent with Hawking's area theorem; the inset shows the same growth for GW250114 (108,865 -> 171,248 Msun^2, x1.573).",
+    "details": "Areas are isolated-Kerr estimates A=4pi(r_+^2+a^2)m^2 evaluated per black hole from the SXS:BBH:0305 Lev6 metadata (initial mass fractions 0.5498/0.4502, chi_z=+0.33/-0.44; remnant M_f=0.9520M, chi_f=0.6921), as tabulated in website/data/area_theorem.json (Ai=24.437M^2, Af=39.222M^2, ratio 1.605x). They are analytic initial-data estimates, NOT apparent-horizon areas measured from Horizons.h5 in the simulation, so Af>Ai is a consistency check of Hawking's area theorem for this estimate, not a measurement. Disks are drawn to area scale (r=sqrt(A/pi): 2.17M, 1.75M -> 3.53M) but orbital separations are compressed and the merger crossfade is schematic. GW250114 inset: m1=33.6, m2=32.2, M_f=62.7 Msun, chi_f=0.68, areas in geometric Msun^2 with baseline chi_i=0 because the component spins are unknown (sensitivity case |chi_i|=0.25 gives Ai=107,137 Msun^2, ratio 1.598x), also analytic estimates rather than measured horizon areas. Poster PNG is the final (settled-remnant) frame.",
+    "kind": "animation"
+  }
+]

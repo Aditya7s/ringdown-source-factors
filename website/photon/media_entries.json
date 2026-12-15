@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Photon geodesics: capture, escape, and the critical ray",
+    "src": "assets/photon_critical_rays.gif",
+    "caption": "Live capture from the equatorial Kerr ray diagram (default spin a=0.692085): rust rays with impact parameter below b_crit=3.580M fall into the horizon (r_+=1.722M), sky-blue rays above it bend around the hole and escape, and the gold rays within a fraction of a percent of b_crit wind around the prograde photon ring at r_ph=2.028M before their fate is decided.",
+    "details": "Captured from the interactive photon page (Shadows tab, or fullscreen at photon/index.html), t=0.05-0.70 of the 24s loop compressed to ~7.9s (66 frames). Every ray is a genuine equatorial Kerr null geodesic (M=1, E=1, signed Lz=b, Carter constant Q=0) integrated numerically in the affine parameter — not a drawn schematic. Seventeen rays are fired in from the left: twelve prograde (southern approach) at fractions 0 to 1.38 of the prograde critical impact parameter, including pairs within 0.8% and within 0.04% of b_crit, and five retrograde (northern approach) rays whose critical value is larger, |b_crit,ret|=6.48M at this spin, winding on their own photon orbit at r_ph,ret=3.72M when near-critical. The dimension line at the left marks b_crit=3.580M on the incoming asymptote: at a>0 this is the equatorial critical impact parameter, not the shadow diameter (which involves the full, inclination-dependent critical curve). There is no accretion disk and no radiative transfer — the dim points are a schematic starfield — and the dashed circle is the prograde ISCO at 3.429M.",
+    "kind": "animation"
+  },
+  {
+    "title": "The orbiting photon and the spin sweep",
+    "src": "assets/photon_orbit_spin.gif",
+    "caption": "A photon circulates on the unstable light ring while the black-hole spin is swept: at a=0 the ring sits at r_ph=3M with b_crit=5.196M, at a=0.9 frame dragging has pulled it in to r_ph=1.558M (b_crit=2.844M), and the sweep returns to the BBH:0305-like remnant spin a=0.692085.",
+    "details": "Captured from t=0.60-0.99 of the 24s timeline compressed to 6.0s (40 frames): the ray family is fully fired and held while the bright orbiting photon keeps circling the prograde photon ring at Omega_ph=1/(r_ph^(3/2)+a) (0.279/M at the default spin, r_ph=2.028M — a visual clock of 170M per loop), and from t=0.70 the timeline sweeps the spin a_base -> 0 -> 0.9 -> a_base (0.692085 -> 0 -> 0.9 -> 0.692085 by default). Watch the horizon (1.722M -> 2M -> 1.436M), photon ring, ISCO (3.429M -> 6M -> 2.321M) and the left-hand b_crit dimension (3.580M -> 5.196M -> 2.844M) shrink and grow together, the on-screen readout tracking spin throughout. b_crit(a>0) is the equatorial critical impact parameter, not the shadow diameter; only at a=0 is 2b_crit=6\u221a3M a shadow diameter. Equatorial geodesics integrated numerically; not a radiative-transfer image.",
+    "kind": "animation"
+  },
+  {
+    "title": "Photon geodesics: full sequence",
+    "src": "assets/photon_full_sequence.gif",
+    "caption": "The complete photon diagram in one clip (~14s): the ray family fires, near-critical rays wind on the light ring, and the spin sweep runs 0.692085 -> 0 -> 0.9 -> 0.692085, with the horizon, photon ring, ISCO and b_crit readouts tracking spin throughout.",
+    "details": "Full 24s loop (100 captured stills, 140ms per frame) compressed to 14.0s: ready state with the orbiting photon already circling; seventeen equatorial Kerr null geodesics (E=1, signed Lz=b) launched in stagger from the left — rust captured at the horizon r_+, sky-blue scattered to infinity, gold near-critical rays (prograde pairs within 0.8% and 0.04% of b_crit=3.580M at the default spin) winding around r_ph=2.028M; then the spin sweep through a=0 (r_ph=3M, b_crit=3\u221a3\u22485.196M, r_ISCO=6M) and a=0.9 (r_ph=1.558M, b_crit=2.844M, r_ISCO=2.321M) back to a=0.692085 (r_+=1.722M, r_ISCO=3.429M). Illustrative equatorial ray diagram integrated numerically — not a radiative-transfer image, no accretion disk; b_crit(a>0) is the equatorial critical impact parameter, not the shadow diameter. Values from website/data/photon_orbit.json.",
+    "kind": "animation"
+  }
+]
