@@ -99,3 +99,72 @@ Kerr frame-dragging, no spin effects beyond disk inner-edge/photon-radius
 scalings, disks are a schematic device (real BBH mergers are not expected to
 have luminous accretion disks like these), merger-ringdown timescales are
 stretched, and the coalescence “flash” is a stand-in for non-linear dynamics.
+
+## No-disk revision (vacuum merger) — supersedes disk descriptions above
+
+A vacuum binary merger has no accretion disk, so all disk shading was
+removed. Honesty note now shown on the page (and in the stage captions):
+
+> No accretion disk: a vacuum binary merger has none — the glow here is
+> lensed starlight and the photon ring.
+
+### Removed
+
+- GLSL: the `diskSample()` function and both plane-crossing disk samples
+  (pre-merger disks and the remnant disk), with their orange Doppler /
+  temperature palette, turbulence fBm (`noise2`/`fbm2`/`hash12`), and
+  transmittance absorption (`trans *= 1-alpha`).
+- Uniforms: `uDiskTime`, `uDiskA`, `uDiskB`, `uDiskMassA`, `uDiskMassB`,
+  `uV1`, `uV2`.
+- JS timeline: `diskRateAt()`, the disk-phase table, `iscoRadius()`, and
+  the `computeState()` fields `diskPhase`, `inner1/2`, `outer1/2`,
+  `diskMass1/2`, `bright1/2`, `v1`, `v2` (centre velocities existed only
+  for disk Doppler tint).
+- 2D fallback: back/front disk ellipse arcs, `bandColor()`, and the
+  orange Doppler gradient — the fallback now draws shadow discs, photon
+  rings, a faint lensed halo, the starfield, and ripple-ring orbits only.
+- Ray-march steps reduced 110 → 88 (two centres still cost more than the
+  hero's 64; adaptive DPR back-off unchanged).
+
+### Kept / changed
+
+- Kept exactly: timeline, stage boundaries/text timing, controls, the
+  `?t=` / `?still=1` URL contract, and the `computeState()` export
+  (plus `sepAt`, `stageAt`, `orbitsBeforeInspiralEnd`, masses).
+- Kept: summed two-centre geodesic bending, capture inside 2.04·m,
+  per-centre closest-approach photon-ring glow + explicit thin rings,
+  merger crossfade (m₁→M_f, m₂→0) to a single remnant, the coalescence
+  flash (dimmer, amber-white, suppressed for captured rays), and the
+  ringdown damped oscillation — now ±6.5% in photon-ring radius with
+  brightness modulation on both the accumulated glow and the explicit
+  ring.
+- Changed (the main visual): escaped rays now sample the starfield along
+  their **bent** final direction `background(normalize(v))` (previously
+  the unbent camera direction), so stars/nebula actually lens and streak
+  around both centres; star layers were made denser/brighter and the
+  palette restricted to starfield + white/amber photon-ring accents —
+  no orange disk glow anywhere.
+- GW ripples: the plane-crossing term is kept but reworked as faint
+  background/spacetime rings (pale blue, quadrupole-weighted, slightly
+  stronger) — it no longer modulates any disk brightness.
+
+### QA (headless Edge, 1300×800, localhost:8123, `qa-nodisk/`)
+
+- `t015.png` (Orbit): two distinct black shadows with white/amber
+  photon rings, lensed star arcs, no disks. ✔
+- `t050.png` (Inspiral): compressed pair (sep 7.8M), shorter-wavelength
+  ripple rings, stronger lensing, no disks. ✔
+- `t066.png` (Merger): single merged shadow, flash suppressed inside
+  the shadow, strong spacetime ripple rings, no remnant disk. ✔
+- `t085.png` (Ringdown): single remnant with clean photon ring;
+  extra pair `t072.png`/`t075.png` shows the ring brighter/thicker at
+  t=0.72 than at t=0.75 (damped oscillation sign/magnitude change). ✔
+- `fallback2d.png` (`--disable-webgl`, t=0.50): schematic fallback
+  renders two shadow discs + photon rings + ripple ellipses, no disk
+  ellipses. ✔
+
+Known limitation of the no-disk look: with no opaque disk to cover the
+capture boundary, the closest-approach photon-ring locus can sit
+slightly off the distorted two-centre shadow edge (a thin crescent of
+lensed background inside the ring). This is the summed-field schematic
+showing through; it was hidden under the old disks.

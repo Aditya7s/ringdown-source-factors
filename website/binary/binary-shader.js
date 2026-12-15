@@ -7,12 +7,13 @@
  * with the acceleration here SUMMED over two moving point masses frozen
  * at their positions p1(t), p2(t) for the frame ("rays instant, centres
  * frozen at time t" — no retardation across the binary, an illustration
- * approximation). Each centre carries its own accretion disk in the common
- * orbital plane y=0; plane crossings are shaded procedurally with
- * differential rotation, Doppler beaming / gravitational redshift and
- * turbulence, exactly as in the hero. Through merger the two centres are
- * driven smoothly together, the heavier hole's disk becomes the remnant
- * disk and the other disk fades out, so there is no pop.
+ * approximation). VACUUM merger: there is NO accretion disk around either
+ * hole or the remnant. The visual is the gravitationally lensed starfield
+ * (escaped rays sample the background along their BENT final direction),
+ * the black shadows, per-centre photon-ring glow at closest approach, and
+ * faint GW ripple rings marking orbital-plane crossings. Through merger
+ * the two centres are driven smoothly together (m1 -> Mf, m2 -> 0), so
+ * the two shadows crossfade into a single remnant shadow with no pop.
  *
  * Timeline (t in [0,1], 24 s loop at 1x):
  *   0.00-0.30 Orbit    sep 14M -> ~11.6M, slow wide orbit
@@ -57,14 +58,6 @@
     var s = clamp((x - a) / Math.max(b - a, 1e-9), 0, 1);
     return s * s * (3 - 2 * s);
   }
-  function iscoRadius(a) {
-    if (a <= 0.000001) return 6;
-    var z1 = 1 + Math.pow(1 - a * a, 1 / 3) *
-      (Math.pow(1 + a, 1 / 3) + Math.pow(1 - a, 1 / 3));
-    var z2 = Math.sqrt(3 * a * a + z1 * z1);
-    return 3 + z2 - Math.sqrt(Math.max(0, (3 - z1) * (3 + z1 + 2 * z2)));
-  }
-
   /* ---------------- timeline profiles (pure functions of t) ---------------- */
   function sepAt(t) {
     t = clamp(t, 0, 1);
@@ -83,16 +76,6 @@
   function omegaSecAt(t) {
     var sepEff = clamp(sepAt(t), 4.2, 14);
     return KOMEGA * Math.pow(sepEff, -1.5);
-  }
-  function diskRateAt(t) {
-    var sep = sepAt(t);
-    var heat = clamp((14 - sep) / 9, 0, 1);
-    var r = 2.0 + 3.0 * Math.pow(heat, 1.2);
-    /* merger spin-up / disruption bump, then ringdown settles */
-    var u = (t - T_INSP_END) / Math.max(T_MERGE_END - T_INSP_END, 1e-9);
-    if (t > T_INSP_END && t < T_MERGE_END) r += 2.5 * Math.sin(Math.PI * clamp(u, 0, 1));
-    if (t >= T_MERGE_END) r = lerp(r, 3.2, smoothstep(T_MERGE_END, T_MERGE_END + 0.06, t));
-    return r;
   }
   function mergeBlendAt(t) {
     return smoothstep(T_INSP_END, T_MERGE_END, t);
@@ -122,22 +105,19 @@
     return clamp(k, 0.75, 2.9);
   }
 
-  /* Precomputed integrated tables: phi(t), wave phase (=2*phi), disk phase.
+  /* Precomputed integrated table: phi(t); wave phase = 2*phi.
      Integration in seconds domain: d(phi)/dt_norm = Omega_sec * TOTAL_SEC. */
   var TABLE_N = 2401;
   var phiTable = new Float64Array(TABLE_N);
-  var diskTable = new Float64Array(TABLE_N);
   (function buildTables() {
     var dt = 1 / (TABLE_N - 1);
-    var phi = PHI0, disk = 0;
+    var phi = PHI0;
     for (var i = 0; i < TABLE_N; i++) {
       var t = i * dt;
       phiTable[i] = phi;
-      diskTable[i] = disk;
       if (i < TABLE_N - 1) {
         var tm = t + dt * 0.5;
         phi += omegaSecAt(tm) * TOTAL_SEC * dt;
-        disk += diskRateAt(tm) * TOTAL_SEC * dt;
       }
     }
   })();
@@ -157,12 +137,12 @@
             'Gravitational waves already carry away orbital energy, but at a separation of ~14M the inspiral is still slow.' },
     { key: 'inspiral', name: 'Inspiral', t0: 0.30, t1: 0.62,
       text: 'Gravitational-wave emission shrinks the orbit from ~14M toward ~5M. ' +
-            'The orbital frequency climbs roughly as r\u2212\u00B3/\u00B2, the ripple wavelength shortens, and the accretion disks heat up as the holes spiral together.' },
+            'The orbital frequency climbs roughly as r\u2212\u00B3/\u00B2 and the ripple wavelength shortens; starlight is lensed ever more strongly around the two shadows.' },
     { key: 'merger', name: 'Merger', t0: 0.62, t1: 0.70,
       text: 'The horizons overlap and coalesce into a single remnant, with a burst of gravitational radiation. ' +
-            'The bright flash and disrupted disk here are schematic stand-ins for the violent non-linear dynamics near coalescence.' },
+            'The brief flash here is a schematic stand-in for the violent non-linear dynamics near coalescence.' },
     { key: 'ringdown', name: 'Ringdown', t0: 0.70, t1: 1.01,
-      text: 'The remnant rings like a struck bell: its photon ring and disk oscillate with a damped sinusoid. ' +
+      text: 'The remnant rings like a struck bell: its photon ring oscillates with a damped sinusoid. ' +
             'For BBH:0305 the real (2,2,0) mode has \u03C7f \u2248 0.69, Mf \u2248 0.952M and \u03C4\u2082\u2082\u2080 \u2248 12.3 Mf \u2014 the oscillation is slowed here so it can be seen.' }
   ];
   function stageAt(t) {
@@ -177,51 +157,22 @@
     var t = clamp(isFinite(tNorm) ? tNorm : 0, 0, 1);
     var sep = sepAt(t);
     var phi = tableAt(phiTable, t);
-    var diskPhase = tableAt(diskTable, t);
     var blend = mergeBlendAt(t);
     var flash = flashAt(t);
     var ringOsc = ringOscAt(t);
-    var heat = smoothstep(0.30, T_INSP_END, t);
 
     var cosP = Math.cos(phi), sinP = Math.sin(phi);
     /* barycentric centres along (cos phi, sin phi) in the xz-plane */
     var c1 = { x: sep * M2 * cosP, y: 0, z: sep * M2 * sinP };
     var c2 = { x: -sep * M1 * cosP, y: 0, z: -sep * M1 * sinP };
 
-    /* centre velocities (world units / timeline-second), for Doppler tint */
-    var eps = 0.0008;
-    var dsepDt = (sepAt(Math.min(1, t + eps)) - sepAt(Math.max(0, t - eps))) /
-                 (Math.min(1, t + eps) - Math.max(0, t - eps)) / TOTAL_SEC;
-    var om = omegaSecAt(t);
-    function centreVel(fracSign, frac) {
-      /* d/dt [ fracSign*frac*sep*(cos,sin) ] */
-      var a = fracSign * frac;
-      return {
-        x: a * (dsepDt * cosP - sep * om * sinP),
-        y: 0,
-        z: a * (dsepDt * sinP + sep * om * cosP)
-      };
-    }
-    var v1 = centreVel(1, M2), v2 = centreVel(-1, M1);
-    if (t >= T_MERGE_END) { v1 = { x: 0, y: 0, z: 0 }; v2 = { x: 0, y: 0, z: 0 }; }
-
     var m1 = lerp(M1, MF, blend);
     var m2 = lerp(M2, 0, blend);
     var a1 = lerp(A1, CHI_F, blend);
 
-    /* disk outer edge grows with separation (tidal truncation at small sep) */
-    var outerFac = clamp(sep * 0.78, 7.5, 10.5);
-    var inner1 = lerp(iscoRadius(A1) * M1 * 0.98, iscoRadius(CHI_F) * MF * 0.98, blend);
-    var outer1 = lerp(outerFac * M1, 8.2 * MF, blend);
-    var inner2 = lerp(iscoRadius(A2) * M2 * 0.98, iscoRadius(CHI_F) * MF * 0.90, blend);
-    var outer2 = lerp(outerFac * M2, 7.4 * MF, blend);
-    var diskMass1 = lerp(M1, MF, blend);
-    var diskMass2 = lerp(M2, MF, blend);
-
-    var bright1 = (0.92 + 0.45 * heat) * (1 + 0.18 * flash) * (1 + 0.22 * ringOsc);
-    var bright2 = (0.92 + 0.45 * heat) * (1 + 0.18 * flash) * Math.pow(1 - blend, 1.5);
-
-    var photon1 = (3.0 - 0.25 * a1) * m1 * (1 + 0.045 * ringOsc);
+    /* photon-ring (closest-approach) radii per centre; the remnant's
+       radius oscillates in ringdown via ringOsc */
+    var photon1 = (3.0 - 0.25 * a1) * m1 * (1 + 0.065 * ringOsc);
     var photon2 = (3.0 - 0.25 * A2) * m2;
 
     var camDist = clamp(9.5 + sep * 0.72, 15.5, 20);
@@ -232,11 +183,9 @@
     var fade = Math.min(fadeIn, fadeOut);
 
     return {
-      t: t, sep: sep, phi: phi, wavePhase: 2 * phi, diskPhase: diskPhase,
-      c1: c1, c2: c2, v1: v1, v2: v2,
-      m1: m1, m2: m2, diskMass1: diskMass1, diskMass2: diskMass2,
-      inner1: inner1, outer1: outer1, inner2: inner2, outer2: outer2,
-      bright1: bright1, bright2: bright2,
+      t: t, sep: sep, phi: phi, wavePhase: 2 * phi,
+      c1: c1, c2: c2,
+      m1: m1, m2: m2,
       photon1: photon1, photon2: photon2,
       camDist: camDist, flash: flash, ringOsc: ringOsc,
       rippleK: rippleKAt(t), rippleAmp: rippleAmpAt(t),
@@ -261,20 +210,13 @@
     'precision mediump float;',
     '#endif',
     'uniform vec2 uRes;',
-    'uniform float uDiskTime;',
     'uniform float uAzimuth;',
     'uniform float uElevation;',
     'uniform float uCamDist;',
     'uniform vec3 uC1;',
     'uniform vec3 uC2;',
-    'uniform vec3 uV1;',
-    'uniform vec3 uV2;',
     'uniform float uM1;',
     'uniform float uM2;',
-    'uniform vec4 uDiskA;',   /* inner, outer, bright, seed */
-    'uniform vec4 uDiskB;',
-    'uniform float uDiskMassA;',
-    'uniform float uDiskMassB;',
     'uniform float uPhoton1;',
     'uniform float uPhoton2;',
     'uniform float uPhase;',
@@ -286,36 +228,10 @@
     'uniform float uFade;',
     'varying vec2 vUv;',
     '',
-    'float hash12(vec2 p) {',
-    '  vec3 p3 = fract(vec3(p.xyx) * 0.1031);',
-    '  p3 += dot(p3, p3.yzx + 33.33);',
-    '  return fract((p3.x + p3.y) * p3.z);',
-    '}',
     'float hash13(vec3 p3) {',
     '  p3 = fract(p3 * 0.1031);',
     '  p3 += dot(p3, p3.zyx + 31.32);',
     '  return fract((p3.x + p3.y) * p3.z);',
-    '}',
-    'float noise2(vec2 p) {',
-    '  vec2 i = floor(p);',
-    '  vec2 f = fract(p);',
-    '  vec2 u = f * f * (3.0 - 2.0 * f);',
-    '  float a = hash12(i);',
-    '  float b = hash12(i + vec2(1.0, 0.0));',
-    '  float c = hash12(i + vec2(0.0, 1.0));',
-    '  float d = hash12(i + vec2(1.0, 1.0));',
-    '  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);',
-    '}',
-    'float fbm2(vec2 p) {',
-    '  float v = 0.0;',
-    '  float amp = 0.55;',
-    '  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);',
-    '  for (int i = 0; i < 4; i++) {',
-    '    v += amp * noise2(p);',
-    '    p = rot * p * 2.03 + vec2(11.3, 7.1);',
-    '    amp *= 0.5;',
-    '  }',
-    '  return v;',
     '}',
     'float noise3(vec3 p) {',
     '  vec3 i = floor(p);',
@@ -362,68 +278,10 @@
     '  float neb = fbm3(dir * 3.1 + vec3(11.3, 4.1, 7.7));',
     '  col += band * neb * vec3(0.005, 0.008, 0.015);',
     '  col += fbm3(dir * 1.7 + vec3(4.7, 9.2, 2.3)) * vec3(0.002, 0.003, 0.006);',
-    '  col += starLayer(dir, 30.0, 0.950, 0.080) * 2.20;',
-    '  col += starLayer(dir, 64.0, 0.982, 0.060) * 1.60;',
+    '  col += starLayer(dir, 34.0, 0.900, 0.115) * 2.20;',
+    '  col += starLayer(dir, 72.0, 0.950, 0.085) * 2.40;',
+    '  col += starLayer(dir, 13.0, 0.920, 0.130) * 1.60;',
     '  return col;',
-    '}',
-    '',
-    '/* disk sample: rel radius in units of the disk central mass */',
-    'vec4 diskSample(vec3 hitP, vec3 rayDir, vec3 centre, vec3 bulkVel,',
-    '                vec4 dp, float mass) {',
-    '  vec3 rel = hitP - centre;',
-    '  float r = length(rel.xz);',
-    '  float m = max(mass, 0.08);',
-    '  float rn = r / m;',
-    '  float omega = 2.8 / pow(max(rn, 1.0), 1.5);',
-    '  float ang = omega * uDiskTime + dp.w * 17.0',
-    '            + 1.25 * log(max(r / dp.x, 1.0));',
-    '  float ca = cos(ang);',
-    '  float sa = sin(ang);',
-    '  vec2 q = vec2(ca * rel.x - sa * rel.z, sa * rel.x + ca * rel.z) / m;',
-    '  vec2 qS = vec2(q.x * 0.38, q.y * 1.35); /* tangentially stretched: flow streaks */',
-    '  float turb = fbm2(qS * 0.8);',
-    '  float angD = ang * 0.38 + dp.w * 9.0;',
-    '  float cd = cos(angD);',
-    '  float sd = sin(angD);',
-    '  vec2 qd = vec2(cd * rel.x - sd * rel.z, sd * rel.x + cd * rel.z) / m;',
-    '  float detail = fbm2(qd * 1.6 + vec2(17.3, 9.1));',
-    '  float n = clamp(turb * 0.85 + detail * 0.32, 0.0, 1.0);',
-    '  float rInEff = dp.x * (0.92 + 0.18 * turb);',
-    '  float edgeIn = smoothstep(rInEff - 0.18 * m, rInEff + 0.30 * m, r);',
-    '  float edgeOut = 1.0 - smoothstep(dp.y * 0.78,',
-    '                                   dp.y * (0.97 + 0.08 * detail), r);',
-    '  float density = edgeIn * edgeOut * (0.20 + 1.05 * smoothstep(0.22, 0.85, n));',
-    '  float alpha = clamp(density * 1.5, 0.0, 0.96);',
-    '  float tt = clamp((r - dp.x) / max(dp.y - dp.x, 0.001), 0.0, 1.0);',
-    '  vec3 hot  = vec3(1.35, 1.08, 0.72);',
-    '  vec3 mid  = vec3(1.25, 0.52, 0.13);',
-    '  vec3 cold = vec3(0.42, 0.13, 0.04);',
-    '  vec3 base = mix(hot, mid, smoothstep(0.0, 0.42, tt));',
-    '  base = mix(base, cold, smoothstep(0.38, 1.0, tt));',
-    '  float heat = pow(clamp(1.0 - tt, 0.0, 1.0), 1.5);',
-    '  float intensity = (0.22 + 1.85 * heat) * (0.42 + 1.15 * n);',
-    '  float rimD = (r - dp.x) / (0.32 * m);',
-    '  intensity += exp(-rimD * rimD) * 1.6;',
-    '  float fil = pow(clamp(detail, 0.0, 1.0), 3.0);',
-    '  intensity += fil * 1.1 * heat;',
-    '  vec3 tangent = normalize(vec3(rel.z, 0.0, -rel.x) + vec3(1e-5, 0.0, 0.0));',
-    '  float beta = clamp(1.25 / sqrt(max(rn, 1.0)), 0.0, 0.85);',
-    '  vec3 bulk = bulkVel * 0.018;',
-    '  float bl = length(bulk);',
-    '  if (bl > 0.35) bulk = bulk * (0.35 / bl);',
-    '  vec3 velVec = tangent * beta + bulk;',
-    '  vec3 toCam = -normalize(rayDir);',
-    '  float bd = dot(velVec, toCam);',
-    '  float gamma = 1.0 / sqrt(max(1.0 - dot(velVec, velVec), 0.05));',
-    '  float doppler = 1.0 / (gamma * max(1.0 - bd, 0.05));',
-    '  float grav = sqrt(clamp(1.0 - 2.0 / max(rn, 2.05), 0.03, 1.0));',
-    '  float shift = clamp(doppler * grav, 0.06, 4.0);',
-    '  float beam = clamp(pow(shift, 1.9), 0.08, 3.0);',
-    '  float s = clamp(log(shift) / 0.6931, -1.2, 1.2);',
-    '  vec3 tint = mix(vec3(1.0), vec3(1.28, 0.68, 0.42), clamp(-s, 0.0, 1.0) * 0.8);',
-    '  tint = mix(tint, vec3(0.82, 0.94, 1.28), clamp(s, 0.0, 1.0) * 0.8);',
-    '  vec3 col = base * intensity * beam * tint * dp.z;',
-    '  return vec4(col, alpha);',
     '}',
     '',
     'void main() {',
@@ -454,7 +312,7 @@
     '  bool captured = false;',
     '  bool escaped = false;',
     '',
-    '  for (int i = 0; i < 110; i++) {',
+    '  for (int i = 0; i < 88; i++) {',
     '    vec3 rel1 = p - uC1;',
     '    vec3 rel2 = p - uC2;',
     '    float r21 = dot(rel1, rel1);',
@@ -494,7 +352,9 @@
     '    if (prevP.y * p.y < 0.0) {',
     '      float tt2 = prevP.y / (prevP.y - p.y);',
     '      vec3 hit = mix(prevP, p, tt2);',
-    '      /* GW ripple rings in the orbital plane (quadrupole-weighted) */',
+    '      /* GW ripple rings at plane crossings (quadrupole-weighted):',
+    '         faint background/spacetime rings only -- there is no disk',
+    '         brightness to modulate in a vacuum merger */',
     '      float rho = length(hit.xz);',
     '      if (uRippleAmp > 0.003 && rho > 0.6 && rho < 34.0) {',
     '        float theta = atan(hit.z, hit.x);',
@@ -502,23 +362,9 @@
     '        float wave = sin(uRippleK * rho - uWavePhase);',
     '        float ringLine = pow(max(wave, 0.0), 3.0);',
     '        float decay = exp(-rho * 0.11) * smoothstep(0.8, 3.0, rho);',
-    '        vec3 rippleCol = vec3(0.55, 0.72, 1.05) * ringLine * quad',
-    '                       * uRippleAmp * decay * 0.040;',
+    '        vec3 rippleCol = vec3(0.60, 0.74, 1.05) * ringLine * quad',
+    '                       * uRippleAmp * decay * 0.055;',
     '        accCol += trans * rippleCol;',
-    '      }',
-    '      float rA = length((hit - uC1).xz);',
-    '      if (uDiskA.z > 0.01 && rA > uDiskA.x * 0.72 && rA < uDiskA.y) {',
-    '        vec4 samp = diskSample(hit, normalize(v), uC1, uV1, uDiskA, uDiskMassA);',
-    '        accCol += trans * samp.rgb * samp.a;',
-    '        trans *= (1.0 - samp.a);',
-    '        if (trans < 0.015) break;',
-    '      }',
-    '      float rB = length((hit - uC2).xz);',
-    '      if (uDiskB.z > 0.01 && rB > uDiskB.x * 0.72 && rB < uDiskB.y) {',
-    '        vec4 samp2 = diskSample(hit, normalize(v), uC2, uV2, uDiskB, uDiskMassB);',
-    '        accCol += trans * samp2.rgb * samp2.a;',
-    '        trans *= (1.0 - samp2.a);',
-    '        if (trans < 0.015) break;',
     '      }',
     '    }',
     '  }',
@@ -529,28 +375,31 @@
     '        || (uM2 > 0.05 && minD2 < uPhoton2 + 0.40 * uM2))',
     '    && length(p) < 13.0);',
     '  if (!captured && !timeoutDark) {',
-    '    col += trans * background(rd);',
+    '    /* lensed starfield: sample along the BENT final ray direction */',
+    '    col += trans * background(normalize(v));',
     '  }',
     '  if (captured) { glow *= 0.02; }',
     '  else if (timeoutDark) { glow *= 0.05; }',
-    '  col += vec3(0.92, 0.94, 1.06) * glow * 0.012;',
+    '  col += vec3(1.05, 0.96, 0.80) * glow * 0.014',
+    '         * max(1.0 + 0.50 * uRingOsc, 0.30);',
     '  /* merger flash halo around the coalescence point; suppressed for',
     '     captured rays so the merged shadow stays black */',
     '  float flashGlow = uFlash * exp(-minOrigin * minOrigin / 7.0);',
     '  if (captured) flashGlow *= 0.01;',
     '  else if (timeoutDark) flashGlow *= 0.15;',
-    '  col += vec3(1.25, 0.88, 0.55) * flashGlow * 0.35 * (0.25 + 0.75 * trans);',
-    '  /* photon rings per centre (remnant ring oscillates in ringdown) */',
-    '  float w1 = 0.17 * uM1 + 0.02;',
+    '  col += vec3(1.15, 0.95, 0.70) * flashGlow * 0.22 * (0.25 + 0.75 * trans);',
+    '  /* photon rings per centre: white/amber lensed-starlight accents',
+    '     (remnant ring radius+brightness oscillate in ringdown) */',
+    '  float w1 = 0.13 * uM1 + 0.015;',
     '  float ringD1 = (minD1 - uPhoton1) / w1;',
     '  float ring1 = exp(-ringD1 * ringD1);',
-    '  col += vec3(0.82, 0.90, 1.08) * ring1 * 0.40 * trans',
-    '         * (1.0 + 0.35 * uRingOsc);',
+    '  col += vec3(1.10, 0.96, 0.76) * ring1 * 0.65 * trans',
+    '         * max(1.0 + 0.70 * uRingOsc, 0.25);',
     '  if (uM2 > 0.02) {',
-    '    float w2 = 0.17 * uM2 + 0.02;',
+    '    float w2 = 0.13 * uM2 + 0.015;',
     '    float ringD2 = (minD2 - uPhoton2) / w2;',
     '    float ring2 = exp(-ringD2 * ringD2);',
-    '    col += vec3(0.82, 0.90, 1.08) * ring2 * 0.40 * trans',
+    '    col += vec3(1.10, 0.96, 0.76) * ring2 * 0.65 * trans',
     '           * clamp(uM2 * 2.2, 0.0, 1.0);',
     '  }',
     '',
@@ -612,9 +461,8 @@
       gl.bufferData(gl.ARRAY_BUFFER,
         new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       U = {};
-      var names = ['uRes', 'uDiskTime', 'uAzimuth', 'uElevation', 'uCamDist',
-        'uC1', 'uC2', 'uV1', 'uV2', 'uM1', 'uM2', 'uDiskA', 'uDiskB',
-        'uDiskMassA', 'uDiskMassB', 'uPhoton1', 'uPhoton2', 'uPhase',
+      var names = ['uRes', 'uAzimuth', 'uElevation', 'uCamDist',
+        'uC1', 'uC2', 'uM1', 'uM2', 'uPhoton1', 'uPhoton2', 'uPhase',
         'uWavePhase', 'uRippleK', 'uRippleAmp', 'uFlash', 'uRingOsc', 'uFade'];
       for (var i = 0; i < names.length; i++) {
         U[names[i]] = gl.getUniformLocation(program, names[i]);
@@ -641,20 +489,13 @@
         gl.enableVertexAttribArray(U.aPos);
         gl.vertexAttribPointer(U.aPos, 2, gl.FLOAT, false, 0, 0);
         gl.uniform2f(U.uRes, canvas.width, canvas.height);
-        gl.uniform1f(U.uDiskTime, st.diskPhase * 0.38);
         gl.uniform1f(U.uAzimuth, view.azimuth);
         gl.uniform1f(U.uElevation, view.elevation);
         gl.uniform1f(U.uCamDist, view.camDist);
         gl.uniform3f(U.uC1, st.c1.x, st.c1.y, st.c1.z);
         gl.uniform3f(U.uC2, st.c2.x, st.c2.y, st.c2.z);
-        gl.uniform3f(U.uV1, st.v1.x, st.v1.y, st.v1.z);
-        gl.uniform3f(U.uV2, st.v2.x, st.v2.y, st.v2.z);
         gl.uniform1f(U.uM1, st.m1);
         gl.uniform1f(U.uM2, st.m2);
-        gl.uniform4f(U.uDiskA, st.inner1, st.outer1, st.bright1, 1.0);
-        gl.uniform4f(U.uDiskB, st.inner2, st.outer2, st.bright2, 2.31);
-        gl.uniform1f(U.uDiskMassA, st.diskMass1);
-        gl.uniform1f(U.uDiskMassB, st.diskMass2);
         gl.uniform1f(U.uPhoton1, st.photon1);
         gl.uniform1f(U.uPhoton2, st.photon2);
         gl.uniform1f(U.uPhase, st.phi);
@@ -683,12 +524,6 @@
     var stars = [], i;
     for (i = 0; i < 200; i++) {
       stars.push({ x: rnd(), y: rnd(), r: 0.5 + rnd() * 1.3, ph: rnd() * 6.283, warm: rnd() > 0.75 });
-    }
-    function bandColor(t, alpha) {
-      var rC = Math.round(lerp(255, 150, t));
-      var gC = Math.round(lerp(214, 74, t));
-      var bC = Math.round(lerp(150, 22, t));
-      return 'rgba(' + rC + ',' + gC + ',' + bC + ',' + alpha + ')';
     }
     return {
       isGL: false,
@@ -750,7 +585,7 @@
         ctx.fillRect(0, 0, W, H);
         for (var s = 0; s < stars.length; s++) {
           var stt = stars[s];
-          var tw = 0.55 + 0.45 * Math.sin(st.diskPhase * 0.1 + stt.ph);
+          var tw = 0.55 + 0.45 * Math.sin(st.wavePhase * 0.05 + stt.ph);
           ctx.fillStyle = stt.warm
             ? 'rgba(255,232,200,' + (0.75 * tw).toFixed(3) + ')'
             : 'rgba(195,220,255,' + (0.75 * tw).toFixed(3) + ')';
@@ -774,89 +609,59 @@
         }
 
         var holes = [
-          { c: st.c1, m: st.m1, inner: st.inner1, outer: st.outer1, bright: st.bright1, photon: st.photon1 },
-          { c: st.c2, m: st.m2, inner: st.inner2, outer: st.outer2, bright: st.bright2, photon: st.photon2 }
+          { c: st.c1, m: st.m1, photon: st.photon1, remnant: true },
+          { c: st.c2, m: st.m2, photon: st.photon2, remnant: false }
         ];
-        var sinE = Math.max(Math.abs(Math.sin(el)), 0.16);
 
-        function drawHole(h, phase) {
-          if (h.bright <= 0.01 || h.m <= 0.005) return;
+        /* No disks in the fallback either: black shadow disc + photon ring
+           only, over the starfield and GW ripple rings. */
+        function drawHole(h) {
+          if (h.m <= 0.005 || h.photon <= 0.01) return;
           var pc = project(h.c);
           var sc = scale0 * pc.persp;
-          var shadowR = Math.max(h.photon, h.inner * 0.92) * sc;
-          var outerRx = h.outer * sc;
-          var innerRx = Math.max(h.inner, shadowR / sc * 1.05) * sc;
-          var backRy = Math.max(h.outer * sc * sinE * 0.85, shadowR * 1.45);
-          var frontRy = Math.max(innerRx * 0.6, S * 0.012) +
-            (outerRx - innerRx) * sinE * 0.62;
-          /* back (lensed) arcs */
-          var bands = 14, b;
-          for (b = 0; b < bands; b++) {
-            var tb = b / (bands - 1);
-            ctx.beginPath();
-            ctx.ellipse(pc.x, pc.y, lerp(innerRx, outerRx * 0.96, tb),
-              lerp(Math.max(shadowR * 1.28, S * 0.01), backRy, tb), 0, Math.PI, 2 * Math.PI);
-            ctx.lineWidth = Math.max(1, S * (0.011 - 0.006 * tb) * Math.min(h.bright, 1.4));
-            ctx.strokeStyle = bandColor(tb, (0.34 - 0.16 * tb) * Math.min(h.bright, 1.4));
-            ctx.shadowBlur = S * 0.016;
-            ctx.shadowColor = 'rgba(255,140,40,0.5)';
-            ctx.stroke();
-            ctx.shadowBlur = 0;
-          }
-          if (phase === 'shadow') {
-            var shG = ctx.createRadialGradient(pc.x, pc.y, shadowR * 0.55, pc.x, pc.y, shadowR * 1.02);
-            shG.addColorStop(0, '#000000');
-            shG.addColorStop(0.88, '#000000');
-            shG.addColorStop(1, 'rgba(0,0,0,0.65)');
-            ctx.fillStyle = shG;
-            ctx.beginPath();
-            ctx.arc(pc.x, pc.y, shadowR * 1.02, 0, 6.2832);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(pc.x, pc.y, shadowR * 1.09 * (1 + 0.04 * st.ringOsc * (h === holes[0] ? 1 : 0)), 0, 6.2832);
-            ctx.lineWidth = Math.max(1.2, S * 0.005);
-            ctx.strokeStyle = 'rgba(205,232,255,0.95)';
-            ctx.shadowBlur = S * 0.02;
-            ctx.shadowColor = 'rgba(150,210,255,0.9)';
-            ctx.stroke();
-            ctx.shadowBlur = 0;
-          } else {
-            var dop = ctx.createLinearGradient(pc.x - outerRx, 0, pc.x + outerRx, 0);
-            dop.addColorStop(0, 'rgba(150,55,25,0.85)');
-            dop.addColorStop(0.45, 'rgba(235,120,35,0.95)');
-            dop.addColorStop(0.8, 'rgba(255,190,100,0.98)');
-            dop.addColorStop(1, 'rgba(255,225,170,1)');
-            for (b = 0; b < bands; b++) {
-              var tf = b / (bands - 1);
-              ctx.beginPath();
-              ctx.ellipse(pc.x, pc.y, lerp(innerRx, outerRx, tf),
-                lerp(Math.max(shadowR * 0.60, S * 0.016), frontRy, tf), 0, 0, Math.PI);
-              ctx.lineWidth = Math.max(1, S * (0.011 - 0.006 * tf) * Math.min(h.bright, 1.4));
-              ctx.strokeStyle = dop;
-              ctx.globalAlpha = Math.min(0.75, 0.55 * h.bright);
-              ctx.shadowBlur = S * 0.014;
-              ctx.shadowColor = 'rgba(255,150,50,0.5)';
-              ctx.stroke();
-              ctx.shadowBlur = 0;
-              ctx.globalAlpha = 1;
-            }
-          }
+          var osc = h.remnant ? st.ringOsc : 0;
+          var shadowR = h.photon * 1.38 * sc * (1 + 0.065 * osc);
+          var fade2 = h.remnant ? 1 : clamp(h.m * 2.2, 0.2, 1);
+          var ringA = clamp(fade2 * (1 + 0.4 * osc) * (1 + 0.15 * st.flash), 0, 1);
+          /* faint lensed-starlight halo just outside the shadow */
+          var halo = ctx.createRadialGradient(pc.x, pc.y, shadowR * 0.9, pc.x, pc.y, shadowR * 1.55);
+          halo.addColorStop(0, 'rgba(240,225,190,0)');
+          halo.addColorStop(0.55, 'rgba(240,225,190,' + (0.10 * fade2).toFixed(3) + ')');
+          halo.addColorStop(1, 'rgba(240,225,190,0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(pc.x, pc.y, shadowR * 1.55, 0, 6.2832);
+          ctx.fill();
+          /* shadow */
+          var shG = ctx.createRadialGradient(pc.x, pc.y, shadowR * 0.55, pc.x, pc.y, shadowR * 1.02);
+          shG.addColorStop(0, '#000000');
+          shG.addColorStop(0.88, '#000000');
+          shG.addColorStop(1, 'rgba(0,0,0,0.65)');
+          ctx.fillStyle = shG;
+          ctx.beginPath();
+          ctx.arc(pc.x, pc.y, shadowR * 1.02, 0, 6.2832);
+          ctx.fill();
+          /* photon ring (white/amber), oscillating in ringdown */
+          ctx.beginPath();
+          ctx.arc(pc.x, pc.y, shadowR * 1.04 * (1 + 0.04 * osc), 0, 6.2832);
+          ctx.lineWidth = Math.max(1.2, S * 0.005);
+          ctx.strokeStyle = 'rgba(255,240,205,' + (0.95 * ringA).toFixed(3) + ')';
+          ctx.shadowBlur = S * 0.02;
+          ctx.shadowColor = 'rgba(255,230,180,0.9)';
+          ctx.stroke();
+          ctx.shadowBlur = 0;
         }
-        drawHole(holes[0], 'back');
-        drawHole(holes[1], 'back');
-        drawHole(holes[0], 'shadow');
-        drawHole(holes[1], 'shadow');
-        drawHole(holes[0], 'front');
-        drawHole(holes[1], 'front');
+        drawHole(holes[0]);
+        drawHole(holes[1]);
 
         /* merger flash */
         if (st.flash > 0.02) {
           var po = project({ x: 0, y: 0, z: 0 });
           var fr = S * 0.34 * st.flash + 10;
           var fg = ctx.createRadialGradient(po.x, po.y, 2, po.x, po.y, fr);
-          fg.addColorStop(0, 'rgba(255,235,200,' + (0.85 * Math.min(st.flash, 1)).toFixed(3) + ')');
-          fg.addColorStop(0.35, 'rgba(255,170,90,' + (0.45 * Math.min(st.flash, 1)).toFixed(3) + ')');
-          fg.addColorStop(1, 'rgba(255,140,50,0)');
+          fg.addColorStop(0, 'rgba(255,242,214,' + (0.70 * Math.min(st.flash, 1)).toFixed(3) + ')');
+          fg.addColorStop(0.35, 'rgba(255,208,145,' + (0.30 * Math.min(st.flash, 1)).toFixed(3) + ')');
+          fg.addColorStop(1, 'rgba(255,220,170,0)');
           ctx.fillStyle = fg;
           ctx.fillRect(po.x - fr, po.y - fr, fr * 2, fr * 2);
         }

@@ -1,0 +1,1 @@
+Binary shader is disk-free (lensed starfield + photon rings + ripple rings; QA in qa-nodisk/) — 2026-12-14
