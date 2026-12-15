@@ -640,11 +640,33 @@ sup {
   vertical-align: 0.58em;
 }
 
+/* Scripts inside scripts (e.g. subscripts within an exponent) would
+   otherwise collapse to 0.68em of 0.68em; hold them near the parent
+   script size so they stay legible. */
+sub sub,
+sub sup,
+sup sub,
+sup sup {
+  font-size: 0.85em;
+}
+
 .math-var {
   font-family: var(--serif);
   font-style: italic;
   color: var(--ink);
   white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* A complete inline formula as one unbreakable unit: the line breaker
+   may move the whole unit to the next line, but never break inside it
+   (no orphaned "= 0.692085" at a line start). Pure inline nowrap —
+   units are kept short so none exceeds a 360px viewport; long
+   equality chains are split into two units at a "=" boundary.
+   Tabular lining numerals so a 0 reads as zero, not the letter o. */
+.math-unit {
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .section .eq {
@@ -663,6 +685,7 @@ sup {
   line-height: 1.45;
   color: var(--ink);
   white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* Summation with limits stacked above/below Σ (not side-by-side). */

@@ -142,7 +142,7 @@
           fixed Kerr frequency <span class="math-var">ω<sub>n</sub></span> and a complex amplitude
           <span class="math-var">C<sub>n</sub></span> measured from the numerical-relativity (NR)
           waveform. Following Oshita and collaborators, Sharma factorised each amplitude
-          as <span class="math-var">C<sub>n</sub> = E<sub>n</sub> × T<sub>n</sub></span>: the
+          as <span class="math-var math-unit">C<sub>n</sub> = E<sub>n</sub> × T<sub>n</sub></span>: the
           <strong>excitation factor</strong> <span class="math-var">E<sub>n</sub></span> depends only
           on the remnant Kerr black hole — it is computable from Teukolsky / Mano–Suzuki–Takasugi
           scattering theory, and says how readily Kerr <em>can</em> ring at that tone — while the
@@ -155,8 +155,8 @@
           fundamental to the strongest overtone, then fall — but most of that rise-and-fall
           is already present in <span class="math-var">E<sub>n</sub></span>. Dividing it out leaves
           <span class="math-var">T<sub>n</sub></span> of order unity: flat to within about ±50%
-          through <span class="math-var">n</span> = 5 at the headline fit start time
-          <span class="math-var">t<sub>0</sub></span> = 0, before dropping at the highest overtones.
+          through <span class="math-unit"><span class="math-var">n</span> = 5</span> at the headline fit start time
+          <span class="math-unit"><span class="math-var">t<sub>0</sub></span> = 0</span>, before dropping at the highest overtones.
           In other words, overtone amplitudes measured from a merger mostly tell us about
           universal Kerr excitation; the merger-specific source information is a comparatively
           gentle modulation on top. The interactive sections below also show the caveats —
@@ -175,15 +175,15 @@
           </li>
           <li class="stat card">
             <span class="stat-number"><span class="counter" data-target="3.2e-7">3.2×10<sup>−7</sup></span></span>
-            <span class="stat-label">best mismatch (memory-removed), <span class="math-var">N</span> = 7 at t<sub>0</sub> = 0</span>
+            <span class="stat-label">best mismatch (memory-removed), <span class="math-unit"><span class="math-var">N</span> = 7</span> at <span class="math-unit">t<sub>0</sub> = 0</span></span>
           </li>
           <li class="stat card">
-            <span class="stat-number"><span class="stat-prefix">n =</span> <span class="counter" data-target="5">5</span></span>
+            <span class="stat-number math-unit"><span class="stat-prefix">n =</span> <span class="counter" data-target="5">5</span></span>
             <span class="stat-label">peak overtone in the thesis sweep average</span>
           </li>
           <li class="stat card">
             <span class="stat-number"><span class="counter" data-target="0.692085">0.692085</span></span>
-            <span class="stat-label">remnant spin χ<sub>f</sub> of BBH:0305</span>
+            <span class="stat-label">remnant spin <span class="math-var math-unit">χ<sub>f</sub></span> of BBH:0305</span>
           </li>
         </ul>
       </div>
@@ -206,7 +206,7 @@
               remnant left by a merger: for a few tens of <span class="math-var">M</span> after
               the peak, the (2,2) waveform is a sum of the fundamental tone plus a ladder
               of faster-dying overtones. The working model is thesis Eq.&thinsp;(20),
-              <span class="math-var">h<sub>N</sub>(t) = Σ<sub>n</sub> C<sub>n</sub> e<sup>−iω<sub>n</sub>(t−t<sub>0</sub>)</sup></span>
+              <span class="math-var math-unit">h<sub>N</sub>(t) = Σ<sub>n</sub> C<sub>n</sub> e<sup>−iω<sub>n</sub>(t−t<sub>0</sub>)</sup></span>
               (written out in the explorer below): fixed Kerr frequencies
               <span class="math-var">ω<sub>n</sub></span>, complex amplitudes <span class="math-var">C<sub>n</sub></span>
               refitted at each start time <span class="math-var">t<sub>0</sub></span>.
@@ -226,17 +226,17 @@
             <h3 id="overtones-title">Watching overtones build a waveform</h3>
         <p class="section-lede">
           After the peak, the (2,2) waveform is modelled as a sum of damped tones,
-          one for the fundamental (<span class="math-var">n</span> = 0) and one for each
+          one for the fundamental (<span class="math-unit"><span class="math-var">n</span> = 0</span>) and one for each
           overtone. Including more tones lets the model follow the waveform right from
           the peak — where all the overtones are still alive.
         </p>
-        <p class="eq" role="img" aria-label="Equation: h sub N of t equals the sum from n equals 0 to N of C sub n times e to the minus i omega sub n times t minus t 0">
+        <p class="eq math-unit" role="img" aria-label="Equation: h sub N of t equals the sum from n equals 0 to N of C sub n times e to the minus i omega sub n times t minus t 0">
           h<sub>N</sub>(t) = <span class="sum-stack"><span class="sum-limit sum-upper">N</span><span class="sum-symbol">Σ</span><span class="sum-limit sum-lower"><span class="sum-index">n</span>=0</span></span> C<sub>n</sub> e<sup class="exp-sup">−iω<sub>n</sub>(t−t<sub>0</sub>)</sup>
         </p>
         <p>
           Here <span class="math-var">ω<sub>n</sub></span> are the fixed Kerr quasinormal-mode
           frequencies of the remnant (mass <span class="math-var">M<sub>f</sub></span>, spin
-          χ<sub>f</sub> = 0.692085 for BBH:0305), <span class="math-var">t<sub>0</sub></span> is the
+          <span class="math-unit">χ<sub>f</sub> = 0.692085</span> for BBH:0305), <span class="math-var">t<sub>0</sub></span> is the
           chosen ringdown start time, and the complex amplitudes
           <span class="math-var">C<sub>n</sub></span> are refitted at each start time. Higher
           overtones have the same oscillation character but damp away much faster, so they
@@ -257,8 +257,8 @@
             </div>
           </div>
           <div id="ov-stats" class="stats-note">
-            At t<sub>0</sub> = 0 for BBH:0305, going from the fundamental alone
-            (N = 0, mismatch ≈ 0.184) to all eight tones (N = 7) drops the mismatch
+            At <span class="math-unit">t<sub>0</sub> = 0</span> for BBH:0305, going from the fundamental alone
+            <span class="math-unit">(N = 0, mismatch ≈ 0.184)</span> to all eight tones <span class="math-unit">(N = 7)</span> drops the mismatch
             to 6.73×10<sup>−7</sup>.
           </div>
         </div>
@@ -266,27 +266,27 @@
         <span id="mismatch" class="anchor-span" aria-hidden="true"></span>
         <h3 id="mismatch-title">When can the ringdown be trusted to start?</h3>
         <p class="section-lede">
-          The mismatch <span class="math-var">M</span>(t<sub>0</sub>, N) measures how badly a
+          The mismatch <span class="math-unit"><span class="math-var">M</span>(t<sub>0</sub>, N)</span> measures how badly a
           ringdown model with tones up to <span class="math-var">N</span>, fitted from start
           time <span class="math-var">t<sub>0</sub></span>, misses the numerical waveform
           (thesis Eq. 21: an inner-product distance, smaller is better).
         </p>
         <p>
-          At every (<span class="math-var">t<sub>0</sub></span>, <span class="math-var">N</span>)
+          At every <span class="math-unit">(<span class="math-var">t<sub>0</sub></span>, <span class="math-var">N</span>)</span>
           on this scan the amplitudes <span class="math-var">C<sub>n</sub></span> were refitted by
-          linear least squares over [<span class="math-var">t<sub>0</sub></span>, <span class="math-var">t<sub>peak</sub></span> + 90M]
-          (the upper end fixed at the peak time + 90M) with the frequencies fixed at the remnant-spin (a = 0.6921) QNM values. Started at the
-          peak (<span class="math-var">t<sub>0</sub></span> ≈ 0) with only the fundamental, the fit
-          misses at the <span class="math-var">M</span> ≈ 0.18 level; with all eight tones the scan
-          minimum reaches <strong>≈3×10<sup>−7</sup></strong> at <span class="math-var">N</span> = 7
-          near <span class="math-var">t<sub>0</sub></span> ≈ 0. Started ≳ 20M later the overtones have
+          linear least squares over <span class="math-unit">[<span class="math-var">t<sub>0</sub></span>, <span class="math-var">t<sub>peak</sub></span> + 90M]</span>
+          (the upper end fixed at the peak time + 90M) with the frequencies fixed at the remnant-spin <span class="math-unit">(a = 0.6921)</span> QNM values. Started at the
+          peak <span class="math-unit">(<span class="math-var">t<sub>0</sub></span> ≈ 0)</span> with only the fundamental, the fit
+          misses at the <span class="math-unit"><span class="math-var">M</span> ≈ 0.18</span> level; with all eight tones the scan
+          minimum reaches <strong>≈3×10<sup>−7</sup></strong> at <span class="math-unit"><span class="math-var">N</span> = 7</span>
+          near <span class="math-unit"><span class="math-var">t<sub>0</sub></span> ≈ 0</span>. Started ≳ 20M later the overtones have
           decayed away, the curves merge, and the fundamental alone suffices. This plot uses the
           <strong>memory-removed</strong> v3 waveform (Giesler-era convention): the raw v3 strain carries a
-          constant gravitational-wave memory offset (|Δh<sub>22</sub>| ≈ 1.2×10<sup>−4</sup>) that the
+          constant gravitational-wave memory offset <span class="math-unit">(|Δh<sub>22</sub>| ≈ 1.2×10<sup>−4</sup>)</span> that the
           decaying QNM model cannot fit, driving every curve up to ~10<sup>−3</sup> by
-          <span class="math-var">t<sub>0</sub></span> = 60M &mdash; with memory removed they stay flat to
+          <span class="math-unit"><span class="math-var">t<sub>0</sub></span> = 60M</span> &mdash; with memory removed they stay flat to
           ~30M and reach only ~2×10<sup>−5</sup> at 60M, matching the thesis-era v2 file. That shallow
-          late rise traces a residual quasi-constant offset (|d| ≈ 2.2×10<sup>−5</sup>, shared with the
+          late rise traces a residual quasi-constant offset <span class="math-unit">(|d| ≈ 2.2×10<sup>−5</sup>)</span>, shared with the
           v2 file; adding thesis Eq. 23&rsquo;s constant collapses the 60M mismatch ×268 to
           8×10<sup>−8</sup>) divided by the decaying signal in the shrinking window &mdash; Giesler
           et al.&rsquo;s turnover regime, not new physics (docs/03c).
@@ -297,10 +297,10 @@
           <p id="mismatch-readout" class="chart-caption" aria-live="polite">Hover or drag on the plot to read off mismatch values per curve.</p>
           <p class="chart-caption">
             Mismatch versus start time for BBH:0305 (memory-removed v3 strain, Giesler window
-            [t<sub>0</sub>, t<sub>peak</sub>+90M]). Dashed grey: raw v3 with memory (diagnostic only).
+            <span class="math-unit">[t<sub>0</sub>, t<sub>peak</sub>+90M]</span>). Dashed grey: raw v3 with memory (diagnostic only).
             Dotted: Lev5&ndash;Lev6 resolution and N2&ndash;N4 extraction floors. Faint dashed:
-            Giesler Fig. 1 digitised. Memory-removed curves plateau at ~3×10<sup>−7</sup> (N = 7) to
-            t<sub>0</sub> ≈ 30M, then rise shallowly to 2.1×10<sup>−5</sup> at 60M &mdash; a residual
+            Giesler Fig. 1 digitised. Memory-removed curves plateau at ~3×10<sup>−7</sup> <span class="math-unit">(N = 7)</span> to
+            <span class="math-unit">t<sub>0</sub> ≈ 30M</span>, then rise shallowly to 2.1×10<sup>−5</sup> at 60M &mdash; a residual
             quasi-constant offset over the decaying signal (docs/03c).
           </p>
         </div>
@@ -310,16 +310,16 @@
         <p class="section-lede">
           Every tone in the fits above is one point in the complex frequency plane:
           its real part sets the oscillation frequency, its imaginary part (always
-          negative) sets the damping time, <span class="math-var">τ<sub>n</sub> = −1/Im(M<sub>f</sub>ω<sub>n</sub>)</span>.
+          negative) sets the damping time, <span class="math-var math-unit">τ<sub>n</sub> = −1/Im(M<sub>f</sub>ω<sub>n</sub>)</span>.
         </p>
         <p>
           At zero spin all (2,2) overtones share nearly the same oscillation frequency
-          (Re M<sub>f</sub>ω ≈ 0.35–0.37) and differ mainly in how fast they die. As the
+          <span class="math-unit">(Re M<sub>f</sub>ω ≈ 0.35–0.37)</span> and differ mainly in how fast they die. As the
           remnant spins up, rotation splits the frequencies upward and stretches the
           damping times — the fundamental&rsquo;s τ<sub>0</sub> grows from about
-          11.2 M<sub>f</sub> at a = 0 to 15.4 M<sub>f</sub> at a = 0.9, for example.
+          11.2 M<sub>f</sub> at <span class="math-unit">a = 0</span> to 15.4 M<sub>f</sub> at <span class="math-unit">a = 0.9</span>, for example.
           Drag the spin slider to trace how the whole overtone ladder moves; the
-          BBH:0305 remnant sits at χ<sub>f</sub> = 0.692085.
+          BBH:0305 remnant sits at <span class="math-unit">χ<sub>f</sub> = 0.692085</span>.
         </p>
 
         <div class="card chart-card">
@@ -336,11 +336,11 @@
           <strong>Open questions.</strong> How early is a pure linear QNM sum valid, and
           how many overtones are genuinely supported at a given start time? This
           project&rsquo;s Gao-style diagnostic on BBH:0305 supports ~6 overtones at/before
-          the peak but only <span class="math-var">n</span> = 0 (+1) by
-          <span class="math-var">t<sub>0</sub></span> ≈ +20M — and in detector data the label of
+          the peak but only <span class="math-unit"><span class="math-var">n</span> = 0</span> (+1) by
+          <span class="math-unit"><span class="math-var">t<sub>0</sub></span> ≈ +20M</span> — and in detector data the label of
           the early-time excess (overtone vs quadratic vs direct-wave) is still contested
           (see Detector spectroscopy). What would settle it: the full
-          <span class="math-var">t<sub>0</sub> × N</span> mismatch grid with a greedy
+          <span class="math-var math-unit">t<sub>0</sub> × N</span> mismatch grid with a greedy
           (Gao-style) mode-selection cross-check against <code>qnmfits</code>.
         </div>
 
@@ -368,23 +368,23 @@
             <h3 id="factorization-title">How much is the black hole, how much is the merger?</h3>
         <p class="section-lede">
           Following Oshita et al., each fitted amplitude factorises (thesis Eq. 24) as
-          <span class="math-var">C<sub>22n</sub> = E<sub>22n</sub> × T<sub>22n</sub></span>. The
+          <span class="math-var math-unit">C<sub>22n</sub> = E<sub>22n</sub> × T<sub>22n</sub></span>. The
           excitation factor <span class="math-var">E<sub>22n</sub></span> depends only on the
           remnant Kerr black hole — “how well Kerr can ring at this tone” — while the source
           factor <span class="math-var">T<sub>22n</sub></span> encodes how this particular
           plunge/merger populated the tones.
         </p>
         <p>
-          Normalised to the fundamental (n = 0) for BBH:0305 at a = 0.6921, t<sub>0</sub> = 0,
+          Normalised to the fundamental <span class="math-unit">(n = 0)</span> for BBH:0305 at <span class="math-unit">a = 0.6921</span>, <span class="math-unit">t<sub>0</sub> = 0</span>,
           the ×35 rise-and-fall of |C<sub>n</sub>| is mostly the universal rise-and-fall of
           |E<sub>n</sub>|; the merger-specific remainder |T<sub>n</sub>| stays of order unity
-          (1.00 → 1.49 through n = 4) before dropping to 0.20 at n = 7. Note the single-simulation
+          (1.00 → 1.49 through <span class="math-unit">n = 4</span>) before dropping to 0.20 at n = 7. Note the single-simulation
           C<sub>n</sub> profile above peaks at n = 4, whereas the average profile over the thesis
           sweep peaks at n = 5 — the two statements describe different data sets.
         </p>
 
         <div id="factor-bars" class="card factor-card">
-          <p class="chart-caption">Amplitude ratios normalised to n = 0 (BBH:0305, a = 0.6921, t<sub>0</sub> = 0, joint N = 7 fit). Interactive bars replace this table when JavaScript is available.</p>
+          <p class="chart-caption">Amplitude ratios normalised to <span class="math-unit">n = 0</span> (BBH:0305, <span class="math-unit">a = 0.6921</span>, <span class="math-unit">t<sub>0</sub> = 0</span>, joint <span class="math-unit">N = 7</span> fit). Interactive bars replace this table when JavaScript is available.</p>
           <div class="table-wrap">
             <table class="factor-table">
               <caption>Amplitude ratios, n = 0 normalised</caption>
@@ -419,8 +419,8 @@
           </div>
         </div>
         <p class="note">
-          Caveat from the reproduction: the flat-T behaviour is a t<sub>0</sub> = 0 slice —
-          at later fit start times (t<sub>0</sub> = 5…25M) the T ratios change shape
+          Caveat from the reproduction: the flat-T behaviour is a <span class="math-unit">t<sub>0</sub> = 0</span> slice —
+          at later fit start times <span class="math-unit">(t<sub>0</sub> = 5…25M)</span> the T ratios change shape
           qualitatively, as the fast-dying overtones leave the fit. See the stage-1
           README in the project source.
         </p>
@@ -429,17 +429,17 @@
         <p>
           The bar chart above uses the thesis-era excitation factors. The chart below
           compares, at the BBH:0305 remnant spin, Lo et al.&rsquo;s Teukolsky excitation
-          factors <span class="math-var">B<sup>Teuk</sup><sub>22n</sub></span> (the modern
+          factors <span class="math-var math-unit">B<sup>Teuk</sup><sub>22n</sub></span> (the modern
           Sasaki–Nakamura table, arXiv:2504.00084) against the stage-2 MST values in the
-          older Zhang–Berti normalisation, <span class="math-var">E<sup>(ZB)</sup><sub>22n</sub></span>.
+          older Zhang–Berti normalisation, <span class="math-var math-unit">E<sup>(ZB)</sup><sub>22n</sub></span>.
         </p>
         <div class="card chart-card">
           <canvas id="lo-canvas" class="tab-chart" role="img" aria-label="Comparison chart of excitation-factor magnitudes from Lo et al. 2025 against the stage-2 MST Zhang-Berti-normalised values, for overtone indices n from 0 to 7 at remnant spin a equals 0.692085, with their ratio."></canvas>
           <p class="chart-caption">
-            |<span class="math-var">B<sup>Teuk</sup><sub>22n</sub></span>| (Lo et al. 2025) vs
-            |<span class="math-var">E<sup>(ZB)</sup><sub>22n</sub></span>| (stage-2 MST), and the
-            ratio of the two, at <span class="math-var">a</span> = 0.692085 for
-            <span class="math-var">n</span> = 0…7. The ratio is smooth and nearly spin-independent
+            |<span class="math-var math-unit">B<sup>Teuk</sup><sub>22n</sub></span>| (Lo et al. 2025) vs
+            |<span class="math-var math-unit">E<sup>(ZB)</sup><sub>22n</sub></span>| (stage-2 MST), and the
+            ratio of the two, at <span class="math-unit"><span class="math-var">a</span> = 0.692085</span> for
+            <span class="math-unit"><span class="math-var">n</span> = 0…7</span>. The ratio is smooth and nearly spin-independent
             at fixed <span class="math-var">n</span> but drifts with <span class="math-var">n</span>
             (≈0.060 → 0.030) — a normalisation-conversion problem, not new physics.
             Provenance: <code>data/lo_comparison.json</code> (stage-3.1).
@@ -451,29 +451,29 @@
           The thesis computed its <span class="math-var">E<sub>n</sub></span> from the
           Mano–Suzuki–Takasugi (MST) series: a renormalised-angular-momentum recurrence
           whose coefficients <span class="math-var">f<sub>n</sub></span> (with
-          <span class="math-var">f<sub>0</sub></span> = 1) must converge before any excitation
+          <span class="math-unit"><span class="math-var">f<sub>0</sub></span> = 1</span>) must converge before any excitation
           factor exists. This chart shows those coefficients for the BBH:0305 remnant —
           the machinery underneath the bars above.
         </p>
         <div class="card chart-card">
           <canvas id="fn-canvas" class="tab-chart" role="img" aria-label="Logarithmic chart of the magnitude of MST recurrence coefficients f sub n for n from minus 15 to plus 15 at remnant spin a equals 0.692085, peaking at f 0 equals 1 and falling by many orders of magnitude away from zero."></canvas>
           <p class="chart-caption">
-            |<span class="math-var">f<sub>n</sub></span>| for <span class="math-var">n</span> = −15…+15
+            |<span class="math-var math-unit">f<sub>n</sub></span>| for <span class="math-unit"><span class="math-var">n</span> = −15…+15</span>
             (log scale) from stage-2 <code>MSTRecurrence.fn_coeffs</code> at
-            <span class="math-var">a</span> = 0.692085, <span class="math-var">M<sub>f</sub>ω<sub>220</sub></span>
-            = 0.529123 − 0.081087i. <span class="math-var">f<sub>0</sub></span> = 1 by construction;
-            coefficients fall to ~10<sup>−13</sup>–10<sup>−17</sup> by |<span class="math-var">n</span>| = 15,
+            <span class="math-unit"><span class="math-var">a</span> = 0.692085</span>, <span class="math-unit"><span class="math-var">M<sub>f</sub>ω<sub>220</sub></span>
+            = 0.529123 − 0.081087i</span>. <span class="math-unit"><span class="math-var">f<sub>0</sub></span> = 1</span> by construction;
+            coefficients fall to ~10<sup>−13</sup>–10<sup>−17</sup> by <span class="math-unit">|<span class="math-var">n</span>| = 15</span>,
             which is what makes the MST sum usable. Provenance: <code>data/fn_coeffs.json</code> (stage 2).
           </p>
         </div>
 
         <div class="note">
           <strong>Open questions.</strong> The analytic
-          <span class="math-var">B<sup>Teuk</sup> ↔ E<sup>(ZB)</sup></span> conversion above is
+          <span class="math-var math-unit">B<sup>Teuk</sup> ↔ E<sup>(ZB)</sup></span> conversion above is
           still an empirical, <span class="math-var">n</span>-dependent ratio rather than a derived
           formula; mirror-mode and near-exceptional-point effects on recovered
           <span class="math-var">E</span> as <span class="math-var">χ → 1</span> are unresolved.
-          What would change this: a complex <span class="math-var">T = C/E</span> rebuild of
+          What would change this: a complex <span class="math-var math-unit">T = C/E</span> rebuild of
           BBH:0305 against the Lo tables, validated on the Kubota–Motohashi benchmark
           (known <span class="math-var">E</span> by construction) to better than 10%.
         </div>
@@ -502,11 +502,11 @@
               <canvas id="quadratic-canvas" class="tab-chart" role="img" aria-label="Chart of BBH:0305 fit mismatch versus fit start time for three models: linear overtones only, linear plus the 220 times 220 quadratic mode, and linear plus two quadratic modes. Adding the quadratic mode improves the early-time mismatch."></canvas>
               <p class="chart-caption">
                 BBH:0305 (2,2) mismatch vs start time <span class="math-var">t<sub>0</sub></span>:
-                linear <span class="math-var">N</span> = 7 overtones only, plus the
+                linear <span class="math-unit"><span class="math-var">N</span> = 7</span> overtones only, plus the
                 (2,2,0)×(2,2,0) quadratic mode, plus two quadratic modes (stage-3.3 fit).
                 The quadratic term cuts the early-time mismatch most where the linear
-                model is weakest (×4 by <span class="math-var">t<sub>0</sub></span> = −10M);
-                by <span class="math-var">t<sub>0</sub></span> ≈ 0 the linear sum is already at
+                model is weakest (×4 by <span class="math-unit"><span class="math-var">t<sub>0</sub></span> = −10M</span>);
+                by <span class="math-unit"><span class="math-var">t<sub>0</sub></span> ≈ 0</span> the linear sum is already at
                 ~7×10<sup>−7</sup> and the gain is small. Provenance:
                 <code>data/quadratic.json</code> (stage-3.3).
               </p>
@@ -541,57 +541,57 @@
             </p>
             <p>
               For a Kerr hole of mass <span class="math-var">M</span> and spin parameter
-              <span class="math-var">a = χM</span> the horizons sit at
-              <span class="math-var">r<sub>±</sub> = M ± √(M<sup>2</sup> − a<sup>2</sup>)</span>, and the surface
+              <span class="math-var math-unit">a = χM</span> the horizons sit at
+              <span class="math-var math-unit">r<sub>±</sub> = M ± √(M<sup>2</sup> − a<sup>2</sup>)</span>, and the surface
               gravity is
-              <span class="math-var">κ = (r<sub>+</sub> − r<sub>−</sub>) / (2(r<sub>+</sub><sup>2</sup> + a<sup>2</sup>)) = √(M<sup>2</sup> − a<sup>2</sup>) / (r<sub>+</sub><sup>2</sup> + a<sup>2</sup>)</span>.
-              In own-mass units (<span class="math-var">M</span> = 1, <span class="math-var">s = √(1−χ<sup>2</sup>)</span>)
-              this is <span class="math-var">κ̂ ≡ Mκ = s / (2(1+s))</span>: <span class="math-var">κ̂</span> = 0.25 for a
+              <span class="math-var math-unit">κ = (r<sub>+</sub> − r<sub>−</sub>) / (2(r<sub>+</sub><sup>2</sup> + a<sup>2</sup>)) =</span> <span class="math-var math-unit">√(M<sup>2</sup> − a<sup>2</sup>) / (r<sub>+</sub><sup>2</sup> + a<sup>2</sup>)</span>.
+              In own-mass units (<span class="math-unit"><span class="math-var">M</span> = 1</span>, <span class="math-var math-unit">s = √(1−χ<sup>2</sup>)</span>)
+              this is <span class="math-var math-unit">κ̂ ≡ Mκ = s / (2(1+s))</span>: <span class="math-unit"><span class="math-var">κ̂</span> = 0.25</span> for a
               Schwarzschild hole, falling to 0 as <span class="math-var">χ → 1</span>. The horizon also rotates,
-              at <span class="math-var">Ω<sub>H</sub> = a/(r<sub>+</sub><sup>2</sup> + a<sup>2</sup>)</span>, and the
-              classical first law <span class="math-var">dM = (κ/8π) dA + Ω<sub>H</sub> dJ</span> reads exactly
-              like <span class="math-var">dE = T dS + Ω dJ</span> once the identifications below are made.
+              at <span class="math-var math-unit">Ω<sub>H</sub> = a/(r<sub>+</sub><sup>2</sup> + a<sup>2</sup>)</span>, and the
+              classical first law <span class="math-var math-unit">dM = (κ/8π) dA + Ω<sub>H</sub> dJ</span> reads exactly
+              like <span class="math-var math-unit">dE = T dS + Ω dJ</span> once the identifications below are made.
             </p>
             <p>
               <strong>Temperature and entropy.</strong> The Hawking temperature is
-              <span class="math-var">T<sub>H</sub> = κ/2π</span> in geometric units; in kelvin,
-              <span class="math-var">T<sub>H</sub> = [ħc<sup>3</sup>/(8πGMk<sub>B</sub>)] × [2s/(1+s)]</span> — the
+              <span class="math-var math-unit">T<sub>H</sub> = κ/2π</span> in geometric units; in kelvin,
+              <span class="math-var math-unit">T<sub>H</sub> = [ħc<sup>3</sup>/(8πGMk<sub>B</sub>)] × [2s/(1+s)]</span> — the
               Schwarzschild value at the same mass times a spin factor below 1. At
-              <span class="math-var">χ</span> = 0.692085 that is
-              <span class="math-var">5.17×10<sup>−8</sup> K × (M<sub>☉</sub>/M)</span>, i.e.
-              <strong><span class="math-var">T<sub>H</sub> ≈ 0.825 nK</span></strong> for the 62.7&nbsp;M<sub>☉</sub>
-              GW250114 remnant (0.83&nbsp;nK at <span class="math-var">χ<sub>f</sub></span> = 0.68). The entropy is
-              <span class="math-var">S = A/4</span> (for <span class="math-var">S/k<sub>B</sub></span> in geometric units),
-              with Kerr area <span class="math-var">A = 4π(r<sub>+</sub><sup>2</sup> + a<sup>2</sup>) = 8πM<sup>2</sup>(1+s)</span>,
-              so <span class="math-var">S/(πM<sup>2</sup>) = 2(1+s)</span>: 4 at <span class="math-var">χ</span> = 0, 3.4436 at
-              <span class="math-var">χ</span> = 0.692085, and 2 in the extremal limit.
+              <span class="math-unit"><span class="math-var">χ</span> = 0.692085</span> that is
+              <span class="math-var math-unit">5.17×10<sup>−8</sup> K × (M<sub>☉</sub>/M)</span>, i.e.
+              <strong><span class="math-var math-unit">T<sub>H</sub> ≈ 0.825 nK</span></strong> for the 62.7&nbsp;M<sub>☉</sub>
+              GW250114 remnant (0.83&nbsp;nK at <span class="math-unit"><span class="math-var">χ<sub>f</sub></span> = 0.68</span>). The entropy is
+              <span class="math-var math-unit">S = A/4</span> (for <span class="math-var math-unit">S/k<sub>B</sub></span> in geometric units),
+              with Kerr area <span class="math-var math-unit">A = 4π(r<sub>+</sub><sup>2</sup> + a<sup>2</sup>) = 8πM<sup>2</sup>(1+s)</span>,
+              so <span class="math-var math-unit">S/(πM<sup>2</sup>) = 2(1+s)</span>: 4 at <span class="math-unit"><span class="math-var">χ</span> = 0</span>, 3.4436 at
+              <span class="math-unit"><span class="math-var">χ</span> = 0.692085</span>, and 2 in the extremal limit.
             </p>
             <p>
               <strong>Extremal limit.</strong> As <span class="math-var">χ → 1</span> the two horizons merge,
               <span class="math-var">κ → 0</span> and <span class="math-var">T<sub>H</sub> → 0</span>, while
-              <span class="math-var">S → 2πM<sup>2</sup></span> stays finite — an extremal hole is at absolute zero
+              <span class="math-var math-unit">S → 2πM<sup>2</sup></span> stays finite — an extremal hole is at absolute zero
               with nonzero entropy, and (third law) cannot be formed in a finite number of
               physical steps. Zero temperature is not zero entropy.
             </p>
             <div class="card chart-card">
               <canvas id="horizons-canvas" class="tab-chart" role="img" aria-label="Chart of dimensionless Kerr surface gravity kappa M versus spin a from 0 to 0.99, starting at 0.25 for zero spin, falling gently to about 0.21 at the BBH:0305 and GW250114 remnant spins, then dropping sharply toward 0.06 near extremality, with both remnant spins marked."></canvas>
               <p class="chart-caption">
-                Dimensionless surface gravity <span class="math-var">κ̂(a) ≡ Mκ</span> in own-mass units
-                (<code>data/horizons.json</code>): <span class="math-var">κ̂</span> = 0.25 at
-                <span class="math-var">a</span> = 0, <strong>0.20961 at <span class="math-var">a</span> = 0.692085</strong>
-                (the BBH:0305 remnant), <strong>≈0.2115 at <span class="math-var">a</span> = 0.68</strong> (the
+                Dimensionless surface gravity <span class="math-var math-unit">κ̂(a) ≡ Mκ</span> in own-mass units
+                (<code>data/horizons.json</code>): <span class="math-unit"><span class="math-var">κ̂</span> = 0.25</span> at
+                <span class="math-unit"><span class="math-var">a</span> = 0</span>, <strong>0.20961 at <span class="math-unit"><span class="math-var">a</span> = 0.692085</span></strong>
+                (the BBH:0305 remnant), <strong>≈0.2115 at <span class="math-unit"><span class="math-var">a</span> = 0.68</span></strong> (the
                 GW250114 remnant), and → 0 only at extremality. The corresponding Hawking
                 temperature for a 62.7&nbsp;M<sub>☉</sub> hole is ≈0.825&nbsp;nK at
-                <span class="math-var">a</span> = 0.692 (source frame). The same data file carries
-                <span class="math-var">T<sub>H</sub>(a)</span> at 62.7&nbsp;M<sub>☉</sub> and
-                <span class="math-var">S/(πM<sup>2</sup>)(a)</span>.
+                <span class="math-unit"><span class="math-var">a</span> = 0.692</span> (source frame). The same data file carries
+                <span class="math-var math-unit">T<sub>H</sub>(a)</span> at 62.7&nbsp;M<sub>☉</sub> and
+                <span class="math-var math-unit">S/(πM<sup>2</sup>)(a)</span>.
               </p>
             </div>
             <div class="card chart-card">
               <h3>The area theorem, checked two ways</h3>
               <div class="table-wrap">
                 <table class="factor-table compact-table">
-                  <caption>Isolated-Kerr plug-in areas A = 4π(r<sub>+</sub><sup>2</sup>+a<sup>2</sup>)m<sup>2</sup> per hole, evaluated at posterior medians — an analytic GR expectation, not a measurement (see the note below)</caption>
+                  <caption>Isolated-Kerr plug-in areas <span class="math-unit">A = 4π(r<sub>+</sub><sup>2</sup>+a<sup>2</sup>)m<sup>2</sup></span> per hole, evaluated at posterior medians — an analytic GR expectation, not a measurement (see the note below)</caption>
                   <thead>
                     <tr>
                       <th scope="col">Case</th>
@@ -634,20 +634,20 @@
             <div class="note">
               <strong>Plug-in estimate vs the paper&rsquo;s inference — do not confuse
               them.</strong> The table plugs posterior medians into the Kerr area formula: it
-              shows the GR expectation (A<sub>f</sub>/A<sub>i</sub> ≈ 1.57 for GW250114, 1.605 for
+              shows the GR expectation (<span class="math-unit">A<sub>f</sub>/A<sub>i</sub> ≈ 1.57</span> for GW250114, 1.605 for
               BBH:0305) but carries no posterior width, so it is <strong>not</strong> a measurement
               significance. Abac et al. (LVK, arXiv:2509.08054) instead infer the pre- and
               post-merger (m, χ) <em>independently</em> — discarding the merger peak, excluding
-              up to five of the strongest cycles — and find <strong>A<sub>f</sub> &gt; A<sub>i</sub> at
-              4.4σ</strong> for pre-merger truncation t<sub>&lt;</sub> = −40&nbsp;t<sub>M</sub> (≥3.4σ for all
-              t<sub>&lt;</sub> ≥ −250&nbsp;t<sub>M</sub>). Those σ values and their truncation definitions
+              up to five of the strongest cycles — and find <strong><span class="math-unit">A<sub>f</sub> &gt; A<sub>i</sub></span> at
+              4.4σ</strong> for pre-merger truncation <span class="math-unit">t<sub>&lt;</sub> = −40&nbsp;t<sub>M</sub></span> (≥3.4σ for all
+              <span class="math-unit">t<sub>&lt;</sub> ≥ −250&nbsp;t<sub>M</sub></span>). Those σ values and their truncation definitions
               belong to the <a href="#tab-detector">Detector</a> tab; this panel owns the
               κ/T/S formulas and the plug-in arithmetic behind them.
             </div>
             <p>
               Contested horizon claims — a direct-wave signal near 2<span class="math-var">Ω<sub>H</sub></span>
               in GW250114 (Lu et al., arXiv:2510.01001), a proposed horizon-mode ladder
-              <span class="math-var">ω = mΩ<sub>H</sub> − ijκ</span>, and the counter-analyses — are
+              <span class="math-var math-unit">ω = mΩ<sub>H</sub> − ijκ</span>, and the counter-analyses — are
               <a href="#tab-detector">Detector</a> territory with claim and counter paired.
               <span class="math-var">κ</span> and <span class="math-var">Ω<sub>H</sub></span> are classical Kerr
               quantities regardless of which early-excess label wins, which is why this panel
@@ -676,7 +676,7 @@
           The merger that makes the ringdown, as a live shader: two black holes
           (mass ratio q ≈ 1.22, like BBH:0305) orbit, inspiral as gravitational
           waves carry energy away, coalesce, and leave a single remnant
-          (χ<sub>f</sub> ≈ 0.69) ringing at the quasinormal tones explored above.
+          <span class="math-unit">(χ<sub>f</sub> ≈ 0.69)</span> ringing at the quasinormal tones explored above.
           Drag to orbit the camera, scrub the timeline, or jump between stages.
         </p>
         <div class="card binary-card">
@@ -691,7 +691,7 @@
           (separation shrinks toward ~5M, orbital frequency climbs as the ripples
           tighten) → <strong>merger</strong> (horizons coalesce; the flash is a schematic
           stand-in for the violent non-linear dynamics) →
-          <strong>ringdown</strong> (the remnant rings with τ<sub>220</sub> ≈ 12.3 M<sub>f</sub>).
+          <strong>ringdown</strong> (the remnant rings with <span class="math-unit">τ<sub>220</sub> ≈ 12.3 M<sub>f</sub></span>).
           This is an illustrative visualisation of the physics — Newtonian centres with
           summed Schwarzschild-like light bending, not numerical-relativity data. There is
           deliberately <strong>no accretion disk</strong>: a vacuum merger has no matter to
@@ -702,12 +702,12 @@
               <canvas id="chirp-canvas" class="tab-chart" role="img" aria-label="Chart of the instantaneous frequency of the BBH:0305 (2,2) waveform versus time relative to the peak from minus 100M to plus 120M: the frequency climbs through merger and settles onto the dashed remnant ringdown asymptote at 0.0885 per total mass, then becomes noise-dominated after about plus 80M."></canvas>
               <p class="chart-caption">
                 Instantaneous frequency
-                <span class="math-var">f<sub>inst</sub>(t) = −(1/2π) d(arg h<sub>22</sub>)/dt</span>
+                <span class="math-var math-unit">f<sub>inst</sub>(t) = −(1/2π) d(arg h<sub>22</sub>)/dt</span>
                 for BBH:0305 (phase smoothed before differentiation, <span class="math-var">t</span>
                 relative to the peak of <span class="math-var">|h<sub>22</sub>|</span>), with the ringdown
-                asymptote dashed at <span class="math-var">Re ω<sub>220</sub>/2π = 0.0885/M</span>
-                (total-mass units; <span class="math-var">Re M<sub>f</sub>ω<sub>220</sub> = 0.5291</span> at
-                <span class="math-var">M<sub>f</sub></span> = 0.95203). The chirp climbs through merger and
+                asymptote dashed at <span class="math-var math-unit">Re ω<sub>220</sub>/2π = 0.0885/M</span>
+                (total-mass units; <span class="math-var math-unit">Re M<sub>f</sub>ω<sub>220</sub> = 0.5291</span> at
+                <span class="math-unit"><span class="math-var">M<sub>f</sub></span> = 0.95203</span>). The chirp climbs through merger and
                 settles onto the remnant&rsquo;s fundamental tone — the same (2,2,0) mode the
                 ringdown fits on this site start from. After ~<span class="math-var">+80M</span>,
                 <span class="math-var">|h<sub>22|</sub></span> falls below 10<sup>−3</sup> and
@@ -728,8 +728,8 @@
             <p class="section-lede">
               In detector data the same tones must survive noise, calibration and
               windowing. The loudest event yet, <strong>GW250114</strong>
-              (<span class="math-var">M<sub>f</sub></span> ≈ 62.7 M<sub>☉</sub>,
-              <span class="math-var">χ<sub>f</sub></span> ≈ 0.68), is the first where the LVK
+              (<span class="math-unit"><span class="math-var">M<sub>f</sub></span> ≈ 62.7 M<sub>☉</sub></span>,
+              <span class="math-unit"><span class="math-var">χ<sub>f</sub></span> ≈ 0.68</span>), is the first where the LVK
               find the post-merger data genuinely require at least two Kerr modes —
               (2,2,0) + (2,2,1) consistent to tens of percent at multiple post-peak times.
               “Supported, model-conditional” is the honest label: the early-time excess is
@@ -748,12 +748,12 @@
               </div>
               <p class="chart-caption">
                 Kerr <span class="math-var">f–τ</span> targets for GW250114
-                (<span class="math-var">M<sub>f</sub></span> = 62.7 M<sub>☉</sub>,
-                <span class="math-var">χ<sub>f</sub></span> ≈ 0.68, source frame; observed
-                frequencies are redshifted, <span class="math-var">z</span> ≈ 0.09):
-                220 at ≈248 Hz / τ ≈ 3.79 ms, 221 at ≈242 Hz / τ ≈ 1.25 ms, 440 at
+                (<span class="math-unit"><span class="math-var">M<sub>f</sub></span> = 62.7 M<sub>☉</sub></span>,
+                <span class="math-unit"><span class="math-var">χ<sub>f</sub></span> ≈ 0.68</span>, source frame; observed
+                frequencies are redshifted, <span class="math-unit"><span class="math-var">z</span> ≈ 0.09</span>):
+                220 at ≈248 Hz / <span class="math-unit">τ ≈ 3.79 ms</span>, 221 at ≈242 Hz / <span class="math-unit">τ ≈ 1.25 ms</span>, 440 at
                 ≈532 Hz (stage-3.9 <code>gw250114_qnm.py</code>). The mass slider rescales
-                <span class="math-var">f ∝ 1/M<sub>f</sub></span>, <span class="math-var">τ ∝ M<sub>f</sub></span>
+                <span class="math-var math-unit">f ∝ 1/M<sub>f</sub></span>, <span class="math-var math-unit">τ ∝ M<sub>f</sub></span>
                 at fixed spin. Provenance: stage-3.9 Kerr frequencies.
               </p>
             </div>
@@ -770,12 +770,12 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <th scope="row" class="factor-label"><span class="math-var">t<sub>0</sub></span> ≈ 0 (at the peak)</th>
-                      <td><span class="math-var">N</span> ≥ 5</td>
+                      <th scope="row" class="factor-label"><span class="math-unit"><span class="math-var">t<sub>0</sub></span> ≈ 0</span> (at the peak)</th>
+                      <td><span class="math-unit"><span class="math-var">N</span> ≥ 5</span></td>
                     </tr>
                     <tr>
-                      <th scope="row" class="factor-label"><span class="math-var">t<sub>0</sub></span> ≈ +20M</th>
-                      <td><span class="math-var">N</span> ≤ 1</td>
+                      <th scope="row" class="factor-label"><span class="math-unit"><span class="math-var">t<sub>0</sub></span> ≈ +20M</span></th>
+                      <td><span class="math-unit"><span class="math-var">N</span> ≤ 1</span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -785,7 +785,7 @@
                 support five or more overtones, but 20M later only the fundamental
                 (+ first overtone) survive — the fast-dying tones have decayed away.
                 Detector noise tightens this further, which is why GW250114 spectroscopy
-                rests on <span class="math-var">n</span> = 0, 1 alone.
+                rests on <span class="math-unit"><span class="math-var">n</span> = 0, 1</span> alone.
               </p>
             </div>
             <div class="note">
@@ -814,9 +814,9 @@
               Perturbation Toolkit packages. The pieces plotted below from this project&rsquo;s own computations are the
               spherical–spheroidal mixing that quietly contaminates mode-by-mode
               amplitudes at high spin, and the Teukolsky potential whose barrier
-              peaks near the photon orbit (<span class="math-var">r<sub>ph</sub> = 2.028 M<sub>f</sub></span> at
-              <span class="math-var">a</span> = 0.692085 — the photon-orbit radii and
-              <span class="math-var">b<sub>crit</sub>(a)</span> are plotted in the
+              peaks near the photon orbit (<span class="math-var math-unit">r<sub>ph</sub> = 2.028 M<sub>f</sub></span> at
+              <span class="math-unit"><span class="math-var">a</span> = 0.692085</span> — the photon-orbit radii and
+              <span class="math-var math-unit">b<sub>crit</sub>(a)</span> are plotted in the
               <a href="#tab-shadows">Shadows &amp; geodesics</a> tab).
             </p>
             
@@ -825,7 +825,7 @@
               <p class="chart-caption">
                 Spherical–spheroidal mixing vs spin <span class="math-var">a</span>
                 (<code>postmerger.spherical_spheroidal_mixing</code>, BK14 fits): e.g.
-                <span class="math-var">μ<sub>32←220</sub></span> ≈ 0.068 + 0.011i at the BBH:0305
+                <span class="math-unit"><span class="math-var">μ<sub>32←220</sub></span> ≈ 0.068 + 0.011i</span> at the BBH:0305
                 remnant spin — the spheroidal (2,2,0) tone leaks into the spherical (3,2)
                 harmonic by ~7%. Basis matters: every amplitude on this site should say
                 which basis it was fitted in. Provenance: <code>data/mixing.json</code>.
@@ -861,17 +861,17 @@
             </p>
             <p>
               For prograde equatorial orbits the photon-sphere radius is
-              <span class="math-var">r<sub>ph,pro</sub> = 2M{1 + cos[(2/3) arccos(−a/M)]}</span>, falling from
-              3M at <span class="math-var">a</span> = 0 to 2.028M at <span class="math-var">a</span> = 0.692085; the
+              <span class="math-var math-unit">r<sub>ph</sub> = 2M{1 + cos[(2/3) arccos(−a/M)]}</span>, falling from
+              3M at <span class="math-unit"><span class="math-var">a</span> = 0</span> to 2.028M at <span class="math-unit"><span class="math-var">a</span> = 0.692085</span>; the
               innermost stable circular orbit (ISCO) falls from 6M to 3.429M over the same
               range. A distant observer sees a shadow of angular scale
-              <span class="math-var">θ ~ b<sub>crit,pro</sub>·GM/(c<sup>2</sup>D)</span> — and at
-              <span class="math-var">a</span> = 0 only, the shadow diameter is
-              <span class="math-var">2b<sub>crit</sub> = 6√3 M ≈ 10.392M</span>. In the eikonal (high-<span class="math-var">ℓ</span>)
+              <span class="math-var math-unit">θ ~ b<sub>crit</sub>·GM/(c<sup>2</sup>D)</span> (prograde) — and at
+              <span class="math-unit"><span class="math-var">a</span> = 0</span> only, the shadow diameter is
+              <span class="math-var math-unit">2b<sub>crit</sub> = 6√3 M ≈ 10.392M</span>. In the eikonal (high-<span class="math-var">ℓ</span>)
               limit the same light ring sets the QNM spectrum,
-              <span class="math-var">ω ≈ (l + ½)Ω<sub>ph</sub> − i(n + ½)|λ<sub>L</sub>|</span> with
-              <span class="math-var">Ω<sub>ph</sub> = 1/(r<sub>ph</sub><sup>3/2</sup> + a)</span> (M=1, prograde
-              equatorial; <span class="math-var">Ω<sub>ph</sub></span> = 0.2793/M at <span class="math-var">a</span> = 0.692085).
+              <span class="math-var math-unit">ω ≈ (l + ½)Ω<sub>ph</sub> − i(n + ½)|λ<sub>L</sub>|</span> with
+              <span class="math-var math-unit">Ω<sub>ph</sub> = 1/(r<sub>ph</sub><sup>1.5</sup> + a)</span> (M=1, prograde
+              equatorial; <span class="math-unit"><span class="math-var">Ω<sub>ph</sub></span> = 0.2793/M</span> at <span class="math-unit"><span class="math-var">a</span> = 0.692085</span>).
               Caution: ringdown proves a light ring, not by itself a horizon — very compact
               objects with a light ring can ring similarly (Cardoso, Franzin &amp; Pani 2016).
             </p>
@@ -879,27 +879,27 @@
               <canvas id="photon-canvas" class="tab-chart" role="img" aria-label="Chart of Kerr photon-orbit radii versus spin a from 0 to 0.99 in units of the remnant mass: horizon radius, prograde photon orbit, prograde ISCO, and critical impact parameter."></canvas>
               <p class="chart-caption">
                 Characteristic radii vs spin <span class="math-var">a</span> (units of
-                <span class="math-var">M</span> = 1): horizon <span class="math-var">r<sub>+</sub></span>,
-                prograde equatorial photon orbit <span class="math-var">r<sub>ph,pro</sub></span>, prograde ISCO
-                <span class="math-var">r<sub>ISCO,pro</sub></span>, and prograde equatorial critical impact parameter
-                <span class="math-var">b<sub>crit</sub></span> — at <span class="math-var">a</span> = 0.692085:
-                <span class="math-var">r<sub>+</sub></span> = 1.72M, <span class="math-var">r<sub>ph</sub></span> = 2.03M,
-                <span class="math-var">r<sub>ISCO</sub></span> = 3.43M, <span class="math-var">b<sub>crit</sub></span> = 3.58M.
-                <strong>Reading <span class="math-var">b<sub>crit</sub>(a)</span>:</strong> it is the prograde
+                <span class="math-unit"><span class="math-var">M</span> = 1</span>): horizon <span class="math-var">r<sub>+</sub></span>,
+                prograde equatorial photon orbit <span class="math-var math-unit">r<sub>ph</sub></span>, prograde ISCO
+                <span class="math-var math-unit">r<sub>ISCO</sub></span>, and prograde equatorial critical impact parameter
+                <span class="math-var math-unit">b<sub>crit</sub></span> — at <span class="math-unit"><span class="math-var">a</span> = 0.692085</span>:
+                <span class="math-unit"><span class="math-var">r<sub>+</sub></span> = 1.72M</span>, <span class="math-unit"><span class="math-var">r<sub>ph</sub></span> = 2.03M</span>,
+                <span class="math-unit"><span class="math-var">r<sub>ISCO</sub></span> = 3.43M</span>, <span class="math-unit"><span class="math-var">b<sub>crit</sub></span> = 3.58M</span>.
+                <strong>Reading <span class="math-var math-unit">b<sub>crit</sub>(a)</span>:</strong> it is the prograde
                 <em>equatorial</em> critical impact parameter of the spherical photon orbit —
-                <strong>not</strong> the Kerr shadow diameter at <span class="math-var">a</span> &gt; 0, where the
+                <strong>not</strong> the Kerr shadow diameter at <span class="math-unit"><span class="math-var">a</span> &gt; 0</span>, where the
                 shadow is asymmetric (D-shaped) and its size depends on inclination and spin
-                direction. Only at <span class="math-var">a</span> = 0 is the shadow diameter
-                <span class="math-var">2b<sub>crit</sub> = 6√3 M ≈ 10.39M</span>. Provenance:
+                direction. Only at <span class="math-unit"><span class="math-var">a</span> = 0</span> is the shadow diameter
+                <span class="math-var math-unit">2b<sub>crit</sub> = 6√3 M ≈ 10.39M</span>. Provenance:
                 <code>data/photon_orbit.json</code> (Bardeen formulas, Mathematica reproduction).
               </p>
             </div>
             <p>
               <strong>Why the ISCO matters.</strong> Stable timelike circular orbits exist
-              only at <span class="math-var">r ≥ r<sub>ISCO</sub></span>; inside it geodesics plunge. Simple
+              only at <span class="math-var math-unit">r ≥ r<sub>ISCO</sub></span>; inside it geodesics plunge. Simple
               accretion models (Novikov–Thorne) put a disk&rsquo;s inner edge near the ISCO, so
               <span class="math-var">r<sub>ISCO</sub></span> (3.43M for the BBH:0305 remnant, against
-              <span class="math-var">r<sub>ph</sub></span> = 2.03M and <span class="math-var">r<sub>+</sub></span> = 1.72M) controls
+              <span class="math-unit"><span class="math-var">r<sub>ph</sub></span> = 2.03M</span> and <span class="math-unit"><span class="math-var">r<sub>+</sub></span> = 1.72M</span>) controls
               where luminous matter can hover for EHT sources. In vacuum BBH mergers there
               is no disk (see the <a href="#tab-binary">Binary</a> tab&rsquo;s honesty note),
               but the GW inspiral likewise leaves the circular-orbit regime as it approaches
@@ -907,11 +907,11 @@
             </p>
             <p>
               <strong>EHT consistency.</strong> For M87* the Event Horizon Telescope resolves
-              a bright ring of diameter <strong>42 ± 3&nbsp;μas</strong> with a central brightness
+              a bright ring of diameter <strong><span class="math-unit">42 ± 3&nbsp;μas</span></strong> with a central brightness
               depression, consistent with the shadow of a Kerr hole of
-              <strong>(6.5 ± 0.7)×10<sup>9</sup>&nbsp;M<sub>☉</sub></strong> at the independently
+              <strong><span class="math-unit">(6.5 ± 0.7)×10<sup>9</sup>&nbsp;M<sub>☉</sub></span></strong> at the independently
               measured mass-to-distance ratio. For Sgr&nbsp;A* the ring diameter is
-              <strong>51.8 ± 2.3&nbsp;μas</strong>, consistent with a Kerr hole of
+              <strong><span class="math-unit">51.8 ± 2.3&nbsp;μas</span></strong>, consistent with a Kerr hole of
               <strong>~4×10<sup>6</sup>&nbsp;M<sub>☉</sub></strong> as independently measured from stellar
               orbits. The correct reading is &ldquo;ring/shadow size consistent with Kerr at
               the independently measured M/D&rdquo;: the angular size tests the
@@ -919,7 +919,7 @@
               by the photon sphere — not a photograph of the horizon.
             </p>
             <div class="note">
-              <strong>Open questions.</strong> At <span class="math-var">a</span> &gt; 0 the shadow is
+              <strong>Open questions.</strong> At <span class="math-unit"><span class="math-var">a</span> &gt; 0</span> the shadow is
               asymmetric, so spin, inclination and M/D are entangled in its size and shape —
               how cleanly can next-generation imaging separate
               <span class="math-var">b<sub>crit</sub></span>(a) from inclination? And jointly, what does
@@ -950,9 +950,9 @@
               <canvas id="surrogate-canvas" class="tab-chart" role="img" aria-label="Chart of Pacilio postmerger surrogate relative ringdown amplitudes versus mass ratio q from 1 to 6 at fixed spins chi1z equals 0.3 and chi2z equals 0, showing the 221 to 220 amplitude ratio and the 330 to 220 ratio."></canvas>
               <p class="chart-caption">
                 <code>postmerger 3dq8_20M</code> (Pacilio et al. 2024, arXiv:2408.05276) at
-                fixed <span class="math-var">χ<sub>1z</sub></span> = 0.3,
-                <span class="math-var">χ<sub>2z</sub></span> = 0.0, native start time
-                <span class="math-var">t<sub>0</sub></span> = 20M after the (2,2) peak:
+                fixed <span class="math-unit"><span class="math-var">χ<sub>1z</sub></span> = 0.3</span>,
+                <span class="math-unit"><span class="math-var">χ<sub>2z</sub></span> = 0.0</span>, native start time
+                <span class="math-unit"><span class="math-var">t<sub>0</sub></span> = 20M</span> after the (2,2) peak:
                 relative amplitudes <span class="math-var">Ã<sub>221</sub></span> and
                 <span class="math-var">Ã<sub>330</sub></span> (native ratios to
                 <span class="math-var">Ã<sub>220</sub></span>) vs mass ratio <span class="math-var">q</span>.
@@ -1015,7 +1015,7 @@
         <p class="section-lede">
           Short animations built from the same BBH:0305 fits explored above — the
           inspiral-to-ringdown story, overtones building up, the mismatch scan,
-          the C = E × T factorisation, and the spectrum moving with spin — plus the
+          the <span class="math-unit">C = E × T</span> factorisation, and the spectrum moving with spin — plus the
           Teukolsky-potential figure.
         </p>
         <div id="gallery-grid" class="gallery-grid"></div>
@@ -1037,7 +1037,7 @@
           through the thesis itself, to recent work computing quasinormal excitation
           factors directly — modern tabulated QNEFs, ringdown reconstruction, and
           detector-side tests of overtones. Each card notes how that paper relates
-          to the C = E × T story on this page.
+          to the <span class="math-unit">C = E × T</span> story on this page.
         </p>
         <div id="papers-grid" class="papers-grid"></div>
         <noscript>
@@ -1066,8 +1066,8 @@
             <p>
               All waveform fits use SXS simulation <strong>BBH:0305</strong> at its
               Level-6 resolution (Lev6): the (2,2) strain mode of the merger remnant,
-              whose final mass and spin are M<sub>f</sub> = 0.95203 (total-mass units)
-              and χ<sub>f</sub> = 0.692085. The catalog is the Simulating eXtreme
+              whose final mass and spin are <span class="math-unit">M<sub>f</sub> = 0.95203</span> (total-mass units)
+              and <span class="math-unit">χ<sub>f</sub> = 0.692085</span>. The catalog is the Simulating eXtreme
               Spacetimes (SXS) v3 catalog —
               <a href="https://data.black-holes.org/simulations/index.html">data.black-holes.org/simulations/index.html</a>
               — whose 3756 simulations include the 590-simulation set passing the
