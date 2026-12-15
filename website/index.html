@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Sound of Spacetime Settling — Black-Hole Ringdown</title>
   <meta name="description" content="An interactive introduction to black-hole ringdown, quasinormal overtones, and source factors C = E × T, based on Aditya Sharma's UT Austin thesis (Dec 2022) and SXS simulation BBH:0305.">
+  <script>
+    /* Theme pre-paint: stored choice > system preference > light.
+       Sets html[data-theme] before CSS paints (no flash); js/tabs.js
+       owns the toggle button and keeps it in sync. */
+    (function () {
+      var t = null;
+      try { t = window.localStorage.getItem('ringdown-theme'); } catch (e) { t = null; }
+      if (t !== 'dark' && t !== 'light') {
+        try { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        catch (e2) { t = 'light'; }
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
 </head>
@@ -17,25 +31,30 @@
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="#story">Story</a></li>
-          <li><a href="#overtones">Overtones</a></li>
-          <li><a href="#mismatch">Mismatch</a></li>
-          <li><a href="#spectrum">Spectrum</a></li>
-          <li><a href="#factorization">C = E × T</a></li>
-          <li><a href="#binary">Binary</a></li>
-          <li><a href="#gallery">Animations</a></li>
-          <li><a href="#papers">Papers</a></li>
-          <li><a href="#data">Data</a></li>
+          <li><a href="#tab-ringdown">Ringdown</a></li>
+          <li><a href="#tab-excitation">Excitation</a></li>
+          <li><a href="#tab-nonlinear">Nonlinear</a></li>
+          <li><a href="#tab-foundations">Foundations</a></li>
+          <li><a href="#tab-surrogates">Surrogates</a></li>
+          <li><a href="#tab-detector">Detector</a></li>
+          <li><a href="#tab-binary">Binary</a></li>
+          <li><a href="#tab-animations">Animations</a></li>
+          <li><a href="#tab-papers">Papers</a></li>
+          <li><a href="#tab-data">Data</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero: the canvas is absolutely positioned inside this section and animated by hero/blackhole.js -->
+    <!-- Hero: scholarly plate layout — title block on paper, then the
+         (still dark, procedural) black-hole canvas framed as a plate,
+         animated by hero/blackhole.js. The canvas keeps a definite
+         sized frame (.hero-plate-frame) that its sizing code observes. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <canvas id="bh-canvas" aria-hidden="true"></canvas>
-      <div class="hero-overlay" aria-hidden="true"></div>
-
+      <div class="hero-grid">
+        <div class="hero-main">
       <div class="container hero-content">
         <p class="eyebrow">Black-hole ringdown · Quasinormal modes · SXS BBH:0305</p>
         <h1 id="hero-title">The Sound of <em>Spacetime</em> Settling</h1>
@@ -53,6 +72,7 @@
           <a href="#story">Begin the story <span class="scroll-cue-arrow" aria-hidden="true">↓</span></a>
         </p>
       </div>
+
 
       <div class="container hero-controls-wrap">
         <div class="hero-controls glass-card" role="group" aria-labelledby="bh-controls-title">
@@ -74,12 +94,26 @@
           </div>
         </div>
       </div>
+        </div>
+      <div class="container hero-plate-wrap">
+        <figure class="hero-plate">
+          <div class="hero-plate-frame">
+            <canvas id="bh-canvas" aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="hero-plate-caption">
+            Plate I — The remnant as a lensed Kerr shadow: light from behind the hole
+            is bent around its photon ring. A schematic, procedural visualisation —
+            not numerical-relativity data. The controls change its spin, tilt and speed.
+          </figcaption>
+        </figure>
+      </div>
+      </div>
     </section>
 
     <!-- 1 · Story -->
     <section class="section" id="story" aria-labelledby="story-title">
       <div class="container">
-        <p class="section-kicker">01 · The thesis in brief</p>
+        <p class="section-kicker">The thesis in brief</p>
         <h2 id="story-title">A bell, a merger, and a factorisation</h2>
         <p class="section-lede">
           When two black holes merge, the newborn remnant does not become perfectly
@@ -144,11 +178,54 @@
       </div>
     </section>
 
-    <!-- 2 · Overtone explorer -->
-    <section class="section section--alt" id="overtones" aria-labelledby="overtones-title">
+    <!-- Research-field tabs: hero + story above stay as the landing;
+         the explorers that used to be numbered sections 02–06 now live
+         inside these panels (js/tabs.js). Legacy anchors (#overtones,
+         #mismatch, #spectrum, #factorization, #binary) are kept as
+         in-panel spans so old links still land in the right field. -->
+    <section class="section section--alt tabs-section" id="research-fields" aria-label="Research fields">
       <div class="container">
-        <p class="section-kicker">02 · Overtone explorer</p>
-        <h2 id="overtones-title">Watching overtones build a waveform</h2>
+        <p class="section-kicker">Research fields</p>
+        <div class="tabs" id="tabs">
+          <div class="tablist" role="tablist" aria-label="Research fields">
+            <button class="tab-btn" role="tab" id="tab-ringdown" data-tab="ringdown" aria-controls="panel-ringdown" aria-selected="true">Ringdown &amp; overtones</button>
+            <button class="tab-btn" role="tab" id="tab-excitation" data-tab="excitation" aria-controls="panel-excitation" aria-selected="false" tabindex="-1">Excitation &amp; source factors</button>
+            <button class="tab-btn" role="tab" id="tab-nonlinear" data-tab="nonlinear" aria-controls="panel-nonlinear" aria-selected="false" tabindex="-1">Nonlinear ringdown</button>
+            <button class="tab-btn" role="tab" id="tab-foundations" data-tab="foundations" aria-controls="panel-foundations" aria-selected="false" tabindex="-1">Perturbation foundations</button>
+            <button class="tab-btn" role="tab" id="tab-surrogates" data-tab="surrogates" aria-controls="panel-surrogates" aria-selected="false" tabindex="-1">Surrogates &amp; catalogs</button>
+            <button class="tab-btn" role="tab" id="tab-detector" data-tab="detector" aria-controls="panel-detector" aria-selected="false" tabindex="-1">Detector spectroscopy</button>
+            <button class="tab-btn" role="tab" id="tab-binary" data-tab="binary" aria-controls="panel-binary" aria-selected="false" tabindex="-1">Binary dynamics</button>
+            <button class="tab-btn" role="tab" id="tab-animations" data-tab="animations" aria-controls="panel-animations" aria-selected="false" tabindex="-1">Animations</button>
+            <button class="tab-btn" role="tab" id="tab-papers" data-tab="papers" aria-controls="panel-papers" aria-selected="false" tabindex="-1">Papers</button>
+            <button class="tab-btn" role="tab" id="tab-data" data-tab="data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Data &amp; provenance</button>
+          </div>
+
+          <section class="tab-panel" role="tabpanel" id="panel-ringdown" aria-labelledby="tab-ringdown" tabindex="0">
+            <p class="section-kicker">Ringdown &amp; overtones</p>
+            <h2 id="ringdown-title">Early overtones, with the controls to believe them</h2>
+            <p class="section-lede">
+              A struck bell sounds more than its fundamental note, and so does the
+              remnant left by a merger: for a few tens of <span class="math-var">M</span> after
+              the peak, the (2,2) waveform is a sum of the fundamental tone plus a ladder
+              of faster-dying overtones. The working model is thesis Eq.&thinsp;(20),
+              <span class="math-var">h<sub>N</sub>(t) = Σ<sub>n</sub> C<sub>n</sub> e<sup>−iω<sub>n</sub>(t−t<sub>0</sub>)</sup></span>
+              (written out in the explorer below): fixed Kerr frequencies
+              <span class="math-var">ω<sub>n</sub></span>, complex amplitudes <span class="math-var">C<sub>n</sub></span>
+              refitted at each start time <span class="math-var">t<sub>0</sub></span>.
+            </p>
+            <p>
+              Since the 2022 thesis, this picture has been confirmed with the control it
+              lacked: Giesler et al. (2024, arXiv:2411.11269) show (2,2) overtone amplitudes
+              stay stable across fit start times on high-accuracy NR waveforms — ruling out
+              “linear modes spuriously fitting a nonlinear waveform” — while also finding
+              second-order content <em>inside</em> (2,2) itself (see the Nonlinear tab).
+              Gao et al.&rsquo;s robustness discipline (constancy over time <em>plus</em>
+              consistency across fitting models) and Dyer &amp; Moore&rsquo;s catalog-wide
+              Bayesian audit now set the bar any overtone claim has to clear. The explorers
+              below are this project&rsquo;s own reproduction of that story on BBH:0305.
+            </p>
+            <span id="overtones" class="anchor-span" aria-hidden="true"></span>
+            <h3 id="overtones-title">Watching overtones build a waveform</h3>
         <p class="section-lede">
           After the peak, the (2,2) waveform is modelled as a sum of damped tones,
           one for the fundamental (<span class="math-var">n</span> = 0) and one for each
@@ -187,14 +264,9 @@
             to 6.73×10<sup>−7</sup>.
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 3 · Mismatch / start time -->
-    <section class="section" id="mismatch" aria-labelledby="mismatch-title">
-      <div class="container">
-        <p class="section-kicker">03 · Mismatch &amp; start time</p>
-        <h2 id="mismatch-title">When can the ringdown be trusted to start?</h2>
+        <span id="mismatch" class="anchor-span" aria-hidden="true"></span>
+        <h3 id="mismatch-title">When can the ringdown be trusted to start?</h3>
         <p class="section-lede">
           The mismatch <span class="math-var">M</span>(t<sub>0</sub>, N) measures how badly a
           ringdown model with tones up to <span class="math-var">N</span>, fitted from start
@@ -234,14 +306,9 @@
             quasi-constant offset over the decaying signal (docs/03c).
           </p>
         </div>
-      </div>
-    </section>
 
-    <!-- 4 · QNM spectrum -->
-    <section class="section section--alt" id="spectrum" aria-labelledby="spectrum-title">
-      <div class="container">
-        <p class="section-kicker">04 · QNM spectrum explorer</p>
-        <h2 id="spectrum-title">The spectrum behind the ringing</h2>
+        <span id="spectrum" class="anchor-span" aria-hidden="true"></span>
+        <h3 id="spectrum-title">The spectrum behind the ringing</h3>
         <p class="section-lede">
           Every tone in the fits above is one point in the complex frequency plane:
           its real part sets the oscillation frequency, its imaginary part (always
@@ -266,14 +333,41 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 5 · Factorization C = E × T -->
-    <section class="section" id="factorization" aria-labelledby="factorization-title">
-      <div class="container">
-        <p class="section-kicker">05 · C = E × T</p>
-        <h2 id="factorization-title">How much is the black hole, how much is the merger?</h2>
+        <div class="note">
+          <strong>Open questions.</strong> How early is a pure linear QNM sum valid, and
+          how many overtones are genuinely supported at a given start time? This
+          project&rsquo;s Gao-style diagnostic on BBH:0305 supports ~6 overtones at/before
+          the peak but only <span class="math-var">n</span> = 0 (+1) by
+          <span class="math-var">t<sub>0</sub></span> ≈ +20M — and in detector data the label of
+          the early-time excess (overtone vs quadratic vs direct-wave) is still contested
+          (see Detector spectroscopy). What would settle it: the full
+          <span class="math-var">t<sub>0</sub> × N</span> mismatch grid with a greedy
+          (Gao-style) mode-selection cross-check against <code>qnmfits</code>.
+        </div>
+
+        <div class="tab-papers-wrap">
+          <h3 class="tab-papers-title">Key papers in this field</h3>
+          <div class="tab-papers" data-field="ringdown"></div>
+        </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" id="panel-excitation" aria-labelledby="tab-excitation" tabindex="0" hidden>
+            <p class="section-kicker">Excitation &amp; source factors</p>
+            <h2 id="excitation-title">Separating what Kerr can do from what the merger did</h2>
+            <p class="section-lede">
+              Every measured tone strength <span class="math-var">C<sub>n</sub></span> is a product
+              of two very different things: the excitation factor <span class="math-var">E<sub>n</sub></span>,
+              fixed by the remnant Kerr black hole alone, and the source factor
+              <span class="math-var">T<sub>n</sub></span>, which remembers this particular plunge
+              and merger. Lo, Sabani &amp; Cardoso (2025, arXiv:2504.00084) now supply that
+              <span class="math-var">E<sub>n</sub></span> in a single modern convention, replacing the
+              thesis&rsquo;s piecemeal MST calibration; Oshita &amp; Cardoso show that
+              <span class="math-var">E</span>-weighted reconstruction is also what gives the fit
+              start time <span class="math-var">t<sub>0</sub></span> a physical meaning.
+            </p>
+            <span id="factorization" class="anchor-span" aria-hidden="true"></span>
+            <h3 id="factorization-title">How much is the black hole, how much is the merger?</h3>
         <p class="section-lede">
           Following Oshita et al., each fitted amplitude factorises (thesis Eq. 24) as
           <span class="math-var">C<sub>22n</sub> = E<sub>22n</sub> × T<sub>22n</sub></span>. The
@@ -332,14 +426,323 @@
           qualitatively, as the fast-dying overtones leave the fit. See the stage-1
           README in the project source.
         </p>
-      </div>
-    </section>
 
-    <!-- 6 · Binary merger -->
-    <section class="section section--alt" id="binary" aria-labelledby="binary-title">
-      <div class="container">
-        <p class="section-kicker">06 · Binary merger</p>
-        <h2 id="binary-title">Two black holes, one ringdown</h2>
+        <h3>Lo et al.&rsquo;s excitation factors, cross-checked</h3>
+        <p>
+          The bar chart above uses the thesis-era excitation factors. The chart below
+          compares, at the BBH:0305 remnant spin, Lo et al.&rsquo;s Teukolsky excitation
+          factors <span class="math-var">B<sup>Teuk</sup><sub>22n</sub></span> (the modern
+          Sasaki–Nakamura table, arXiv:2504.00084) against the stage-2 MST values in the
+          older Zhang–Berti normalisation, <span class="math-var">E<sup>(ZB)</sup><sub>22n</sub></span>.
+        </p>
+        <div class="card chart-card">
+          <canvas id="lo-canvas" class="tab-chart" role="img" aria-label="Comparison chart of excitation-factor magnitudes from Lo et al. 2025 against the stage-2 MST Zhang-Berti-normalised values, for overtone indices n from 0 to 7 at remnant spin a equals 0.692085, with their ratio."></canvas>
+          <p class="chart-caption">
+            |<span class="math-var">B<sup>Teuk</sup><sub>22n</sub></span>| (Lo et al. 2025) vs
+            |<span class="math-var">E<sup>(ZB)</sup><sub>22n</sub></span>| (stage-2 MST), and the
+            ratio of the two, at <span class="math-var">a</span> = 0.692085 for
+            <span class="math-var">n</span> = 0…7. The ratio is smooth and nearly spin-independent
+            at fixed <span class="math-var">n</span> but drifts with <span class="math-var">n</span>
+            (≈0.060 → 0.030) — a normalisation-conversion problem, not new physics.
+            Provenance: <code>data/lo_comparison.json</code> (stage-3.1).
+          </p>
+        </div>
+
+        <h3>Where the MST excitation factors come from: the <span class="math-var">f<sub>n</sub></span> coefficients</h3>
+        <p>
+          The thesis computed its <span class="math-var">E<sub>n</sub></span> from the
+          Mano–Suzuki–Takasugi (MST) series: a renormalised-angular-momentum recurrence
+          whose coefficients <span class="math-var">f<sub>n</sub></span> (with
+          <span class="math-var">f<sub>0</sub></span> = 1) must converge before any excitation
+          factor exists. This chart shows those coefficients for the BBH:0305 remnant —
+          the machinery underneath the bars above.
+        </p>
+        <div class="card chart-card">
+          <canvas id="fn-canvas" class="tab-chart" role="img" aria-label="Logarithmic chart of the magnitude of MST recurrence coefficients f sub n for n from minus 15 to plus 15 at remnant spin a equals 0.692085, peaking at f 0 equals 1 and falling by many orders of magnitude away from zero."></canvas>
+          <p class="chart-caption">
+            |<span class="math-var">f<sub>n</sub></span>| for <span class="math-var">n</span> = −15…+15
+            (log scale) from stage-2 <code>MSTRecurrence.fn_coeffs</code> at
+            <span class="math-var">a</span> = 0.692085, <span class="math-var">M<sub>f</sub>ω<sub>220</sub></span>
+            = 0.529123 − 0.081087i. <span class="math-var">f<sub>0</sub></span> = 1 by construction;
+            coefficients fall to ~10<sup>−13</sup>–10<sup>−17</sup> by |<span class="math-var">n</span>| = 15,
+            which is what makes the MST sum usable. Provenance: <code>data/fn_coeffs.json</code> (stage 2).
+          </p>
+        </div>
+
+        <div class="note">
+          <strong>Open questions.</strong> The analytic
+          <span class="math-var">B<sup>Teuk</sup> ↔ E<sup>(ZB)</sup></span> conversion above is
+          still an empirical, <span class="math-var">n</span>-dependent ratio rather than a derived
+          formula; mirror-mode and near-exceptional-point effects on recovered
+          <span class="math-var">E</span> as <span class="math-var">χ → 1</span> are unresolved.
+          What would change this: a complex <span class="math-var">T = C/E</span> rebuild of
+          BBH:0305 against the Lo tables, validated on the Kubota–Motohashi benchmark
+          (known <span class="math-var">E</span> by construction) to better than 10%.
+        </div>
+
+        <div class="tab-papers-wrap">
+          <h3 class="tab-papers-title">Key papers in this field</h3>
+          <div class="tab-papers" data-field="excitation"></div>
+        </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" id="panel-nonlinear" aria-labelledby="tab-nonlinear" tabindex="0" hidden>
+            <p class="section-kicker">Nonlinear ringdown</p>
+            <h2 id="nonlinear-title">When tones multiply: quadratic modes</h2>
+            <p class="section-lede">
+              Ringdown is not perfectly linear: the waves themselves carry energy, so two
+              parent tones can couple and drive a new, damped tone at the sum of their
+              frequencies — a <strong>quadratic mode</strong>. The leading example is
+              (2,2,0)×(2,2,0) → (4,4): in the (4,4) harmonic this driven tone can exceed
+              the linear (4,4) fundamental and improves (4,4) fits by up to ~100×
+              (Mitman et al. 2023; Cheung et al. 2024, 500+ SXS simulations). Its amplitude
+              scales as the <em>product</em> of its parents, so it is strongest right at the
+              peak — exactly where linear overtone fits are most strained, and part of what
+              the high overtones were absorbing in (2,2) itself (Giesler et al. 2024).
+            </p>
+            <div class="card chart-card">
+              <canvas id="quadratic-canvas" class="tab-chart" role="img" aria-label="Chart of BBH:0305 fit mismatch versus fit start time for three models: linear overtones only, linear plus the 220 times 220 quadratic mode, and linear plus two quadratic modes. Adding the quadratic mode improves the early-time mismatch."></canvas>
+              <p class="chart-caption">
+                BBH:0305 (2,2) mismatch vs start time <span class="math-var">t<sub>0</sub></span>:
+                linear <span class="math-var">N</span> = 7 overtones only, plus the
+                (2,2,0)×(2,2,0) quadratic mode, plus two quadratic modes (stage-3.3 fit).
+                The quadratic term cuts the early-time mismatch most where the linear
+                model is weakest (×4 by <span class="math-var">t<sub>0</sub></span> = −10M);
+                by <span class="math-var">t<sub>0</sub></span> ≈ 0 the linear sum is already at
+                ~7×10<sup>−7</sup> and the gain is small. Provenance:
+                <code>data/quadratic.json</code> (stage-3.3).
+              </p>
+            </div>
+            <div class="note">
+              <strong>Open questions.</strong> Quadratic modes are NR consensus, but their
+              identification in <em>detector</em> data is contested: Wang et al. (2026)
+              claim a (2,2,<span class="math-var">n</span>) quadratic signal in GW250114
+              (Bayes factor 62), while overtone, direct-wave and light-ring interpretations
+              compete for the same early-time excess. On the theory side, first-principles
+              Kerr coupling coefficients (Khera &amp; Yang 2026) are only now appearing to
+              check fitted amplitudes against.
+            </div>
+
+            <div class="tab-papers-wrap">
+              <h3 class="tab-papers-title">Key papers in this field</h3>
+              <div class="tab-papers" data-field="nonlinear"></div>
+            </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" id="panel-foundations" aria-labelledby="tab-foundations" tabindex="0" hidden>
+            <p class="section-kicker">Perturbation foundations</p>
+            <h2 id="foundations-title">The machinery under every tone</h2>
+            <p class="section-lede">
+              Every frequency and excitation factor on this page comes from one equation:
+              Teukolsky&rsquo;s master equation for perturbations of a Kerr black hole,
+              solved by the Mano–Suzuki–Takasugi (MST) series, by Leaver&rsquo;s continued
+              fractions, or — in the modern toolkit — by the maintained Black Hole
+              Perturbation Toolkit packages. Two pieces of that machinery are plotted
+              below from this project&rsquo;s own computations: the photon orbits that the
+              high-<span class="math-var">ℓ</span> tones orbit, and the spherical–spheroidal
+              mixing that quietly contaminates mode-by-mode amplitudes at high spin.
+            </p>
+            <div class="card chart-card">
+              <canvas id="photon-canvas" class="tab-chart" role="img" aria-label="Chart of Kerr photon-orbit radii versus spin a from 0 to 0.99 in units of the remnant mass: horizon radius, prograde photon orbit, prograde ISCO, and critical impact parameter."></canvas>
+              <p class="chart-caption">
+                Characteristic radii vs spin <span class="math-var">a</span> (units of
+                <span class="math-var">M</span> = 1): horizon <span class="math-var">r<sub>+</sub></span>,
+                prograde photon orbit <span class="math-var">r<sub>ph,pro</sub></span>, prograde ISCO
+                <span class="math-var">r<sub>ISCO,pro</sub></span>, and critical impact parameter
+                <span class="math-var">b<sub>crit</sub></span>, from Bardeen&rsquo;s formulas —
+                the light-ring picture behind the eikonal (high-<span class="math-var">ℓ</span>)
+                correspondence <span class="math-var">ω ≈ ℓΩ<sub>ph</sub> − i(n+½)|λ<sub>L</sub>|</span>.
+                Provenance: <code>data/photon_orbit.json</code> (Mathematica reproduction).
+              </p>
+            </div>
+            <div class="card chart-card">
+              <canvas id="mixing-canvas" class="tab-chart" role="img" aria-label="Chart of spherical to spheroidal harmonic mixing coefficients versus spin a from 0 to 0.95, showing leakage of the spheroidal 220 mode into the spherical 32 harmonic and the reverse leakage."></canvas>
+              <p class="chart-caption">
+                Spherical–spheroidal mixing vs spin <span class="math-var">a</span>
+                (<code>postmerger.spherical_spheroidal_mixing</code>, BK14 fits): e.g.
+                <span class="math-var">μ<sub>32←220</sub></span> ≈ 0.068 + 0.011i at the BBH:0305
+                remnant spin — the spheroidal (2,2,0) tone leaks into the spherical (3,2)
+                harmonic by ~7%. Basis matters: every amplitude on this site should say
+                which basis it was fitted in. Provenance: <code>data/mixing.json</code>.
+              </p>
+            </div>
+            <figure class="card chart-card teukolsky-fig">
+              <img src="assets/teukolsky_potential.png" alt="Plot of the Teukolsky effective potential for gravitational perturbations of a Kerr black hole, showing the potential barrier whose peak-and-trough structure traps ringdown waves between the photon orbit and infinity.">
+              <figcaption class="chart-caption">
+                The Teukolsky effective potential: ringdown tones are the quasi-bound
+                states trapped between the potential peak (near the photon orbit) and
+                infinity, leaking to both horizon and infinity — which is why their
+                frequencies are complex. Figure from the project&rsquo;s Teukolsky
+                exploration; also in the Animations gallery below.
+              </figcaption>
+            </figure>
+
+            <div class="tab-papers-wrap">
+              <h3 class="tab-papers-title">Key papers in this field</h3>
+              <div class="tab-papers" data-field="foundations"></div>
+            </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" id="panel-surrogates" aria-labelledby="tab-surrogates" tabindex="0" hidden>
+            <p class="section-kicker">Surrogates &amp; catalogs</p>
+            <h2 id="surrogates-title">From one merger to a predictive map</h2>
+            <p class="section-lede">
+              The thesis fitted tones one simulation at a time (~590 of them). Modern
+              <strong>ringdown surrogates</strong> instead learn the whole map from
+              progenitor parameters to tone amplitudes: Pacilio et al.&rsquo;s
+              <code>postmerger</code> Gaussian-process surrogate (16 modes at 20M after the
+              peak, errors ~100× below detector errors) and the CCE-based
+              <code>NRSur3dq8_RD</code> surrogate. The chart below is Pacilio&rsquo;s map
+              evaluated here; the table is this project&rsquo;s matched-definition check
+              of <code>NRSur3dq8_RD</code>&rsquo;s remnant prediction for BBH:0305.
+            </p>
+            <div class="card chart-card">
+              <canvas id="surrogate-canvas" class="tab-chart" role="img" aria-label="Chart of Pacilio postmerger surrogate relative ringdown amplitudes versus mass ratio q from 1 to 6 at fixed spins chi1z equals 0.3 and chi2z equals 0, showing the 221 to 220 amplitude ratio and the 330 to 220 ratio."></canvas>
+              <p class="chart-caption">
+                <code>postmerger 3dq8_20M</code> (Pacilio et al. 2024, arXiv:2408.05276) at
+                fixed <span class="math-var">χ<sub>1z</sub></span> = 0.3,
+                <span class="math-var">χ<sub>2z</sub></span> = 0.0, native start time
+                <span class="math-var">t<sub>0</sub></span> = 20M after the (2,2) peak:
+                relative amplitudes <span class="math-var">Ã<sub>221</sub></span> and
+                <span class="math-var">Ã<sub>330</sub></span> (native ratios to
+                <span class="math-var">Ã<sub>220</sub></span>) vs mass ratio <span class="math-var">q</span>.
+                Provenance: <code>data/surrogate_pacilio.json</code> (stage-3.7).
+              </p>
+            </div>
+            <div class="card chart-card">
+              <h3>NRSur3dq8_RD remnant check for BBH:0305 (stage 3.8)</h3>
+              <div class="table-wrap">
+                <table class="factor-table compact-table">
+                  <caption>Surrogate-predicted remnant vs the SXS BBH:0305 remnant values used throughout this page</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Quantity</th>
+                      <th scope="col">NRSur3dq8_RD prediction</th>
+                      <th scope="col">SXS BBH:0305</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row" class="factor-label">Final mass <span class="math-var">M<sub>f</sub></span></th>
+                      <td>0.952022 ± 0.000080</td>
+                      <td>0.952033</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="factor-label">Final spin <span class="math-var">χ<sub>f</sub></span></th>
+                      <td>0.692112 ± 0.000048</td>
+                      <td>0.692085</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="chart-caption">
+                Both surrogate values agree with the SXS remnant well within the quoted
+                surrogate uncertainties (mass by 1.1×10<sup>−5</sup>, spin by
+                2.7×10<sup>−5</sup>) — a matched-definition check: amplitude comparisons
+                only agree when extraction definitions (start time, mode set, frame)
+                match, as stage 3.7&rsquo;s Pacilio-vs-fit comparison shows.
+              </p>
+            </div>
+            <p>
+              The catalog behind all of this is now <strong>SXS v3</strong>: 3,756
+              configurations (counters in the Story section above), all CoM- and
+              memory-corrected, with the thesis&rsquo;s ~590-simulation filter reproducing
+              “590 exactly” inside v3 (this project&rsquo;s stage-3.10 query). CCE /
+              superrest-frame waveforms are the reference standard for precision ringdown
+              work; extrapolated waveforms need the frame corrections stated.
+            </p>
+
+            <div class="tab-papers-wrap">
+              <h3 class="tab-papers-title">Key papers in this field</h3>
+              <div class="tab-papers" data-field="surrogates"></div>
+            </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" id="panel-detector" aria-labelledby="tab-detector" tabindex="0" hidden>
+            <p class="section-kicker">Detector spectroscopy</p>
+            <h2 id="detector-title">Ringdown in real noise: GW250114</h2>
+            <p class="section-lede">
+              In detector data the same tones must survive noise, calibration and
+              windowing. The loudest event yet, <strong>GW250114</strong>
+              (<span class="math-var">M<sub>f</sub></span> ≈ 62.7 M<sub>☉</sub>,
+              <span class="math-var">χ<sub>f</sub></span> ≈ 0.68), is the first where the LVK
+              find the post-merger data genuinely require at least two Kerr modes —
+              (2,2,0) + (2,2,1) consistent to tens of percent at multiple post-peak times.
+              “Supported, model-conditional” is the honest label: the early-time excess is
+              real, but whether it is an overtone, a quadratic mode, a direct wave or a
+              light-ring prompt response is unresolved (2026 debate). The chart below is
+              the Kerr <span class="math-var">f–τ</span> map those claims are read off;
+              drag the mass slider to rescale it.
+            </p>
+            <div class="card chart-card">
+              <canvas id="detector-canvas" class="tab-chart" role="img" aria-label="Kerr frequency versus damping time diagram for the 220, 221 and 440 quasinormal modes at the GW250114 remnant mass and spin, with observed GW250114 values marked."></canvas>
+              <div class="controls-row controls-row--single">
+                <div class="control">
+                  <label for="gw-mass"><span class="control-label">Remnant mass <span class="math-var">M<sub>f</sub></span></span> <span class="control-value" id="gw-mass-val">62.7 M☉</span></label>
+                  <input id="gw-mass" type="range" min="10" max="150" step="0.1" value="62.7">
+                </div>
+              </div>
+              <p class="chart-caption">
+                Kerr <span class="math-var">f–τ</span> targets for GW250114
+                (<span class="math-var">M<sub>f</sub></span> = 62.7 M<sub>☉</sub>,
+                <span class="math-var">χ<sub>f</sub></span> ≈ 0.68, source frame; observed
+                frequencies are redshifted, <span class="math-var">z</span> ≈ 0.09):
+                220 at ≈248 Hz / τ ≈ 3.79 ms, 221 at ≈242 Hz / τ ≈ 1.25 ms, 440 at
+                ≈532 Hz (stage-3.9 <code>gw250114_qnm.py</code>). The mass slider rescales
+                <span class="math-var">f ∝ 1/M<sub>f</sub></span>, <span class="math-var">τ ∝ M<sub>f</sub></span>
+                at fixed spin. Provenance: stage-3.9 Kerr frequencies.
+              </p>
+            </div>
+            <div class="card chart-card">
+              <h3>How many modes does the data actually support? (Gao-style check, stage 3.2)</h3>
+              <div class="table-wrap">
+                <table class="factor-table compact-table">
+                  <caption>Supported overtone count vs fit start time for BBH:0305 (NR diagnostic)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Fit start time</th>
+                      <th scope="col">Overtones supported</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row" class="factor-label"><span class="math-var">t<sub>0</sub></span> ≈ 0 (at the peak)</th>
+                      <td><span class="math-var">N</span> ≥ 5</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="factor-label"><span class="math-var">t<sub>0</sub></span> ≈ +20M</th>
+                      <td><span class="math-var">N</span> ≤ 1</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="chart-caption">
+                Stage-3.2 robustness grid on the NR waveform: near the peak the data
+                support five or more overtones, but 20M later only the fundamental
+                (+ first overtone) survive — the fast-dying tones have decayed away.
+                Detector noise tightens this further, which is why GW250114 spectroscopy
+                rests on <span class="math-var">n</span> = 0, 1 alone.
+              </p>
+            </div>
+            <div class="note">
+              <strong>Contested, stated plainly.</strong> GW250114 needs ≥2 post-merger
+              components and the (2,2,0)+(2,2,1) pair matches Kerr to tens of percent —
+              but the <em>label</em> of the second component (overtone vs quadratic vs
+              direct/horizon vs light-ring) is model-conditional, and significance depends
+              on basis, priors and start-time/window choices. Any claim stronger than
+              “supported, model-conditional” overstates the 2026 state of play.
+            </div>
+
+            <div class="tab-papers-wrap">
+              <h3 class="tab-papers-title">Key papers in this field</h3>
+              <div class="tab-papers" data-field="detector"></div>
+            </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" id="panel-binary" aria-labelledby="tab-binary" tabindex="0" hidden>
+            <span id="binary" class="anchor-span" aria-hidden="true"></span>
+            <p class="section-kicker">Binary dynamics</p>
+            <h2 id="binary-title">Two black holes, one ringdown</h2>
         <p class="section-lede">
           The merger that makes the ringdown, as a live shader: two black holes
           (mass ratio q ≈ 1.22, like BBH:0305) orbit, inspiral as gravitational
@@ -351,26 +754,31 @@
           <iframe class="binary-frame" src="binary/index.html" title="Interactive binary black hole merger animation: orbit, inspiral, merger and ringdown" loading="lazy"></iframe>
           <p class="chart-caption">
             Live binary shader — the same sequence captured as GIFs in the Animations
-            gallery below. <a href="binary/index.html">Open it fullscreen</a>.
+            tab. <a href="binary/index.html">Open it fullscreen</a>.
           </p>
         </div>
         <p>
           <strong>Orbit</strong> (separation ~14M, slow) → <strong>inspiral</strong>
           (separation shrinks toward ~5M, orbital frequency climbs as the ripples
-          tighten) → <strong>merger</strong> (horizons coalesce; the flash and disrupted
-          disk are schematic stand-ins for the violent non-linear dynamics) →
+          tighten) → <strong>merger</strong> (horizons coalesce; the flash is a schematic
+          stand-in for the violent non-linear dynamics) →
           <strong>ringdown</strong> (the remnant rings with τ<sub>220</sub> ≈ 12.3 M<sub>f</sub>).
           This is an illustrative visualisation of the physics — Newtonian centres with
-          summed Schwarzschild-like light bending, not numerical-relativity data.
+          summed Schwarzschild-like light bending, not numerical-relativity data. There is
+          deliberately <strong>no accretion disk</strong>: a vacuum merger has no matter to
+          shine, and disk brightness would be an environment, not GR dynamics.
         </p>
-      </div>
-    </section>
 
-    <!-- 7 · Gallery -->
-    <section class="section" id="gallery" aria-labelledby="gallery-title">
-      <div class="container">
-        <p class="section-kicker">07 · Animations</p>
-        <h2 id="gallery-title">The ringdown, animated</h2>
+            <div class="tab-papers-wrap">
+              <h3 class="tab-papers-title">Key papers in this field</h3>
+              <div class="tab-papers" data-field="binary"></div>
+            </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" id="panel-animations" aria-labelledby="tab-animations" tabindex="0" hidden>
+            <span id="gallery" class="anchor-span" aria-hidden="true"></span>
+            <p class="section-kicker">Animations</p>
+            <h2 id="gallery-title">The ringdown, animated</h2>
         <p class="section-lede">
           Short animations built from the same BBH:0305 fits explored above — the
           inspiral-to-ringdown story, overtones building up, the mismatch scan,
@@ -385,14 +793,12 @@
             <code>visuals/</code> folder in the project source.
           </p>
         </noscript>
-      </div>
-    </section>
+          </section>
 
-    <!-- 7 · Papers -->
-    <section class="section" id="papers" aria-labelledby="papers-title">
-      <div class="container">
-        <p class="section-kicker">08 · Modern papers</p>
-        <h2 id="papers-title">After the thesis: a timeline</h2>
+          <section class="tab-panel" role="tabpanel" id="panel-papers" aria-labelledby="tab-papers" tabindex="0" hidden>
+            <span id="papers" class="anchor-span" aria-hidden="true"></span>
+            <p class="section-kicker">Modern papers</p>
+            <h2 id="papers-title">After the thesis: a timeline</h2>
         <p class="section-lede">
           From Giesler et al.&rsquo;s 2019 demonstration that overtones matter at the peak,
           through the thesis itself, to recent work computing quasinormal excitation
@@ -409,14 +815,12 @@
             in the project source.
           </p>
         </noscript>
-      </div>
-    </section>
+          </section>
 
-    <!-- 8 · Data & provenance -->
-    <section class="section section--alt" id="data" aria-labelledby="data-title">
-      <div class="container">
-        <p class="section-kicker">09 · Data &amp; provenance</p>
-        <h2 id="data-title">Where every number came from</h2>
+          <section class="tab-panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data" tabindex="0" hidden>
+            <span id="data" class="anchor-span" aria-hidden="true"></span>
+            <p class="section-kicker">Data &amp; provenance</p>
+            <h2 id="data-title">Where every number came from</h2>
         <p class="section-lede">
           This page is a static, offline-capable companion to the project source.
           Nothing on it is fetched from a CDN; every chart is drawn from data
@@ -472,6 +876,8 @@
             </p>
           </div>
         </div>
+          </section>
+        </div>
       </div>
     </section>
   </main>
@@ -501,6 +907,8 @@
   <script src="hero/blackhole.js"></script>
   <script src="js/core.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/tabcharts.js"></script>
   <script src="js/gallery.js"></script>
+  <script src="js/tabs.js"></script>
 </body>
 </html>

@@ -47,8 +47,11 @@
   var hoverMismatchIdx = -1;
   var mismatchGeom = null; // {box, xmin, xmax} from the last mismatch draw
 
-  var PALETTE = ['#e6edf7', '#f2a541', '#56b4e9', '#2ed3a6',
-                 '#f0e442', '#ff8a5c', '#cc79a7', '#b39ddb'];
+  /* Series palette (mismatch/QNM charts): mid-tone colours chosen to stay
+   * legible on BOTH the light paper and dark themes. Index 0 (N=0 / n=0)
+   * is overwritten in colors() from --ink so it inverts with the theme. */
+  var PALETTE = ['#292420', '#d97706', '#2f6da3', '#12836a',
+                 '#a08c14', '#d96a3b', '#b0527f', '#7a68b8'];
 
   /* ------------------------------------------------------------ utilities */
 
@@ -66,14 +69,20 @@
   }
 
   function colors() {
+    /* Theme-aware (light paper / dark ink, css/style.css): grid/axis/panel
+     * now read --grid/--axis/--chart-panel instead of hardcoded dark-theme
+     * rgba values, and PALETTE[0] follows --ink. Read at draw time, so a
+     * theme toggle + redrawAll() recolors every chart. */
+    var ink = cssVar(['--ink', '--text', '--foreground'], '#292420');
+    PALETTE[0] = ink;
     return {
-      fg: cssVar(['--text', '--foreground', '--ink'], '#e6edf7'),
-      muted: cssVar(['--muted', '--muted-text', '--secondary-text'], '#9fb0c3'),
-      accent: cssVar(['--accent'], '#f2a541'),
-      cyan: cssVar(['--sky', '--cyan', '--accent-cyan'], '#56b4e9'),
-      grid: 'rgba(230, 237, 247, 0.12)',
-      axis: 'rgba(230, 237, 247, 0.35)',
-      panel: 'rgba(10, 17, 32, 0.88)'
+      fg: ink,
+      muted: cssVar(['--muted', '--muted-text', '--secondary-text'], '#756a5a'),
+      accent: cssVar(['--accent'], '#b3502e'),
+      cyan: cssVar(['--sky', '--cyan', '--accent-cyan'], '#4f6d8f'),
+      grid: cssVar(['--grid'], 'rgba(41, 36, 32, 0.14)'),
+      axis: cssVar(['--axis'], 'rgba(41, 36, 32, 0.35)'),
+      panel: cssVar(['--chart-panel'], 'rgba(255, 253, 247, 0.94)')
     };
   }
 
@@ -917,6 +926,20 @@
     drawOvertone();
     drawMismatch();
     drawQnm();
+  }
+
+  /* Tabs integration (minimal hook, added for the research-field tabs):
+   * js/tabs.js dispatches window 'rd-tab-change' AFTER the newly selected
+   * panel becomes visible (canvases in hidden panels have 0 size), and
+   * also calls window.RingdownCharts.redrawAll() directly. Redrawing here
+   * on the event (deferred one tick so layout has settled) keeps the
+   * three charts correctly sized after any tab switch. redrawAll is
+   * idempotent, so a double invocation is harmless. */
+  if (typeof window !== 'undefined') {
+    window.RingdownCharts = { redrawAll: redrawAll };
+    window.addEventListener('rd-tab-change', function () {
+      setTimeout(redrawAll, 0);
+    });
   }
 
   function loadJson(key) {

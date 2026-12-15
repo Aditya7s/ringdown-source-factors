@@ -54,3 +54,15 @@ forced fetch-failure paths passed.
 - Offscreen IntersectionObserver pause and adaptive auto step-down
   share the tested loop path but were not separately driven in
   headless tests (see hero/README.md).
+
+## Tabs redesign + themes (verified in-app browser)
+
+- 10 tabs (7 fields + Animations/Papers/Data), one panel visible at a
+  time; deep links (#tab-*, legacy #overtones/#binary/#gallery) verified.
+- Light paper theme (framed hero plate, serif headings, single-ink KPI
+  numbers); dark theme via nav toggle (persisted, charts recolor via
+  CSS variables — verified both).
+- New tab charts drawn on activation (Lo, f_n, quadratic, photon-orbit,
+  mixing, Pacilio surrogate, detector f–tau with mass slider).
+- Binary GIFs recaptured disk-free with slim caption bar (panel-fix
+  marker protocol); gallery/lightbox verified with 15 media cards.

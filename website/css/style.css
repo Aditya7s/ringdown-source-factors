@@ -1,24 +1,57 @@
-/* The Sound of Spacetime Settling — ink-navy editorial theme.
-   Palette: Okabe–Ito accents on deep ink-navy. No external assets or fonts. */
+/* The Sound of Spacetime Settling — "European scholar" warm-paper theme.
+   Palette: pencil ink on warm cream paper, burnt-sienna clay accent,
+   slate-blue links, sage greens. No external assets or fonts.
+   NOTE for chart code: js/charts.js colors() reads --text/--foreground/
+   --ink, --muted, --accent, --sky/--cyan; js/tabcharts.js reads --ink,
+   --muted, --accent-2/--accent, --sky/--cyan, --green-bright/--green.
+   All are defined here (with --grid/--axis/--chart-panel aliases the
+   charts can consume). Text/background pairs are WCAG-AA on paper:
+   ink #292420 and ink-soft #4a4238 are >10:1, muted #756a5a ≈4.8:1,
+   sky #4f6d8f ≈5:1; accent #b3502e is used for large/bold text, rules
+   and fills only (buttons/active tab use ink fill with paper text). */
 
 :root {
-  --bg: #0a1120;
-  --bg-2: #0d1628;
-  --bg-footer: #08101e;
-  --ink: #e6edf7;
-  --ink-soft: #b8c6da;
-  --muted: #8fa3bd;
+  --bg: #faf6ee;
+  --bg-2: #f3eddd;
+  --bg-footer: #f3eddd;
+  --card: #fffdf7;
+  --ink: #292420;
+  --ink-soft: #4a4238;
+  --muted: #756a5a;
 
-  --accent: #e69f00;        /* Okabe–Ito orange */
-  --accent-2: #f2a541;      /* brighter orange, for text on navy */
-  --sky: #56b4e9;           /* Okabe–Ito sky blue */
-  --green: #009e73;         /* Okabe–Ito green (fills/borders) */
-  --green-bright: #35c99e;  /* green brightened enough for small text */
+  --accent: #b3502e;        /* burnt sienna / clay — large text, fills, rules */
+  --accent-2: #c75b39;      /* brighter clay — large headings / fills only */
+  --sky: #4f6d8f;           /* slate blue — links, kickers, chart cyan */
+  --green: #5f7161;         /* sage */
+  --green-bright: #3f7a5e;  /* sage deepened for small text on cream */
+  --gold: #a97b1f;          /* tabcharts/detector series (both themes) */
+  --plum: #7d4a68;          /* tabcharts series (both themes) */
+  --on-ink: #faf6ee;        /* text on ink-filled buttons/tabs */
+  --on-accent: #fff8ef;     /* text on clay fills */
+  --paper-line: rgba(41, 36, 32, 0.022);
+  --paper-dot: rgba(60, 48, 30, 0.035);
+  --nav-bg: rgba(250, 246, 238, 0.88);
+  --tint-sky: rgba(79, 109, 143, 0.10);
+  --tint-sky-strong: rgba(79, 109, 143, 0.30);
+  --tint-clay: rgba(179, 80, 46, 0.08);
+  --tint-clay-strong: rgba(179, 80, 46, 0.35);
+  --hairline: rgba(41, 36, 32, 0.08);
 
-  --border: rgba(230, 237, 247, 0.14);
-  --border-strong: rgba(230, 237, 247, 0.24);
-  --card-bg: rgba(255, 255, 255, 0.04);
-  --glass-bg: rgba(13, 22, 40, 0.62);
+  --border: rgba(41, 36, 32, 0.16);
+  --border-strong: rgba(41, 36, 32, 0.28);
+  --card-bg: #fffdf7;
+  --glass-bg: #fffdf7;
+
+  /* Aliases consumed by js/charts.js + js/tabcharts.js color helpers. */
+  --text: #292420;
+  --foreground: #292420;
+  --muted-text: #756a5a;
+  --secondary-text: #756a5a;
+  --cyan: #4f6d8f;
+  --grid: rgba(41, 36, 32, 0.14);
+  --axis: rgba(41, 36, 32, 0.35);
+  --chart-panel: rgba(255, 253, 247, 0.94);
+  --shadow-warm: 0 1px 2px rgba(60, 48, 30, 0.06), 0 8px 24px rgba(60, 48, 30, 0.07);
 
   --serif: Georgia, "Iowan Old Style", "Times New Roman", Times, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -27,6 +60,51 @@
   --nav-height: 64px;
   --container: 1100px;
   --radius: 18px;
+}
+
+/* Dark "warm ink" theme (toggle in nav, js/tabs.js; choice persisted in
+   localStorage 'ringdown-theme', default light). Overrides EVERY color
+   variable used by the page and by charts.js/tabcharts.js — including
+   literal alias values, because chart cssVar() helpers reject values
+   containing var(). Case: html[data-theme="dark"] wins over :root. */
+html[data-theme="dark"] {
+  --bg: #141210;
+  --bg-2: #1b1712;
+  --bg-footer: #100e0c;
+  --card: #1e1a16;
+  --card-bg: #1e1a16;
+  --glass-bg: #1e1a16;
+  --ink: #ece5d8;
+  --ink-soft: #d8cfc0;
+  --muted: #a79b88;
+  --accent: #e08a5f;
+  --accent-2: #eda06a;
+  --sky: #8fb4d9;
+  --green: #7fb89a;
+  --green-bright: #7fc49e;
+  --gold: #d9b26a;
+  --plum: #c48bb0;
+  --on-ink: #141210;
+  --on-accent: #241a12;
+  --border: rgba(236, 229, 216, 0.18);
+  --border-strong: rgba(236, 229, 216, 0.32);
+  --text: #ece5d8;
+  --foreground: #ece5d8;
+  --muted-text: #a79b88;
+  --secondary-text: #a79b88;
+  --cyan: #8fb4d9;
+  --grid: rgba(236, 229, 216, 0.14);
+  --axis: rgba(236, 229, 216, 0.38);
+  --chart-panel: rgba(30, 26, 22, 0.94);
+  --shadow-warm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --paper-line: rgba(236, 229, 216, 0.022);
+  --paper-dot: rgba(236, 229, 216, 0.03);
+  --nav-bg: rgba(20, 18, 16, 0.88);
+  --tint-sky: rgba(143, 180, 217, 0.12);
+  --tint-sky-strong: rgba(143, 180, 217, 0.35);
+  --tint-clay: rgba(224, 138, 95, 0.10);
+  --tint-clay-strong: rgba(224, 138, 95, 0.40);
+  --hairline: rgba(236, 229, 216, 0.08);
 }
 
 *,
@@ -42,21 +120,26 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  /* Warm paper substrate: faint ruled hairlines + dot grain (CSS only). */
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, var(--paper-line) 0 1px, transparent 1px 28px),
+    radial-gradient(var(--paper-dot) 1px, transparent 1.2px);
+  background-size: auto, 22px 22px;
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 1.125rem;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
   background: var(--accent);
-  color: #201600;
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 3px solid var(--sky);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -67,14 +150,14 @@ a {
 }
 
 a:hover {
-  color: var(--accent-2);
+  color: var(--accent);
 }
 
 code {
   font-family: var(--mono);
   font-size: 0.85em;
-  background: rgba(86, 180, 233, 0.12);
-  border: 1px solid rgba(86, 180, 233, 0.22);
+  background: var(--tint-sky);
+  border: 1px solid var(--tint-sky-strong);
   border-radius: 6px;
   padding: 0.08em 0.35em;
   overflow-wrap: anywhere;
@@ -90,8 +173,8 @@ code {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background: var(--accent);
-  color: #201600;
+  background: var(--ink);
+  color: var(--on-ink);
   font-weight: 700;
   text-decoration: none;
   padding: 0.6rem 1rem;
@@ -109,7 +192,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(10, 17, 32, 0.82);
+  background: var(--nav-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
@@ -162,49 +245,119 @@ code {
 
 .nav-links a:hover {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--tint-sky);
 }
 
 /* ---------- Hero ---------- */
 
 .hero {
   position: relative;
-  isolation: isolate;
+  padding: 1.5rem 0 1.25rem;
+}
+
+/* Landing hero fits ~one viewport: text+controls left, plate right
+   (stacked on narrow screens). */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem;
+  align-items: start;
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.hero-main {
+  /* Children become grid items (see placements below): text block in
+     column 1, plate + controls stacked in column 2 — hero ≈ one
+     viewport tall instead of two stacked columns. */
+  display: contents;
+}
+
+.hero-content {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.hero-plate-wrap {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.hero-controls-wrap {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 0;
+}
+
+.hero-main .container {
+  width: 100%;
+  margin-inline: 0;
+}
+
+.hero-main .hero-controls-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.hero-main .hero-controls-grid .button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.hero-content {
+  max-width: var(--container);
+  padding-top: 0.5rem;
+  padding-bottom: 0.75rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 3.4vw, 3rem);
+}
+
+/* Scholarly plate: the dark space scene framed on paper. The canvas
+   keeps a definite box (absolute inset-0 in a height-set frame) that
+   hero/blackhole.js sizes from clientWidth/clientHeight. */
+.hero-plate-wrap {
+  max-width: var(--container);
+}
+
+.hero-plate {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: var(--shadow-warm);
+  padding: clamp(0.6rem, 1.6vw, 1rem);
+}
+
+.hero-plate-frame {
+  position: relative;
+  /* Landscape plate (the shader is composed for wide frames); the
+     two-column hero stays near one viewport tall. */
+  height: auto;
+  aspect-ratio: 16 / 10;
+  min-height: 220px;
+  border-radius: 12px;
   overflow: hidden;
-  min-height: calc(100svh - var(--nav-height));
-  display: flex;
-  flex-direction: column;
-  padding: 3.5rem 0 1.75rem;
+  background: #0a1120;
 }
 
 #bh-canvas {
   position: absolute;
   inset: 0;
-  z-index: -2;
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(10, 17, 32, 0.62) 0%, rgba(10, 17, 32, 0.34) 48%, rgba(10, 17, 32, 0.10) 78%),
-    radial-gradient(ellipse 90% 60% at 50% 38%, transparent 0%, rgba(10, 17, 32, 0.35) 70%, rgba(10, 17, 32, 0.75) 100%),
-    linear-gradient(180deg, rgba(10, 17, 32, 0.45) 0%, rgba(10, 17, 32, 0.25) 35%, rgba(10, 17, 32, 0.72) 78%, var(--bg) 100%);
+.hero-plate-caption {
+  padding: 0.75rem 0.35rem 0.1rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--muted);
 }
 
-.hero-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  max-width: var(--container);
-  padding-top: 2rem;
-  padding-bottom: 2.5rem;
+.hero-overlay {
+  display: none;
 }
 
 .eyebrow {
@@ -215,19 +368,17 @@ code {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--sky);
-  text-shadow: 0 1px 10px rgba(10, 17, 32, 0.9);
 }
 
 .hero h1 {
   margin: 0 0 1.25rem;
   max-width: 15ch;
   font-family: var(--serif);
-  font-size: clamp(2.75rem, 7vw, 5.4rem);
+  font-size: clamp(2.3rem, 3.4vw, 3rem);
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.01em;
   text-wrap: balance;
-  text-shadow: 0 2px 24px rgba(10, 17, 32, 0.65);
 }
 
 .hero h1 em {
@@ -238,10 +389,9 @@ code {
 .hero-subtitle {
   margin: 0 0 1rem;
   max-width: 38rem;
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-size: clamp(1rem, 1.25vw, 1.08rem);
   line-height: 1.6;
   color: var(--ink);
-  text-shadow: 0 1px 14px rgba(10, 17, 32, 0.8);
 }
 
 .hero-thesis {
@@ -249,7 +399,6 @@ code {
   max-width: 38rem;
   font-size: 0.98rem;
   color: var(--ink-soft);
-  text-shadow: 0 1px 14px rgba(10, 17, 32, 0.8);
 }
 
 .hero-thesis cite {
@@ -258,7 +407,7 @@ code {
 }
 
 .scroll-cue {
-  margin: 2.2rem 0 0;
+  margin: 1.25rem 0 0;
 }
 
 .scroll-cue a {
@@ -268,7 +417,7 @@ code {
   padding: 0.55rem 1.1rem;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: rgba(10, 17, 32, 0.45);
+  background: var(--card);
   color: var(--ink);
   font-size: 0.92rem;
   font-weight: 600;
@@ -276,8 +425,8 @@ code {
 }
 
 .scroll-cue a:hover {
-  border-color: var(--accent-2);
-  color: var(--accent-2);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .scroll-cue-arrow {
@@ -293,16 +442,15 @@ code {
 /* ---------- Control panel (shared) ---------- */
 
 .glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-warm);
 }
 
 .hero-controls-wrap {
   max-width: var(--container);
+  margin-top: 1rem;
 }
 
 .hero-controls {
@@ -316,7 +464,7 @@ code {
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  color: var(--accent);
 }
 
 .hero-controls-grid {
@@ -359,8 +507,8 @@ code {
   font-weight: 700;
   line-height: 1.35;
   color: var(--sky);
-  background: rgba(86, 180, 233, 0.12);
-  border: 1px solid rgba(86, 180, 233, 0.32);
+  background: var(--tint-sky);
+  border: 1px solid var(--tint-sky-strong);
   border-radius: 999px;
   padding: 0.12rem 0.55rem;
   white-space: nowrap;
@@ -378,9 +526,9 @@ code {
   font: inherit;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #201600;
-  background: linear-gradient(180deg, var(--accent-2), var(--accent));
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--on-ink);
+  background: var(--ink);
+  border: 1px solid var(--ink);
   border-radius: 999px;
   padding: 0.62rem 1.15rem;
   cursor: pointer;
@@ -388,20 +536,20 @@ code {
 }
 
 .button:hover {
-  filter: brightness(1.08);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 /* ---------- Sections ---------- */
 
 .section {
   padding: clamp(4rem, 9vw, 7rem) 0;
-  border-top: 1px solid rgba(230, 237, 247, 0.07);
+  border-top: 1px solid var(--hairline);
 }
 
 .section--alt {
-  background:
-    linear-gradient(180deg, rgba(86, 180, 233, 0.035), rgba(86, 180, 233, 0.035)),
-    var(--bg-2);
+  background: var(--bg-2);
 }
 
 .section-kicker {
@@ -433,7 +581,7 @@ code {
 }
 
 .section p {
-  max-width: 46rem;
+  max-width: 68ch;
   color: var(--ink-soft);
 }
 
@@ -449,6 +597,22 @@ code {
 .section-lede strong,
 .section p strong {
   font-weight: 700;
+}
+
+/* Compact landing story (no sprawl above the tabbed pages). */
+#story {
+  padding: 3rem 0 3.5rem;
+}
+
+/* Tasteful drop cap on the story's opening paragraph only. */
+#story .section-lede::first-letter {
+  font-family: var(--serif);
+  font-size: 3.1em;
+  font-weight: 600;
+  line-height: 0.82;
+  float: left;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--accent);
 }
 
 /* Inline math scripts: small and tucked so they never inflate the line
@@ -477,14 +641,14 @@ sup {
   white-space: nowrap;
 }
 
-.eq {
+.section .eq {
   max-width: 46rem;
   margin: 1.75rem auto;
   text-align: center;
   padding: 1rem 1.4rem;
   overflow-x: auto;
-  background: rgba(230, 159, 0, 0.07);
-  border: 1px solid rgba(230, 159, 0, 0.28);
+  background: var(--tint-clay);
+  border: 1px solid var(--tint-clay-strong);
   border-left: 4px solid var(--accent-2);
   border-radius: 12px;
   font-family: var(--serif);
@@ -540,7 +704,7 @@ sup {
   margin-top: 1.5rem;
   padding: 0.9rem 1.1rem;
   border-left: 3px solid var(--sky);
-  background: rgba(86, 180, 233, 0.07);
+  background: var(--tint-sky);
   border-radius: 0 10px 10px 0;
   font-size: 0.95rem;
 }
@@ -548,10 +712,10 @@ sup {
 /* ---------- Cards & charts ---------- */
 
 .card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-warm);
 }
 
 .chart-card {
@@ -603,8 +767,8 @@ sup {
 .stats-note {
   margin-top: 1.25rem;
   padding: 0.9rem 1.1rem;
-  background: rgba(86, 180, 233, 0.08);
-  border: 1px solid rgba(86, 180, 233, 0.25);
+  background: var(--tint-sky);
+  border: 1px solid var(--tint-sky-strong);
   border-radius: 12px;
   color: var(--ink-soft);
   font-size: 0.95rem;
@@ -639,11 +803,10 @@ sup {
   color: var(--muted);
 }
 
-.stat:nth-child(1) .stat-number { color: var(--accent-2); }
-.stat:nth-child(2) .stat-number { color: var(--sky); }
-.stat:nth-child(3) .stat-number { color: var(--green-bright); }
-.stat:nth-child(4) .stat-number { color: var(--accent-2); }
-.stat:nth-child(5) .stat-number { color: var(--sky); }
+/* All stat numbers: single ink (serif) in both themes; labels muted. */
+.stat-number {
+  color: var(--ink);
+}
 
 .stat-label {
   display: block;
@@ -725,7 +888,7 @@ sup {
 #gallery-grid figure {
   margin: 0;
   padding: 1rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
@@ -756,7 +919,7 @@ sup {
 
 #papers-grid article {
   padding: 1.3rem 1.4rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
@@ -853,6 +1016,27 @@ sup {
 
   .hero-controls-grid .button {
     justify-self: start;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .hero-content,
+  .hero-plate-wrap,
+  .hero-controls-wrap {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .hero-controls-wrap {
+    margin-top: 0;
+  }
+
+  .hero-plate-frame {
+    height: auto;
+    min-height: 200px;
   }
 }
 
@@ -1102,20 +1286,37 @@ sup {
   white-space: nowrap;
 }
 .status-reproduced {
-  color: var(--green-bright);
-  border-color: rgba(53, 201, 158, 0.5);
-  background: rgba(0, 158, 115, 0.15);
+  color: #2f6b4f;
+  border-color: #9fc3ab;
+  background: #e3efe6;
 }
 .status-partial {
-  color: var(--accent-2);
-  border-color: rgba(242, 165, 65, 0.5);
-  background: rgba(230, 159, 0, 0.12);
+  color: #8a5a17;
+  border-color: #d9b978;
+  background: #f7ead2;
 }
 .status-scaffold,
 .status-unknown {
-  color: var(--sky);
-  border-color: rgba(86, 180, 233, 0.5);
-  background: rgba(86, 180, 233, 0.12);
+  color: #41597c;
+  border-color: #a9bfd4;
+  background: #e4ebf2;
+}
+
+html[data-theme="dark"] .status-reproduced {
+  color: #9fd8b4;
+  border-color: rgba(127, 196, 158, 0.45);
+  background: rgba(127, 196, 158, 0.16);
+}
+html[data-theme="dark"] .status-partial {
+  color: #eec27f;
+  border-color: rgba(217, 178, 106, 0.45);
+  background: rgba(217, 178, 106, 0.16);
+}
+html[data-theme="dark"] .status-scaffold,
+html[data-theme="dark"] .status-unknown {
+  color: #a9c6e8;
+  border-color: rgba(143, 180, 217, 0.45);
+  background: rgba(143, 180, 217, 0.14);
 }
 .paper-card h3 {
   margin: 0.2rem 0 0.4rem;
@@ -1137,7 +1338,7 @@ sup {
 }
 .gallery-error,
 .papers-error {
-  color: #ff9d94;
+  color: var(--accent);
 }
 
 /* Quality select injected by hero/blackhole.js — keep it on-theme. */
@@ -1182,7 +1383,7 @@ sup {
 }
 
 .charts-error {
-  border: 1px dashed rgba(242, 165, 65, 0.6);
+  border: 1px dashed var(--accent);
   border-radius: 12px;
   padding: 0.8rem 1rem;
 }
@@ -1239,5 +1440,265 @@ sup {
   .references-list a::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;
+  }
+}
+
+/* ---------- Research-field tabs (js/tabs.js) ---------- */
+
+.tabs-section {
+  scroll-margin-top: calc(var(--nav-height) + 8px);
+}
+
+.tabs {
+  scroll-margin-top: calc(var(--nav-height) + 8px);
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+/* Chosen pill pattern: inactive = transparent, ink-soft text, hairline
+   border; active = filled ink (--on-ink text). Works in both themes
+   because ink/on-ink invert together. */
+.tablist [role="tab"] {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.55rem 1.05rem;
+  cursor: pointer;
+}
+
+.tablist [role="tab"]:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--tint-sky);
+}
+
+.tablist [role="tab"][aria-selected="true"] {
+  color: var(--on-ink);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.tab-panel {
+  padding-top: 2.75rem;
+  scroll-margin-top: calc(var(--nav-height) + 8px);
+}
+
+.tab-panel[hidden] {
+  display: none !important;
+}
+
+/* Invisible legacy-anchor targets inside panels (#overtones etc.). */
+.anchor-span {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+.tab-chart {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border-radius: 10px;
+}
+
+.tab-panel .chart-card {
+  margin-top: 1.5rem;
+}
+
+.tab-panel h3 {
+  margin-top: 2.5rem;
+}
+
+.tab-panel h3:first-of-type {
+  margin-top: 2rem;
+}
+
+/* Per-tab compact papers row (populated by js/tabs.js from data/papers.json). */
+
+.tab-papers-wrap {
+  margin-top: 2.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.tab-papers-title {
+  margin-top: 0 !important;
+}
+
+.tab-papers-list {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab-paper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tab-paper a {
+  font-weight: 600;
+  color: var(--sky);
+}
+
+.tab-paper a:hover {
+  color: var(--accent);
+}
+
+.tab-paper-year {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.tab-papers-error,
+.tab-papers-empty {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Compact tables inside panels (surrogate numbers, Gao robustness). */
+
+.compact-table {
+  min-width: 0;
+}
+
+.compact-table tbody td {
+  font-family: var(--sans);
+}
+
+/* Teukolsky figure card (foundations panel). */
+
+.teukolsky-fig {
+  margin: 1.5rem 0 0;
+}
+
+.teukolsky-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Nav has 11 links now — tighten before it wraps. */
+
+@media (max-width: 1500px) {
+  .nav-inner {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    font-size: 1.12rem;
+  }
+
+  .nav-links a {
+    padding: 0.38rem 0.5rem;
+    font-size: 0.83rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .tab-chart {
+    height: 280px;
+  }
+
+  .tablist [role="tab"] {
+    font-size: 0.88rem;
+    padding: 0.5rem 0.8rem;
+  }
+}
+
+/* Theme toggle (nav): pill outline button, label set by js/tabs.js. */
+
+.theme-toggle {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0.38rem 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  background: var(--tint-sky);
+}
+
+/* Print every panel in the LIGHT theme regardless of the toggle; the
+   tablist and hero plate itself are chrome. */
+
+@media print {
+  :root,
+  html[data-theme="dark"] {
+    --bg: #ffffff;
+    --bg-2: #ffffff;
+    --bg-footer: #ffffff;
+    --card: #ffffff;
+    --card-bg: #ffffff;
+    --glass-bg: #ffffff;
+    --ink: #111111;
+    --ink-soft: #222222;
+    --muted: #444444;
+    --accent: #8a3b1d;
+    --accent-2: #8a3b1d;
+    --sky: #33506e;
+    --green: #33513d;
+    --green-bright: #2c5940;
+    --gold: #7a5c14;
+    --plum: #5f364e;
+    --on-ink: #ffffff;
+    --on-accent: #ffffff;
+    --border: rgba(0, 0, 0, 0.25);
+    --border-strong: rgba(0, 0, 0, 0.4);
+    --text: #111111;
+    --foreground: #111111;
+    --muted-text: #444444;
+    --secondary-text: #444444;
+    --cyan: #33506e;
+    --grid: rgba(0, 0, 0, 0.14);
+    --axis: rgba(0, 0, 0, 0.35);
+    --chart-panel: #ffffff;
+    --shadow-warm: none;
+    --paper-line: transparent;
+    --paper-dot: transparent;
+    --tint-sky: rgba(0, 0, 0, 0.05);
+    --tint-sky-strong: rgba(0, 0, 0, 0.3);
+    --tint-clay: rgba(0, 0, 0, 0.04);
+    --tint-clay-strong: rgba(0, 0, 0, 0.3);
+    --hairline: rgba(0, 0, 0, 0.12);
+    --nav-bg: #ffffff;
+  }
+
+  [role="tabpanel"] {
+    display: block !important;
+  }
+
+  .tabs [role="tablist"],
+  [role="tablist"] {
+    display: none !important;
+  }
+
+  .hero-plate {
+    display: none !important;
   }
 }
