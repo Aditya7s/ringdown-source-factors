@@ -1,0 +1,1663 @@
+{
+ "conventions": {
+  "omegas_csv": "/mnt/c/Users/adiso/Documents/Projects/Opencode/ringdown-source-factors/reproduction/01_thesis_python_mathematica/results/tables/qnm_omegas_0305.csv",
+  "t0_scan": "linspace(-25,60,50)",
+  "N": "0..7",
+  "window_baseline": "[t0,90] M, t aligned at peak |h22| per dataset",
+  "fit": "linear lstsq amplitudes refit per t0; mismatch Eq.21 (Re) over fit window",
+  "copied_from": "results/investigation/investigate_mismatch.py (03b), unmodified",
+  "exact_t0": [
+   0.0,
+   30.0,
+   50.0,
+   60.0
+  ]
+ },
+ "errors": {},
+ "datasets": {
+  "raw_v3_npz": {
+   "t_rel_max": 151.7741478210387,
+   "peak_abs": 0.389288721726431
+  },
+  "nomemory_v3_Lev6": {
+   "t_rel_max": 151.7741478210387,
+   "peak_abs": 0.3894548109632561
+  }
+ },
+ "v2_file": {
+  "path": "/mnt/d/Adi ASUS PC Files/Documents/College/Research/2022 Summer Fellowship/SXS_BBH_0305v2/Lev6/rhOverM_Asymptotic_GeometricUnits_CoM.h5",
+  "groups": [
+   "Extrapolated_N2.dir",
+   "Extrapolated_N3.dir",
+   "Extrapolated_N4.dir",
+   "OutermostExtraction.dir",
+   "VersionHist.ver"
+  ],
+  "group_attrs_Y_l2_m2_groups": {
+   "Extrapolated_N2.dir": {
+    "DataType": 1,
+    "FrameType": 1,
+    "MIsScaledOut": 1,
+    "OutputFormatVersion": "scri.SpEC",
+    "RIsScaledOut": 1,
+    "boost_velocity": [
+     -3.81713812e-07,
+     5.07850704e-06,
+     -2.25136206e-08
+    ],
+    "space_translation": [
+     -0.000157648855,
+     -0.0381182374,
+     3.21417134e-06
+    ]
+   },
+   "Extrapolated_N3.dir": {
+    "DataType": 1,
+    "FrameType": 1,
+    "MIsScaledOut": 1,
+    "OutputFormatVersion": "scri.SpEC",
+    "RIsScaledOut": 1,
+    "boost_velocity": [
+     -3.81713812e-07,
+     5.07850704e-06,
+     -2.25136206e-08
+    ],
+    "space_translation": [
+     -0.000157648855,
+     -0.0381182374,
+     3.21417134e-06
+    ]
+   },
+   "Extrapolated_N4.dir": {
+    "DataType": 1,
+    "FrameType": 1,
+    "MIsScaledOut": 1,
+    "OutputFormatVersion": "scri.SpEC",
+    "RIsScaledOut": 1,
+    "boost_velocity": [
+     -3.81713812e-07,
+     5.07850704e-06,
+     -2.25136206e-08
+    ],
+    "space_translation": [
+     -0.000157648855,
+     -0.0381182374,
+     3.21417134e-06
+    ]
+   },
+   "OutermostExtraction.dir": {
+    "DataType": 1,
+    "FrameType": 1,
+    "MIsScaledOut": 1,
+    "OutputFormatVersion": "scri.SpEC",
+    "RIsScaledOut": 1,
+    "boost_velocity": [
+     -3.81713812e-07,
+     5.07850704e-06,
+     -2.25136206e-08
+    ],
+    "space_translation": [
+     -0.000157648855,
+     -0.0381182374,
+     3.21417134e-06
+    ]
+   },
+   "VersionHist.ver": {}
+  },
+  "inventory_csv": "v2_file_inventory.csv",
+  "inventory_n_datasets": 313,
+  "orders_available": {
+   "N2": "Extrapolated_N2",
+   "N3": "Extrapolated_N3",
+   "N4": "Extrapolated_N4",
+   "Outermost": "OutermostExtraction"
+  },
+  "order_info": {
+   "N2": {
+    "t_peak_abs": 3692.7480095302817,
+    "peak_idx": 12351,
+    "n_points": 13869,
+    "peak_abs_h22": 0.38950754530171744,
+    "t_rel_min": -3800.6154428984305,
+    "t_rel_max": 151.67420788050322
+   },
+   "N3": {
+    "t_peak_abs": 3692.7480095302817,
+    "peak_idx": 12351,
+    "n_points": 13869,
+    "peak_abs_h22": 0.38968809569682705,
+    "t_rel_min": -3800.6154428984305,
+    "t_rel_max": 151.67420788050322
+   },
+   "N4": {
+    "t_peak_abs": 3692.7480095302817,
+    "peak_idx": 12351,
+    "n_points": 13869,
+    "peak_abs_h22": 0.3896026626933445,
+    "t_rel_min": -3800.6154428984305,
+    "t_rel_max": 151.67420788050322
+   },
+   "Outermost": {
+    "t_peak_abs": 3692.648023415642,
+    "peak_idx": 12350,
+    "n_points": 13869,
+    "peak_abs_h22": 0.3904457387912582,
+    "t_rel_min": -3800.515456783791,
+    "t_rel_max": 151.77419399514292
+   }
+  },
+  "note_groups": "Only Extrapolated_N2/N3/N4.dir + OutermostExtraction.dir + VersionHist.ver; no FiniteRadii groups in this Lev6 file. All Y_l2_m2.dat share the identical absolute t grid (13869 pts)."
+ },
+ "v2_extraction_scans_exact": {
+  "N2": {
+   "0": {
+    "0": 0.18083587724179162,
+    "7": 3.03315831673423e-07
+   },
+   "30": {
+    "0": 2.965419362954691e-05,
+    "7": 4.108815573333757e-07
+   },
+   "50": {
+    "0": 9.18989423992489e-06,
+    "7": 5.0619776164051444e-06
+   },
+   "60": {
+    "0": 3.2335739044153655e-05,
+    "7": 1.723084324145585e-05
+   }
+  },
+  "N3": {
+   "0": {
+    "0": 0.18051013610754074,
+    "7": 3.0445703635972876e-07
+   },
+   "30": {
+    "0": 2.9477235521491174e-05,
+    "7": 4.3515637615509917e-07
+   },
+   "50": {
+    "0": 9.76552177633927e-06,
+    "7": 5.409234714370825e-06
+   },
+   "60": {
+    "0": 3.443220602894481e-05,
+    "7": 1.8327233749171334e-05
+   }
+  },
+  "N4": {
+   "0": {
+    "0": 0.1805767147068087,
+    "7": 3.0339371703824725e-07
+   },
+   "30": {
+    "0": 2.9484698669812737e-05,
+    "7": 4.534607674910873e-07
+   },
+   "50": {
+    "0": 1.0240609942147039e-05,
+    "7": 5.790801868577056e-06
+   },
+   "60": {
+    "0": 3.666145324621173e-05,
+    "7": 1.9895194244834435e-05
+   }
+  },
+  "Outermost": {
+   "0": {
+    "0": 0.18311130801409403,
+    "7": 2.8951502073493174e-07
+   },
+   "30": {
+    "0": 3.150087668457591e-05,
+    "7": 3.80493473506327e-07
+   },
+   "50": {
+    "0": 8.301835936919133e-06,
+    "7": 4.6615759390356e-06
+   },
+   "60": {
+    "0": 3.0235809309941963e-05,
+    "7": 1.5741892753218245e-05
+   }
+  }
+ },
+ "interorder_phi_global_deg": {
+  "N2_vs_N3": 0.24864159159049284,
+  "N2_vs_N4": 0.19449955161750546,
+  "N2_vs_Outermost": -2.957865818315771,
+  "N3_vs_N4": -0.054141799708074104
+ },
+ "interorder_exact": {
+  "N2_vs_N3": {
+   "0": {
+    "t0": 0.0,
+    "mismatch_naive": 1.8598999795838012e-07,
+    "mismatch_phasemax": 1.8598999196317578e-07,
+    "rms_signal_ref": 0.15421908293998804,
+    "rms_delta": 9.723529623585338e-05,
+    "rms_delta_perp": 9.43112339452181e-05,
+    "delta_over_signal_sq": 3.9753159459221346e-07,
+    "delta_perp_over_signal_sq": 3.739819326720167e-07,
+    "half_delta_perp_over_signal_sq": 1.8699096633600835e-07,
+    "alpha_parallel_abs": 0.00015238331925396752
+   },
+   "30": {
+    "t0": 30.0,
+    "mismatch_naive": 5.883347397039884e-07,
+    "mismatch_phasemax": 1.718821973639706e-09,
+    "rms_signal_ref": 0.02338081501829756,
+    "rms_delta": 2.6190747091695364e-05,
+    "rms_delta_perp": 1.3730035612015457e-06,
+    "delta_over_signal_sq": 1.254805697334024e-06,
+    "delta_perp_over_signal_sq": 3.448450810903556e-09,
+    "half_delta_perp_over_signal_sq": 1.724225405451778e-09,
+    "alpha_parallel_abs": 0.0011192005570109986
+   },
+   "50": {
+    "t0": 50.0,
+    "mismatch_naive": 6.698960255402397e-07,
+    "mismatch_phasemax": 1.49342374022865e-08,
+    "rms_signal_ref": 0.005234102770870504,
+    "rms_delta": 6.1709851014483506e-06,
+    "rms_delta_perp": 9.017371393651374e-07,
+    "delta_over_signal_sq": 1.3900310593967567e-06,
+    "delta_perp_over_signal_sq": 2.9680787718754755e-08,
+    "half_delta_perp_over_signal_sq": 1.4840393859377378e-08,
+    "alpha_parallel_abs": 0.001166071916917137
+   },
+   "60": {
+    "t0": 60.0,
+    "mismatch_naive": 7.354874902443242e-07,
+    "mismatch_phasemax": 5.037738115554191e-08,
+    "rms_signal_ref": 0.0025686666629587355,
+    "rms_delta": 3.1535208527298326e-06,
+    "rms_delta_perp": 8.131949361650798e-07,
+    "delta_over_signal_sq": 1.507217456956704e-06,
+    "delta_perp_over_signal_sq": 1.0022448481270168e-07,
+    "half_delta_perp_over_signal_sq": 5.011224240635084e-08,
+    "alpha_parallel_abs": 0.0011849105903224192
+   }
+  },
+  "N2_vs_N4": {
+   "0": {
+    "t0": 0.0,
+    "mismatch_naive": 1.1791087917156773e-07,
+    "mismatch_phasemax": 1.1791087561885405e-07,
+    "rms_signal_ref": 0.15421908293998804,
+    "rms_delta": 7.507948366495618e-05,
+    "rms_delta_perp": 7.506391254923152e-05,
+    "delta_over_signal_sq": 2.3700980988879617e-07,
+    "delta_perp_over_signal_sq": 2.36911510744982e-07,
+    "half_delta_perp_over_signal_sq": 1.18455755372491e-07,
+    "alpha_parallel_abs": 9.152510841906209e-06
+   },
+   "30": {
+    "t0": 30.0,
+    "mismatch_naive": 3.7247441952992233e-07,
+    "mismatch_phasemax": 4.549001730858038e-09,
+    "rms_signal_ref": 0.02338081501829756,
+    "rms_delta": 2.1884525919494958e-05,
+    "rms_delta_perp": 2.2334408178955673e-06,
+    "delta_over_signal_sq": 8.761026504546007e-07,
+    "delta_perp_over_signal_sq": 9.124931355999636e-09,
+    "half_delta_perp_over_signal_sq": 4.562465677999818e-09,
+    "alpha_parallel_abs": 0.0009319898982620284
+   },
+   "50": {
+    "t0": 50.0,
+    "mismatch_naive": 4.7613038622884574e-07,
+    "mismatch_phasemax": 6.750988745807263e-08,
+    "rms_signal_ref": 0.005234102770870504,
+    "rms_delta": 5.387954537012692e-06,
+    "rms_delta_perp": 1.916991047521077e-06,
+    "delta_over_signal_sq": 1.0596522232964245e-06,
+    "delta_perp_over_signal_sq": 1.341391895290119e-07,
+    "half_delta_perp_over_signal_sq": 6.706959476450595e-08,
+    "alpha_parallel_abs": 0.0009620374510294754
+   },
+   "60": {
+    "t0": 60.0,
+    "mismatch_naive": 6.877743142785775e-07,
+    "mismatch_phasemax": 2.905497186178607e-07,
+    "rms_signal_ref": 0.0025686666629587355,
+    "rms_delta": 3.0948080657420986e-06,
+    "rms_delta_perp": 1.952388291803262e-06,
+    "delta_over_signal_sq": 1.4516166518144554e-06,
+    "delta_perp_over_signal_sq": 5.777193188366047e-07,
+    "half_delta_perp_over_signal_sq": 2.8885965941830234e-07,
+    "alpha_parallel_abs": 0.000933237967464737
+   }
+  },
+  "N2_vs_Outermost": {
+   "0": {
+    "t0": 0.0,
+    "mismatch_naive": 9.28838862157555e-06,
+    "mismatch_phasemax": 9.2883882758521e-06,
+    "rms_signal_ref": 0.15421908293998804,
+    "rms_delta": 0.0010680621292914613,
+    "rms_delta_perp": 0.0006695924455657828,
+    "delta_over_signal_sq": 4.79641552708955e-05,
+    "delta_perp_over_signal_sq": 1.885145422830454e-05,
+    "half_delta_perp_over_signal_sq": 9.42572711415227e-06,
+    "alpha_parallel_abs": 0.0054061189908897345
+   },
+   "30": {
+    "t0": 30.0,
+    "mismatch_naive": 2.9954909577023514e-05,
+    "mismatch_phasemax": 3.994308128696389e-08,
+    "rms_signal_ref": 0.02338081501829756,
+    "rms_delta": 0.00029717626714481404,
+    "rms_delta_perp": 6.69081774844076e-06,
+    "delta_over_signal_sq": 0.00016155074106970245,
+    "delta_perp_over_signal_sq": 8.189155328672904e-08,
+    "half_delta_perp_over_signal_sq": 4.094577664336452e-08,
+    "alpha_parallel_abs": 0.012709629449809494
+   },
+   "50": {
+    "t0": 50.0,
+    "mismatch_naive": 3.711627127445105e-05,
+    "mismatch_phasemax": 9.498095787652261e-08,
+    "rms_signal_ref": 0.005234102770870504,
+    "rms_delta": 6.990841982202555e-05,
+    "rms_delta_perp": 2.3016623761525674e-06,
+    "delta_over_signal_sq": 0.0001783916325239007,
+    "delta_perp_over_signal_sq": 1.9337429611082892e-07,
+    "half_delta_perp_over_signal_sq": 9.668714805541446e-08,
+    "alpha_parallel_abs": 0.013351900173461878
+   },
+   "60": {
+    "t0": 60.0,
+    "mismatch_naive": 3.9436735580045124e-05,
+    "mismatch_phasemax": 2.913717145336392e-07,
+    "rms_signal_ref": 0.0025686666629587355,
+    "rms_delta": 3.487509557685637e-05,
+    "rms_delta_perp": 1.9753751244367337e-06,
+    "delta_over_signal_sq": 0.00018433818806383632,
+    "delta_perp_over_signal_sq": 5.914031893467806e-07,
+    "half_delta_perp_over_signal_sq": 2.957015946733903e-07,
+    "alpha_parallel_abs": 0.013556502192806984
+   }
+  },
+  "N3_vs_N4": {
+   "0": {
+    "t0": 0.0,
+    "mismatch_naive": 8.363727932447773e-09,
+    "mismatch_phasemax": 8.363727488358563e-09,
+    "rms_signal_ref": 0.1542427790054474,
+    "rms_delta": 2.9842767040505083e-05,
+    "rms_delta_perp": 2.0008341422178333e-05,
+    "delta_over_signal_sq": 3.743419469308366e-08,
+    "delta_perp_over_signal_sq": 1.6827224793262632e-08,
+    "half_delta_perp_over_signal_sq": 8.413612396631316e-09,
+    "alpha_parallel_abs": 0.0001432857630631844
+   },
+   "30": {
+    "t0": 30.0,
+    "mismatch_naive": 2.654766317888857e-08,
+    "mismatch_phasemax": 1.1573569880241052e-09,
+    "rms_signal_ref": 0.023374221351559744,
+    "rms_delta": 5.721131980132286e-06,
+    "rms_delta_perp": 1.1244907895448676e-06,
+    "delta_over_signal_sq": 5.990866311408011e-08,
+    "delta_perp_over_signal_sq": 2.314395095174192e-09,
+    "half_delta_perp_over_signal_sq": 1.157197547587096e-09,
+    "alpha_parallel_abs": 0.00023993506139134737
+   },
+   "50": {
+    "t0": 50.0,
+    "mismatch_naive": 5.2400926042750484e-08,
+    "mismatch_phasemax": 2.347461913743132e-08,
+    "rms_signal_ref": 0.0052329339319421245,
+    "rms_delta": 1.7790915785420617e-06,
+    "rms_delta_perp": 1.130310535630278e-06,
+    "delta_over_signal_sq": 1.1558623152673578e-07,
+    "delta_perp_over_signal_sq": 4.6655736349976464e-08,
+    "half_delta_perp_over_signal_sq": 2.3327868174988232e-08,
+    "alpha_parallel_abs": 0.0002626904368732025
+   },
+   "60": {
+    "t0": 60.0,
+    "mismatch_naive": 1.497177152254281e-07,
+    "mismatch_phasemax": 1.1071212668856134e-07,
+    "rms_signal_ref": 0.002568192678793226,
+    "rms_delta": 1.4210159348022772e-06,
+    "rms_delta_perp": 1.2051742554654914e-06,
+    "delta_over_signal_sq": 3.06155939171738e-07,
+    "delta_perp_over_signal_sq": 2.2021377635579875e-07,
+    "half_delta_perp_over_signal_sq": 1.1010688817789938e-07,
+    "alpha_parallel_abs": 0.00029415696401260586
+   }
+  }
+ },
+ "sxs": {
+  "sxs_version": "2026.0.8",
+  "SXSCONFIGDIR": "/home/adi/astroproject/reproduce/.sxs-cache",
+  "relaxation_time_lev6": 1375.5,
+  "lev5_relaxation_time_raw": 1384.0,
+  "lev5_t_peak_abs": 3699.4182277767186,
+  "lev6_t_peak_abs": 3692.646900005209
+ },
+ "nomem_recompute_vs_investigation_max_abs_diff": 0.0,
+ "nomemory_exact": {
+  "0": {
+   "0": {
+    "mismatch": 0.18414723393941457,
+    "resid_rms": 0.08984084577026415,
+    "signal_rms": 0.1547475495417373
+   },
+   "1": {
+    "mismatch": 0.021754330112430997,
+    "resid_rms": 0.032357842167271306,
+    "signal_rms": 0.1547475495417373
+   },
+   "2": {
+    "mismatch": 0.0022515778059671865,
+    "resid_rms": 0.010490241706389168,
+    "signal_rms": 0.1547475495417373
+   },
+   "3": {
+    "mismatch": 0.00023717852577043175,
+    "resid_rms": 0.003412194417993494,
+    "signal_rms": 0.1547475495417373
+   },
+   "4": {
+    "mismatch": 2.5575777343300743e-05,
+    "resid_rms": 0.0011213927967372573,
+    "signal_rms": 0.1547475495417373
+   },
+   "5": {
+    "mismatch": 2.7661171074777613e-06,
+    "resid_rms": 0.00036854433588281174,
+    "signal_rms": 0.1547475495417373
+   },
+   "6": {
+    "mismatch": 4.864316341945951e-07,
+    "resid_rms": 0.0001533870194810263,
+    "signal_rms": 0.1547475495417373
+   },
+   "7": {
+    "mismatch": 3.1962419899667083e-07,
+    "resid_rms": 0.0001235758640952623,
+    "signal_rms": 0.1547475495417373
+   }
+  },
+  "30": {
+   "0": {
+    "mismatch": 3.023050179551401e-05,
+    "resid_rms": 0.00018412813253460383,
+    "signal_rms": 0.023580137881599985
+   },
+   "1": {
+    "mismatch": 2.523657534170276e-06,
+    "resid_rms": 5.289244095824356e-05,
+    "signal_rms": 0.023580137881599985
+   },
+   "2": {
+    "mismatch": 1.4912491381746662e-06,
+    "resid_rms": 4.0726654453500984e-05,
+    "signal_rms": 0.023580137881599985
+   },
+   "3": {
+    "mismatch": 1.0357051770659709e-06,
+    "resid_rms": 3.384550321002004e-05,
+    "signal_rms": 0.023580137881599985
+   },
+   "4": {
+    "mismatch": 8.803162122594799e-07,
+    "resid_rms": 3.1218303264082085e-05,
+    "signal_rms": 0.023580137881599985
+   },
+   "5": {
+    "mismatch": 6.650480409708948e-07,
+    "resid_rms": 2.714791563691515e-05,
+    "signal_rms": 0.023580137881599985
+   },
+   "6": {
+    "mismatch": 5.208295874581381e-07,
+    "resid_rms": 2.3999812622306714e-05,
+    "signal_rms": 0.023580137881599985
+   },
+   "7": {
+    "mismatch": 4.748193374037868e-07,
+    "resid_rms": 2.2894979281158685e-05,
+    "signal_rms": 0.023580137881599985
+   }
+  },
+  "50": {
+   "0": {
+    "mismatch": 1.0787984589422095e-05,
+    "resid_rms": 2.443132416053963e-05,
+    "signal_rms": 0.0052789329923606425
+   },
+   "1": {
+    "mismatch": 8.947203478992805e-06,
+    "resid_rms": 2.228634104575053e-05,
+    "signal_rms": 0.0052789329923606425
+   },
+   "2": {
+    "mismatch": 8.711421244700368e-06,
+    "resid_rms": 2.196087266974071e-05,
+    "signal_rms": 0.0052789329923606425
+   },
+   "3": {
+    "mismatch": 7.813895784969382e-06,
+    "resid_rms": 2.082162587087419e-05,
+    "signal_rms": 0.0052789329923606425
+   },
+   "4": {
+    "mismatch": 6.903641199706989e-06,
+    "resid_rms": 1.9555986811548147e-05,
+    "signal_rms": 0.0052789329923606425
+   },
+   "5": {
+    "mismatch": 6.712416241505537e-06,
+    "resid_rms": 1.9273907842656187e-05,
+    "signal_rms": 0.0052789329923606425
+   },
+   "6": {
+    "mismatch": 6.55731003373905e-06,
+    "resid_rms": 1.905427136183603e-05,
+    "signal_rms": 0.0052789329923606425
+   },
+   "7": {
+    "mismatch": 6.188967391129729e-06,
+    "resid_rms": 1.851640407295209e-05,
+    "signal_rms": 0.0052789329923606425
+   }
+  },
+  "60": {
+   "0": {
+    "mismatch": 3.893755541006794e-05,
+    "resid_rms": 2.281495412394565e-05,
+    "signal_rms": 0.0025910355685149445
+   },
+   "1": {
+    "mismatch": 3.351217137681495e-05,
+    "resid_rms": 2.1144053551818436e-05,
+    "signal_rms": 0.0025910355685149445
+   },
+   "2": {
+    "mismatch": 3.2488227439508854e-05,
+    "resid_rms": 2.0837361593529388e-05,
+    "signal_rms": 0.0025910355685149445
+   },
+   "3": {
+    "mismatch": 2.7944565183846137e-05,
+    "resid_rms": 1.933357893869914e-05,
+    "signal_rms": 0.0025910355685149445
+   },
+   "4": {
+    "mismatch": 2.5549959996040705e-05,
+    "resid_rms": 1.847774385238191e-05,
+    "signal_rms": 0.0025910355685149445
+   },
+   "5": {
+    "mismatch": 2.4227984013469595e-05,
+    "resid_rms": 1.7988694252403275e-05,
+    "signal_rms": 0.0025910355685149445
+   },
+   "6": {
+    "mismatch": 2.2774272329106893e-05,
+    "resid_rms": 1.743927761859339e-05,
+    "signal_rms": 0.0025910355685149445
+   },
+   "7": {
+    "mismatch": 2.123275590115714e-05,
+    "resid_rms": 1.684075209179361e-05,
+    "signal_rms": 0.0025910355685149445
+   }
+  }
+ },
+ "resolution_pair": {
+  "phi_global_deg_0_60": 14.089309294401957,
+  "exact": {
+   "0": {
+    "t0": 0.0,
+    "mismatch_naive": 1.5924162574121326e-06,
+    "mismatch_phasemax": 1.592416213558323e-06,
+    "rms_signal_ref": 0.1546322075921033,
+    "rms_delta": 0.0003154380359880024,
+    "rms_delta_perp": 0.0002764093784134711,
+    "delta_over_signal_sq": 4.161292156505201e-06,
+    "delta_perp_over_signal_sq": 3.195255833844589e-06,
+    "half_delta_perp_over_signal_sq": 1.5976279169222946e-06,
+    "alpha_parallel_abs": 0.0009863485078015033
+   },
+   "30": {
+    "t0": 30.0,
+    "mismatch_naive": 4.987950357748794e-06,
+    "mismatch_phasemax": 3.3780939823202516e-08,
+    "rms_signal_ref": 0.023569240257460027,
+    "rms_delta": 9.3226046884011e-05,
+    "rms_delta_perp": 6.099129101456768e-06,
+    "delta_over_signal_sq": 1.564528111554446e-05,
+    "delta_perp_over_signal_sq": 6.696447765251927e-08,
+    "half_delta_perp_over_signal_sq": 3.3482238826259634e-08,
+    "alpha_parallel_abs": 0.003948106692049914
+   },
+   "50": {
+    "t0": 50.0,
+    "mismatch_naive": 5.893449255611749e-06,
+    "mismatch_phasemax": 6.18761122672673e-07,
+    "rms_signal_ref": 0.005282120721317012,
+    "rms_delta": 2.2065042505757577e-05,
+    "rms_delta_perp": 5.844078588417435e-06,
+    "delta_over_signal_sq": 1.7449897950654908e-05,
+    "delta_perp_over_signal_sq": 1.2240959179176011e-06,
+    "half_delta_perp_over_signal_sq": 6.120479589588006e-07,
+    "alpha_parallel_abs": 0.00403102610656185
+   },
+   "60": {
+    "t0": 60.0,
+    "mismatch_naive": 7.267433493551856e-06,
+    "mismatch_phasemax": 2.483190760460552e-06,
+    "rms_signal_ref": 0.002605951223036161,
+    "rms_delta": 1.1453046962968848e-05,
+    "rms_delta_perp": 5.779001111841855e-06,
+    "delta_over_signal_sq": 1.9315658478609066e-05,
+    "delta_perp_over_signal_sq": 4.9178241008609644e-06,
+    "half_delta_perp_over_signal_sq": 2.4589120504304822e-06,
+    "alpha_parallel_abs": 0.003794805407465981
+   }
+  }
+ },
+ "window_fit_variants_exact": {
+  "baseline_fit90_eval90": {
+   "0": {
+    "0": 0.18414723393941457,
+    "7": 3.1962419899667083e-07
+   },
+   "30": {
+    "0": 3.023050179551401e-05,
+    "7": 4.748193374037868e-07
+   },
+   "50": {
+    "0": 1.0787984589422095e-05,
+    "7": 6.188967391129729e-06
+   },
+   "60": {
+    "0": 3.893755541006794e-05,
+    "7": 2.123275590115714e-05
+   }
+  },
+  "fixeddur20_fit_eval": {
+   "0": {
+    "0": 0.16323827646354683,
+    "7": 3.603740417190693e-08
+   },
+   "30": {
+    "0": 2.7003080466325713e-05,
+    "7": 3.279256866051128e-08
+   },
+   "50": {
+    "0": 6.738372739234499e-06,
+    "7": 5.36792232552763e-07
+   },
+   "60": {
+    "0": 2.821724420620786e-05,
+    "7": 3.4680757261540407e-06
+   }
+  },
+  "fixeddur40_fit_eval": {
+   "0": {
+    "0": 0.1834254062243682,
+    "7": 2.9335665763241536e-07
+   },
+   "30": {
+    "0": 3.0010967292493085e-05,
+    "7": 3.298924525774183e-07
+   },
+   "50": {
+    "0": 1.0787984589422095e-05,
+    "7": 6.188967391129729e-06
+   },
+   "60": {
+    "0": 5.095581169656249e-05,
+    "7": 3.3285308621011644e-05
+   }
+  },
+  "fit90_eval30": {
+   "0": {
+    "0": 0.1802129977315836,
+    "7": 1.8271652935109017e-07
+   },
+   "30": {
+    "0": 2.9693639512218262e-05,
+    "7": 2.0266803868462802e-07
+   },
+   "50": {
+    "0": 8.736281178367555e-06,
+    "7": 4.041235953655686e-06
+   },
+   "60": {
+    "0": 3.893755541006794e-05,
+    "7": 2.123275590115714e-05
+   }
+  },
+  "fit30_eval90": {
+   "0": {
+    "0": 0.18423396531291092,
+    "7": 3.579655705188145e-07
+   },
+   "30": {
+    "0": 3.024030296105984e-05,
+    "7": 4.926789084480632e-07
+   },
+   "50": {
+    "0": 1.0788565151131913e-05,
+    "7": 6.268527798503065e-06
+   },
+   "60": {
+    "0": 3.893755541006794e-05,
+    "7": 2.123275590115714e-05
+   }
+  }
+ },
+ "window_fit_variants_note": "(c) fundamental-only at late t0 is the N=0 baseline column: nomem exact N0 vs N7 at 30/50/60M are in nomemory_exact; convergence of all N there (factor <2 at 60M) is itself the floor-dominated signature. fit90_eval30 isolates the late segment [t0+30,90]: if the rise is driven there, eval30 stays low while baseline rises. fit30_eval90 extrapolates a fit made only on the early (high-signal) segment into the late segment.",
+ "offset_d_nomemory_exact": {
+  "0": {
+   "0": {
+    "mismatch_no_d": 0.18414723393941457,
+    "mismatch_with_d": 0.18116423850622143,
+    "d_abs": 0.010873680962114354,
+    "d_re": -0.010178787358356998,
+    "d_im": -0.003824817064801908
+   },
+   "1": {
+    "mismatch_no_d": 0.021754330112430997,
+    "mismatch_with_d": 0.02128659148160683,
+    "d_abs": 0.00476959463187853,
+    "d_re": -0.002829033484094828,
+    "d_im": 0.003840000325301388
+   },
+   "2": {
+    "mismatch_no_d": 0.0022515778059671865,
+    "mismatch_with_d": 0.00219626353272806,
+    "d_abs": 0.0016794968860117724,
+    "d_re": 0.0009720644757934299,
+    "d_im": 0.0013695986437725779
+   },
+   "3": {
+    "mismatch_no_d": 0.00023717852577043175,
+    "mismatch_with_d": 0.0002309462394982642,
+    "d_abs": 0.0005717256598469409,
+    "d_re": 0.0005606762676249408,
+    "d_im": -0.00011185862975017056
+   },
+   "4": {
+    "mismatch_no_d": 2.5575777343300743e-05,
+    "mismatch_with_d": 2.4790098900329127e-05,
+    "d_abs": 0.0002052629352284971,
+    "d_re": 6.906081129006668e-05,
+    "d_im": -0.0001932963448246655
+   },
+   "5": {
+    "mismatch_no_d": 2.7661171074777613e-06,
+    "mismatch_with_d": 2.6553236082138554e-06,
+    "d_abs": 7.786752783217988e-05,
+    "d_re": -3.24569544622697e-05,
+    "d_im": -7.078063292829091e-05
+   },
+   "6": {
+    "mismatch_no_d": 4.864316341945951e-07,
+    "mismatch_with_d": 4.6935319675256437e-07,
+    "d_abs": 3.075280811434983e-05,
+    "d_re": -1.7726943496068256e-05,
+    "d_im": -2.5129478331338757e-05
+   },
+   "7": {
+    "mismatch_no_d": 3.1962419899667083e-07,
+    "mismatch_with_d": 3.092985260133574e-07,
+    "d_abs": 2.3856333843179213e-05,
+    "d_re": -5.450363427151594e-06,
+    "d_im": -2.3225378424240717e-05
+   }
+  },
+  "30": {
+   "0": {
+    "mismatch_no_d": 3.023050179551401e-05,
+    "mismatch_with_d": 3.0218100812495763e-05,
+    "d_abs": 3.800871786355951e-06,
+    "d_re": 2.147180303171043e-06,
+    "d_im": 3.1362785402433547e-06
+   },
+   "1": {
+    "mismatch_no_d": 2.523657534170276e-06,
+    "mismatch_with_d": 2.003403074657406e-06,
+    "d_abs": 2.4297962345696832e-05,
+    "d_re": -5.403214752846889e-06,
+    "d_im": -2.3689580926802373e-05
+   },
+   "2": {
+    "mismatch_no_d": 1.4912491381746662e-06,
+    "mismatch_with_d": 1.136747685870354e-06,
+    "d_abs": 2.053385560535671e-05,
+    "d_re": -8.442333377802453e-06,
+    "d_im": -1.8718072367625943e-05
+   },
+   "3": {
+    "mismatch_no_d": 1.0357051770659709e-06,
+    "mismatch_with_d": 6.648986765611653e-07,
+    "d_abs": 2.1237459246685236e-05,
+    "d_re": -4.387952844514686e-06,
+    "d_im": -2.0779209443309716e-05
+   },
+   "4": {
+    "mismatch_no_d": 8.803162122594799e-07,
+    "mismatch_with_d": 4.412340638415557e-07,
+    "d_abs": 2.3592751527557078e-05,
+    "d_re": -6.978926665398576e-06,
+    "d_im": -2.253691432383847e-05
+   },
+   "5": {
+    "mismatch_no_d": 6.650480409708948e-07,
+    "mismatch_with_d": 3.0206690915246526e-07,
+    "d_abs": 2.1836469713635428e-05,
+    "d_re": -7.990246749465258e-06,
+    "d_im": -2.0322090602031506e-05
+   },
+   "6": {
+    "mismatch_no_d": 5.208295874581381e-07,
+    "mismatch_with_d": 2.1572949104875505e-07,
+    "d_abs": 2.030335375572675e-05,
+    "d_re": -6.4411146711024685e-06,
+    "d_im": -1.9254563498659015e-05
+   },
+   "7": {
+    "mismatch_no_d": 4.748193374037868e-07,
+    "mismatch_with_d": 1.642892047959421e-07,
+    "d_abs": 2.075558908737861e-05,
+    "d_re": -5.285153963834628e-06,
+    "d_im": -2.0071413152607695e-05
+   }
+  },
+  "50": {
+   "0": {
+    "mismatch_no_d": 1.0787984589422095e-05,
+    "mismatch_with_d": 2.187337828085667e-06,
+    "d_abs": 2.1951476247824797e-05,
+    "d_re": -5.720281861118124e-06,
+    "d_im": -2.1193057469090656e-05
+   },
+   "1": {
+    "mismatch_no_d": 8.947203478992805e-06,
+    "mismatch_with_d": 1.1656947418448027e-06,
+    "d_abs": 2.1296782961490073e-05,
+    "d_re": -6.753013780041425e-06,
+    "d_im": -2.019776644570841e-05
+   },
+   "2": {
+    "mismatch_no_d": 8.711421244700368e-06,
+    "mismatch_with_d": 6.156819465363839e-07,
+    "d_abs": 2.2249092523159473e-05,
+    "d_re": -6.204300015779991e-06,
+    "d_im": -2.1366534099341033e-05
+   },
+   "3": {
+    "mismatch_no_d": 7.813895784969382e-06,
+    "mismatch_with_d": 3.89079880758203e-07,
+    "d_abs": 2.2002674567525445e-05,
+    "d_re": -6.999032644817801e-06,
+    "d_im": -2.0859799379696963e-05
+   },
+   "4": {
+    "mismatch_no_d": 6.903641199706989e-06,
+    "mismatch_with_d": 2.588450780383056e-07,
+    "d_abs": 2.141665456783346e-05,
+    "d_re": -6.423963428111433e-06,
+    "d_im": -2.043051117207273e-05
+   },
+   "5": {
+    "mismatch_no_d": 6.712416241505537e-06,
+    "mismatch_with_d": 1.9079703472701937e-07,
+    "d_abs": 2.1741113863020995e-05,
+    "d_re": -6.166314005181462e-06,
+    "d_im": -2.0848323759821715e-05
+   },
+   "6": {
+    "mismatch_no_d": 6.55731003373905e-06,
+    "mismatch_with_d": 1.4354984523290426e-07,
+    "d_abs": 2.2055333113721938e-05,
+    "d_re": -6.4894561765406795e-06,
+    "d_im": -2.107901034892287e-05
+   },
+   "7": {
+    "mismatch_no_d": 6.188967391129729e-06,
+    "mismatch_with_d": 1.0904652003596027e-07,
+    "d_abs": 2.1969688875958e-05,
+    "d_re": -6.785309294526314e-06,
+    "d_im": -2.0895616934754702e-05
+   }
+  },
+  "60": {
+   "0": {
+    "mismatch_no_d": 3.893755541006794e-05,
+    "mismatch_with_d": 2.266003495621227e-06,
+    "d_abs": 2.2360592244315522e-05,
+    "d_re": -6.7761511702517654e-06,
+    "d_im": -2.1309149697593265e-05
+   },
+   "1": {
+    "mismatch_no_d": 3.351217137681495e-05,
+    "mismatch_with_d": 1.0970939170462657e-06,
+    "d_abs": 2.1530414225168074e-05,
+    "d_re": -6.190403447541299e-06,
+    "d_im": -2.0621290984416776e-05
+   },
+   "2": {
+    "mismatch_no_d": 3.2488227439508854e-05,
+    "mismatch_with_d": 5.757682937090891e-07,
+    "d_abs": 2.2039227750687643e-05,
+    "d_re": -6.777052547396605e-06,
+    "d_im": -2.0971388094651854e-05
+   },
+   "3": {
+    "mismatch_no_d": 2.7944565183846137e-05,
+    "mismatch_with_d": 3.5453371793892074e-07,
+    "d_abs": 2.1468455301943444e-05,
+    "d_re": -6.569999541405291e-06,
+    "d_im": -2.0438436316838863e-05
+   },
+   "4": {
+    "mismatch_no_d": 2.5549959996040705e-05,
+    "mismatch_with_d": 2.3284803074563598e-07,
+    "d_abs": 2.1629837168039975e-05,
+    "d_re": -6.198259774493059e-06,
+    "d_im": -2.072272741903982e-05
+   },
+   "5": {
+    "mismatch_no_d": 2.4227984013469595e-05,
+    "mismatch_with_d": 1.5661450503134944e-07,
+    "d_abs": 2.1964673121616583e-05,
+    "d_re": -6.382848900881098e-06,
+    "d_im": -2.101680530546893e-05
+   },
+   "6": {
+    "mismatch_no_d": 2.2774272329106893e-05,
+    "mismatch_with_d": 1.1052768900121634e-07,
+    "d_abs": 2.1947547170762982e-05,
+    "d_re": -6.60367533175286e-06,
+    "d_im": -2.093051119599483e-05
+   },
+   "7": {
+    "mismatch_no_d": 2.123275590115714e-05,
+    "mismatch_with_d": 7.914630073546647e-08,
+    "d_abs": 2.1762498114396456e-05,
+    "d_re": -6.582607212729756e-06,
+    "d_im": -2.0743085750727338e-05
+   }
+  }
+ },
+ "free_refit_qnm_check_vs_csv_max_abs": 0.0,
+ "free_remnant_refit": {
+  "t030_N0": {
+   "t0_over_M": 30.0,
+   "N_qnm": 0,
+   "mismatch_fixed_Mf_chi": 3.023050179551401e-05,
+   "mismatch_free_Mf_chi": 6.118453112047284e-06,
+   "ratio_fixed_over_free": 4.940873328912157,
+   "Mf_fixed": 0.9520329397043087,
+   "chi_fixed": 0.6920851868170296,
+   "Mf_free": 0.9527755895166096,
+   "chi_free": 0.6904186848126357,
+   "dMf_rel_free_minus_fixed": 0.0007800673499086455,
+   "dchi_free_minus_fixed": -0.0016665020043938883,
+   "omega0_fixed_re": 0.5557819110474262,
+   "omega0_fixed_im": -0.08517234578279005,
+   "omega0_free_re": 0.554591675086057,
+   "omega0_free_im": -0.08516928246973482,
+   "resid_rms_fixed": 0.00018412813253460383,
+   "resid_rms_free": 8.261494051830766e-05,
+   "signal_rms": 0.023580137881599985,
+   "success": true,
+   "nfev": 6,
+   "status": 2,
+   "cost": 2.0475685190530543e-06,
+   "message": "`ftol` termination condition is satisfied."
+  },
+  "t030_N7": {
+   "t0_over_M": 30.0,
+   "N_qnm": 7,
+   "mismatch_fixed_Mf_chi": 4.748193374037868e-07,
+   "mismatch_free_Mf_chi": 4.0954490054812e-07,
+   "ratio_fixed_over_free": 1.1593828583100556,
+   "Mf_fixed": 0.9520329397043087,
+   "chi_fixed": 0.6920851868170296,
+   "Mf_free": 0.9488736672245341,
+   "chi_free": 0.6884439707353481,
+   "dMf_rel_free_minus_fixed": -0.003318448709091705,
+   "dchi_free_minus_fixed": -0.003641216081681442,
+   "omega0_fixed_re": 0.5557819110474262,
+   "omega0_fixed_im": -0.08517234578279005,
+   "omega0_free_re": 0.5559765977710308,
+   "omega0_free_im": -0.08559413355417134,
+   "resid_rms_fixed": 2.2894979281158685e-05,
+   "resid_rms_free": 2.12676702737229e-05,
+   "signal_rms": 0.023580137881599985,
+   "success": true,
+   "nfev": 13,
+   "status": 2,
+   "cost": 1.3569413966153898e-07,
+   "message": "`ftol` termination condition is satisfied."
+  },
+  "t050_N0": {
+   "t0_over_M": 50.0,
+   "N_qnm": 0,
+   "mismatch_fixed_Mf_chi": 1.0787984589422095e-05,
+   "mismatch_free_Mf_chi": 9.517145442838881e-06,
+   "ratio_fixed_over_free": 1.1335315462200326,
+   "Mf_fixed": 0.9520329397043087,
+   "chi_fixed": 0.6920851868170296,
+   "Mf_free": 0.9503789120929083,
+   "chi_free": 0.6903501334731843,
+   "dMf_rel_free_minus_fixed": -0.0017373638478455967,
+   "dchi_free_minus_fixed": -0.001735053343845272,
+   "omega0_fixed_re": 0.5557819110474262,
+   "omega0_fixed_im": -0.08517234578279005,
+   "omega0_free_re": 0.5559591167281971,
+   "omega0_free_im": -0.08538666285375991,
+   "resid_rms_fixed": 2.443132416053963e-05,
+   "resid_rms_free": 2.2951084117328453e-05,
+   "signal_rms": 0.0052789329923606425,
+   "success": true,
+   "nfev": 14,
+   "status": 3,
+   "cost": 1.0535045243213726e-07,
+   "message": "`xtol` termination condition is satisfied."
+  },
+  "t050_N7": {
+   "t0_over_M": 50.0,
+   "N_qnm": 7,
+   "mismatch_fixed_Mf_chi": 6.188967391129729e-06,
+   "mismatch_free_Mf_chi": 5.641876451356609e-06,
+   "ratio_fixed_over_free": 1.0969696774628184,
+   "Mf_fixed": 0.9520329397043087,
+   "chi_fixed": 0.6920851868170296,
+   "Mf_free": 0.9639777515488416,
+   "chi_free": 0.7044440376917604,
+   "dMf_rel_free_minus_fixed": 0.012546637144974017,
+   "dchi_free_minus_fixed": 0.012358850874730876,
+   "omega0_fixed_re": 0.5557819110474262,
+   "omega0_fixed_im": -0.08517234578279005,
+   "omega0_free_re": 0.554568320677001,
+   "omega0_free_im": -0.08363492163963533,
+   "resid_rms_fixed": 1.851640407295209e-05,
+   "resid_rms_free": 1.7688396136529077e-05,
+   "signal_rms": 0.0052789329923606425,
+   "success": true,
+   "nfev": 19,
+   "status": 3,
+   "cost": 6.257587157655534e-08,
+   "message": "`xtol` termination condition is satisfied."
+  },
+  "t060_N0": {
+   "t0_over_M": 60.0,
+   "N_qnm": 0,
+   "mismatch_fixed_Mf_chi": 3.893755541006794e-05,
+   "mismatch_free_Mf_chi": 3.607668971650213e-05,
+   "ratio_fixed_over_free": 1.0792995620176646,
+   "Mf_fixed": 0.9520329397043087,
+   "chi_fixed": 0.6920851868170296,
+   "Mf_free": 0.9507675689456544,
+   "chi_free": 0.6895807597141553,
+   "dMf_rel_free_minus_fixed": -0.001329124976544724,
+   "dchi_free_minus_fixed": -0.0025044271028742404,
+   "omega0_fixed_re": 0.5557819110474262,
+   "omega0_fixed_im": -0.08517234578279005,
+   "omega0_free_re": 0.5553830136358416,
+   "omega0_free_im": -0.08538085583790728,
+   "resid_rms_fixed": 2.281495412394565e-05,
+   "resid_rms_free": 2.193529348852558e-05,
+   "signal_rms": 0.0025910355685149445,
+   "success": true,
+   "nfev": 5,
+   "status": 1,
+   "cost": 7.217356506416288e-08,
+   "message": "`gtol` termination condition is satisfied."
+  },
+  "t060_N7": {
+   "t0_over_M": 60.0,
+   "N_qnm": 7,
+   "mismatch_fixed_Mf_chi": 2.123275590115714e-05,
+   "mismatch_free_Mf_chi": 1.564877877613391e-05,
+   "ratio_fixed_over_free": 1.3568314949623677,
+   "Mf_fixed": 0.9520329397043087,
+   "chi_fixed": 0.6920851868170296,
+   "Mf_free": 1.0499999999999998,
+   "chi_free": 0.7604760205391871,
+   "dMf_rel_free_minus_fixed": 0.10290301544200631,
+   "dchi_free_minus_fixed": 0.06839083372215748,
+   "omega0_fixed_re": 0.5557819110474262,
+   "omega0_fixed_im": -0.08517234578279005,
+   "omega0_free_re": 0.5356782025107691,
+   "omega0_free_im": -0.074339124640466,
+   "resid_rms_fixed": 1.684075209179361e-05,
+   "resid_rms_free": 1.4541430276814299e-05,
+   "signal_rms": 0.0025910355685149445,
+   "success": true,
+   "nfev": 30,
+   "status": 3,
+   "cost": 3.1717979174317736e-08,
+   "message": "`xtol` termination condition is satisfied."
+  }
+ },
+ "free_remnant_refit_method": "Variable projection: min over (Mf,chi) by scipy least_squares (trf, bounds Mf in [0.85,1.05], chi in [0.40,0.95], x0 = catalog Mf=0.9520329, chi=0.6920852); at each (Mf,chi) the complex C are solved exactly by linear lstsq, which is the joint (Mf,chi,C) least-squares optimum for that (Mf,chi). Omegas from qnm modes_cache(s=-2,l=2,m=2,n)/Mf; check vs qnm_omegas_0305.csv in summary.",
+ "signal_noise_budget": [
+  {
+   "t0_over_M": 0.0,
+   "window": "[0,90]",
+   "rms_signal_nomemory": 0.1547475495417373,
+   "mismatch_nomem_N0": 0.18414723393941457,
+   "rms_resid_nomem_N0": 0.08984084577026415,
+   "resid_over_signal_N0": 0.5805639316184,
+   "half_resid_over_signal_sq_N0": 0.16852723934810712,
+   "mismatch_nomem_N7": 3.1962419899667083e-07,
+   "rms_resid_nomem_N7": 0.0001235758640952623,
+   "resid_over_signal_N7": 0.0007985642710415417,
+   "half_resid_over_signal_sq_N7": 3.1885244749205447e-07,
+   "rms_delta_resolution_phasealigned": 0.0003154380359880024,
+   "rms_delta_resolution_perp": 0.0002764093784134711,
+   "floor_resolution_phasemax_mismatch": 1.592416213558323e-06,
+   "floor_resolution_globalphase_mismatch": 1.5924162574121326e-06,
+   "implied_resolution_delta_over_signal_sq": 4.155091183668964e-06,
+   "implied_resolution_perp_half_sq": 1.5952472027252005e-06,
+   "rms_delta_extraction_N2_vs_N4_phasealigned": 7.507948366495618e-05,
+   "rms_delta_extraction_N2_vs_N4_perp": 7.506391254923152e-05,
+   "floor_extraction_N2_vs_N4_phasemax": 1.1791087561885405e-07,
+   "implied_extraction_N2_vs_N4_delta_over_signal_sq": 2.3539378559267378e-07,
+   "implied_extraction_N2_vs_N4_perp_half_sq": 1.1764807834516757e-07,
+   "rms_delta_extraction_N2_vs_N3_phasealigned": 9.723529623585338e-05,
+   "rms_delta_extraction_N2_vs_N3_perp": 9.43112339452181e-05,
+   "floor_extraction_N2_vs_N3_phasemax": 1.8598999196317578e-07,
+   "implied_extraction_N2_vs_N3_delta_over_signal_sq": 3.9482107085634496e-07,
+   "implied_extraction_N2_vs_N3_perp_half_sq": 1.857159898069939e-07,
+   "rms_signal_v2N2": 0.15421908293998804
+  },
+  {
+   "t0_over_M": 30.0,
+   "window": "[30,90]",
+   "rms_signal_nomemory": 0.023580137881599985,
+   "mismatch_nomem_N0": 3.023050179551401e-05,
+   "rms_resid_nomem_N0": 0.00018412813253460383,
+   "resid_over_signal_N0": 0.007808611360083793,
+   "half_resid_over_signal_sq_N0": 3.0487205686414828e-05,
+   "mismatch_nomem_N7": 4.748193374037868e-07,
+   "rms_resid_nomem_N7": 2.2894979281158685e-05,
+   "resid_over_signal_N7": 0.0009709434014388889,
+   "half_resid_over_signal_sq_N7": 4.7136554439885966e-07,
+   "rms_delta_resolution_phasealigned": 9.3226046884011e-05,
+   "rms_delta_resolution_perp": 6.099129101456768e-06,
+   "floor_resolution_phasemax_mismatch": 3.3780939823202516e-08,
+   "floor_resolution_globalphase_mismatch": 4.987950357748794e-06,
+   "implied_resolution_delta_over_signal_sq": 1.5630823439653524e-05,
+   "implied_resolution_perp_half_sq": 3.3451298164121457e-08,
+   "rms_delta_extraction_N2_vs_N4_phasealigned": 2.1884525919494958e-05,
+   "rms_delta_extraction_N2_vs_N4_perp": 2.2334408178955673e-06,
+   "floor_extraction_N2_vs_N4_phasemax": 4.549001730858038e-09,
+   "implied_extraction_N2_vs_N4_delta_over_signal_sq": 8.613538625019077e-07,
+   "implied_extraction_N2_vs_N4_perp_half_sq": 4.4856586522576364e-09,
+   "rms_delta_extraction_N2_vs_N3_phasealigned": 2.6190747091695364e-05,
+   "rms_delta_extraction_N2_vs_N3_perp": 1.3730035612015457e-06,
+   "floor_extraction_N2_vs_N3_phasemax": 1.718821973639706e-09,
+   "implied_extraction_N2_vs_N3_delta_over_signal_sq": 1.2336816165631142e-06,
+   "implied_extraction_N2_vs_N3_perp_half_sq": 1.6951988583063506e-09,
+   "rms_signal_v2N2": 0.02338081501829756
+  },
+  {
+   "t0_over_M": 50.0,
+   "window": "[50,90]",
+   "rms_signal_nomemory": 0.0052789329923606425,
+   "mismatch_nomem_N0": 1.0787984589422095e-05,
+   "rms_resid_nomem_N0": 2.443132416053963e-05,
+   "resid_over_signal_N0": 0.004628079991902755,
+   "half_resid_over_signal_sq_N0": 1.07095622057253e-05,
+   "mismatch_nomem_N7": 6.188967391129729e-06,
+   "rms_resid_nomem_N7": 1.851640407295209e-05,
+   "resid_over_signal_N7": 0.003507603544077549,
+   "half_resid_over_signal_sq_N7": 6.151641311212691e-06,
+   "rms_delta_resolution_phasealigned": 2.2065042505757577e-05,
+   "rms_delta_resolution_perp": 5.844078588417435e-06,
+   "floor_resolution_phasemax_mismatch": 6.18761122672673e-07,
+   "floor_resolution_globalphase_mismatch": 5.893449255611749e-06,
+   "implied_resolution_delta_over_signal_sq": 1.7470978854710585e-05,
+   "implied_resolution_perp_half_sq": 6.127873629562782e-07,
+   "rms_delta_extraction_N2_vs_N4_phasealigned": 5.387954537012692e-06,
+   "rms_delta_extraction_N2_vs_N4_perp": 1.916991047521077e-06,
+   "floor_extraction_N2_vs_N4_phasemax": 6.750988745807263e-08,
+   "implied_extraction_N2_vs_N4_delta_over_signal_sq": 1.0417308997175158e-06,
+   "implied_extraction_N2_vs_N4_perp_half_sq": 6.593528306897454e-08,
+   "rms_delta_extraction_N2_vs_N3_phasealigned": 6.1709851014483506e-06,
+   "rms_delta_extraction_N2_vs_N3_perp": 9.017371393651374e-07,
+   "floor_extraction_N2_vs_N3_phasemax": 1.49342374022865e-08,
+   "implied_extraction_N2_vs_N3_delta_over_signal_sq": 1.3665222176725475e-06,
+   "implied_extraction_N2_vs_N3_perp_half_sq": 1.4589406323518692e-08,
+   "rms_signal_v2N2": 0.005234102770870504
+  },
+  {
+   "t0_over_M": 60.0,
+   "window": "[60,90]",
+   "rms_signal_nomemory": 0.0025910355685149445,
+   "mismatch_nomem_N0": 3.893755541006794e-05,
+   "rms_resid_nomem_N0": 2.281495412394565e-05,
+   "resid_over_signal_N0": 0.008805341926287052,
+   "half_resid_over_signal_sq_N0": 3.876702321941428e-05,
+   "mismatch_nomem_N7": 2.123275590115714e-05,
+   "rms_resid_nomem_N7": 1.684075209179361e-05,
+   "resid_over_signal_N7": 0.0064996221188294645,
+   "half_resid_over_signal_sq_N7": 2.112254384378861e-05,
+   "rms_delta_resolution_phasealigned": 1.1453046962968848e-05,
+   "rms_delta_resolution_perp": 5.779001111841855e-06,
+   "floor_resolution_phasemax_mismatch": 2.483190760460552e-06,
+   "floor_resolution_globalphase_mismatch": 7.267433493551856e-06,
+   "implied_resolution_delta_over_signal_sq": 1.9538685095723053e-05,
+   "implied_resolution_perp_half_sq": 2.487303670472618e-06,
+   "rms_delta_extraction_N2_vs_N4_phasealigned": 3.0948080657420986e-06,
+   "rms_delta_extraction_N2_vs_N4_perp": 1.952388291803262e-06,
+   "floor_extraction_N2_vs_N4_phasemax": 2.905497186178607e-07,
+   "implied_extraction_N2_vs_N4_delta_over_signal_sq": 1.4266606753873412e-06,
+   "implied_extraction_N2_vs_N4_perp_half_sq": 2.8389362734490563e-07,
+   "rms_delta_extraction_N2_vs_N3_phasealigned": 3.1535208527298326e-06,
+   "rms_delta_extraction_N2_vs_N3_perp": 8.131949361650798e-07,
+   "floor_extraction_N2_vs_N3_phasemax": 5.037738115554191e-08,
+   "implied_extraction_N2_vs_N3_delta_over_signal_sq": 1.4813055998012142e-06,
+   "implied_extraction_N2_vs_N3_perp_half_sq": 4.925072022786141e-08,
+   "rms_signal_v2N2": 0.0025686666629587355
+  }
+ ],
+ "signal_noise_budget_note": "(delta/signal)^2 is an upper scale, NOT a mismatch floor: a delta parallel to the signal (pure amplitude/phase rescaling, the dominant character of both Lev5-Lev6 and inter-extrapolation differences) is removed by mismatch normalisation. The honest floors in mismatch units are the phasemax/global-phase mismatches between the two waveforms; half*(delta_perp/signal)^2 (orthogonal component only) is the corresponding RMS-based scale. Compare those, not (delta/signal)^2, to the observed nomemory mismatch.",
+ "outputs": {
+  "v2_file_inventory.csv": "every group/dataset in the v2 Lev6 file (shape/dtype)",
+  "mismatch_scan_v2_extrapolation_orders.csv": "t0 x {N2,N3,N4,Outermost} x qnm N0..7 scans, window [t0,90]",
+  "extraction_interorder_mismatch.csv": "per-t0 phasemax/global-phase/naive inter-order mismatches + RMS deltas (pairs N2-N3,N2-N4,N2-Outermost,N3-N4)",
+  "mismatch_scan_nomemory_v3_recomputed.csv": "nomemory v3 scan recomputed (sanity vs investigation/)",
+  "resolution_floor2.csv": "Lev5-vs-Lev6 phasemax/global/naive per t0 (raw Lev, global phase from [0,60])",
+  "window_fit_variants_nomemory.csv": "baseline/dur20/dur40/fit90eval30/fit30eval90 for N=0,7 (full scan) ",
+  "offset_d_nomemory.csv": "nomemory +/- constant d, N=0,7 full scan",
+  "free_remnant_refit.csv": "free (Mf,chi) refits at t0=30,50,60 for N=0,7 (fixed vs free)",
+  "signal_noise_budget.csv": "budget table at t0=0,30,50,60 over [t0,90]",
+  "figs/extraction_orders_mismatch.png": "Fig: v2 order scans N=0,7",
+  "figs/interorder_and_resolution_floors.png": "Fig: nomem N7 vs resolution/extraction floors",
+  "figs/window_variants2.png": "Fig: window/fit-eval variants N=0,7",
+  "figs/free_and_offset_exact.png": "Fig: exact-t0 bars fixed vs free vs +d",
+  "figs/signal_noise_budget.png": "Fig: budget bars at t0=60 (mismatch units)"
+ },
+ "runtime_s": 18.33501410484314,
+ "environment": {
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "numpy": "2.5.5"
+ },
+ "giesler_digitized_meta": {
+  "method": "Vector-stroke extraction with PyMuPDF from the publisher PDF page 3: each Fig.1 curve is a native stroked polyline (no raster image on the page). Axes calibrated from the major-tick vector segments themselves (see calibration residuals); vertices mapped t0 = a*x_pt+b, log10M = c*y_pt+d. Raster PIL cross-check on a fresh 300-dpi render included in giesler_digitized_at_t0s.csv (raster_check_N0/N7 columns).",
+  "pdf_path": "/mnt/c/Users/adiso/Documents/Projects/Opencode/ringdown-source-factors/references/papers/Black hole ringdown, the importance of overtones, Matthew Giesler et al., 2019, v2.pdf",
+  "page_index_0based": 2,
+  "axes_box_pt": {
+   "x_left": 88.52800750732422,
+   "x_right": 291.2471923828125,
+   "y_top": 59.94792175292969,
+   "y_bottom": 216.8917999267578
+  },
+  "calibration": {
+   "t0 = a*x+b": [
+    0.36997038474584076,
+    -57.75282630834584
+   ],
+   "log10M = c*y+d": [
+    -0.04460187253404959,
+    2.6737856209290802
+   ],
+   "x_tick_labels_M": [
+    -20.0,
+    -10.0,
+    0.0,
+    10.0,
+    20.0,
+    30.0,
+    40.0,
+    50.0
+   ],
+   "x_tick_positions_pt": [
+    102.043,
+    129.072,
+    156.101,
+    183.13,
+    210.16,
+    237.189,
+    264.218,
+    291.247
+   ],
+   "x_tick_max_resid_M": 0.00014974984005533543,
+   "y_tick_labels_log10M_top_to_bottom": [
+    0.0,
+    -1.0,
+    -2.0,
+    -3.0,
+    -4.0,
+    -5.0,
+    -6.0,
+    -7.0
+   ],
+   "y_tick_positions_pt": [
+    59.948,
+    82.368,
+    104.789,
+    127.21,
+    149.63,
+    172.051,
+    194.471,
+    216.892
+   ],
+   "y_tick_max_resid_dex": 1.858412736766013e-05
+  },
+  "axis_limits_data": {
+   "t0_min": -25.00008531007842,
+   "t0_max": 50.000009513669205,
+   "M_min": 1.0000119894372876e-07,
+   "M_max": 0.9999909191607858
+  },
+  "curves": {
+   "0": {
+    "n_vertices": 68,
+    "color_rgb_0to1": [
+     0.3921568691730499,
+     0.5843137502670288,
+     0.929411768913269
+    ],
+    "t0_range_M": [
+     -25.00008531007842,
+     50.10001035893574
+    ]
+   },
+   "1": {
+    "n_vertices": 85,
+    "color_rgb_0to1": [
+     0.6274510025978088,
+     0.32156863808631897,
+     0.1764705926179886
+    ],
+    "t0_range_M": [
+     -25.00008531007842,
+     50.10001035893574
+    ]
+   },
+   "2": {
+    "n_vertices": 97,
+    "color_rgb_0to1": [
+     1.0,
+     0.6470588445663452,
+     0.0
+    ],
+    "t0_range_M": [
+     -25.00008531007842,
+     50.10001035893574
+    ]
+   },
+   "3": {
+    "n_vertices": 97,
+    "color_rgb_0to1": [
+     0.545098066329956,
+     0.0,
+     0.545098066329956
+    ],
+    "t0_range_M": [
+     -25.00008531007842,
+     50.10001035893574
+    ]
+   },
+   "4": {
+    "n_vertices": 97,
+    "color_rgb_0to1": [
+     0.0,
+     0.545098066329956,
+     0.545098066329956
+    ],
+    "t0_range_M": [
+     -25.00008531007842,
+     50.10001035893574
+    ]
+   },
+   "5": {
+    "n_vertices": 98,
+    "color_rgb_0to1": [
+     0.5018997192382812,
+     0.5019760727882385,
+     0.5018844604492188
+    ],
+    "t0_range_M": [
+     -25.00008531007842,
+     50.10001035893574
+    ]
+   },
+   "6": {
+    "n_vertices": 97,
+    "color_rgb_0to1": [
+     1.0,
+     0.38823530077934265,
+     0.27843138575553894
+    ],
+    "t0_range_M": [
+     -25.00008531007842,
+     50.10001035893574
+    ]
+   },
+   "7": {
+    "n_vertices": 100,
+    "color_rgb_0to1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "t0_range_M": [
+     -25.00008531007842,
+     50.10001035893574
+    ]
+   }
+  },
+  "uncertainty_note": "Stroke half-width 0.34pt = 0.015 dex (~3.5% in M); polyline vertex spacing ~0.8M in t0; tick-fit residuals printed in calibration. Total ~5% from geometry -- far better than the +-30-50% raster-reading tolerance. Values are the plotted curves as published (authors' own decimation/smoothing, if any, is already in the strokes).",
+  "values_at_t0s": [
+   {
+    "t0_minus_tpeak_M": 0,
+    "giesler_N0": 0.18187620285996922,
+    "giesler_N1": 0.021263559741016506,
+    "giesler_N2": 0.002169719007203101,
+    "giesler_N3": 0.00022474038090380998,
+    "giesler_N4": 2.354692135723201e-05,
+    "giesler_N5": 2.4401685125827786e-06,
+    "giesler_N6": 4.246994350094666e-07,
+    "giesler_N7": 2.9329696381418443e-07,
+    "raster_check_N0": 0.19075466100069488,
+    "raster_check_N7": 3.0106729411969344e-07
+   },
+   {
+    "t0_minus_tpeak_M": 10,
+    "giesler_N0": 0.01744529811080613,
+    "giesler_N1": 0.00020255063188094846,
+    "giesler_N2": 1.368228048321555e-06,
+    "giesler_N3": 5.751636207229693e-07,
+    "giesler_N4": 4.801024122794774e-07,
+    "giesler_N5": 3.827698779856887e-07,
+    "giesler_N6": 3.152431752821363e-07,
+    "giesler_N7": 2.6105041355064044e-07,
+    "raster_check_N0": 0.01880428887023597,
+    "raster_check_N7": 2.6615910793300657e-07
+   },
+   {
+    "t0_minus_tpeak_M": 20,
+    "giesler_N0": 0.0007145779483658545,
+    "giesler_N1": 1.835172333936984e-06,
+    "giesler_N2": 1.0802601032080153e-06,
+    "giesler_N3": 7.538358371986197e-07,
+    "giesler_N4": 5.42527833510975e-07,
+    "giesler_N5": 3.8843177706548404e-07,
+    "giesler_N6": 3.0345056075547795e-07,
+    "giesler_N7": 2.3678830676794205e-07,
+    "raster_check_N0": 0.0007632705239959724,
+    "raster_check_N7": 2.411701395249548e-07
+   },
+   {
+    "t0_minus_tpeak_M": 30,
+    "giesler_N0": 3.086819245997557e-05,
+    "giesler_N1": 1.9283965604777764e-06,
+    "giesler_N2": 1.0969815556919094e-06,
+    "giesler_N3": 6.382887819225347e-07,
+    "giesler_N4": 4.21226123318721e-07,
+    "giesler_N5": 3.0138258488021284e-07,
+    "giesler_N6": 2.2558872617459613e-07,
+    "giesler_N7": 1.7140994096644018e-07,
+    "raster_check_N0": 3.254685033648041e-05,
+    "raster_check_N7": 1.7505144187059408e-07
+   },
+   {
+    "t0_minus_tpeak_M": 40,
+    "giesler_N0": 5.60910697727093e-06,
+    "giesler_N1": 1.6605584359555782e-06,
+    "giesler_N2": 8.801886454220627e-07,
+    "giesler_N3": 4.962750691120213e-07,
+    "giesler_N4": 3.4516026010098855e-07,
+    "giesler_N5": 2.5750431690938363e-07,
+    "giesler_N6": 1.749101782173012e-07,
+    "giesler_N7": 1.267837585799058e-07,
+    "raster_check_N0": 5.941580118618984e-06,
+    "raster_check_N7": 1.3023037749338903e-07
+   },
+   {
+    "t0_minus_tpeak_M": 50,
+    "giesler_N0": 2.271690624265152e-06,
+    "giesler_N1": 1.3349932453156596e-06,
+    "giesler_N2": 6.712139980757927e-07,
+    "giesler_N3": 4.811605151746123e-07,
+    "giesler_N4": 3.661781474586455e-07,
+    "giesler_N5": 2.593009644814651e-07,
+    "giesler_N6": 1.8542679434663577e-07,
+    "giesler_N7": 1.5569410707847176e-07,
+    "raster_check_N0": 2.5701038833110152e-06,
+    "raster_check_N7": 1.7505144187059408e-07
+   }
+  ],
+  "crop_png_exists": true
+ },
+ "final_mismatch_plot_spec": {
+  "file": "final_mismatch_plot.csv",
+  "columns_required": [
+   "t0_over_M",
+   "nomemory_N0..N7",
+   "raw_N7",
+   "floor_resolution",
+   "floor_extraction",
+   "giesler_digitized_N0",
+   "giesler_digitized_N7"
+  ],
+  "columns_extra": [
+   "raw_N0",
+   "v2_N2_N7",
+   "floor_resolution_globalphase"
+  ],
+  "column_definitions": {
+   "nomemory_Nk": "SXS v3.0.0 Lev6, memory removed via sxs remove_memory(relaxation_time=1375.5M); qnm N=k; linear lstsq per t0; mismatch Eq.21 over [t0,90]M; omegas from stage-1 qnm_omegas_0305.csv.",
+   "raw_N7/raw_N0": "same but v3 with memory (stage-1/03b scan, bit-identical).",
+   "floor_resolution": "Lev5-vs-Lev6 (raw v3, each own-peak aligned) phase-maximised mismatch over [t0,90]; global-phase variant in floor_resolution_globalphase (from [0,60]M phase; ~3x the phasemax at 60M). Do NOT use the naive own-peak column (3% alignment artefact, docs/03b).",
+   "floor_extraction": "v2 file Lev6 Extrapolated_N2 (as NR) vs Extrapolated_N4 (as model), phase-maximised per window over [t0,90]; widest extrapolated-order spread. N2-vs-N3 in extraction_interorder_mismatch.csv.",
+   "giesler_digitized_N0/N7": "Giesler et al. 2019 Fig.1 vector-stroke extraction (digitize_giesler_fig1.py); blank for t0>+50M (printed axis ends at +50M; text scan to +60M not plotted). Uncertainty ~5% (stroke width).",
+   "v2_N2_N7": "thesis-era v2 Extrapolated_N2 scan, qnm N=7 (cross-check curve)."
+  },
+  "recommended_axis": {
+   "x_t0_minus_tpeak_M": [
+    -25,
+    60
+   ],
+   "x_display_main_panel": [
+    -25,
+    50
+   ],
+   "note": "Main website panel: plot to +50M to overlay Giesler Fig.1 exactly; either truncate there or extend to +60M with a marker/shading at +50M labelled 'Giesler Fig.1 plotted range ends'. Data file retains full [-25,60] for nomemory/raw/floors.",
+   "y_mismatch": [
+    1e-07,
+    1.0
+   ],
+   "y_scale": "log10"
+  },
+  "curves_to_draw": {
+   "main_solid": "nomemory_N0..N7 (8 curves, Giesler palette in docs/03a Fig.1: N0 cornflower, N1 brown, N2 orange, N3 purple, N4 teal, N5 grey, N6 salmon, N7 black)",
+   "dashed_grey": "raw_N7 (memory diagnostic) -- dashed, labelled 'raw v3 with memory (diagnostic only)'",
+   "floor_band_or_lines": "floor_resolution (phasemax) and floor_extraction as dotted lines / light band (max of the two) labelled 'NR floor (resolution/extraction)'",
+   "giesler_overlay_optional": "giesler_digitized_N0/N7 as markers/dashed for direct overlay in a comparison panel only, with '+50M axis end' note; do not present the digitisation as our data."
+  },
+  "annotations": [
+   "Shade t0 > +30M (turnover/floor regime): caption must state all-N convergence there diagnoses the waveform floor (residual quasi-constant offset/tail), not overtone content (Giesler p.3 turnover paragraph).",
+   "Horizontal dotted line / label at the nomemory N=7 minimum (~2.9e-7 at t0~13M) and at ~2e-5 at 60M.",
+   "Vertical line at t0=+50M if axis extends to 60: 'end of Giesler Fig.1 plotted range'.",
+   "Tick marks at Giesler Table I first-minimum times per N (optional, docs/03a sec.2)."
+  ],
+  "caption_numbers": {
+   "nomemory_N7_min": {
+    "value": 2.879188003568345e-07,
+    "t0_at_min": 13.163265306122447
+   },
+   "nomemory_N7_at_scan_nearest": {
+    "0": 3.3539751675970564e-07,
+    "30": 5.111759221465562e-07,
+    "50": 5.903137992202545e-06,
+    "60": 2.123275590115714e-05
+   },
+   "nomemory_N0_at_scan_nearest": {
+    "0": 0.2085276626885364,
+    "30": 2.7768399636585173e-05,
+    "50": 1.0091302927173196e-05,
+    "60": 3.893755541006794e-05
+   },
+   "raw_N7_at_scan_nearest": {
+    "0": 6.625168732510289e-07,
+    "30": 1.4208876464638642e-05,
+    "50": 0.00021529224560057347,
+    "60": 0.0007963723445573168
+   },
+   "floor_resolution_at": {
+    "0": 1.7097521907150082e-06,
+    "30": 3.553007488221738e-08,
+    "50": 5.830297822306818e-07,
+    "60": 2.483190760460552e-06
+   },
+   "floor_extraction_at": {
+    "0": 1.2555198347641294e-07,
+    "30": 4.4086617689842456e-09,
+    "50": 6.344856728901505e-08,
+    "60": 2.905497186178607e-07
+   },
+   "giesler_N7_at_exact_interp": {
+    "0": 2.9329696381418443e-07,
+    "10": 2.6105041355064044e-07,
+    "20": 2.3678830676794205e-07,
+    "30": 1.7140994096644018e-07,
+    "40": 1.267837585799058e-07,
+    "50": 1.5569410707847176e-07
+   },
+   "giesler_N0_at_exact_interp": {
+    "0": 0.18187620285996922,
+    "10": 0.01744529811080613,
+    "20": 0.0007145779483658545,
+    "30": 3.086819245997557e-05,
+    "40": 5.60910697727093e-06,
+    "50": 2.271690624265152e-06
+   },
+   "giesler_N7_at_scan_nearest": {
+    "0": 3.038895470026336e-07,
+    "10": 2.6184588114059134e-07,
+    "20": 2.352739164484026e-07,
+    "30": 1.684723878635379e-07,
+    "40": 1.3201948166453336e-07,
+    "50": 1.5056896045228679e-07
+   },
+   "giesler_N0_at_scan_nearest": {
+    "0": 0.20674059016188806,
+    "10": 0.019031155712292202,
+    "20": 0.0006888292102127624,
+    "30": 2.8235109694002935e-05,
+    "40": 6.513233645778149e-06,
+    "50": 2.314967194691105e-06
+   },
+   "ratio_nomemN7_60_over_min_ge0": 73.74563896085338
+  },
+  "verbatim_caption_suggestion": "SXS:BBH:0305 (2,2), SXS v3.0.0 Lev6 with gravitational-wave memory removed (remove_memory, relaxation_time=1375.5M); fixed remnant (Mf,chi), linear least-squares amplitudes refit at each start time t0, mismatch over [t0, t_peak+90M]. Dashed: raw v3 with memory (constant h22 offset 1.18e-4; diagnostic only). Dotted: Lev5-Lev6 resolution and inter-extrapolation (N2-N4) floors. The memory-removed curve plateaus at ~3e-7 (N=7) to t0~30M, then rises to 2.1e-5 at +60M, ~8x above the resolution floor: a residual quasi-constant offset (|d|~2.2e-5, common to the v2 and v3-nomemory public waveforms; adding thesis Eq.23's constant reduces the 60M mismatch to 8e-8) divided by the decaying signal in the shrinking window -- not resolution noise, extraction error, window choice, or remnant error (docs/03c). Past each curve's first minimum (shaded, >+30M) retained overtones overfit this floor (Giesler et al. 2019, p.3); Giesler Fig.1 (digitized, dashed in comparison panel) stays flat to its plotted +50M edge, implying their waveform's effective offset was <~3e-6 (mechanism unspecified in the paper)."
+ }
+}

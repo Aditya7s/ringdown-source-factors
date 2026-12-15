@@ -20,3 +20,4 @@ Thumbs.db
 # Temp scratch files from interactive sessions
 website/tests/screenshot_shot_*.png
 website/binary/qa-capture/frames_raw/
+website/binary/qa-capture-v2/frames_raw/

@@ -533,6 +533,24 @@
     axisLabels(ctx, box, cols, 't0 (M, relative to peak)', 'mismatch (log scale)',
                'Mismatch vs start time t0, by number of overtones N');
 
+    // Turnover-regime shading (t0>+30M) + Giesler Fig.1 axis-end marker (+50M).
+    ctx.save();
+    var shadeX = xFn(Math.max(30, xmin));
+    ctx.fillStyle = 'rgba(242,165,65,0.08)';
+    ctx.fillRect(shadeX, box.t, box.r - shadeX, box.h);
+    ctx.fillStyle = cols.muted;
+    ctx.font = '10px system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('turnover regime', box.r - 6, box.t + 12);
+    if (xmax > 50) {
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = cols.muted;
+      ctx.beginPath(); ctx.moveTo(xFn(50), box.t); ctx.lineTo(xFn(50), box.b); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillText('Giesler Fig.1 ends +50M', xFn(50) - 6, box.t + 26);
+    }
+    ctx.restore();
+
     var legendItems = [];
     for (var ln = 0; ln <= 7; ln++) legendItems.push({ label: 'N=' + ln, color: PALETTE[ln] });
     drawLineLegend(ctx, box.l, 32, box.r, legendItems, cols);
@@ -551,6 +569,48 @@
       ctx.stroke();
       ctx.restore();
     }
+
+    // Diagnostic overlays (docs/03c final plot spec): raw-with-memory dashed,
+    // NR floors dotted, Giesler Fig.1 digitised dashed.
+    function drawExtra(vals, style, width, dash) {
+      if (!vals) return;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(box.l, box.t, box.w, box.h); ctx.clip();
+      ctx.strokeStyle = style;
+      ctx.lineWidth = width || 1.2;
+      if (dash) ctx.setLineDash(dash);
+      ctx.beginPath();
+      var started = false;
+      for (var i2 = 0; i2 < t0s.length; i2++) {
+        var v3 = vals[i2];
+        if (!(v3 > 0)) { started = false; continue; }
+        var px3 = xFn(t0s[i2]), py3 = yFn(v3);
+        if (!started) { ctx.moveTo(px3, py3); started = true; } else ctx.lineTo(px3, py3);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawExtra(DATA.mismatch.raw_N7, '#9fb2c8', 1.4, [6, 4]);
+    drawExtra(DATA.mismatch.floor_resolution, 'rgba(86,180,233,0.7)', 1, [2, 3]);
+    drawExtra(DATA.mismatch.floor_extraction, 'rgba(0,199,160,0.7)', 1, [2, 3]);
+    drawExtra(DATA.mismatch.giesler_N7, 'rgba(230,237,247,0.55)', 1.2, [5, 4]);
+    drawExtra(DATA.mismatch.giesler_N0, 'rgba(230,237,247,0.35)', 1.2, [5, 4]);
+    // Minimum marker on the N=7 curve.
+    (function () {
+      var vals7 = series['7'], bi = -1, bv = Infinity;
+      for (var j = 0; j < vals7.length; j++) {
+        if (vals7[j] > 0 && vals7[j] < bv) { bv = vals7[j]; bi = j; }
+      }
+      if (bi >= 0) {
+        ctx.save();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(xFn(t0s[bi]), yFn(bv), 4.5, 0, 2 * Math.PI);
+        ctx.stroke();
+        ctx.restore();
+      }
+    })();
 
     var readout = el('mismatch-readout');
     if (hoverMismatchIdx >= 0 && hoverMismatchIdx < t0s.length) {

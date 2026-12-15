@@ -1,0 +1,1429 @@
+
+===== PAGE 1 =====
+Black hole ringdown: the importance of overtones
+Matthew Giesler,1, ∗Maximiliano Isi,2, 3, † Mark A. Scheel,1 and Saul A. Teukolsky1, 4
+1TAPIR, Walter Burke Institute for Theoretical Physics, California Institute of Technology, Pasadena, CA 91125, USA
+2LIGO Laboratory, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA
+3LIGO Laboratory, California Institute of Technology, Pasadena, California 91125, USA
+4Cornell Center for Astrophysics and Planetary Science, Cornell University, Ithaca, New York 14853, USA
+(Dated: January 13, 2020)
+It is possible to infer the mass and spin of the remnant black hole from binary black hole mergers
+by comparing the ringdown gravitational wave signal to results from studies of perturbed Kerr
+spacetimes. Typically these studies are based on the fundamental quasinormal mode of the dominant
+ℓ= m = 2 harmonic. By modeling the ringdown of accurate numerical relativity simulations, we
+ﬁnd, in agreement with previous ﬁndings, that the fundamental mode alone is insuﬃcient to recover
+the true underlying mass and spin, unless the analysis is started very late in the ringdown. Including
+higher overtones associated with this ℓ= m = 2 harmonic resolves this issue, and provides an
+unbiased estimate of the true remnant parameters. Further, including overtones allows for the
+modeling of the ringdown signal for all times beyond the peak strain amplitude, indicating that
+the linear quasinormal regime starts much sooner than previously expected. This implies that the
+spacetime is well described as a linearly perturbed black hole with a ﬁxed mass and spin as early as
+the peak. A model for the ringdown beginning at the peak strain amplitude can exploit the higher
+signal-to-noise ratio in detectors, reducing uncertainties in the extracted remnant quantities. These
+results should be taken into consideration when testing the no-hair theorem.
+I.
+INTRODUCTION
+The end state of astrophysical binary black hole (BBH)
+mergers is a perturbed single black hole (BH) character-
+ized by two parameters: the ﬁnal remnant mass Mf and
+spin angular momentum Sf [1–3]. The perturbed BH
+radiates gravitational waves at a speciﬁc set of frequen-
+cies over characteristic timescales completely determined
+by the mass and spin. The segment of the gravitational
+wave signal associated with the single BH’s oscillations is
+known as the ‘ringdown’ phase, as the perturbed BH rings
+down analogous to a struck bell. The set of frequencies
+and damping times associated with a given BH are known
+as quasinormal modes (QNMs), the damped oscillations
+connected to the underlying BH geometry. The modes can
+be decomposed into spin-weighted spheroidal harmonics
+with angular indices (ℓ, m) [4–6]. For each (ℓ, m), there
+exists a discrete set of complex frequencies denoted ωℓmn,
+where n is the ‘overtone’ index. The oscillatory behavior
+is described by ℜ(ωℓmn), while ℑ(ωℓmn) is related to the
+damping timescale by τℓmn = −ℑ(ωℓmn)−1. For a given
+(ℓ, m), the overtone index sorts the QNMs in order of
+decreasing damping timescales, so that n = 0 corresponds
+to the least-damped mode (i.e. the longest-lived mode),
+which is often referred to as the fundamental mode.
+The recent detections of merging BBHs [7–13] by Ad-
+vanced LIGO [14] and Virgo [15], including the ringdown
+phase, have stimulated signiﬁcant interest in measuring
+the QNMs from the observations [16–22].
+Accurately
+determining the QNMs allows for precise tests of gen-
+eral relativity (GR) [23–29]. In [16], the frequency and
+∗mgiesler@tapir.caltech.edu
+† NHFP Einstein Fellow
+damping time of the fundamental mode were inferred
+from the ringdown data of the ﬁrst event (GW150914).
+The analysis was performed at several time oﬀsets with
+respect to the time of peak strain amplitude. For suﬃ-
+ciently late values of this start time, the frequency and
+damping time were found to be in agreement with the
+prediction from GR for a remnant consistent with the full
+waveform. The multiple start times used in the analysis
+reﬂect an uncertainty about when the fundamental mode
+becomes a valid description for the ringdown, as there
+is noticeable disagreement between the measured mode
+and the GR prediction at early times. This raises the
+question: at what point in the ringdown does perturbation
+theory become relevant?
+In this paper, we consider the contribution of QNM
+overtones to the ringdown. Including overtones allows
+for an excellent description of the waveform well before
+the fundamental mode becomes dominant and extends
+the regime over which perturbation theory is applicable
+to times even before the peak strain amplitude of the
+waveform. Moreover, an improved model for the ring-
+down through the inclusion of overtones can provide more
+accurate estimates of the remnant mass and spin [30, 31].
+Furthermore, the inclusion of higher overtones provides
+a means to test GR at a more stringent level, because
+the QNM frequencies of all included overtones are in-
+dependently constrained by GR for any given Mf and
+Sf.
+We begin by demonstrating the beneﬁts of including
+overtones, in agreement with [30, 31], by analyzing a nu-
+merical relativity (NR) waveform. We then show how
+overtones can improve the extraction of information from
+noisy LIGO or Virgo data. We show that the overtones
+are not subdominant as is often assumed, but are instead
+critically necessary to properly model the linear ringdown
+arXiv:1903.08284v2  [gr-qc]  9 Jan 2020
+
+
+===== PAGE 2 =====
+2
+regime. The inclusion of QNM overtones provides a high
+accuracy description of the ringdown as early as the time
+of peak strain amplitude, where the high signal-to-noise
+ratio (SNR) can be exploited to signiﬁcantly reduce un-
+certainty in the extracted remnant properties.
+II.
+PREVIOUS STUDIES
+There have been numerous attempts to identify the
+start time of ringdown, that is, the point in time where a
+transition has occurred from the non-linear regime into
+one where the signal can be described by a linear super-
+position of damped sinusoids [19, 21, 31–34]. To highlight
+the existing disagreement in the literature, the following
+studies, each using NR waveforms as a testbed, come
+to diﬀerent conclusions regarding this transition time.
+In [32], the start of the ringdown phase is inferred to be
+10M (where M is the total binary mass, and G = c = 1)
+after the peak luminosity of the ℓ= m = 2 component
+of the strain h; this is the time at which the frequency
+of the ℓ= m = 2 mode roughly agrees with that of the
+fundamental QNM. In [33], the ringdown portion of the
+waveform is considered to be 10M after the peak lumi-
+nosity of the Newman-Penrose scalar Ψ4 (related to two
+time-derivatives of h). A ringdown model with the funda-
+mental and the ﬁrst two overtones was built under this
+assumed start time and employed in [21], which concluded
+that a start time of 16M after the peak strain amplitude
+is optimal. The peak of Ψ4 is implicitly used as the start
+time for the ringdown in [31], where a superposition of the
+fundamental mode plus the ﬁrst two overtones provides
+an accurate representation of the remnant properties and
+the fundamental frequency expected from perturbation
+theory. Interestingly, in one of the earliest analyses of
+BBH waveforms using NR simulations, despite the lim-
+ited numerical accuracy available for simulations at that
+time, Buoananno, Cook, and Pretorius [30] were able to
+ﬁt 3 overtones to the NR ringdown waveform by extend-
+ing their analysis to times before the peak amplitude of
+Ψ4. A superposition of QNMs, including overtones and
+pseudo QNMs, became an integral part of modeling the
+merger-ringdown regime in earlier EOB models [35–37].1
+A likely cause of confusion is that start times are deﬁned
+with respect to the peak of some waveform quantity, and
+diﬀerent authors choose diﬀerent waveform quantities
+for this purpose. To illuminate the implicit time oﬀsets
+incurred by diﬀerences in this choice, consider as a speciﬁc
+example the GW150914-like NR waveform SXS:BBH:0305
+1 A recent extension of EOB, referred to as pEOBNR [20], was
+designed for future tests of the no-hair theorem by measuring the
+frequencies of the ℓ= m = 2 and ℓ= m = 3 fundamental modes.
+Restricted to non-spinning binaries, pEOBNR models the full
+inspiral and merger with an attached ringdown model (including
+overtones), in order to avoid deciding at what time the QNMs
+alone provide an accurate description of the waveform.
+in the Simulating eXtreme Spacetimes (SXS) catalog [38,
+39]. For this waveform, the peak of h occurs ﬁrst, followed
+by the peak luminosity of h, then the peak of Ψ4, and
+ﬁnally the peak luminosity of Ψ4. These last 3 times are
+∼7M, 10M, 11M after the peak of h. As we will show,
+overtones beyond n ∼2 are expected to have signiﬁcantly
+decayed by the peak of Ψ4, so that relying on the peak of
+Ψ4 to begin a ringdown analysis may be problematic.
+The miscellany of start times above can be reconciled,
+to some extent, by considering the contribution of over-
+tones to the ringdown. Relying solely on the fundamental
+mode as a description for the ringdown should result in
+only late time agreement. Additional consideration of
+overtones at late times should result in ﬁnding signiﬁ-
+cantly reduced amplitudes in any overtones that remain.
+As we demonstrate below, this is because overtones decay
+more quickly for larger n; each additional included over-
+tone leads to a superposition of QNMs that provides a
+description of the ringdown at earlier times. Ignoring the
+contribution of overtones, by considering them negligible
+as in [19] indirectly leads to the conclusion that remnant
+properties remain unconstrainable even in the inﬁnite
+SNR limit—which we ﬁnd to be untrue.
+III.
+MODEL
+We use the fundamental QNM and a varying number
+of overtones to determine when the linear QNM solution
+best describes the (ℓ, m) mode extracted from NR sim-
+ulations. Throughout, we focus on the aforementioned
+astrophysically relevant NR waveform SXS:BBH:0305 in
+the SXS catalog, which is modeled after the GW150914
+event. The waveform represents a simulated system with
+a mass ratio of 1.22, where the larger BH has a dimension-
+less spin⃗χ = 0.33 ˆz and the smaller companion BH has
+dimensionless spin⃗χ = −0.44 ˆz. The resulting remnant
+in this simulation has a ﬁnal mass Mf = 0.9520 M and
+dimensionless spin χf = Sf/M 2
+f = 0.6921. We explore at
+what time the linear QNM description provides not only
+an optimal ﬁt for the resulting ringdown waveform, but
+also an optimal estimate of the remnant mass and spin.
+We model the ringdown radiation as a sum of damped
+sinusoids [40–43] by writing each angular mode of the
+complex strain, h = h+ −ih×, as
+hN
+ℓm(t) =
+N
+X
+n=0
+Cℓmne−iωℓmn(t−t0)
+t ≥t0 ,
+(1)
+with complex frequencies ωℓmn = ωℓmn(Mf, χf) as de-
+termined by perturbation theory [44, 45]. Here, t0 cor-
+responds to a speciﬁable ‘start time’ for the model and
+times before t0 are not included in the model. The com-
+plex coeﬃcients Cℓmn, which are not known a priori as
+they depend on the binary conﬁguration and dynamics
+near merger, are determined using unweighted linear least
+squares in the time domain. The complex-valued ampli-
+tudes can be factored into a real-valued amplitude and
+
+
+===== PAGE 3 =====
+3
+−20
+−10
+0
+10
+20
+30
+40
+50
+t0 −tpeak [M]
+10−7
+10−6
+10−5
+10−4
+10−3
+10−2
+10−1
+100
+M
+N = 0
+N = 1
+N = 2
+N = 3
+N = 4
+N = 5
+N = 6
+N = 7
+FIG. 1. Mismatches as a function of time for the eight mod-
+els, each including up to N QNM overtones. The mismatch
+associated with each model at a given t0 corresponds to the
+mismatch computed using Eq. (2), between the model and the
+NR waveform for t ≥t0, where t0 speciﬁes the lower limit used
+in Eq. (3). Each additional overtone decreases the minimum
+achievable mismatch, with the minimum consistently shifting
+to earlier times.
+phase, Cℓmn = |Aℓmn|e−iφℓmn, of which we make direct
+use in Sec. IV C.
+Throughout, we focus on describing the dominant spher-
+ical harmonic mode in the NR simulation, the ℓ= m = 2
+mode.2 The natural angular basis in perturbation theory
+is spin-weighted spheroidal harmonics [4–6], which can
+be written as an expansion in spin-weighted spherical
+harmonics [6, 46–48]. Decomposing the ringdown into
+spherical harmonics results in mixing of the spheroidal
+and spherical bases between the angular functions with
+the same m, but diﬀerent ℓ’s, and this mixing increases
+with χf [6, 49]. For the SXS:BBH:0305 waveform, the
+ℓ= m = 2 spherical harmonic remains a good approx-
+imation for the ℓ= m = 2 spheroidal harmonic. The
+amplitudes of the spheroidal and spherical ℓ= m = 2
+modes diﬀer by a maximum of only 0.4%, which occurs
+roughly 15M after the peak of h. This diﬀerence is signif-
+icantly smaller at the peak. The mixing is small because
+higher (ℓ, m) harmonics are subdominant for this wave-
+form, but in a more general case, these higher harmonics
+may play a more important role.
+2 We have veriﬁed the presence and early dominance of overtones
+in other resolvable (ℓ, m)’s in the NR waveform.
+IV.
+RESULTS
+A.
+QNM overtone ﬁts
+The linear superposition of the fundamental QNM and
+N overtones is an excellent description of the waveform
+around and before the peak strain. To demonstrate this,
+we begin by ﬁxing the remnant properties to the ﬁnal
+values provided by the NR simulation. With the mass Mf
+and dimensionless spin χf ﬁxed, the set of frequencies
+ω22n(Mf, χf) is fully speciﬁed by perturbation theory.
+The only remaining free parameters in Eq. (1) are the
+complex coeﬃcients C22n and the model start time t0.
+For N included overtones, and a given choice of t0, we
+determine the (N + 1) complex C22n’s using unweighted
+linear least squares, thus obtaining a model waveform
+given by Eq. (1). We construct such a model waveform for
+t ≥t0 at many start times beginning at t0 = tpeak −25M
+and extending to times t0 = tpeak + 60M, where tpeak is
+the peak amplitude of the complex strain. For each start
+time t0, we compute the mismatch M between our model
+waveform, hN
+22, and the NR waveform, hNR
+22 , through
+M = 1 −
+⟨hNR
+22 , hN
+22⟩
+p
+⟨hNR
+22 , hNR
+22 ⟩⟨hN
+22, hN
+22⟩
+.
+(2)
+In the above, the inner product between two complex
+waveforms, say x(t) and y(t), is deﬁned by
+⟨x(t), y(t)⟩=
+Z T
+t0
+x(t)y(t) dt ,
+(3)
+where the bar denotes the complex conjugate, the lower
+limit of the integral is the start time parameter t0 in
+Eq. (1), and the upper limit of the integral T is chosen
+to be a time before the NR waveform has decayed to
+numerical noise. For the aforementioned NR simulation,
+we set T = tpeak + 90M.
+This procedure results in mismatches as a function of t0
+for each set of overtones; these are presented in Fig. 1. The
+ﬁgure shows that N = 7 overtones provides the minimum
+mismatch and at the earliest of times, as compared to the
+other overtone models. The waveform corresponding to
+the N = 7 overtone model and t0 = tpeak is visualized in
+Fig. 2, where the model waveform is compared to the NR
+waveform along with the ﬁt residual.
+At face value, Fig. 1 provides us with a guide for de-
+termining the times where a linear ringdown model with
+N QNM overtones is applicable. However, relying on the
+mismatch alone can be deceiving. The n = 7 overtone
+decays away very quickly, yet Fig. 1 shows that retaining
+this overtone still produces small mismatches at times
+beyond when this mode should no longer be numerically
+resolvable. This is due to overﬁtting to numerical noise
+after the higher overtones in each model have suﬃciently
+decayed. We ﬁnd that the turnover subsequent to the ﬁrst
+mismatch minimum in Fig. 1 is a good approximation for
+when each overtone has a negligible amplitude.
+
+
+===== PAGE 4 =====
+4
+−0.4
+−0.2
+0.0
+0.2
+0.4
+h+(t)
+hNR
+22
+hN=7
+22
+0
+20
+40
+60
+80
+t −tpeak [M]
+10−8
+10−7
+10−6
+10−5
+10−4
+10−3
+residual
+|hNR
+22 −hN=7
+22
+|
+|hNR
+22 −hNR
+22 |
+FIG. 2.
+Comparison between the plus polarization of the
+ℓ= m = 2 mode of the NR waveform and the N = 7 linear
+QNM model. The QNM model begins at t0 = tpeak. The
+upper panel shows both waveforms, and the lower panel shows
+the residual for t ≥tpeak. For reference, the lower panel also
+shows an estimate of the error in the NR waveform, |hNR
+22
+−
+hNR
+22 |, where hNR
+22
+refers to the highest resolution waveform of
+SXS:BBH:0305 and hNR
+22
+refers to the next highest resolution
+waveform for this same system. The two NR waveforms are
+aligned at t0 = tpeak, in both time and phase.
+It is important then that the model not only minimizes
+the residual in the waveform quantity, but also that it
+provides faithful estimates of the underlying system pa-
+rameters. In particular, we may demand that the inferred
+mass and spin agree with the true values known from
+the NR simulation. To check that the model does indeed
+faithfully represent the NR waveform with the correct ﬁ-
+nal mass and spin, we repeat the ﬁts but we allow Mf and
+χf to vary, and we set the frequencies of each overtone
+to their GR-consistent values through the perturbation-
+theory formula for ω22n(Mf, χf). As a measure of error,
+we use
+ϵ =
+q
+(δMf/M)2 + (δχf)2 ,
+(4)
+where δMf and δχf are the diﬀerences between the best
+ﬁt estimates for Mf and χf as compared to the remnant
+values from the NR simulation. Using a model with N = 7
+overtones and t0 = tpeak, the best ﬁt estimates for Mf
+and χf yield a value of ϵ ∼2 × 10−4. For reference, by
+comparing the two highest resolutions of this simulation,
+we estimate the error in the NR measured remnant mass
+and spin to be δMf ∼1.3×10−5M and δχf ∼2.1×10−5,
+which corresponds to a value of ϵ ∼2×10−5. Furthermore,
+the diﬀerence in the recovered Mf and χf as compared
+to the NR values increases as we drop overtones from the
+model. This behavior appears to be robust. Repeating
+the above analysis on roughly 80 additional waveforms
+in the SXS catalog with aligned spins and mass ratios
+10−4
+10−3
+10−2
+10−1
+100
+ϵ
+10
+20
+30
+40
+50
+Number of simulations
+N = 0
+N = 3
+N = 7
+FIG. 3.
+The distribution of ϵ, Eq. (4), for a range of simula-
+tions in the SXS catalog. The distribution includes systems
+with mass ratios up to 8 and orbit-aligned component spins
+with |⃗χ| ≤0.8. The distributions shown are for N = {0, 3, 7}
+overtones at the peak of the strain amplitude. For the best
+performing model, N = 7, the median value is 2×10−3 and the
+maximum error in estimating the mass and spin is ∼5 × 10−3.
+up to 8 [38, 50] yields similar results, with median value
+of ϵ ∼10−3. The full distribution of ϵ for this part of
+parameter space, with N = 7 overtones at t0 = tpeak is
+shown in Fig. 3.
+Returning to our analysis of SXS:BBH:0305, to high-
+light the worst-ﬁt and best-ﬁt cases and to visualize the
+mismatch as a function of mass and spin, we compute
+the mismatch between NR and the model Eq. (1) with
+t0 = tpeak and the C22n’s determined by a least-squares
+ﬁt for a grid of Mf and χf values. In Fig. 4, we see that
+with N = 7 overtones, the mismatch has a deep minimum
+associated with the true remnant quantities. However, us-
+ing solely the fundamental mode, N = 0, with t0 = tpeak
+provides largely biased estimates for the remnant Mf
+and χf, as is visible in Fig. 5.
+This is not surprising
+in light of Fig. 1, where at this time the N = 0 model
+provides the poorest mismatch; this is a consequence of
+the higher overtones dominating the waveform at this
+time. The bias can be overcome by waiting a suﬃciently
+long time, which allows the overtones to decay away and
+the fundamental mode to become dominant. This can
+be seen in Fig. 6, where we repeat the same procedure
+with N = 0 and t0 = tpeak + 47M. Here the resulting
+distribution of mismatches in the Mf −χf plane is on
+par with the distribution associated with including N = 7
+overtones and t0 = tpeak, with the N = 7 case producing
+a smaller absolute mismatch than the N = 0 case. The
+key point is that we can recover similar information about
+the underlying remnant at the peak, through the inclusion
+of overtones, as we can by analyzing the waveform at late
+times. As discussed in more detail in Sec. IV C, extending
+
+
+===== PAGE 5 =====
+5
+0.5
+0.6
+0.7
+0.8
+0.9
+χf
+0.875
+0.900
+0.925
+0.950
+0.975
+1.000
+Mf [M]
+N = 7
+t0 = tpeak
+−6.0
+−5.4
+−4.8
+−4.2
+−3.6
+−3.0
+−2.4
+−1.8
+−1.2
+log10 M
+FIG. 4.
+Mismatches for the ℓ= m = 2 mode between
+NR and Eq. (1) for a grid of Mf and χf with N = 7 and
+t0 = tpeak. The white horizontal and vertical lines correspond
+to the NR values and are in good agreement with the Mf
+and χf mismatch distribution using the maximum number of
+overtones considered.
+0.5
+0.6
+0.7
+0.8
+0.9
+χf
+0.9
+1.0
+1.1
+1.2
+1.3
+1.4
+Mf [M]
+N = 0
+t0 = tpeak
+−1.35
+−1.20
+−1.05
+−0.90
+−0.75
+−0.60
+−0.45
+−0.30
+−0.15
+log10 M
+FIG. 5.
+The mismatches for the ℓ= m = 2 mode between
+NR and Eq. (1) over a grid of χf and Mf with N = 0, the
+fundamental mode only, and t0 = tpeak. The white horizontal
+and vertical lines correspond to the remnant values from NR.
+As the fundamental mode is subdominant at this time, this
+single-mode model is a poor probe of the underlying remnant
+mass and spin. Note that the mass and mismatch scales used
+in this ﬁgure are signiﬁcantly diﬀerent than Fig. 4, due to the
+discrepant single-mode ﬁt at early times.
+the ringdown model to earlier times allows us to access
+higher signal-to-noise ratios and can signiﬁcantly reduce
+uncertainties in parameter estimation.
+One might be concerned that the additional free pa-
+rameters in the ﬁt, introduced by including the overtones,
+simply allow for ﬁtting away any non-linearities that may
+be present, making the fundamental mode more easily re-
+solvable, and therefore better determining the underlying
+0.5
+0.6
+0.7
+0.8
+0.9
+χf
+0.875
+0.900
+0.925
+0.950
+0.975
+1.000
+Mf [M]
+N = 0
+t0 = tpeak + 47M
+−6.0
+−5.4
+−4.8
+−4.2
+−3.6
+−3.0
+−2.4
+−1.8
+−1.2
+log10 M
+FIG. 6.
+Mismatches for the ℓ= m = 2 mode between NR and
+Eq. (1) for a grid of Mf and χf with N = 0, the fundamental
+mode, at a late time t0 = tpeak + 47M. Here the fundamental
+mode is dominant, since the overtones have decayed away
+by this time. Again, the white horizontal and vertical lines
+correspond to the remnant values from NR and now, at this
+late time, we ﬁnd good agreement between the true values
+and those recovered by using only the fundamental mode as a
+probe for Mf and χf.
+remnant mass and spin. A simple test of this idea is to
+repeat the ﬁt while still setting the fundamental frequen-
+cies ω220(Mf, χf) according to perturbation theory, but
+to intentionally set the frequencies of the overtones to
+incorrect values. The ﬁt will then have the same number
+of degrees of freedom as previously, but without the cor-
+rect physics. Let ω22n(Mf, χf) be the set of frequencies
+determined by perturbation theory and take eω22n(Mf, χf)
+to be the set of frequencies with the fundamental unmod-
+iﬁed, but with eω22n(Mf, χf) = ω22n(Mf, χf)(1 + δ), for
+n > 0. As a measure of error, we rely on ϵ, Eq. (4), the
+root-mean-squared error in the estimated mass and spin
+as compared to the known NR values.
+For demonstration purposes, we let δ take on values
+from the set ±{0.01, 0.05, 0.2} and ﬁt to the spherical
+ℓ= m = 2 mode with t0 = tpeak for diﬀerent numbers of
+included overtones N. A comparison between the unmodi-
+ﬁed and modiﬁed models with the same number of degrees
+of freedom is presented in Fig. 7. From Fig. 7, it is evident
+that the unmodiﬁed set of QNMs, ω22n(Mf, χf), remains
+true to the underlying mass and spin and converges to
+smaller errors as the number of included overtones is in-
+creased. In the case where the overtones are given slightly
+incorrect frequencies by the δ parameter introduced above,
+including higher overtones yield ﬁts that remain biased
+away from the true values, leading to larger values of ϵ.
+Furthermore, in an additional test we have allowed
+for diﬀerent values of δ for each n, each independently
+sampled from a normal distribution with mean µ = 0 and
+standard deviation σ = 0.2. In this test, each overtone
+frequency is randomly modiﬁed to a diﬀerent extent about
+
+
+===== PAGE 6 =====
+6
+0
+1
+2
+3
+4
+5
+6
+7
+N
+10−3
+10−2
+10−1
+ϵ
+ω22n(Mf, χf)
+eω22n(Mf, χf, δ = 0.01)
+eω22n(Mf, χf, δ = 0.05)
+eω22n(Mf, χf, δ = 0.20)
+FIG. 7. The root-mean-squared error, ϵ, deﬁned in Eq. (4),
+for diﬀerent sets of frequencies, as a function of number of
+included overtones N. The ﬁts are performed on the spherical
+ℓ= m = 2 mode at t = t0 = tpeak. The label ω22n(Mf, χf)
+represents the set of frequencies consistent with perturbation
+theory, while eω22n(Mf, χf) represents the set of frequencies
+with the fundamental mode, n = 0, unmodiﬁed but with a
+slight modiﬁcation to the overtone frequencies by a factor
+of (1 + δ).
+For each δ, there is an associated dashed line
+of the same color that corresponds to δ →−δ. The faint
+grey lines correspond to frequencies with a random δ for
+each n, as explained in the last paragraph of Sec. IV A. The
+results suggest there is information present in the overtones
+that contribute to extracting the remnant properties at the
+peak, as these outperform a similar set of functions, with the
+same degrees of freedom for each N, but with frequencies
+inconsistent with the asymptotic remnant.
+ω22n(Mf, χf). In all 100 cases randomly generated from
+the above distribution, the ϵ’s associated with the modi-
+ﬁed frequencies always remain bounded from below by the
+ϵ associated with the GR frequencies of the asymptotic
+remnant. A random, representative, subset of these 100
+cases is shown as faint grey traces in Fig. 7. This suggests
+that the overtones associated with the asymptotic rem-
+nant provide a suﬃciently good linear description of the
+perturbations for all times beyond the peak of this mode,
+while a similar set of overtones that are inconsistent with
+the asymptotic remnant do not.
+B.
+Characterizing the overtones
+The behavior in the previous section can be explained
+by carefully understanding how the overtones contribute
+to the ringdown. As brieﬂy touched on in Sec. I, the
+overtones are those modes with n > 0, where n orders the
+modes based on decreasing damping time. While these
+modes are the least important in a time-weighted sense,
+describing them as ‘overtones’ is somewhat of a misnomer.
+In a classical description of harmonics, overtones are at
+higher frequencies than the fundamental, typically multi-
+ples of the ﬁrst harmonic, and are usually subdominant.
+However, for QNMs, the overtones decrease in frequency
+and are not necessarily subdominant. As brieﬂy men-
+tioned in Sec. III, the amplitude of each QNM overtone in
+the ringdown depends on the binary conﬁguration and the
+dynamics leading up to merger. This dynamics speciﬁes
+the ‘initial data’ for the ringdown, determining which
+QNMs are excited and to what extent.
+As such, the
+overtone amplitudes for waveform SXS:BBH:0305 will
+diﬀer from those with diﬀerent ‘initial data’, i.e., binary
+conﬁgurations with diﬀerent mass ratios or diﬀerent spin
+vectors.
+To provide a qualitative understanding of the relative
+amplitudes of diﬀerent overtones, we decompose the ring-
+down waveform of SXS:BBH:0305 into its constituent
+overtones. Using t0 = tpeak and N = 7 overtones, we
+determine the C22n’s as in Sec. IV A with Mf and χf
+ﬁxed to the NR simulation values. The corresponding
+values An = |C22n(t = t0 = tpeak)| form the entries in the
+bottom row of Table I. For N = 6 we keep t0 = tpeak,
+so that the amplitudes are measured with respect to the
+peak, but we include in our ﬁt only data for t ≥tﬁt, where
+tﬁt corresponds to the earliest minimum in Fig 1 for this
+N. These amplitudes correspond to the penultimate row
+of Table I and the ﬁt time tﬁt is stated, with respect to
+tpeak, in the last column. The result of this procedure for
+the remaining N is Table I, where we provide our best
+estimate of the amplitudes at t = t0 = tpeak associated
+with each overtone. The values in Table I are computed
+for the highest numerical resolution of the NR waveform
+SXS:BBH:0305, but are truncated at a level such that the
+estimates agree with the next highest resolution.
+The initial amplitude of the fundamental mode A0 is
+consistently recovered for all models, each model having
+a diﬀerent N and a diﬀerent ﬁt time that is optimal for
+that N. The ﬁrst few overtones show similar behavior,
+while the higher overtones display larger uncertainties in
+the recovered amplitudes and are increasingly sensitive to
+the ﬁt time and the number of included overtones. This
+sensitivity is a consequence of the strong exponential time
+dependence in the overtones and is recognized as the time-
+shift problem [51]. But, perhaps the most important thing
+to notice is that the overtones can have signiﬁcantly higher
+amplitudes than the fundamental mode. As discussed
+above, the initial amplitudes of the overtones depend on
+the details of the nonlinear binary coalescence, which ul-
+timately depend on the binary parameters. Consequently,
+the amplitudes of the overtones relative to the fundamen-
+tal mode will vary across parameter space. The complex
+amplitudes Cℓmn, also known as the QNM excitation coef-
+ﬁcients, can be written as Cℓmn = BℓmnIℓmn, where Bℓmn
+is a purely geometric piece determined by the remnant
+BH, referred to as the QNM excitation factor, and Iℓmn
+is the source term that depends on the binary dynamics
+[52–54]. Excitation factors have been computed for the
+ﬁrst three overtones for Kerr BHs in [54, 55]; these QNM
+excitation factors can provide some insight into how the
+relative amplitudes might behave for diﬀerent remnant
+
+
+===== PAGE 7 =====
+7
+N A0
+A1
+A2
+A3
+A4
+A5
+A6 A7 tﬁt −tpeak
+0 0.971 -
+-
+-
+-
+-
+-
+-
+47.00
+1 0.974 3.89 -
+-
+-
+-
+-
+-
+18.48
+2 0.973 4.14 8.1
+-
+-
+-
+-
+-
+11.85
+3 0.972 4.19 9.9
+11.4 -
+-
+-
+-
+8.05
+4 0.972 4.20 10.6 16.6 11.6 -
+-
+-
+5.04
+5 0.972 4.21 11.0 19.8 21.4 10.1 -
+-
+3.01
+6 0.971 4.22 11.2 21.8 28
+21
+6.6 -
+1.50
+7 0.971 4.22 11.3 23.0 33
+29
+14 2.9
+0.00
+TABLE I. Best-ﬁt estimates of the amplitudes An of the funda-
+mental mode and overtones in the ringdown of NR simulation
+SXS:BBH:0305, with t0 = tpeak. Amplitudes are computed for
+various values of N, the total number of overtones included in
+the ﬁt. Also shown is the time tﬁt where the ﬁt is performed
+for each N, stated with respect to tpeak. An are always the
+amplitudes at t = t0 = tpeak, even if the ﬁt is performed
+at a later time. The amplitude values are truncated such
+that the last signiﬁcant ﬁgure agrees with the the two highest
+resolutions for the NR simulation.
+spins.
+The NR waveform SXS:BBH:0305 has a dimension-
+less remnant spin χf ∼0.7, for which the relative ex-
+citation factors, |B22n|/|B220|, of the fundamental and
+the ﬁrst three ℓ= m = 2 QNM overtones are roughly
+1.0, 3.53, 5.23, 5.32. However, for a remnant of χf = 0,
+the excitation factors |B22n/B220| of these same QNMs
+are 1.0, 1.28, 1.06, 0.62, which indicates that the over-
+tones may be relatively less important for lower remnant
+spins. Using [55], we have computed the excitation fac-
+tors for the next two highest overtones of the remnant
+of SXS:BBH:0305 and we ﬁnd that |B224|/|B220| ∼15.21
+and |B225|/|B220| ∼29.31.
+Additional excitation fac-
+tors are diﬃcult to compute, but the trend is not ex-
+pected to continue as it is conjectured that for Kerr BHs
+Bℓmn ∼1/n for large n [54].
+The overtone amplitudes in Table I increase with over-
+tone number, peak around n = 4, and then decrease.
+Therefore we expect that the rapidly decaying overtones
+beyond about n = 7 are subdominant; this justiﬁes trun-
+cating the expansion in the vicinity of n = 7. Prelimary
+studies indicate that n = 8 does not improve the ﬁt at
+t0 = tpeak. An additional caveat is that the amplitudes in
+Table I are those recovered from the ℓ= m = 2 spherical
+harmonic as opposed to the ℓ= m = 2 spheroidal har-
+monic. However, the spherical-spheroidal mixing is small
+(c.f. Sec. III), and should not signiﬁcantly change the
+qualitative behavior of the relative amplitudes in Table I.
+Using our results from the last row of Table I, and
+using the analytic decay rates corresponding to the true
+Mf and χf, we can reconstruct the expected individual
+contributions of each overtone to the total ℓ= m = 2
+ringdown signal at any given t; in other words, we can
+compute the time-dependent amplitudes A22n(t) of each
+overtone.
+These are related to the An in Table I by
+A22n(t) = Ane−(t−t0)/τ22n. These amplitudes are shown
+0
+5
+10
+15
+20
+25
+t −tpeak [M]
+10−2
+10−1
+100
+101
+102
+A22n(t)
+n = 0
+n = 1
+n = 2
+n = 3
+n = 4
+n = 5
+n = 6
+n = 7
+FIG. 8. A decomposition of the ringdown in terms of the
+overtones for N = 7. The evolution of the overtones is com-
+puted from the analytic decay rates with initial amplitudes at
+t = t0 = tpeak speciﬁed by the bottom row of Table I. Notice
+that the fundamental mode does not dominate the ringdown
+of SXS:BBH:0305 until roughly 10M after tpeak.
+in Fig. 8. This establishes why one has to wait until
+10 −20M after the peak before the fundamental becomes
+the dominant contribution.
+Note that Fig. 8 uses a single ﬁt over the range t ≥tpeak,
+and assumes the expected analytic time dependence of
+each overtone amplitude for t ≥tpeak. Alternatively, we
+can attempt to reconstruct each A22n(t) numerically by
+performing a diﬀerent ﬁt for the amplitudes at each time
+t. For each time t we choose t0 = tﬁt = t and we ﬁt
+data only for times ≥t0.
+The numerically extracted
+time dependence of the overtone amplitudes, A22n(t), are
+shown in Fig. 9. Obtaining an accurate ﬁt in this way is
+diﬃcult because of various numerical complications, such
+as the small diﬀerences in frequencies and amplitudes
+between neighboring overtones, the poor resolution of
+overtones with small amplitudes, and the risk of overﬁtting
+at late times after some overtones have decayed away. At
+later times, there is signiﬁcantly less power in the highest
+overtones—making them more diﬃcult to resolve. To
+mitigate some of these diﬃculties, when performing the
+ﬁt at each time t, we exclude overtones whose ﬁtted
+amplitude has increased relative to that at the previous
+time. This is motivated by the fact that the model is one of
+exponentially damped sinusoids. Therefore, if at any time
+an overtone has a larger amplitude than the amplitude
+recovered at a previous time, we consider that overtone
+to no longer be of physical relevance and we permanently
+remove it from the allowed set of modes for future ﬁt times.
+It is always the highest overtone available in the remaining
+set of modes that gets dropped, as this mode decays more
+quickly than the other ones. Although we only show up to
+N = 4 in Fig. 9 because numerically extracting amplitudes
+is diﬃcult at late times, the beneﬁt of using overtones
+
+
+===== PAGE 8 =====
+8
+−20
+−10
+0
+10
+20
+30
+40
+t −tpeak [M]
+10−2
+10−1
+100
+101
+102
+A22n(t)
+n = 0
+n = 1
+n = 2
+n = 3
+n = 4
+FIG. 9.
+The numerically recovered amplitudes for the fun-
+damental QNM and the ﬁrst few overtones at each ﬁt time, t
+(solid curves). Dashed lines are the same as the lines in Fig. 8.
+The numerically extracted amplitudes across t agree very well
+with the expected decay for the longest-lived modes, while
+modes that decay more quickly are more susceptible to ﬁtting
+issues. Interestingly, the fundamental mode is in excellent
+agreement with the expected decay rate at times preceding
+the peak amplitude of the strain.
+up to N = 7 in estimating the remnant mass and spin is
+apparent in Fig. 7. Consequently, more advanced ﬁtting
+methods should allow for an improvement in numerically
+recovering higher-order overtones as a function of time,
+which will be explored further in future work.
+Finally, it is worth pointing out that there is good
+agreement between the model and NR even at times
+before tpeak, as indicated by the mismatches in Fig. 1, as
+well as by the early agreement between the numerically
+extracted amplitude of the fundamental mode and the
+expected analytic behavior visible in Fig. 9. Since the
+QNMs are solutions to perturbed single BH spacetimes,
+the agreement could be interpreted as an indication that
+the region of the pre-peak waveform already begins to
+behave as a perturbed single BH to observers at inﬁnity.
+This observed behavior will be explored further in future
+work.
+C.
+Observing overtones with GW detectors
+Overtones can enhance the power of gravitational wave
+detectors to probe the ringdown regime. We illustrate this
+by studying the simulated output of a LIGO-like detector
+in response to the same GW considered above, the NR
+simulation SXS:BBH:0305. For simplicity, we assume the
+orbital plane of the source faces the instrument head-on
+(no inclination). We choose a sky location for which the
+detector has optimal response to the plus polarization but
+none to cross, with polarizations deﬁned in the same frame
+implicitly assumed in Eq. (1). To mimic GW150914, we
+rescale the NR template to correspond to a total initial
+binary mass of 72M⊙, in the detector frame, and a source
+distance of 400 Mpc. We inject the ℓ= m = 2 mode of the
+signal into simulated Gaussian noise corresponding to the
+sensitivity of Advanced LIGO in its design conﬁguration
+[56]. This yields a post-peak optimal SNR of ∼42.3
+To extract information from the noisy data, we carry
+out a Bayesian analysis similar to that in [16, 57] but
+based on the overtone ringdown model of Eq. (1), with
+ℓ= m = 2 and varying N. For any given start time
+t0, we obtain a posterior probability density over the
+space of remnant mass and spin, as well as the amplitudes
+and phases of the set of QNMs included in the tem-
+plate. We parametrize start times via ∆t0 = t0 −th-peak,
+where th-peak refers to the signal peak at the detector
+(th-peak ≈tpeak −0.48 ms ≈tpeak −1.3 M). Unlike [16],
+we sample over the amplitudes and phases directly, in-
+stead of marginalizing over them analytically, and we place
+uniform priors on all parameters. In particular, we con-
+sider masses and orbit-aligned spins within [10, 100] M⊙
+and [0, 1] respectively. We allow the QNM phases to
+cover their full range, [0, 2π], but restrict the ampli-
+tudes (measured at t = th-peak) to [0.01, 250] hpeak, where
+hpeak = 2 × 10−21 is the total signal peak. This arbitrary
+amplitude interval fully supports the posterior in all cases
+we consider. We assume all extrinsic parameters, like sky
+location and inclination, are perfectly known. We sample
+posteriors using the Markov chain Monte Carlo (MCMC)
+implementations in kombine [58] and, for veriﬁcation,
+emcee [59].
+The highest N we consider in our inference model is
+N = 3, as that is the most we can hope to resolve given
+the SNR of our simulation. A guiding principle for two
+waveforms to be indistinguishable is M < SNR−2/2, in
+terms of the mismatch M deﬁned in Eq. (2) but with
+a noise-weighted inner product [60–62]. For the system
+at hand, this implies that post-merger templates with
+mismatches M ≲3 × 10−4 are eﬀectively identical. If
+ﬁtting from the peak on, Fig. 1 then implies that diﬀer-
+ences between N ≥3 templates are unmeasurable. We
+conﬁrmed this empirically by checking that N = 4 does
+not lead to inference improvements with respect to N = 3
+and only seems to introduce degenerate parameters. By
+the same token, we have also veriﬁed that, at this SNR,
+our results are largely unaﬀected by the presence or ab-
+sence of the next dominant angular mode (3, 2) in the
+injected NR waveform, as its amplitude is an order of
+magnitude weaker than that of the dominant (2, 2) mode
+for the chosen system. At higher SNRs, additional (2, 2)
+overtones and/or angular modes (potentially, with their
+respective overtones) are necessary to keep the modeling
+error below the statistical error.
+3 Deﬁned as the SNR in frequencies above 154.68 Hz, the instanta-
+neous frequency at the peak of the time-domain signal.
+
+
+===== PAGE 9 =====
+9
+50
+60
+70
+80
+90
+100
+Mf [M⊙]
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+χf
+∆t0 = 0 ms
+N = 0
+N = 1
+N = 2
+N = 3
+FIG. 10.
+Remnant parameters inferred with diﬀerent number
+of overtones, using data starting at the peak amplitude of the
+injected strain. Contours represent 90%-credible regions on
+the remnant mass (Mf) and dimensionless spin (χf), obtained
+from the Bayesian analysis of a GW150914-like NR signal
+injected into simulated noise for a single Advanced LIGO
+detector at design sensitivity. The inference model was as in
+Eq. (1), with (ℓ= m = 2) and diﬀerent number of overtones
+N: 0 (solid blue), 1 (dashed purple), 2 (dashed yellow), 3
+(solid red). In all cases, the analysis uses data starting at peak
+strain (∆t0 = t0 −th-peak = 0). The top and right panels show
+1D posteriors for Mf and χf respectively. Amplitudes and
+phases are marginalized over. The intersection of the dotted
+lines marks the true value (Mf = 68.5M⊙, χf = 0.69).
+Our ﬁndings are summarized in Figs. 10 and 11. In
+Fig. 10 we show the posteriors recovered for the remnant
+mass and spin under the assumption that the ringdown
+begins at the peak of the signal strain and for models with
+diﬀerent numbers of overtones. For each case, the main
+panel displays contours enclosing 90% of the posterior
+probability, while the curves on the top and right represent
+the corresponding marginalized distributions for the mass
+and spin. As expected, the fundamental mode (N =
+0) is insuﬃcient to describe the signal near the peak,
+yielding an estimate of the remnant properties that is far
+from the true values determined from the NR simulation
+(dotted lines). As the number of overtones is increased, the
+inferred mass and spin become increasingly more accurate,
+with N = 3 producing the best results (true value within
+top 40%-credible region). This result illustrates how the
+overtones can provide an independent measurement of
+the remnant properties by studying the signal near the
+peak.
+We ﬁnd that the estimate of the mass and spin obtained
+with overtones at the peak is more accurate than the one
+50
+60
+70
+80
+90
+100
+Mf [M⊙]
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+χf
+N = 0
+∆t0 = 0 ms
+∆t0 = 3 ms
+∆t0 = 6 ms
+∆t0 = 10 ms
+N = 3
+∆t0 = 0 ms
+FIG. 11.
+Remnant parameters inferred using only the funda-
+mental mode, using data starting at diﬀerent times relative
+to the peak amplitude of the injected strain. Contours rep-
+resent 90%-credible regions on the remnant mass (Mf) and
+dimensionless spin (χf), obtained from the Bayesian analysis
+of a GW150914-like NR signal injected into simulated noise
+for a single Advanced LIGO detector at design sensitivity. For
+the blue contours, the inference model included no overtones
+(N = 0) and used data starting at diﬀerent times after the
+peak: ∆t0 = t0 −th-peak ∈[0, 3, 6, 10] ms (blue contours).
+For the red contour, the analysis was conducted with three
+overtones (N = 3) starting at the peak (∆t0 = 0), as in
+Fig. 10. The top and right panels show 1D posteriors for Mf
+and χf respectively. Amplitudes and phases are marginalized
+over. The intersection of the dotted lines marks the true value
+(Mf = 68.5M⊙, χf = 0.69).
+obtained with only the fundamental mode at later times.
+We illustrate this in Fig. 11, which shows the 90%-credible
+regions on Mf and χf inferred using only the fundamental
+mode (N = 0) at diﬀerent times after the peak strain
+(blue contours), as well as the N = 3 result from Fig. 10
+for comparison (red contour). As anticipated in [16], the
+fundamental mode is a faithful representation of the signal
+only at later times, which in our case means that the true
+values are enclosed in the 90%-credible region only for
+∆t0 ≥5 ms. The penalty for analyzing the signal at
+later times is a reduction in SNR that results in increased
+uncertainty, as evidenced by the large area of the blue
+contours in Fig. 11. We obtain a more precise estimate
+by taking advantage of the overtones at the peak. We
+suspect that the observed agreement at 3 ms in [16] is a
+consequence of the lower SNR of GW150914. At lower
+SNRs, the statistical errors outweigh the systematic errors
+associated with including only the fundamental mode.
+
+
+===== PAGE 10 =====
+10
+V.
+DISCUSSION AND CONCLUSIONS
+For a given mass Mf and spin χf, perturbation theory
+precisely predicts the spectrum of QNMs associated with
+a ringing single BH, including the characteristic frequen-
+cies for these QNMs. The QNM frequencies are denoted
+ωℓmn(Mf, χf), where ℓand m describe the angular depen-
+dence of a mode and n, the often-ignored integer overtone
+index, sorts QNMs with the same angular dependence
+by how quickly they decay. The slowest decaying funda-
+mental mode, n = 0, is often considered to be of primary
+importance, while the more quickly decaying overtones
+are often disregarded. However, we ﬁnd that the overtones
+are not necessarily subdominant as is often assumed, but
+instead, can dominate the early part of the ringdown.
+Using a superposition of QNMs, we model the ringdown
+portion of the ℓ= m = 2 mode of the numerical rela-
+tivity waveform SXS:BBH:0305, which is consistent with
+GW150914. We ﬁnd that with enough included overtones,
+the QNMs provide an excellent description for the GW
+strain for all times beyond the peak amplitude of the
+complex strain h. For the GW150914-like NR waveform
+we analyzed, the overtones dominate the early part of the
+perturbations but decay away much more quickly than the
+fundamental mode, which eventually becomes dominant
+roughly 10M after the peak amplitude (Fig. 8). This
+later time where the fundamental dominates is sometimes
+referred to in the literature as the start of the ringdown,
+the time of a transition to the linear regime, or the be-
+ginning of the domain of applicability of perturbation
+theory. However, this time is merely the time at which
+one may ignore the contribution of overtones, which play
+a key role in the early ringdown. Including the QNM
+overtones extends the reach of perturbation theory back
+to the time of the peak strain amplitude, indicating that
+the linear ringdown regime begins much earlier than one
+would conclude by ignoring these additional modes. As
+mentioned in Sec. IV A, we have veriﬁed, on a sizeable
+set of aligned-spin waveforms in the SXS catalog, that
+the inclusion of overtones provides an accurate model
+for the post-peak strain. Not only do the overtones pro-
+vide excellent mismatches, but the best ﬁt mass and spin
+are accurately recovered with median absolute errors in
+Mf/M and χf of ∼10−3. We therefore expect the early
+dominance of overtones to be a generic feature of the
+ringdown.
+The QNM overtones can enhance the power of GW
+detectors to probe the ringdown regime. They can be
+used to extract information about QNMs at the peak of
+the signal, where the SNR is high. In contrast, the usual
+approach relies solely on the later portion of the signal
+that is dominated by the (initially weaker) fundamental
+mode, paying the price of larger statistical errors and
+uncertainty in the appropriate time where this mode
+dominates [16–22, 25–29]. This eﬀect is visible in Fig. 11,
+where a model with N = 3 overtones remains faithful
+to the true remnant mass and spin with less uncertainty
+than one with N = 0 at later times. The resolvability of
+these overtones provides a set of independent modes, each
+with unique frequencies, that can potentially be used to
+constrain deviations from GR.
+Studies of the ringdown GW spectrum can provide a
+direct way to experimentally determine whether compact
+binary coalescences result in the Kerr BHs predicted by
+GR [23, 24]. This includes tests of the no-hair theorem and
+the area law, as well as searches for BH mimickers. The
+program, sometimes known as “black-hole spectroscopy,”
+generally requires independent measurement of at least
+two modes, which are conventionally taken to be the
+fundamentals of two diﬀerent angular harmonics (e.g. [25,
+29]). However, such choice is only available for systems
+that present a suﬃciently strong secondary angular mode,
+which only tends to occur under some speciﬁc conditions
+(e.g. for high mass ratios) [63–67]. Further, as we have
+observed, these fundamental modes should dominate only
+at late times, being subject to signiﬁcantly more noise
+than modes than can be extracted near the peak of the
+waveform. The extraction of an overtone, in addition
+to the fundamental mode, could potentially serve as an
+alternative two-mode test of the no-hair theorem.
+The impact of overtones on ringdown tests of GR can al-
+ready be glimpsed from Fig. 11: by studying the QNMs at
+early and late times we may obtain two independent mea-
+surements of the remnant parameters, enabling powerful
+consistency checks. Unlike tests that rely on a multi-
+plicity of angular modes, studies of overtones should be
+feasible at SNRs achievable with existing detectors, as
+we demonstrate by our study of a GW150914-like signal
+seen at design sensitivity by Advanced LIGO (Sec. IV C).
+For signals in which they are measurable, higher angular
+modes and their overtones could make these tests even
+more powerful. Overtones can therefore enable a whole
+new set of precision studies of the ringdown and make
+black-hole spectroscopy realizable with current detectors.
+ACKNOWLEDGMENTS
+The authors thank Vijay Varma for many valuable
+discussions. We also thank Katerina Chatziioannou and
+Leo Stein for useful comments. M.G. and M.S. are sup-
+ported by the Sherman Fairchild Foundation and NSF
+grants PHY-1708212 and PHY-1708213 at Caltech. M.I.
+is a member of the LIGO Laboratory. LIGO was con-
+structed by the California Institute of Technology and
+Massachusetts Institute of Technology with funding from
+the National Science Foundation and operates under co-
+operative agreement PHY-0757058. M.I. is supported by
+NASA through the NASA Hubble Fellowship grant No.
+HST-HF2-51410.001-A awarded by the Space Telescope
+Science Institute, which is operated by the Association of
+Universities for Research in Astronomy, Inc., for NASA,
+under contract NAS5-26555. S.T. is supported in part by
+the Sherman Fairchild Foundation and by NSF Grants
+PHY-1606654 and ACI-1713678 at Cornell. Computa-
+tions were performed on the Wheeler cluster at Caltech,
+
+
+===== PAGE 11 =====
+11
+which is supported by the Sherman Fairchild Foundation
+and by Caltech. Computation were also performed on the
+Nemo computing cluster at the University of Wisconsin-
+Milwaukee, supported by NSF Grant PHY-1626190.
+[1] W. Israel, Phys. Rev. 164, 1776 (1967).
+[2] B. Carter, Phys. Rev. Lett. 26, 331 (1971).
+[3] S. W. Hawking, Commun. Math. Phys. 25, 152 (1972).
+[4] S. A. Teukolsky, Phys. Rev. Lett. 29, 1114 (1972).
+[5] S. A. Teukolsky, Astrophys. J. 185, 635 (1973).
+[6] W. H. Press and S. A. Teukolsky, Astrophys. J. 185, 649
+(1973).
+[7] B. P. Abbott et al. (LIGO Scientiﬁc Collaboration, Virgo
+Collaboration), Phys. Rev. Lett. 116, 061102 (2016).
+[8] B. P. Abbott et al. (LIGO Scientiﬁc Collaboration, Virgo
+Collaboration), Phys. Rev. Lett. 116, 241103 (2016).
+[9] B. P. Abbott et al. (LIGO Scientiﬁc Collaboration, Virgo
+Collaboration), Phys. Rev. X 6, 041015 (2016).
+[10] B. P. Abbott et al. (LIGO Scientiﬁc Collaboration, Virgo
+Collaboration), Phys. Rev. Lett. 118, 221101 (2017).
+[11] B. P. Abbott et al. (LIGO Scientiﬁc Collaboration, Virgo
+Collaboration), Astrophys. J. 851, L35 (2017).
+[12] B. P. Abbott et al. (LIGO Scientiﬁc Collaboration, Virgo
+Collaboration), Phys. Rev. Lett. 119, 141101 (2017).
+[13] B. P. Abbott et al. (LIGO Scientiﬁc, Virgo), Phys. Rev.
+X9, 031040 (2019), arXiv:1811.12907 [astro-ph.HE].
+[14] J. Aasi et al. (LIGO Scientiﬁc), Class. Quant. Grav. 32,
+074001 (2015), arXiv:1411.4547 [gr-qc].
+[15] F. Acernese et al., Class. Quant. Grav. 32, 024001 (2015).
+[16] B. P. Abbott et al. (LIGO Scientiﬁc Collaboration, Virgo
+Collaboration), Phys. Rev. Lett. 116, 221101 (2016).
+[17] W. Del Pozzo and A. Nagar, Phys. Rev. D95, 124034
+(2017), arXiv:1606.03952 [gr-qc].
+[18] M. Cabero, C. D. Capano, O. Fischer-Birnholtz, B. Krish-
+nan, A. B. Nielsen, A. H. Nitz, and C. M. Biwer, Phys.
+Rev. D97, 124069 (2018), arXiv:1711.09073 [gr-qc].
+[19] E. Thrane, P. D. Lasky, and Y. Levin, Phys. Rev. D96,
+102004 (2017), arXiv:1706.05152 [gr-qc].
+[20] R. Brito, A. Buonanno,
+and V. Raymond, Phys. Rev.
+D98, 084038 (2018), arXiv:1805.00293 [gr-qc].
+[21] G. Carullo et al., Phys. Rev. D98, 104020 (2018),
+arXiv:1805.04760 [gr-qc].
+[22] G. Carullo, W. Del Pozzo,
+and J. Veitch, Phys. Rev.
+D99, 123029 (2019), arXiv:1902.07527 [gr-qc].
+[23] O. Dreyer, B. J. Kelly, B. Krishnan, L. S. Finn, D. Garri-
+son, and R. Lopez-Aleman, Class. Quant. Grav. 21, 787
+(2004), arXiv:gr-qc/0309007 [gr-qc].
+[24] E. Berti, V. Cardoso, and C. M. Will, Phys. Rev. D73,
+064030 (2006), arXiv:gr-qc/0512160 [gr-qc].
+[25] S. Gossan, J. Veitch, and B. S. Sathyaprakash, Phys. Rev.
+D85, 124056 (2012), arXiv:1111.5819 [gr-qc].
+[26] J. Meidam, M. Agathos, C. Van Den Broeck, J. Veitch,
+and B. S. Sathyaprakash, Phys. Rev. D90, 064009 (2014),
+arXiv:1406.3201 [gr-qc].
+[27] E. Berti et al., Class. Quant. Grav. 32, 243001 (2015),
+arXiv:1501.07274 [gr-qc].
+[28] E. Berti, A. Sesana, E. Barausse, V. Cardoso,
+and
+K. Belczynski, Phys. Rev. Lett. 117, 101102 (2016),
+arXiv:1605.09286 [gr-qc].
+[29] V. Baibhav and E. Berti, Phys. Rev. D99, 024005 (2019),
+arXiv:1809.03500 [gr-qc].
+[30] A. Buonanno, G. B. Cook, and F. Pretorius, Phys. Rev.
+D75, 124018 (2007), arXiv:gr-qc/0610122 [gr-qc].
+[31] V. Baibhav, E. Berti, V. Cardoso, and G. Khanna, Phys.
+Rev. D97, 044048 (2018), arXiv:1710.02156 [gr-qc].
+[32] I. Kamaretsos, M. Hannam, S. Husa,
+and B. S.
+Sathyaprakash,
+Phys.
+Rev.
+D85,
+024018
+(2012),
+arXiv:1107.0854 [gr-qc].
+[33] L. London,
+D. Shoemaker,
+and J. Healy, Phys.
+Rev.
+D90,
+124032
+(2014),
+[Erratum:
+Phys.
+Rev.D94,no.6,069902(2016)], arXiv:1404.3197 [gr-qc].
+[34] S. Bhagwat, M. Okounkova, S. W. Ballmer, D. A. Brown,
+M. Giesler, M. A. Scheel, and S. A. Teukolsky, Phys. Rev.
+D97, 104065 (2018), arXiv:1711.00926 [gr-qc].
+[35] Y. Pan, A. Buonanno, A. Taracchini, L. E. Kidder, A. H.
+Mroue, H. P. Pfeiﬀer, M. A. Scheel, and B. Szilagyi, Phys.
+Rev. D89, 084006 (2014), arXiv:1307.6232 [gr-qc].
+[36] A. Taracchini, A. Buonanno, Y. Pan, T. Hinderer,
+M. Boyle, D. A. Hemberger, L. E. Kidder, G. Lovelace,
+A. H. Mroue, H. P. Pfeiﬀer, M. A. Scheel, B. Szilagyi,
+N. W. Taylor,
+and A. Zenginoglu, Phys. Rev. D 89,
+061502(R) (2014), arXiv:1311.2544 [gr-qc].
+[37] S. Babak, A. Taracchini, and A. Buonanno, Phys. Rev.
+D95, 024010 (2017), arXiv:1607.05661 [gr-qc].
+[38] http://www.black-holes.org/waveforms.
+[39] A. H. Mroue, M. A. Scheel, B. Szilagyi, H. P. Pfeiﬀer,
+M. Boyle, D. A. Hemberger, L. E. Kidder, G. Lovelace,
+S. Ossokine, N. W. Taylor, A. Zenginoglu, L. T. Buchman,
+T. Chu, E. Foley, M. Giesler, R. Owen, and S. A. Teukol-
+sky, Phys. Rev. Lett. 111, 241104 (2013), arXiv:1304.6077
+[gr-qc].
+[40] C. V. Vishveshwara, Phys. Rev. D 1, 2870 (1970).
+[41] W. Press, Astrophys. J. Lett. 170, L105 (1971).
+[42] S. A. Teukolsky, Astrophys. J. 185, 635 (1973).
+[43] S. Chandrasekhar and S. Detweiler, Proc. R. Soc. A 344,
+441 (1975).
+[44] E. Berti, V. Cardoso, and A. O. Starinets, Class. Quan-
+tum Grav. 26, 163001 (2009), arXiv:0905.2975 [gr-qc].
+[45] http://pages.jh.edu/~eberti2/ringdown.
+[46] E. T. Newman and R. Penrose, J. Math. Phys. 7, 863
+(1966).
+[47] J. N. Goldberg, A. J. Macfarlane, E. T. Newman,
+F. Rohrlich, and E. C. G. Sudarshan, Journal of Mathe-
+matical Physics 8, 2155 (1967).
+[48] K. S. Thorne, Rev. Mod. Phys. 52, 299 (1980).
+[49] E. Berti and A. Klein, Phys. Rev. D90, 064012 (2014),
+arXiv:1408.1860 [gr-qc].
+[50] V. Varma, S. E. Field, M. A. Scheel, J. Blackman, L. E.
+Kidder,
+and H. P. Pfeiﬀer, Phys. Rev. D99, 064045
+(2019), arXiv:1812.07865 [gr-qc].
+[51] E. N. Dorband, E. Berti, P. Diener, E. Schnetter, and
+M. Tiglio, Phys. Rev. D74, 084028 (2006), arXiv:gr-
+qc/0608091 [gr-qc].
+[52] E. W. Leaver, Proc. Roy. Soc. Lond. A402, 285 (1985).
+[53] E. W. Leaver, Phys. Rev. D34, 384 (1986).
+[54] E. Berti and V. Cardoso, Phys. Rev. D74, 104020 (2006),
+arXiv:gr-qc/0605118 [gr-qc].
+[55] Z. Zhang, E. Berti, and V. Cardoso, Phys. Rev. D88,
+044018 (2013), arXiv:1305.4306 [gr-qc].
+
+
+===== PAGE 12 =====
+12
+[56] D. H. Shoemaker et al., Advanced LIGO anticipated sen-
+sitivity curves, Tech. Rep. LIGO-T0900288 (LIGO Labo-
+ratory, 2009).
+[57] R. Prix, Bayesian QNM search on GW150914, Tech. Rep.
+LIGO-T1500618 (LIGO Scientiﬁc Collaboration, 2016).
+[58] B. Farr and W. M. Farr, “kombine: a kernel-density-based,
+embarrassingly parallel ensemble sampler,”
+(2015), in
+prep.
+[59] D. Foreman-Mackey, D. W. Hogg, D. Lang, and J. Good-
+man, PASP 125, 306 (2013), arXiv:1202.3665 [astro-
+ph.IM].
+[60] E. E. Flanagan and S. A. Hughes, Phys. Rev. D57, 4566
+(1998), arXiv:gr-qc/9710129 [gr-qc].
+[61] L. Lindblom, B. J. Owen, and D. A. Brown, Phys. Rev.
+D 78, 124020 (2008), arXiv:0809.3844 [gr-qc].
+[62] S. T. McWilliams, B. J. Kelly, and J. G. Baker, Phys.
+Rev. D82, 024014 (2010), arXiv:1004.0961 [gr-qc].
+[63] V. Varma and P. Ajith, Phys. Rev. D96, 124024 (2017),
+arXiv:1612.05608 [gr-qc].
+[64] C. Capano, Y. Pan, and A. Buonanno, Phys. Rev. D89,
+102003 (2014), arXiv:1311.1286 [gr-qc].
+[65] T. B. Littenberg, J. G. Baker, A. Buonanno, and B. J.
+Kelly, Phys. Rev. D 87, 104003 (2013), arXiv:1210.0893
+[gr-qc].
+[66] J. Calder´on Bustillo, P. Laguna, and D. Shoemaker, Phys.
+Rev. D 95, 104038 (2017), arXiv:1612.02340 [gr-qc].
+[67] V. Varma, P. Ajith, S. Husa, J. C. Bustillo, M. Han-
+nam, and M. P¨urrer, Phys. Rev. D 90, 124004 (2014),
+arXiv:1409.2349 [gr-qc].

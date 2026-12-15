@@ -16,7 +16,10 @@ Pipeline (reproducible):
        binary_ringdown.gif        t in [0.70, 0.98]  (post-merger caption range)
        binary_full_sequence.gif   t in [0.02, 0.98]  (whole timeline)
      Copies are written to website/assets/ and visuals/ (same filenames).
-     Raw frames + QA extracts go to website/binary/qa-capture/.
+     Raw frames + QA extracts go to website/binary/qa-capture-v2/.
+     (v2 = no-disk recapture after the shader removed accretion disks;
+     the v1 qa-capture/ frames are stale disk-version frames and must
+     not be reused -- capture_batch() skips frames already on disk.)
 
 Stage boundaries are taken from the page itself (binary-shader.js STAGES,
 verified 2026-12-14): Orbit 0.00-0.30, Inspiral 0.30-0.62, Merger
@@ -43,8 +46,8 @@ Crop box: the canvas is `position:absolute; inset:0` (binary/index.html),
 so at --window-size=1180,760 the canvas fills the whole screenshot and
 CROP_BOX = (0, 0, 1180, 760) is the full frame. The page overlays (title,
 stage caption panel, transport bar) are retained deliberately: no
-rectangular crop can exclude them without amputating the remnant disk /
-GW ripples at merger/ringdown (the disk spans most of the frame), and the
+rectangular crop can exclude them without amputating the remnant photon
+ring / GW ripples at merger/ringdown (the remnant spans most of the frame), and the
 retained stage caption + t/separation readout make each GIF's stage range
 self-verifying. Canvas region == screenshot region here.
 
@@ -84,7 +87,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))          # website/binar
 WEBSITE_DIR = os.path.dirname(SCRIPT_DIR)                        # website
 ASSETS_DIR = os.path.join(WEBSITE_DIR, "assets")                 # website/assets
 VISUALS_DIR = os.path.join(WEBSITE_DIR, "..", "visuals")         # visuals
-QA_DIR = os.path.join(SCRIPT_DIR, "qa-capture")
+QA_DIR = os.path.join(SCRIPT_DIR, "qa-capture-v2")
 RAW_DIR = os.path.join(QA_DIR, "frames_raw")
 
 WINDOW_SIZE = "1180,760"
@@ -102,12 +105,12 @@ ALL_TS = sorted(set(BASE_TS) | set(EXTRA_TS))                     # 119 frames
 # <8 MB cap requires it (measured at 1000 px/256c/dither: inspiral
 # 10.0 MB, full 17.6 MB; merger 4.4 MB and ringdown 4.8 MB already fit).
 # 128-colour / no-dither variants were tested and rejected (visible
-# banding in the disk/sky gradients for <15% size saving).
+# banding in the starfield/sky gradients for <15% size saving).
 SEGMENTS = [
     ("binary_inspiral.gif",       0.02, 0.615, 125, 800),  # 72 fr, ~8.6 s stored
     ("binary_merger.gif",         0.60, 0.72, 140, 1000),  # 25 fr, ~3.5 s
     ("binary_ringdown.gif",       0.70, 0.98, 225, 1000),  # 31 fr, ~6.8 s
-    ("binary_full_sequence.gif",  0.02, 0.98, 145, 560),   # 119 fr, ~16.7 s, 7.5 MB
+    ("binary_full_sequence.gif",  0.02, 0.98, 145, 540),   # 119 fr, ~16.7 s; 560px v2 attempt was 8,245,339 B (>8,000,000 B cap)
 ]
 MAX_BYTES = 8 * 1024 * 1024
 

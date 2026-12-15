@@ -215,9 +215,11 @@
           constant gravitational-wave memory offset (|Δh<sub>22</sub>| ≈ 1.2×10<sup>−4</sup>) that the
           decaying QNM model cannot fit, driving every curve up to ~10<sup>−3</sup> by
           <span class="math-var">t<sub>0</sub></span> = 60M &mdash; with memory removed they stay flat to
-          ~30M and reach only ~2×10<sup>−5</sup> at 60M, matching the thesis-era v2 file. The shallow
-          late rise beyond ~30M is residual numerical systematics (~8&times; above the Lev5&ndash;Lev6
-          resolution floor), Giesler et al.&rsquo;s turnover regime &mdash; not new physics.
+          ~30M and reach only ~2×10<sup>−5</sup> at 60M, matching the thesis-era v2 file. That shallow
+          late rise traces a residual quasi-constant offset (|d| ≈ 2.2×10<sup>−5</sup>, shared with the
+          v2 file; adding thesis Eq. 23&rsquo;s constant collapses the 60M mismatch ×268 to
+          8×10<sup>−8</sup>) divided by the decaying signal in the shrinking window &mdash; Giesler
+          et al.&rsquo;s turnover regime, not new physics (docs/03c).
         </p>
 
         <div class="card chart-card">
@@ -225,10 +227,11 @@
           <p id="mismatch-readout" class="chart-caption" aria-live="polite">Hover or drag on the plot to read off mismatch values per curve.</p>
           <p class="chart-caption">
             Mismatch versus start time for BBH:0305 (memory-removed v3 strain, Giesler window
-            [t<sub>0</sub>, t<sub>peak</sub>+90M]). Each curve refits the amplitudes at that
-            start time; the best fit is N = 7 tones near t<sub>0</sub> ≈ 0, with mismatch
-            ≈3×10<sup>−7</sup> (the raw-v3 curve with memory rises to 8×10<sup>−4</sup> at
-            t<sub>0</sub> = 60M &mdash; see text).
+            [t<sub>0</sub>, t<sub>peak</sub>+90M]). Dashed grey: raw v3 with memory (diagnostic only).
+            Dotted: Lev5&ndash;Lev6 resolution and N2&ndash;N4 extraction floors. Faint dashed:
+            Giesler Fig. 1 digitised. Memory-removed curves plateau at ~3×10<sup>−7</sup> (N = 7) to
+            t<sub>0</sub> ≈ 30M, then rise shallowly to 2.1×10<sup>−5</sup> at 60M &mdash; a residual
+            quasi-constant offset over the decaying signal (docs/03c).
           </p>
         </div>
       </div>

@@ -1,0 +1,249 @@
+{
+ "method": "Vector-stroke extraction with PyMuPDF from the publisher PDF page 3: each Fig.1 curve is a native stroked polyline (no raster image on the page). Axes calibrated from the major-tick vector segments themselves (see calibration residuals); vertices mapped t0 = a*x_pt+b, log10M = c*y_pt+d. Raster PIL cross-check on a fresh 300-dpi render included in giesler_digitized_at_t0s.csv (raster_check_N0/N7 columns).",
+ "pdf_path": "/mnt/c/Users/adiso/Documents/Projects/Opencode/ringdown-source-factors/references/papers/Black hole ringdown, the importance of overtones, Matthew Giesler et al., 2019, v2.pdf",
+ "page_index_0based": 2,
+ "axes_box_pt": {
+  "x_left": 88.52800750732422,
+  "x_right": 291.2471923828125,
+  "y_top": 59.94792175292969,
+  "y_bottom": 216.8917999267578
+ },
+ "calibration": {
+  "t0 = a*x+b": [
+   0.36997038474584076,
+   -57.75282630834584
+  ],
+  "log10M = c*y+d": [
+   -0.04460187253404959,
+   2.6737856209290802
+  ],
+  "x_tick_labels_M": [
+   -20.0,
+   -10.0,
+   0.0,
+   10.0,
+   20.0,
+   30.0,
+   40.0,
+   50.0
+  ],
+  "x_tick_positions_pt": [
+   102.043,
+   129.072,
+   156.101,
+   183.13,
+   210.16,
+   237.189,
+   264.218,
+   291.247
+  ],
+  "x_tick_max_resid_M": 0.00014974984005533543,
+  "y_tick_labels_log10M_top_to_bottom": [
+   0.0,
+   -1.0,
+   -2.0,
+   -3.0,
+   -4.0,
+   -5.0,
+   -6.0,
+   -7.0
+  ],
+  "y_tick_positions_pt": [
+   59.948,
+   82.368,
+   104.789,
+   127.21,
+   149.63,
+   172.051,
+   194.471,
+   216.892
+  ],
+  "y_tick_max_resid_dex": 1.858412736766013e-05
+ },
+ "axis_limits_data": {
+  "t0_min": -25.00008531007842,
+  "t0_max": 50.000009513669205,
+  "M_min": 1.0000119894372876e-07,
+  "M_max": 0.9999909191607858
+ },
+ "curves": {
+  "0": {
+   "n_vertices": 68,
+   "color_rgb_0to1": [
+    0.3921568691730499,
+    0.5843137502670288,
+    0.929411768913269
+   ],
+   "t0_range_M": [
+    -25.00008531007842,
+    50.10001035893574
+   ]
+  },
+  "1": {
+   "n_vertices": 85,
+   "color_rgb_0to1": [
+    0.6274510025978088,
+    0.32156863808631897,
+    0.1764705926179886
+   ],
+   "t0_range_M": [
+    -25.00008531007842,
+    50.10001035893574
+   ]
+  },
+  "2": {
+   "n_vertices": 97,
+   "color_rgb_0to1": [
+    1.0,
+    0.6470588445663452,
+    0.0
+   ],
+   "t0_range_M": [
+    -25.00008531007842,
+    50.10001035893574
+   ]
+  },
+  "3": {
+   "n_vertices": 97,
+   "color_rgb_0to1": [
+    0.545098066329956,
+    0.0,
+    0.545098066329956
+   ],
+   "t0_range_M": [
+    -25.00008531007842,
+    50.10001035893574
+   ]
+  },
+  "4": {
+   "n_vertices": 97,
+   "color_rgb_0to1": [
+    0.0,
+    0.545098066329956,
+    0.545098066329956
+   ],
+   "t0_range_M": [
+    -25.00008531007842,
+    50.10001035893574
+   ]
+  },
+  "5": {
+   "n_vertices": 98,
+   "color_rgb_0to1": [
+    0.5018997192382812,
+    0.5019760727882385,
+    0.5018844604492188
+   ],
+   "t0_range_M": [
+    -25.00008531007842,
+    50.10001035893574
+   ]
+  },
+  "6": {
+   "n_vertices": 97,
+   "color_rgb_0to1": [
+    1.0,
+    0.38823530077934265,
+    0.27843138575553894
+   ],
+   "t0_range_M": [
+    -25.00008531007842,
+    50.10001035893574
+   ]
+  },
+  "7": {
+   "n_vertices": 100,
+   "color_rgb_0to1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "t0_range_M": [
+    -25.00008531007842,
+    50.10001035893574
+   ]
+  }
+ },
+ "uncertainty_note": "Stroke half-width 0.34pt = 0.015 dex (~3.5% in M); polyline vertex spacing ~0.8M in t0; tick-fit residuals printed in calibration. Total ~5% from geometry -- far better than the +-30-50% raster-reading tolerance. Values are the plotted curves as published (authors' own decimation/smoothing, if any, is already in the strokes).",
+ "values_at_t0s": [
+  {
+   "t0_minus_tpeak_M": 0,
+   "giesler_N0": 0.18187620285996922,
+   "giesler_N1": 0.021263559741016506,
+   "giesler_N2": 0.002169719007203101,
+   "giesler_N3": 0.00022474038090380998,
+   "giesler_N4": 2.354692135723201e-05,
+   "giesler_N5": 2.4401685125827786e-06,
+   "giesler_N6": 4.246994350094666e-07,
+   "giesler_N7": 2.9329696381418443e-07,
+   "raster_check_N0": 0.19075466100069488,
+   "raster_check_N7": 3.0106729411969344e-07
+  },
+  {
+   "t0_minus_tpeak_M": 10,
+   "giesler_N0": 0.01744529811080613,
+   "giesler_N1": 0.00020255063188094846,
+   "giesler_N2": 1.368228048321555e-06,
+   "giesler_N3": 5.751636207229693e-07,
+   "giesler_N4": 4.801024122794774e-07,
+   "giesler_N5": 3.827698779856887e-07,
+   "giesler_N6": 3.152431752821363e-07,
+   "giesler_N7": 2.6105041355064044e-07,
+   "raster_check_N0": 0.01880428887023597,
+   "raster_check_N7": 2.6615910793300657e-07
+  },
+  {
+   "t0_minus_tpeak_M": 20,
+   "giesler_N0": 0.0007145779483658545,
+   "giesler_N1": 1.835172333936984e-06,
+   "giesler_N2": 1.0802601032080153e-06,
+   "giesler_N3": 7.538358371986197e-07,
+   "giesler_N4": 5.42527833510975e-07,
+   "giesler_N5": 3.8843177706548404e-07,
+   "giesler_N6": 3.0345056075547795e-07,
+   "giesler_N7": 2.3678830676794205e-07,
+   "raster_check_N0": 0.0007632705239959724,
+   "raster_check_N7": 2.411701395249548e-07
+  },
+  {
+   "t0_minus_tpeak_M": 30,
+   "giesler_N0": 3.086819245997557e-05,
+   "giesler_N1": 1.9283965604777764e-06,
+   "giesler_N2": 1.0969815556919094e-06,
+   "giesler_N3": 6.382887819225347e-07,
+   "giesler_N4": 4.21226123318721e-07,
+   "giesler_N5": 3.0138258488021284e-07,
+   "giesler_N6": 2.2558872617459613e-07,
+   "giesler_N7": 1.7140994096644018e-07,
+   "raster_check_N0": 3.254685033648041e-05,
+   "raster_check_N7": 1.7505144187059408e-07
+  },
+  {
+   "t0_minus_tpeak_M": 40,
+   "giesler_N0": 5.60910697727093e-06,
+   "giesler_N1": 1.6605584359555782e-06,
+   "giesler_N2": 8.801886454220627e-07,
+   "giesler_N3": 4.962750691120213e-07,
+   "giesler_N4": 3.4516026010098855e-07,
+   "giesler_N5": 2.5750431690938363e-07,
+   "giesler_N6": 1.749101782173012e-07,
+   "giesler_N7": 1.267837585799058e-07,
+   "raster_check_N0": 5.941580118618984e-06,
+   "raster_check_N7": 1.3023037749338903e-07
+  },
+  {
+   "t0_minus_tpeak_M": 50,
+   "giesler_N0": 2.271690624265152e-06,
+   "giesler_N1": 1.3349932453156596e-06,
+   "giesler_N2": 6.712139980757927e-07,
+   "giesler_N3": 4.811605151746123e-07,
+   "giesler_N4": 3.661781474586455e-07,
+   "giesler_N5": 2.593009644814651e-07,
+   "giesler_N6": 1.8542679434663577e-07,
+   "giesler_N7": 1.5569410707847176e-07,
+   "raster_check_N0": 2.5701038833110152e-06,
+   "raster_check_N7": 1.7505144187059408e-07
+  }
+ ],
+ "crop_png_exists": true
+}

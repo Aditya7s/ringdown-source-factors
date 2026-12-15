@@ -1,0 +1,123 @@
+{
+ "file": "final_mismatch_plot.csv",
+ "columns_required": [
+  "t0_over_M",
+  "nomemory_N0..N7",
+  "raw_N7",
+  "floor_resolution",
+  "floor_extraction",
+  "giesler_digitized_N0",
+  "giesler_digitized_N7"
+ ],
+ "columns_extra": [
+  "raw_N0",
+  "v2_N2_N7",
+  "floor_resolution_globalphase"
+ ],
+ "column_definitions": {
+  "nomemory_Nk": "SXS v3.0.0 Lev6, memory removed via sxs remove_memory(relaxation_time=1375.5M); qnm N=k; linear lstsq per t0; mismatch Eq.21 over [t0,90]M; omegas from stage-1 qnm_omegas_0305.csv.",
+  "raw_N7/raw_N0": "same but v3 with memory (stage-1/03b scan, bit-identical).",
+  "floor_resolution": "Lev5-vs-Lev6 (raw v3, each own-peak aligned) phase-maximised mismatch over [t0,90]; global-phase variant in floor_resolution_globalphase (from [0,60]M phase; ~3x the phasemax at 60M). Do NOT use the naive own-peak column (3% alignment artefact, docs/03b).",
+  "floor_extraction": "v2 file Lev6 Extrapolated_N2 (as NR) vs Extrapolated_N4 (as model), phase-maximised per window over [t0,90]; widest extrapolated-order spread. N2-vs-N3 in extraction_interorder_mismatch.csv.",
+  "giesler_digitized_N0/N7": "Giesler et al. 2019 Fig.1 vector-stroke extraction (digitize_giesler_fig1.py); blank for t0>+50M (printed axis ends at +50M; text scan to +60M not plotted). Uncertainty ~5% (stroke width).",
+  "v2_N2_N7": "thesis-era v2 Extrapolated_N2 scan, qnm N=7 (cross-check curve)."
+ },
+ "recommended_axis": {
+  "x_t0_minus_tpeak_M": [
+   -25,
+   60
+  ],
+  "x_display_main_panel": [
+   -25,
+   50
+  ],
+  "note": "Main website panel: plot to +50M to overlay Giesler Fig.1 exactly; either truncate there or extend to +60M with a marker/shading at +50M labelled 'Giesler Fig.1 plotted range ends'. Data file retains full [-25,60] for nomemory/raw/floors.",
+  "y_mismatch": [
+   1e-07,
+   1.0
+  ],
+  "y_scale": "log10"
+ },
+ "curves_to_draw": {
+  "main_solid": "nomemory_N0..N7 (8 curves, Giesler palette in docs/03a Fig.1: N0 cornflower, N1 brown, N2 orange, N3 purple, N4 teal, N5 grey, N6 salmon, N7 black)",
+  "dashed_grey": "raw_N7 (memory diagnostic) -- dashed, labelled 'raw v3 with memory (diagnostic only)'",
+  "floor_band_or_lines": "floor_resolution (phasemax) and floor_extraction as dotted lines / light band (max of the two) labelled 'NR floor (resolution/extraction)'",
+  "giesler_overlay_optional": "giesler_digitized_N0/N7 as markers/dashed for direct overlay in a comparison panel only, with '+50M axis end' note; do not present the digitisation as our data."
+ },
+ "annotations": [
+  "Shade t0 > +30M (turnover/floor regime): caption must state all-N convergence there diagnoses the waveform floor (residual quasi-constant offset/tail), not overtone content (Giesler p.3 turnover paragraph).",
+  "Horizontal dotted line / label at the nomemory N=7 minimum (~2.9e-7 at t0~13M) and at ~2e-5 at 60M.",
+  "Vertical line at t0=+50M if axis extends to 60: 'end of Giesler Fig.1 plotted range'.",
+  "Tick marks at Giesler Table I first-minimum times per N (optional, docs/03a sec.2)."
+ ],
+ "caption_numbers": {
+  "nomemory_N7_min": {
+   "value": 2.879188003568345e-07,
+   "t0_at_min": 13.163265306122447
+  },
+  "nomemory_N7_at_scan_nearest": {
+   "0": 3.3539751675970564e-07,
+   "30": 5.111759221465562e-07,
+   "50": 5.903137992202545e-06,
+   "60": 2.123275590115714e-05
+  },
+  "nomemory_N0_at_scan_nearest": {
+   "0": 0.2085276626885364,
+   "30": 2.7768399636585173e-05,
+   "50": 1.0091302927173196e-05,
+   "60": 3.893755541006794e-05
+  },
+  "raw_N7_at_scan_nearest": {
+   "0": 6.625168732510289e-07,
+   "30": 1.4208876464638642e-05,
+   "50": 0.00021529224560057347,
+   "60": 0.0007963723445573168
+  },
+  "floor_resolution_at": {
+   "0": 1.7097521907150082e-06,
+   "30": 3.553007488221738e-08,
+   "50": 5.830297822306818e-07,
+   "60": 2.483190760460552e-06
+  },
+  "floor_extraction_at": {
+   "0": 1.2555198347641294e-07,
+   "30": 4.4086617689842456e-09,
+   "50": 6.344856728901505e-08,
+   "60": 2.905497186178607e-07
+  },
+  "giesler_N7_at_exact_interp": {
+   "0": 2.9329696381418443e-07,
+   "10": 2.6105041355064044e-07,
+   "20": 2.3678830676794205e-07,
+   "30": 1.7140994096644018e-07,
+   "40": 1.267837585799058e-07,
+   "50": 1.5569410707847176e-07
+  },
+  "giesler_N0_at_exact_interp": {
+   "0": 0.18187620285996922,
+   "10": 0.01744529811080613,
+   "20": 0.0007145779483658545,
+   "30": 3.086819245997557e-05,
+   "40": 5.60910697727093e-06,
+   "50": 2.271690624265152e-06
+  },
+  "giesler_N7_at_scan_nearest": {
+   "0": 3.038895470026336e-07,
+   "10": 2.6184588114059134e-07,
+   "20": 2.352739164484026e-07,
+   "30": 1.684723878635379e-07,
+   "40": 1.3201948166453336e-07,
+   "50": 1.5056896045228679e-07
+  },
+  "giesler_N0_at_scan_nearest": {
+   "0": 0.20674059016188806,
+   "10": 0.019031155712292202,
+   "20": 0.0006888292102127624,
+   "30": 2.8235109694002935e-05,
+   "40": 6.513233645778149e-06,
+   "50": 2.314967194691105e-06
+  },
+  "ratio_nomemN7_60_over_min_ge0": 73.74563896085338
+ },
+ "verbatim_caption_suggestion": "SXS:BBH:0305 (2,2), SXS v3.0.0 Lev6 with gravitational-wave memory removed (remove_memory, relaxation_time=1375.5M); fixed remnant (Mf,chi), linear least-squares amplitudes refit at each start time t0, mismatch over [t0, t_peak+90M]. Dashed: raw v3 with memory (constant h22 offset 1.18e-4; diagnostic only). Dotted: Lev5-Lev6 resolution and inter-extrapolation (N2-N4) floors. The memory-removed curve plateaus at ~3e-7 (N=7) to t0~30M, then rises to 2.1e-5 at +60M, ~8x above the resolution floor: a residual quasi-constant offset (|d|~2.2e-5, common to the v2 and v3-nomemory public waveforms; adding thesis Eq.23's constant reduces the 60M mismatch to 8e-8) divided by the decaying signal in the shrinking window -- not resolution noise, extraction error, window choice, or remnant error (docs/03c). Past each curve's first minimum (shaded, >+30M) retained overtones overfit this floor (Giesler et al. 2019, p.3); Giesler Fig.1 (digitized, dashed in comparison panel) stays flat to its plotted +50M edge, implying their waveform's effective offset was <~3e-6 (mechanism unspecified in the paper)."
+}
