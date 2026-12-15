@@ -419,7 +419,7 @@
     var xFn = function (x) { return box.l + (x + 10) / 100 * box.w; };
     var yFn = function (y) { return box.t + (ymax - y) / (ymax - ymin) * box.h; };
 
-    drawGrid(ctx, box, cols, linearTicks(-10, 90, 10), linearTicks(ymin, ymax, 6),
+    drawGrid(ctx, box, cols, linearTicks(-10, 90, s.w < 560 ? 5 : 10), linearTicks(ymin, ymax, 6),
              xFn, yFn, fmtTick, fmtTick);
     axisLabels(ctx, box, cols, 't - t_peak (M)', 'Re h22',
                'SXS:BBH:0305 (2,2) strain: NR vs overtone sum');
@@ -486,12 +486,12 @@
     var stats = el('ov-stats');
     if (stats) {
       stats.textContent =
-        'N = ' + N + ' (n = 0..' + N + '), t0 = ' + Math.round(t0) + ' M ' +
-        '(fit coefficients at t0 = ' + tFit + ' M, propagated to the slider t0; ' +
+        'N = ' + N + ' (n = 0..' + N + '), t₀ = ' + Math.round(t0) + ' M ' +
+        '(fit coefficients at t₀ = ' + tFit + ' M, propagated to the slider t₀; ' +
         'the model curve itself is unchanged). ' +
         'Mismatch vs NR over [' + Math.round(tStart) + ', 90] M = ' + fmtSci(mm) +
-        (tStart > t0 ? ' (window starts at the fit t0; model not extrapolated earlier)' : '') + '. ' +
-        '|C_n|/|C_0| at this t0: ' + ratios + '.';
+        (tStart > t0 ? ' (window starts at the fit t₀; model not extrapolated earlier)' : '') + '. ' +
+        '|Cₙ|/|C₀| at this t₀: ' + ratios + '.';
     }
   }
 
@@ -528,7 +528,7 @@
 
     var yTicks = [];
     for (var e = eMin; e <= eMax; e++) yTicks.push(Math.pow(10, e));
-    drawGrid(ctx, box, cols, linearTicks(xmin, xmax, 9), yTicks,
+    drawGrid(ctx, box, cols, linearTicks(xmin, xmax, s.w < 560 ? 5 : 9), yTicks,
              xFn, yFn, fmtTick, function (v) { return pow10Label(Math.round(Math.log10(v))); });
     axisLabels(ctx, box, cols, 't0 (M, relative to peak)', 'mismatch (log scale)',
                'Mismatch vs start time t0, by number of overtones N');
@@ -660,7 +660,7 @@
     var xFn = function (x) { return box.l + (x - reMin) / (reMax - reMin) * box.w; };
     var yFn = function (y) { return box.t + (imMax - y) / (imMax - imMin) * box.h; };
 
-    drawGrid(ctx, box, cols, linearTicks(reMin, reMax, 8), linearTicks(imMin, imMax, 8),
+    drawGrid(ctx, box, cols, linearTicks(reMin, reMax, s.w < 560 ? 5 : 8), linearTicks(imMin, imMax, s.w < 560 ? 5 : 8),
              xFn, yFn, fmtTick, fmtTick);
     axisLabels(ctx, box, cols, 'Re (M_f omega)', 'Im (M_f omega)',
                'QNM frequencies (l=m=2, s=-2): damping downward, Im omega < 0');
@@ -720,12 +720,13 @@
         { text: 'tau_220 = ' + (isNaN(tau0) ? '—' : tau0.toFixed(2) + ' M_f'), color: cols.fg },
         { text: 'marker radius ~ sqrt(tau_n); tau_n = -1/Im(omega_n)', color: cols.muted }
       ];
+      if (s.w < 560) lines.pop();
       ctx.save();
       ctx.font = '11px system-ui, sans-serif';
       var need2 = 18;
       lines.forEach(function (ln) { need2 = Math.max(need2, ctx.measureText(ln.text).width + 18); });
       ctx.restore();
-      var pw2 = clamp(need2, 170, Math.max(170, box.w - 16));
+      var pw2 = clamp(Math.min(need2, Math.max(170, box.w * 0.55)), 170, Math.max(170, box.w - 16));
       drawPanel(ctx, box.l + 8, box.b - (lines.length * 15 + 12) - 8, pw2, lines, cols);
     }
   }
@@ -788,12 +789,12 @@
     ];
     d.n.forEach(function (n) {
       var idx = d.n.indexOf(n);
-      var group = makeEl('div', 'display:flex;align-items:flex-end;gap:3px;height:100%;');
+      var group = makeEl('div', 'display:flex;align-items:flex-end;gap:3px;height:100%;flex:1 1 0;min-width:0;justify-content:center;max-width:96px;');
       seriesDef.forEach(function (sd) {
         var v = d[sd.key][idx];
         var pct = clamp((Math.log10(v) - logMin) / (logMax - logMin) * 100, 0, 100);
         var bw = makeEl('div',
-          'width:16px;height:100%;display:flex;align-items:flex-end;', '');
+          'flex:1 1 0;min-width:5px;height:100%;display:flex;align-items:flex-end;', '');
         var bar = makeEl('div',
           'width:100%;height:' + pct + '%;min-height:2px;background:' + sd.color + ';border-radius:2px 2px 0 0;');
         bar.title = sd.label + ' ratio (n=' + n + ') = ' + v;
@@ -808,7 +809,7 @@
     var labels = makeEl('div',
       'display:flex;justify-content:space-around;margin-top:4px;font-size:12px;color:' + cols.fg + ';');
     d.n.forEach(function (n) {
-      labels.appendChild(makeEl('span', 'width:60px;text-align:center;', 'n=' + n));
+      labels.appendChild(makeEl('span', 'flex:1 1 0;min-width:0;text-align:center;', 'n=' + n));
     });
     wrap.appendChild(labels);
     host.appendChild(wrap);
@@ -817,11 +818,17 @@
     host.appendChild(makeEl('p', 'margin:14px 0 6px;font-size:13px;', 'Values:'));
     var table = makeEl('table',
       'border-collapse:collapse;font-size:12px;color:' + cols.fg + ';width:100%;max-width:520px;');
+    var caption = makeEl('caption',
+      'text-align:left;font-size:12px;color:' + cols.muted + ';padding-bottom:6px;',
+      'Amplitude ratios, n = 0 normalised');
+    table.appendChild(caption);
     var thead = makeEl('thead');
     var hrow = makeEl('tr');
     ['n', 'C ratio', 'E ratio', 'T = C/E'].forEach(function (h) {
-      hrow.appendChild(makeEl('th',
-        'border:1px solid ' + cols.grid + ';padding:4px 8px;text-align:right;', h));
+      var th = makeEl('th',
+        'border:1px solid ' + cols.grid + ';padding:4px 8px;text-align:right;', h);
+      th.scope = 'col';
+      hrow.appendChild(th);
     });
     thead.appendChild(hrow);
     table.appendChild(thead);
@@ -830,14 +837,18 @@
       var idx = d.n.indexOf(n);
       var row = makeEl('tr');
       [String(n), fmtRatio(d.C_ratio[idx]), fmtRatio(d.E_ratio[idx]),
-       fmtRatio(d.T_ratio[idx])].forEach(function (cell) {
-        row.appendChild(makeEl('td',
-          'border:1px solid ' + cols.grid + ';padding:4px 8px;text-align:right;', cell));
+       fmtRatio(d.T_ratio[idx])].forEach(function (cell, ci) {
+        var cellEl = makeEl(ci === 0 ? 'th' : 'td',
+          'border:1px solid ' + cols.grid + ';padding:4px 8px;text-align:right;', cell);
+        if (ci === 0) cellEl.scope = 'row';
+        row.appendChild(cellEl);
       });
       tbody.appendChild(row);
     });
     table.appendChild(tbody);
-    host.appendChild(table);
+    var tableWrap = makeEl('div', 'overflow-x:auto;');
+    tableWrap.appendChild(table);
+    host.appendChild(tableWrap);
   }
 
   /* ------------------------------------------------------------------ init */

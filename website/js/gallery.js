@@ -74,7 +74,7 @@
 
       var img = document.createElement('img');
       img.src = String(item.src);
-      img.alt = String(item.title);
+      img.alt = '';
       img.loading = 'lazy';
       img.decoding = 'async';
       img.style.display = 'block';
@@ -102,7 +102,7 @@
 
   function renderPapers(container, items) {
     container.style.display = 'grid';
-    container.style.gridTemplateColumns = 'repeat(auto-fill, minmax(300px, 1fr))';
+    container.style.gridTemplateColumns = 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))';
     container.style.gap = '1.25rem';
 
     var rendered = 0;

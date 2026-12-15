@@ -113,7 +113,7 @@
 
     dialog.setAttribute('aria-label', String(item.title));
     titleEl.textContent = String(item.title);
-    imgEl.alt = String(item.title);
+    imgEl.alt = '';
 
     captionEl.textContent = item.caption ? String(item.caption) : '';
     captionEl.hidden = !item.caption;

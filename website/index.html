@@ -6,6 +6,7 @@
   <title>The Sound of Spacetime Settling — Black-Hole Ringdown</title>
   <meta name="description" content="An interactive introduction to black-hole ringdown, quasinormal overtones, and source factors C = E × T, based on Aditya Sharma's UT Austin thesis (Dec 2022) and SXS simulation BBH:0305.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -127,8 +128,8 @@
             <span class="stat-label">simulations passing the thesis sweep filter</span>
           </li>
           <li class="stat card">
-            <span class="stat-number"><span class="counter" data-target="6.63e-7">6.63×10<sup>−7</sup></span></span>
-            <span class="stat-label">best mismatch, <span class="math-var">N</span> = 7 fit to BBH:0305</span>
+            <span class="stat-number"><span class="counter" data-target="3.2e-7">3.2×10<sup>−7</sup></span></span>
+            <span class="stat-label">best mismatch (memory-removed), <span class="math-var">N</span> = 7 at t<sub>0</sub> = 0</span>
           </li>
           <li class="stat card">
             <span class="stat-number"><span class="stat-prefix">n =</span> <span class="counter" data-target="5">5</span></span>
@@ -153,7 +154,7 @@
           overtone. Including more tones lets the model follow the waveform right from
           the peak — where all the overtones are still alive.
         </p>
-        <p class="eq" aria-label="Equation: h sub N of t equals the sum from n equals 0 to N of C sub n times e to the minus i omega sub n times t minus t 0">
+        <p class="eq" role="img" aria-label="Equation: h sub N of t equals the sum from n equals 0 to N of C sub n times e to the minus i omega sub n times t minus t 0">
           h<sub>N</sub>(t) = <span class="sum-stack"><span class="sum-limit sum-upper">N</span><span class="sum-symbol">Σ</span><span class="sum-limit sum-lower"><span class="sum-index">n</span>=0</span></span> C<sub>n</sub> e<sup class="exp-sup">−iω<sub>n</sub>(t−t<sub>0</sub>)</sup>
         </p>
         <p>
@@ -179,7 +180,7 @@
               <input id="ov-t0" type="range" min="-10" max="40" step="1" value="0">
             </div>
           </div>
-          <div id="ov-stats" class="stats-note" aria-live="polite">
+          <div id="ov-stats" class="stats-note">
             At t<sub>0</sub> = 0 for BBH:0305, going from the fundamental alone
             (N = 0, mismatch ≈ 0.184) to all eight tones (N = 7) drops the mismatch
             to 6.73×10<sup>−7</sup>.
@@ -220,6 +221,7 @@
 
         <div class="card chart-card">
           <canvas id="mismatch-canvas" role="img" aria-label="Interactive log plot of mismatch versus fit start time for ringdown models including up to N overtones, from N equals 0 to N equals 7."></canvas>
+          <p id="mismatch-readout" class="chart-caption" aria-live="polite">Hover or drag on the plot to read off mismatch values per curve.</p>
           <p class="chart-caption">
             Mismatch versus start time for BBH:0305 (memory-removed v3 strain, Giesler window
             [t<sub>0</sub>, t<sub>peak</sub>+90M]). Each curve refits the amplitudes at that
@@ -239,7 +241,7 @@
         <p class="section-lede">
           Every tone in the fits above is one point in the complex frequency plane:
           its real part sets the oscillation frequency, its imaginary part (always
-          negative) sets the damping time, τ<sub>n</sub> = −1 / Im(M<sub>f</sub>ω<sub>n</sub>).
+          negative) sets the damping time, <span class="math-var">τ<sub>n</sub> = −1/Im(M<sub>f</sub>ω<sub>n</sub>)</span>.
         </p>
         <p>
           At zero spin all (2,2) overtones share nearly the same oscillation frequency
@@ -256,7 +258,7 @@
           <div class="controls-row controls-row--single">
             <div class="control">
               <label for="qnm-spin"><span class="control-label">Remnant spin <span class="math-var">χ<sub>f</sub></span></span> <span class="control-value" id="qnm-spin-val">0.692085</span></label>
-              <input id="qnm-spin" type="range" min="0" max="0.95" step="0.01" value="0.692085">
+              <input id="qnm-spin" type="range" min="0" max="0.95" step="0.001" value="0.692085">
             </div>
           </div>
         </div>
@@ -286,12 +288,10 @@
         </p>
 
         <div id="factor-bars" class="card factor-card">
+          <p class="chart-caption">Amplitude ratios normalised to n = 0 (BBH:0305, a = 0.6921, t<sub>0</sub> = 0, joint N = 7 fit). Interactive bars replace this table when JavaScript is available.</p>
           <div class="table-wrap">
             <table class="factor-table">
-              <caption>
-                Amplitude ratios normalised to n = 0 (BBH:0305, a = 0.6921, t<sub>0</sub> = 0, joint N = 7 fit).
-                Interactive bars replace this table when JavaScript is available.
-              </caption>
+              <caption>Amplitude ratios, n = 0 normalised</caption>
               <thead>
                 <tr>
                   <th scope="col">Ratio</th>
@@ -370,7 +370,7 @@
           <p class="note">
             The papers timeline is populated by JavaScript from <code>data/papers.json</code>.
             Please enable JavaScript to view it, or see
-            <a href="../references/bibliography.md">references/bibliography.md</a>
+            <a href="bibliography.md">bibliography.md</a>
             in the project source.
           </p>
         </noscript>
@@ -449,7 +449,7 @@
         (December 2022).
       </p>
       <ul class="references-list">
-        <li><a href="../references/bibliography.md">Full bibliography (references/bibliography.md)</a></li>
+        <li><a href="bibliography.md">Full bibliography (bibliography.md)</a></li>
         <li><a href="https://doi.org/10.1103/PhysRevX.9.041060">Giesler, Isi, Scheel &amp; Teukolsky, “Black Hole Ringdown: The Importance of Overtones”, Phys. Rev. X 9, 041060 (2019)</a></li>
         <li><a href="https://arxiv.org/abs/0905.2975">Berti, Cardoso &amp; Starinets, “Quasinormal modes of black holes and black branes”, arXiv:0905.2975</a></li>
         <li><a href="https://arxiv.org/abs/1908.10377">Stein, “qnm: Kerr quasinormal modes, separation constants, and mixing coefficients”, arXiv:1908.10377</a></li>
