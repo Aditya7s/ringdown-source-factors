@@ -17,7 +17,7 @@
     "title": "Mismatch versus fit start time",
     "src": "assets/mismatch_start_time.gif",
     "caption": "Mismatch as a function of start time for N=0 to 7 overtones: early starts need many overtones (best mismatch 6.63e-7 at N=7, t0=-0.71M), while fits started 20M or more after the peak are described by the fundamental alone.",
-    "details": "Here each curve is a genuine refit at every start time t0 and overtone count N, scored by the thesis mismatch M = 1 - |<h_NR|h_N>| over [t0, +90M]. Starting near the peak with only the fundamental misses at about M = 0.18, while eight tones reach the scan minimum of 6.63e-7 at N = 7, t0 = -0.71M. Started 20M or more after the peak the overtones have decayed and the curves merge onto the fundamental-only result; the later rise toward about 1e-3 is the numerical-relativity noise floor on a shortening tail, not new physics.",
+    "details": "Here each curve is a genuine refit at every start time t0 and overtone count N, scored by the thesis mismatch M = 1 - |<h_NR|h_N>| over [t0, +90M]. Starting near the peak with only the fundamental misses at about M = 0.18, while eight tones reach the scan minimum of 6.63e-7 at N = 7, t0 = -0.71M. Started 20M or more after the peak the overtones have decayed and the curves merge onto the fundamental-only result. In the raw v3 strain the later rise (to ~1e-3 by t0=60M) is dominated by a constant gravitational-wave memory offset the QNM model cannot fit; with memory removed the curves plateau to ~30M and reach only ~2e-5 at 60M, close to the thesis-era v2 file (see the mismatch section and docs/03a-03b).",
     "kind": "animation"
   },
   {
@@ -25,6 +25,34 @@
     "src": "assets/excitation_source_factorization_slow.gif",
     "caption": "The fitted overtone amplitudes factorize into a universal Kerr excitation factor E and a merger-specific source factor T; normalized to n=0, T stays of order unity through n=5 while C rises by a factor of about 35 peaking at n=4.",
     "details": "Following Oshita et al., each fitted amplitude factorises as C_22n = E_22n x T_22n, where E depends only on the remnant Kerr black hole (how well Kerr can ring at that tone) and T encodes how this particular merger populated the tones. Normalised to n = 0 at a = 0.6921, |C_n|/|C_0| peaks at n = 4 (x34.6) following the universal rise of |E_n|/|E_0|, while |T_n|/|T_0| stays of order unity (flat to within about 50 percent through n = 5, then dropping to 0.20 at n = 7). The dramatic overtone hierarchy is therefore mostly a property of Kerr itself, not of this merger's source.",
+    "kind": "animation"
+  },
+  {
+    "title": "Binary merger: orbit and inspiral (shader)",
+    "src": "assets/binary_inspiral.gif",
+    "caption": "Live-shader capture: two black holes (q=1.22, BBH:0305-like) orbit and inspiral from 14M separation, gravitational-wave ripples tightening as the orbital frequency climbs.",
+    "details": "Captured from the interactive binary shader (section 06, or fullscreen at binary/index.html): each black hole is ray-marched with summed two-centre light bending, disks in the common orbital plane with Doppler shifting. The orbit shrinks from 14M as gravitational-wave emission carries energy away; ripple wavelength shortens with the rising orbital frequency. Illustrative visualisation with Newtonian centres — not numerical-relativity data; merger timescales are stretched for visibility.",
+    "kind": "animation"
+  },
+  {
+    "title": "Binary merger: coalescence (shader)",
+    "src": "assets/binary_merger.gif",
+    "caption": "Coalescence: the horizons overlap into a single remnant in a bright, disrupted disk, with a burst of gravitational-wave ripples (t=0.62-0.70 of the sequence).",
+    "details": "At t≈0.66 the two shadows merge into one remnant (separation readout 1.2M) amid a disrupted accretion disk. The bright flash here is a schematic stand-in for the violent non-linear dynamics near coalescence, which the shader does not simulate; the post-merger object is the χf≈0.69 remnant whose ringdown is explored in the sections above.",
+    "kind": "animation"
+  },
+  {
+    "title": "Binary merger: ringdown of the remnant (shader)",
+    "src": "assets/binary_ringdown.gif",
+    "caption": "The newborn remnant rings: photon ring and disk oscillate with a damped sinusoid while gravitational-wave ripples decay (real τ_220 ≈ 12.3 M_f; slowed down here).",
+    "details": "After coalescence a single Kerr-like remnant (M_f=0.952M, χf=0.692) remains, its photon ring and disk brightness modulated by a damped oscillation representing the (2,2,0) quasinormal mode — in reality tau_220 = 12.33 M_f (the fundamental decays e-fold in ~12M), far faster than this slowed visualisation. Ripples from the merger fade as the remnant settles to stationary Kerr.",
+    "kind": "animation"
+  },
+  {
+    "title": "Binary merger: full sequence (shader)",
+    "src": "assets/binary_full_sequence.gif",
+    "caption": "The complete sequence in one clip: orbit → inspiral → merger → ringdown (~17s), captured from the live binary shader with its stage captions and separation readout.",
+    "details": "Full 24s shader loop compressed to ~17s: wide orbit at 14M, inspiral chirp with tightening gravitational-wave ripples, coalescence at t≈0.66 of the timeline, then the damped ringdown of the single remnant. Compare the late-time single tone here with the waveform animations above, which show the same physics in the real BBH:0305 numerical-relativity data. Illustrative visualisation, not NR data.",
     "kind": "animation"
   },
   {
@@ -66,7 +94,7 @@
     "title": "Stage 1, Fig. 4: mismatch scan over start time and tone count",
     "src": "assets/figures-stage1/fig4_mismatch_scan.png",
     "caption": "Stage-1 reproduction of thesis Fig. 4: mismatch versus fit start time for each overtone count N, showing early starts needing many overtones and late starts converging to the fundamental-only curve.",
-    "details": "Each curve refits all amplitudes at every start time t0 (50 start times, N = 0 to 7) and scores the result with the Eq. 21 mismatch over [t0, +90M]. Early starts near the peak need many overtones to reach a small mismatch, while late starts converge to the fundamental-only curve because the overtones have decayed. The scan minimum is 6.63e-7 at N = 7, t0 = -0.71M, and the upturn at late t0 is the numerical-relativity noise floor on a shortening tail.",
+    "details": "Each curve refits all amplitudes at every start time t0 (50 start times, N = 0 to 7) and scores the result with the Eq. 21 mismatch over [t0, +90M]. Early starts near the peak need many overtones to reach a small mismatch, while late starts converge to the fundamental-only curve because the overtones have decayed. The scan minimum is 6.63e-7 at N = 7, t0 = -0.71M on the raw v3 strain; the upturn at late t0 traces the constant gravitational-wave memory offset in v3 data (removed in the mismatch section's memory-removed scan, which plateaus near 3e-7 to 2e-5).",
     "kind": "figure"
   },
   {

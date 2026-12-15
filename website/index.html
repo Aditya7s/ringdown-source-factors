@@ -21,6 +21,7 @@
           <li><a href="#mismatch">Mismatch</a></li>
           <li><a href="#spectrum">Spectrum</a></li>
           <li><a href="#factorization">C = E × T</a></li>
+          <li><a href="#binary">Binary</a></li>
           <li><a href="#gallery">Animations</a></li>
           <li><a href="#papers">Papers</a></li>
           <li><a href="#data">Data</a></li>
@@ -331,10 +332,41 @@
       </div>
     </section>
 
-    <!-- 6 · Gallery -->
-    <section class="section section--alt" id="gallery" aria-labelledby="gallery-title">
+    <!-- 6 · Binary merger -->
+    <section class="section section--alt" id="binary" aria-labelledby="binary-title">
       <div class="container">
-        <p class="section-kicker">06 · Animations</p>
+        <p class="section-kicker">06 · Binary merger</p>
+        <h2 id="binary-title">Two black holes, one ringdown</h2>
+        <p class="section-lede">
+          The merger that makes the ringdown, as a live shader: two black holes
+          (mass ratio q ≈ 1.22, like BBH:0305) orbit, inspiral as gravitational
+          waves carry energy away, coalesce, and leave a single remnant
+          (χ<sub>f</sub> ≈ 0.69) ringing at the quasinormal tones explored above.
+          Drag to orbit the camera, scrub the timeline, or jump between stages.
+        </p>
+        <div class="card binary-card">
+          <iframe class="binary-frame" src="binary/index.html" title="Interactive binary black hole merger animation: orbit, inspiral, merger and ringdown" loading="lazy"></iframe>
+          <p class="chart-caption">
+            Live binary shader — the same sequence captured as GIFs in the Animations
+            gallery below. <a href="binary/index.html">Open it fullscreen</a>.
+          </p>
+        </div>
+        <p>
+          <strong>Orbit</strong> (separation ~14M, slow) → <strong>inspiral</strong>
+          (separation shrinks toward ~5M, orbital frequency climbs as the ripples
+          tighten) → <strong>merger</strong> (horizons coalesce; the flash and disrupted
+          disk are schematic stand-ins for the violent non-linear dynamics) →
+          <strong>ringdown</strong> (the remnant rings with τ<sub>220</sub> ≈ 12.3 M<sub>f</sub>).
+          This is an illustrative visualisation of the physics — Newtonian centres with
+          summed Schwarzschild-like light bending, not numerical-relativity data.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7 · Gallery -->
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <p class="section-kicker">07 · Animations</p>
         <h2 id="gallery-title">The ringdown, animated</h2>
         <p class="section-lede">
           Short animations built from the same BBH:0305 fits explored above — the
@@ -356,7 +388,7 @@
     <!-- 7 · Papers -->
     <section class="section" id="papers" aria-labelledby="papers-title">
       <div class="container">
-        <p class="section-kicker">07 · Modern papers</p>
+        <p class="section-kicker">08 · Modern papers</p>
         <h2 id="papers-title">After the thesis: a timeline</h2>
         <p class="section-lede">
           From Giesler et al.&rsquo;s 2019 demonstration that overtones matter at the peak,
@@ -380,7 +412,7 @@
     <!-- 8 · Data & provenance -->
     <section class="section section--alt" id="data" aria-labelledby="data-title">
       <div class="container">
-        <p class="section-kicker">08 · Data &amp; provenance</p>
+        <p class="section-kicker">09 · Data &amp; provenance</p>
         <h2 id="data-title">Where every number came from</h2>
         <p class="section-lede">
           This page is a static, offline-capable companion to the project source.

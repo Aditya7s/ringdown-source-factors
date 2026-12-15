@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Black Hole Merger — Orbit · Inspiral · Merger · Ringdown</title>
+<meta name="description" content="Interactive illustrative visualisation of a binary black-hole merger (BBH:0305-like, q≈1.22, remnant χ_f≈0.69): orbit, inspiral, merger and ringdown, ray-marched in WebGL. Not numerical-relativity data.">
+<style>
+  :root {
+    --ink: #0a1120;
+    --panel: rgba(8, 14, 28, 0.78);
+    --panel-edge: rgba(140, 180, 255, 0.22);
+    --text: #e8eefc;
+    --muted: #a9b8d8;
+    --accent: #ffb35c;
+    --accent2: #8ec5ff;
+    --focus: #ffd28a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+  }
+  #binary-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .overlay { position: absolute; z-index: 3; }
+  .title-panel {
+    top: 18px; left: 20px;
+    max-width: min(520px, calc(100vw - 150px));
+    pointer-events: none;
+  }
+  .title-panel h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3.4vw, 40px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.8);
+  }
+  .title-panel p {
+    margin: 0;
+    font-size: clamp(12px, 1.5vw, 15px);
+    line-height: 1.45;
+    color: var(--muted);
+    text-shadow: 0 1px 10px rgba(0,0,0,0.9);
+  }
+  .back-link {
+    top: 18px; right: 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 999px;
+    padding: 8px 14px;
+  }
+  .back-link:hover { border-color: var(--accent2); }
+  .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .stage-panel {
+    left: 20px; bottom: 134px;
+    width: min(430px, calc(100vw - 40px));
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    padding: 14px 16px 12px;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+  }
+  .stage-kicker {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent2); margin: 0 0 4px;
+  }
+  #binary-stage-name {
+    margin: 0 0 6px;
+    font-size: 22px; line-height: 1.15; color: var(--accent);
+  }
+  #binary-stage-text {
+    margin: 0;
+    font-size: 14px; line-height: 1.5; color: var(--text);
+  }
+  .honest-note {
+    margin: 10px 0 0;
+    font-size: 11.5px; line-height: 1.45; color: var(--muted);
+    border-top: 1px solid rgba(140,180,255,0.16);
+    padding-top: 8px;
+  }
+  .transport {
+    left: 50%; transform: translateX(-50%);
+    bottom: 16px;
+    width: min(920px, calc(100vw - 32px));
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    padding: 10px 14px 11px;
+    backdrop-filter: blur(8px);
+  }
+  .transport-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  button, select {
+    font: inherit; font-size: 13.5px;
+    color: var(--text);
+    background: rgba(30, 46, 78, 0.85);
+    border: 1px solid rgba(150, 185, 255, 0.35);
+    border-radius: 9px;
+    padding: 7px 12px;
+    cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--accent2); }
+  #binary-playpause {
+    min-width: 86px;
+    background: rgba(122, 72, 20, 0.85);
+    border-color: rgba(255, 179, 92, 0.6);
+    font-weight: 600;
+  }
+  .binary-stage-btn.is-active {
+    background: rgba(122, 72, 20, 0.9);
+    border-color: var(--accent);
+    color: #ffe3bb;
+  }
+  label.scrub-label { font-size: 13px; color: var(--muted); }
+  #binary-scrub {
+    flex: 1 1 180px;
+    accent-color: var(--accent);
+    height: 22px;
+    cursor: pointer;
+  }
+  #binary-readout {
+    font-size: 12.5px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .hint {
+    margin: 7px 0 0;
+    font-size: 11.5px; color: var(--muted);
+  }
+  @media (max-width: 720px) {
+    .stage-panel { bottom: 176px; }
+    .title-panel { max-width: calc(100vw - 40px); }
+    .back-link { top: auto; bottom: 138px; }
+    #binary-readout { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<canvas id="binary-canvas" role="img"
+  aria-label="Ray-marched visualisation of two orbiting black holes inspiralling, merging, and ringing down into a single remnant, with lensed accretion disks and gravitational-wave ripples."></canvas>
+
+<header class="overlay title-panel">
+  <h1>Binary Black Hole Merger</h1>
+  <p>Orbit &middot; Inspiral &middot; Merger &middot; Ringdown &mdash; two black holes
+     (mass ratio q&asymp;1.22, BBH:0305-like) collide into a remnant with
+     &chi;<sub>f</sub>&asymp;0.69. Drag to orbit the camera; double-click to reset.</p>
+</header>
+
+<a class="overlay back-link" href="../index.html">&larr; Back to site</a>
+
+<section class="overlay stage-panel" aria-live="polite">
+  <p class="stage-kicker">Stage</p>
+  <h2 id="binary-stage-name">Orbit</h2>
+  <p id="binary-stage-text">Two black holes circle their common centre of mass on a wide orbit.</p>
+  <p class="honest-note">Illustrative visualisation &mdash; <strong>not numerical-relativity data</strong>.
+     Newtonian centres, summed geodesic bending, no Kerr frame-dragging.
+     BBH:0305: q&asymp;1.22, M<sub>f</sub>&asymp;0.952M, &chi;<sub>f</sub>&asymp;0.692, &tau;<sub>220</sub>&asymp;12.3&nbsp;M<sub>f</sub>; merger timescales stretched.</p>
+</section>
+
+<div class="overlay transport" role="group" aria-label="Merger animation controls">
+  <div class="transport-row">
+    <button id="binary-playpause" type="button" aria-pressed="true">Pause</button>
+    <label class="scrub-label" for="binary-scrub">Scrub</label>
+    <input id="binary-scrub" type="range" min="0" max="1000" step="1" value="0"
+           aria-label="Timeline position, 0 to 1000">
+    <span id="binary-readout">t = 0.00</span>
+    <label class="scrub-label" for="binary-speed">Speed</label>
+    <select id="binary-speed" aria-label="Playback speed">
+      <option value="0.5">0.5&times;</option>
+      <option value="1" selected>1&times;</option>
+      <option value="2">2&times;</option>
+    </select>
+  </div>
+  <div class="transport-row" style="margin-top:8px;">
+    <button type="button" class="binary-stage-btn" data-stage="orbit" data-t="0.15" aria-pressed="false">Orbit</button>
+    <button type="button" class="binary-stage-btn" data-stage="inspiral" data-t="0.46" aria-pressed="false">Inspiral</button>
+    <button type="button" class="binary-stage-btn" data-stage="merger" data-t="0.66" aria-pressed="false">Merger</button>
+    <button type="button" class="binary-stage-btn" data-stage="ringdown" data-t="0.85" aria-pressed="false">Ringdown</button>
+    <button type="button" class="binary-stage-btn" data-stage="full" data-t="0" aria-pressed="false">Full</button>
+    <span class="hint">URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for GIF capture).</span>
+  </div>
+</div>
+
+<script src="binary-shader.js"></script>
+</body>
+</html>

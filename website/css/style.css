@@ -1156,6 +1156,27 @@ sup {
   filter: saturate(0.6) brightness(0.92);
 }
 
+.binary-card {
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.binary-frame {
+  display: block;
+  width: 100%;
+  height: min(76vh, 760px);
+  min-height: 420px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #050a14;
+}
+
+@media (max-width: 720px) {
+  .binary-frame {
+    height: 440px;
+    min-height: 360px;
+  }
+}
+
 #mismatch-readout {
   min-height: 1.35em;
 }
