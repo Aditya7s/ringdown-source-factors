@@ -43,3 +43,14 @@ forced fetch-failure paths passed.
   (slight duplication in layout, readable).
 - Charts require http serving (fetch of JSON); on file:// they show
   a graceful error message instead of data.
+
+## Hero GPU performance (verified in-app browser, __BH_STATS__)
+
+- Playing onscreen: continuous frames (fps 60 reported).
+- Paused: **+0 frames over 1.6 s** (637→637 after the pause frame).
+- Slider input while paused: **exactly +1 frame**.
+- Quality=Low: tier 3, 32 raymarch steps, 0.55 render scale
+  (canvas 1231×994 → 677×547), +1 frame for the change.
+- Offscreen IntersectionObserver pause and adaptive auto step-down
+  share the tested loop path but were not separately driven in
+  headless tests (see hero/README.md).
