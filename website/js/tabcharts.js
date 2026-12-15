@@ -5,12 +5,16 @@
  * palette / axis / DPR conventions of js/charts.js. Fetches the tab data
  * files (data/lo_comparison.json, data/fn_coeffs.json,
  * data/quadratic.json, data/photon_orbit.json, data/mixing.json,
- * data/surrogate_pacilio.json, data/qnm_spectrum.json — paths relative
- * to the page, with a ../data/ fallback for pages below the root) and
- * draws, when the canvases exist:
+ * data/surrogate_pacilio.json, data/qnm_spectrum.json,
+ * data/horizons.json, data/chirp_track.json — paths relative to the
+ * page, with a ../data/ fallback for pages below the root) and draws,
+ * when the canvases exist:
  *   #lo-canvas, #fn-canvas          (excitation tab)
  *   #quadratic-canvas               (nonlinear tab)
- *   #photon-canvas, #mixing-canvas  (foundations tab)
+ *   #horizons-canvas                (horizons tab)
+ *   #chirp-canvas                   (binary tab)
+ *   #photon-canvas                  (shadows tab)
+ *   #mixing-canvas                  (foundations tab)
  *   #surrogate-canvas               (surrogates tab)
  *   #detector-canvas                (detector tab, slider #gw-mass)
  *
@@ -34,7 +38,9 @@
     photon: 'data/photon_orbit.json',
     mixing: 'data/mixing.json',
     surrogate: 'data/surrogate_pacilio.json',
-    qnm: 'data/qnm_spectrum.json'
+    qnm: 'data/qnm_spectrum.json',
+    horizons: 'data/horizons.json',
+    chirp: 'data/chirp_track.json'
   };
 
   /* ------------------------------------------------------------ utilities */
@@ -96,6 +102,21 @@
     var e = Math.floor(Math.log10(Math.abs(v)));
     var m = v / Math.pow(10, e);
     return m.toPrecision(2) + '×10' + supExp(e);
+  }
+
+  // Linear interpolation of a scalar series ys(xs) at x (markers/readouts).
+  function interpScalar(xs, ys, x) {
+    if (!xs.length) return NaN;
+    if (x <= xs[0]) return ys[0];
+    var last = xs.length - 1;
+    if (x >= xs[last]) return ys[last];
+    for (var i = 0; i < last; i++) {
+      if (x >= xs[i] && x <= xs[i + 1]) {
+        var f = (x - xs[i]) / (xs[i + 1] - xs[i]);
+        return ys[i] * (1 - f) + ys[i + 1] * f;
+      }
+    }
+    return ys[last];
   }
 
   function interpOmega(pairs, grid, a) {
@@ -785,6 +806,98 @@
     });
   }
 
+  /* ------------------------------------------------------------ 8. horizons */
+
+  function drawHorizons() {
+    var d = DATA.horizons;
+    if (!d) { drawXY('horizons-canvas', { dataKey: 'horizons', title: 'Kerr surface gravity κ_M(a) = Mκ(a)' }); return; }
+    var cols = colors();
+    var aBBH = 0.692085; // BBH:0305 remnant spin
+    var aGW = 0.68;      // GW250114 remnant spin
+    var kBBH = interpScalar(d.a, d.kappa_M, aBBH);
+    var kGW = interpScalar(d.a, d.kappa_M, aGW);
+    var tH = interpScalar(d.a, d.T_H_nK_for_62p7Msun, aBBH);
+    drawXY('horizons-canvas', {
+      dataKey: 'horizons',
+      title: 'Kerr surface gravity κ_M(a) = Mκ(a)',
+      xLabel: 'spin a = χ',
+      yLabel: 'κ_M (dimensionless)',
+      xMin: 0, xMax: 0.99,
+      xTicks: [0, 0.2, 0.4, 0.6, 0.8],
+      xFmt: function (v) { return v % 1 === 0 ? String(v) : v.toFixed(1); },
+      yMin: 0, yMax: 0.27,
+      yTicks: [0, 0.05, 0.1, 0.15, 0.2, 0.25],
+      series: [
+        { xs: d.a, ys: d.kappa_M, color: cols.accent, width: 2.2, label: 'κ_M(a)' }
+      ],
+      annotate: function (ctx, box, xFn, yFn, c) {
+        [[aBBH, kBBH, c.accent], [aGW, kGW, c.sky]].forEach(function (p) {
+          ctx.save();
+          ctx.strokeStyle = p[2];
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(xFn(p[0]), box.t); ctx.lineTo(xFn(p[0]), box.b);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = p[2];
+          ctx.strokeStyle = c.fg;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(xFn(p[0]), yFn(p[1]), 5, 0, 2 * Math.PI);
+          ctx.fill(); ctx.stroke();
+          ctx.restore();
+        });
+        var lines = [
+          { text: 'a=0.692085 (BBH:0305): κ_M = ' + kBBH.toFixed(4), color: c.accent },
+          { text: 'a=0.68 (GW250114): κ_M ≈ ' + kGW.toFixed(4), color: c.sky },
+          { text: 'T_H(62.7 M☉, a=0.692) ≈ ' + tH.toFixed(3) + ' nK', color: c.fg }
+        ];
+        var pw = Math.min(panelWidth(ctx, lines), box.w - 16);
+        var ph = lines.length * 15 + 12;
+        drawPanel(ctx, box.l + 8, box.b - ph - 8, pw, lines, c);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------ 9. chirp track */
+
+  function drawChirp() {
+    var d = DATA.chirp;
+    if (!d) { drawXY('chirp-canvas', { dataKey: 'chirp', title: 'Instantaneous frequency f_inst(t) — BBH:0305' }); return; }
+    var cols = colors();
+    var xs = [], ys = [];
+    for (var i = 0; i < d.t.length; i++) {
+      if (d.t[i] >= -100 && d.t[i] <= 120) { xs.push(d.t[i]); ys.push(d.f_inst[i]); }
+    }
+    drawXY('chirp-canvas', {
+      dataKey: 'chirp',
+      title: 'Instantaneous frequency settles onto the (2,2,0) tone',
+      titleShort: 'f_inst(t) settles onto (2,2,0)',
+      xLabel: 't − t_peak (M)',
+      yLabel: 'f_inst (1/M)',
+      xMin: -100, xMax: 120,
+      xTicks: [-100, -50, 0, 50, 100],
+      yMin: 0, yMax: 0.12,
+      yTicks: [0, 0.03, 0.06, 0.09, 0.12],
+      series: [
+        { xs: xs, ys: ys, color: cols.accent, width: 2, label: 'f_inst (BBH:0305 h22)' },
+        { xs: [-100, 120], ys: [0.0885, 0.0885], color: cols.muted, width: 1.6,
+          dash: [6, 4], label: 'Re ω220/2π = 0.0885/M' }
+      ],
+      vlines: [{ x: 0, color: cols.fg, label: 'peak' }],
+      annotate: function (ctx, box, xFn, yFn, c) {
+        var lines = [
+          { text: 'chirp → Re ω220/2π after merger', color: c.fg },
+          { text: '|h22| < 10⁻³ after ~+80M: noise floor', color: c.muted },
+          { text: 'tail past +80M is noise, shown as-is', color: c.muted }
+        ];
+        var pw = Math.min(panelWidth(ctx, lines), box.w - 16);
+        drawPanel(ctx, box.l + 8, box.t + 8, pw, lines, c);
+      }
+    });
+  }
+
   /* ------------------------------------------------------------- data loading */
 
   function fetchJson(file) {
@@ -823,13 +936,18 @@
     'photon-canvas': drawPhoton,
     'mixing-canvas': drawMixing,
     'surrogate-canvas': drawSurrogate,
-    'detector-canvas': drawDetector
+    'detector-canvas': drawDetector,
+    'horizons-canvas': drawHorizons,
+    'chirp-canvas': drawChirp
   };
 
   var TAB_CANVASES = {
     excitation: ['lo-canvas', 'fn-canvas'],
     nonlinear: ['quadratic-canvas'],
-    foundations: ['photon-canvas', 'mixing-canvas'],
+    horizons: ['horizons-canvas'],
+    binary: ['chirp-canvas'],
+    foundations: ['mixing-canvas'],
+    shadows: ['photon-canvas'],
     surrogates: ['surrogate-canvas'],
     detector: ['detector-canvas']
   };
@@ -881,6 +999,11 @@
   }
 
   window.RingdownTabCharts = { redrawAll: redrawAll, drawAll: redrawAll };
+
+  // Print: draw every chart first (panels are all shown in print CSS).
+  window.addEventListener('beforeprint', function () {
+    try { redrawAll(); } catch (e) { /* charts are best-effort in print */ }
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

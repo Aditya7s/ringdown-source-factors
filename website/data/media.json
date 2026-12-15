@@ -31,21 +31,21 @@
     "title": "Binary merger: orbit and inspiral (shader)",
     "src": "assets/binary_inspiral.gif",
     "caption": "Live-shader capture: two black holes (q=1.22, BBH:0305-like) orbit and inspiral from 14M separation, gravitational-wave ripples tightening as the orbital frequency climbs.",
-    "details": "Captured from the interactive binary shader (section 06, or fullscreen at binary/index.html): each black hole is ray-marched with summed two-centre light bending, disks in the common orbital plane with Doppler shifting. The orbit shrinks from 14M as gravitational-wave emission carries energy away; ripple wavelength shortens with the rising orbital frequency. Illustrative visualisation with Newtonian centres — not numerical-relativity data; merger timescales are stretched for visibility.",
+    "details": "Captured from the interactive binary shader (Binary tab, or fullscreen at binary/index.html): each black hole is a bare shadow with its photon ring, ray-marched with summed two-centre light bending in the common orbital plane — there is no accretion disk, because a vacuum merger has no matter to shine. The orbit shrinks from 14M as gravitational-wave emission carries energy away; ripple wavelength shortens with the rising orbital frequency. Illustrative visualisation with Newtonian centres — not numerical-relativity data; merger timescales are stretched for visibility.",
     "kind": "animation"
   },
   {
     "title": "Binary merger: coalescence (shader)",
     "src": "assets/binary_merger.gif",
-    "caption": "Coalescence: the horizons overlap into a single remnant in a bright, disrupted disk, with a burst of gravitational-wave ripples (t=0.62-0.70 of the sequence).",
-    "details": "At t≈0.66 the two shadows merge into one remnant (separation readout 1.2M) amid a disrupted accretion disk. The bright flash here is a schematic stand-in for the violent non-linear dynamics near coalescence, which the shader does not simulate; the post-merger object is the χf≈0.69 remnant whose ringdown is explored in the sections above.",
+    "caption": "Coalescence: the two bare shadows merge into a single remnant — no accretion disk in this vacuum merger — with a burst of gravitational-wave ripples (t=0.62-0.70 of the sequence).",
+    "details": "At t≈0.66 the two bare shadows merge into one remnant (separation readout 1.2M), with photon rings and ripples only: there is no accretion disk, because a vacuum binary merger has no matter to shine, so any disk brightness would be environment, not GR dynamics. The brief flash here is a schematic stand-in for the violent non-linear dynamics near coalescence, which the shader does not simulate; the post-merger object is the χf≈0.69 remnant whose ringdown is explored above.",
     "kind": "animation"
   },
   {
     "title": "Binary merger: ringdown of the remnant (shader)",
     "src": "assets/binary_ringdown.gif",
-    "caption": "The newborn remnant rings: photon ring and disk oscillate with a damped sinusoid while gravitational-wave ripples decay (real τ_220 ≈ 12.3 M_f; slowed down here).",
-    "details": "After coalescence a single Kerr-like remnant (M_f=0.952M, χf=0.692) remains, its photon ring and disk brightness modulated by a damped oscillation representing the (2,2,0) quasinormal mode — in reality tau_220 = 12.33 M_f (the fundamental decays e-fold in ~12M), far faster than this slowed visualisation. Ripples from the merger fade as the remnant settles to stationary Kerr.",
+    "caption": "The newborn remnant rings: its photon ring oscillates with a damped sinusoid while gravitational-wave ripples decay (real τ_220 ≈ 12.3 M_f; slowed down here).",
+    "details": "After coalescence a single Kerr-like remnant (M_f=0.952M, χf=0.692) remains — a bare shadow with its photon ring, no disk — its photon ring modulated by a damped oscillation representing the (2,2,0) quasinormal mode: in reality tau_220 = 12.33 M_f (the fundamental decays e-fold in ~12M), far faster than this slowed visualisation. Ripples from the merger fade as the remnant settles to stationary Kerr.",
     "kind": "animation"
   },
   {

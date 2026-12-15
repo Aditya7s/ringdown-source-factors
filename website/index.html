@@ -19,6 +19,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23292420'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%23c75b39' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
 </head>
@@ -26,24 +27,36 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-nav">
-    <div class="container nav-inner">
+    <div class="container nav-inner nav-row1-inner">
       <a class="brand" href="#top">Ringdown<span class="brand-dot" aria-hidden="true">.</span></a>
-      <nav aria-label="Primary">
+      <nav class="nav-utility" aria-label="Utility">
         <ul class="nav-links">
           <li><a href="#story">Story</a></li>
-          <li><a href="#tab-ringdown">Ringdown</a></li>
-          <li><a href="#tab-excitation">Excitation</a></li>
-          <li><a href="#tab-nonlinear">Nonlinear</a></li>
-          <li><a href="#tab-foundations">Foundations</a></li>
-          <li><a href="#tab-surrogates">Surrogates</a></li>
-          <li><a href="#tab-detector">Detector</a></li>
-          <li><a href="#tab-binary">Binary</a></li>
           <li><a href="#tab-animations">Animations</a></li>
           <li><a href="#tab-papers">Papers</a></li>
           <li><a href="#tab-data">Data</a></li>
         </ul>
       </nav>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
+    </div>
+    <div class="nav-tabbar">
+      <div class="container nav-tabbar-inner">
+        <div class="tablist nav-tablist" role="tablist" aria-label="Research fields">
+          <button class="tab-btn" role="tab" id="tab-ringdown" data-tab="ringdown" aria-controls="panel-ringdown" aria-selected="true">Ringdown</button>
+          <button class="tab-btn" role="tab" id="tab-excitation" data-tab="excitation" aria-controls="panel-excitation" aria-selected="false" tabindex="-1">Excitation</button>
+          <button class="tab-btn" role="tab" id="tab-nonlinear" data-tab="nonlinear" aria-controls="panel-nonlinear" aria-selected="false" tabindex="-1">Nonlinear</button>
+          <button class="tab-btn" role="tab" id="tab-horizons" data-tab="horizons" aria-controls="panel-horizons" aria-selected="false" tabindex="-1">Horizons</button>
+          <button class="tab-btn" role="tab" id="tab-binary" data-tab="binary" aria-controls="panel-binary" aria-selected="false" tabindex="-1">Binary</button>
+          <button class="tab-btn" role="tab" id="tab-detector" data-tab="detector" aria-controls="panel-detector" aria-selected="false" tabindex="-1">Detector</button>
+          <button class="tab-btn" role="tab" id="tab-foundations" data-tab="foundations" aria-controls="panel-foundations" aria-selected="false" tabindex="-1">Foundations</button>
+          <button class="tab-btn" role="tab" id="tab-shadows" data-tab="shadows" aria-controls="panel-shadows" aria-selected="false" tabindex="-1">Shadows</button>
+          <button class="tab-btn" role="tab" id="tab-surrogates" data-tab="surrogates" aria-controls="panel-surrogates" aria-selected="false" tabindex="-1">Surrogates</button>
+          <span class="tab-divider" aria-hidden="true"></span>
+          <button class="tab-btn tab--utility" role="tab" id="tab-animations" data-tab="animations" aria-controls="panel-animations" aria-selected="false" tabindex="-1">Animations</button>
+          <button class="tab-btn tab--utility" role="tab" id="tab-papers" data-tab="papers" aria-controls="panel-papers" aria-selected="false" tabindex="-1">Papers</button>
+          <button class="tab-btn tab--utility" role="tab" id="tab-data" data-tab="data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Data</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -54,59 +67,57 @@
          sized frame (.hero-plate-frame) that its sizing code observes. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-grid">
-        <div class="hero-main">
-      <div class="container hero-content">
-        <p class="eyebrow">Black-hole ringdown · Quasinormal modes · SXS BBH:0305</p>
-        <h1 id="hero-title">The Sound of <em>Spacetime</em> Settling</h1>
-        <p class="hero-subtitle">
-          When two black holes merge, the newborn remnant rings like a struck bell —
-          then settles into a Kerr black hole. Its fading tones, the quasinormal
-          overtones, carry a fingerprint that can be separated into what the black
-          hole <em>can</em> do and what this particular merger <em>did</em>.
-        </p>
-        <p class="hero-thesis">
-          Based on Aditya Sharma, <cite>Extracting Source Factors from the Ringdown
-          of Binary Black Hole Mergers</cite>, Senior Honors Thesis, UT Austin (Dec 2022).
-        </p>
-        <p class="scroll-cue">
-          <a href="#story">Begin the story <span class="scroll-cue-arrow" aria-hidden="true">↓</span></a>
-        </p>
-      </div>
-
-
-      <div class="container hero-controls-wrap">
-        <div class="hero-controls glass-card" role="group" aria-labelledby="bh-controls-title">
-          <p class="controls-title" id="bh-controls-title">Black hole</p>
-          <div class="hero-controls-grid">
-            <div class="control">
-              <label for="bh-spin"><span class="control-label">Spin χ</span> <span class="control-value" id="bh-spin-val">0.70</span></label>
-              <input id="bh-spin" type="range" min="0" max="0.95" step="0.01" value="0.7">
+        <div class="container hero-content">
+          <p class="eyebrow">Black-hole ringdown · Quasinormal modes · SXS BBH:0305</p>
+          <h1 id="hero-title">The Sound of <em>Spacetime</em> Settling</h1>
+          <p class="hero-subtitle">
+            When two black holes merge, the newborn remnant rings like a struck bell —
+            then settles into a Kerr black hole. Its fading tones, the quasinormal
+            overtones, carry a fingerprint that can be separated into what the black
+            hole <em>can</em> do and what this particular merger <em>did</em>.
+          </p>
+          <p class="hero-thesis">
+            Based on Aditya Sharma, <cite>Extracting Source Factors from the Ringdown
+            of Binary Black Hole Mergers</cite>, Senior Honors Thesis, UT Austin (Dec 2022).
+          </p>
+          <p class="scroll-cue">
+            <a href="#story">Begin the story <span class="scroll-cue-arrow" aria-hidden="true">↓</span></a>
+          </p>
+        </div>
+        <div class="hero-side">
+          <div class="hero-plate-wrap">
+            <figure class="hero-plate">
+              <div class="hero-plate-frame">
+                <canvas id="bh-canvas" aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="hero-plate-caption">
+                Plate I — The remnant as a lensed Kerr shadow: light from behind the hole
+                is bent around its photon ring. A schematic, procedural visualisation —
+                not numerical-relativity data. The controls change its spin, tilt and speed.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="hero-controls-wrap">
+            <div class="hero-controls glass-card" role="group" aria-labelledby="bh-controls-title">
+              <p class="controls-title" id="bh-controls-title">Black hole</p>
+              <div class="hero-controls-grid">
+                <div class="control">
+                  <label for="bh-spin"><span class="control-label">Spin χ</span> <span class="control-value" id="bh-spin-val">0.70</span></label>
+                  <input id="bh-spin" type="range" min="0" max="0.95" step="0.01" value="0.7">
+                </div>
+                <div class="control">
+                  <label for="bh-tilt"><span class="control-label">Tilt</span> <span class="control-value" id="bh-tilt-val">18°</span></label>
+                  <input id="bh-tilt" type="range" min="-60" max="60" step="1" value="18">
+                </div>
+                <div class="control">
+                  <label for="bh-speed"><span class="control-label">Speed</span> <span class="control-value" id="bh-speed-val">1.00×</span></label>
+                  <input id="bh-speed" type="range" min="0" max="2" step="0.05" value="1">
+                </div>
+                <button class="button" id="bh-pause" type="button" aria-pressed="false">Pause animation</button>
+              </div>
             </div>
-            <div class="control">
-              <label for="bh-tilt"><span class="control-label">Tilt</span> <span class="control-value" id="bh-tilt-val">18°</span></label>
-              <input id="bh-tilt" type="range" min="-60" max="60" step="1" value="18">
-            </div>
-            <div class="control">
-              <label for="bh-speed"><span class="control-label">Speed</span> <span class="control-value" id="bh-speed-val">1.00×</span></label>
-              <input id="bh-speed" type="range" min="0" max="2" step="0.05" value="1">
-            </div>
-            <button class="button" id="bh-pause" type="button" aria-pressed="false">Pause animation</button>
           </div>
         </div>
-      </div>
-        </div>
-      <div class="container hero-plate-wrap">
-        <figure class="hero-plate">
-          <div class="hero-plate-frame">
-            <canvas id="bh-canvas" aria-hidden="true"></canvas>
-          </div>
-          <figcaption class="hero-plate-caption">
-            Plate I — The remnant as a lensed Kerr shadow: light from behind the hole
-            is bent around its photon ring. A schematic, procedural visualisation —
-            not numerical-relativity data. The controls change its spin, tilt and speed.
-          </figcaption>
-        </figure>
-      </div>
       </div>
     </section>
 
@@ -187,19 +198,6 @@
       <div class="container">
         <p class="section-kicker">Research fields</p>
         <div class="tabs" id="tabs">
-          <div class="tablist" role="tablist" aria-label="Research fields">
-            <button class="tab-btn" role="tab" id="tab-ringdown" data-tab="ringdown" aria-controls="panel-ringdown" aria-selected="true">Ringdown &amp; overtones</button>
-            <button class="tab-btn" role="tab" id="tab-excitation" data-tab="excitation" aria-controls="panel-excitation" aria-selected="false" tabindex="-1">Excitation &amp; source factors</button>
-            <button class="tab-btn" role="tab" id="tab-nonlinear" data-tab="nonlinear" aria-controls="panel-nonlinear" aria-selected="false" tabindex="-1">Nonlinear ringdown</button>
-            <button class="tab-btn" role="tab" id="tab-foundations" data-tab="foundations" aria-controls="panel-foundations" aria-selected="false" tabindex="-1">Perturbation foundations</button>
-            <button class="tab-btn" role="tab" id="tab-surrogates" data-tab="surrogates" aria-controls="panel-surrogates" aria-selected="false" tabindex="-1">Surrogates &amp; catalogs</button>
-            <button class="tab-btn" role="tab" id="tab-detector" data-tab="detector" aria-controls="panel-detector" aria-selected="false" tabindex="-1">Detector spectroscopy</button>
-            <button class="tab-btn" role="tab" id="tab-binary" data-tab="binary" aria-controls="panel-binary" aria-selected="false" tabindex="-1">Binary dynamics</button>
-            <button class="tab-btn" role="tab" id="tab-animations" data-tab="animations" aria-controls="panel-animations" aria-selected="false" tabindex="-1">Animations</button>
-            <button class="tab-btn" role="tab" id="tab-papers" data-tab="papers" aria-controls="panel-papers" aria-selected="false" tabindex="-1">Papers</button>
-            <button class="tab-btn" role="tab" id="tab-data" data-tab="data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Data &amp; provenance</button>
-          </div>
-
           <section class="tab-panel" role="tabpanel" id="panel-ringdown" aria-labelledby="tab-ringdown" tabindex="0">
             <p class="section-kicker">Ringdown &amp; overtones</p>
             <h2 id="ringdown-title">Early overtones, with the controls to believe them</h2>
@@ -529,132 +527,198 @@
             </div>
           </section>
 
-          <section class="tab-panel" role="tabpanel" id="panel-foundations" aria-labelledby="tab-foundations" tabindex="0" hidden>
-            <p class="section-kicker">Perturbation foundations</p>
-            <h2 id="foundations-title">The machinery under every tone</h2>
+          <section class="tab-panel" role="tabpanel" id="panel-horizons" aria-labelledby="tab-horizons" tabindex="0" hidden>
+            <p class="section-kicker">Horizons &amp; thermodynamics</p>
+            <h2 id="horizons-title">A horizon behaves like a thermodynamic system</h2>
             <p class="section-lede">
-              Every frequency and excitation factor on this page comes from one equation:
-              Teukolsky&rsquo;s master equation for perturbations of a Kerr black hole,
-              solved by the Mano–Suzuki–Takasugi (MST) series, by Leaver&rsquo;s continued
-              fractions, or — in the modern toolkit — by the maintained Black Hole
-              Perturbation Toolkit packages. Two pieces of that machinery are plotted
-              below from this project&rsquo;s own computations: the photon orbits that the
-              high-<span class="math-var">ℓ</span> tones orbit, and the spherical–spheroidal
-              mixing that quietly contaminates mode-by-mode amplitudes at high spin.
+              A black hole&rsquo;s horizon has a <strong>surface gravity</strong>
+              <span class="math-var">κ</span> that sets a temperature, and an
+              <strong>entropy</strong> proportional to its area. Hawking&rsquo;s classical
+              area theorem adds the key constraint: total horizon area never decreases —
+              so when two holes merge and radiate mass away, the remnant&rsquo;s area must
+              still exceed the sum of the two initial areas. GW250114 tests exactly that
+              with independently inferred pre- and post-merger areas.
+            </p>
+            <p>
+              For a Kerr hole of mass <span class="math-var">M</span> and spin parameter
+              <span class="math-var">a = χM</span> the horizons sit at
+              <span class="math-var">r<sub>±</sub> = M ± √(M<sup>2</sup> − a<sup>2</sup>)</span>, and the surface
+              gravity is
+              <span class="math-var">κ = (r<sub>+</sub> − r<sub>−</sub>) / (2(r<sub>+</sub><sup>2</sup> + a<sup>2</sup>)) = √(M<sup>2</sup> − a<sup>2</sup>) / (r<sub>+</sub><sup>2</sup> + a<sup>2</sup>)</span>.
+              In own-mass units (<span class="math-var">M</span> = 1, <span class="math-var">s = √(1−χ<sup>2</sup>)</span>)
+              this is <span class="math-var">κ̂ ≡ Mκ = s / (2(1+s))</span>: <span class="math-var">κ̂</span> = 0.25 for a
+              Schwarzschild hole, falling to 0 as <span class="math-var">χ → 1</span>. The horizon also rotates,
+              at <span class="math-var">Ω<sub>H</sub> = a/(r<sub>+</sub><sup>2</sup> + a<sup>2</sup>)</span>, and the
+              classical first law <span class="math-var">dM = (κ/8π) dA + Ω<sub>H</sub> dJ</span> reads exactly
+              like <span class="math-var">dE = T dS + Ω dJ</span> once the identifications below are made.
+            </p>
+            <p>
+              <strong>Temperature and entropy.</strong> The Hawking temperature is
+              <span class="math-var">T<sub>H</sub> = κ/2π</span> in geometric units; in kelvin,
+              <span class="math-var">T<sub>H</sub> = [ħc<sup>3</sup>/(8πGMk<sub>B</sub>)] × [2s/(1+s)]</span> — the
+              Schwarzschild value at the same mass times a spin factor below 1. At
+              <span class="math-var">χ</span> = 0.692085 that is
+              <span class="math-var">5.17×10<sup>−8</sup> K × (M<sub>☉</sub>/M)</span>, i.e.
+              <strong><span class="math-var">T<sub>H</sub> ≈ 0.825 nK</span></strong> for the 62.7&nbsp;M<sub>☉</sub>
+              GW250114 remnant (0.83&nbsp;nK at <span class="math-var">χ<sub>f</sub></span> = 0.68). The entropy is
+              <span class="math-var">S = A/4</span> (for <span class="math-var">S/k<sub>B</sub></span> in geometric units),
+              with Kerr area <span class="math-var">A = 4π(r<sub>+</sub><sup>2</sup> + a<sup>2</sup>) = 8πM<sup>2</sup>(1+s)</span>,
+              so <span class="math-var">S/(πM<sup>2</sup>) = 2(1+s)</span>: 4 at <span class="math-var">χ</span> = 0, 3.4436 at
+              <span class="math-var">χ</span> = 0.692085, and 2 in the extremal limit.
+            </p>
+            <p>
+              <strong>Extremal limit.</strong> As <span class="math-var">χ → 1</span> the two horizons merge,
+              <span class="math-var">κ → 0</span> and <span class="math-var">T<sub>H</sub> → 0</span>, while
+              <span class="math-var">S → 2πM<sup>2</sup></span> stays finite — an extremal hole is at absolute zero
+              with nonzero entropy, and (third law) cannot be formed in a finite number of
+              physical steps. Zero temperature is not zero entropy.
             </p>
             <div class="card chart-card">
-              <canvas id="photon-canvas" class="tab-chart" role="img" aria-label="Chart of Kerr photon-orbit radii versus spin a from 0 to 0.99 in units of the remnant mass: horizon radius, prograde photon orbit, prograde ISCO, and critical impact parameter."></canvas>
+              <canvas id="horizons-canvas" class="tab-chart" role="img" aria-label="Chart of dimensionless Kerr surface gravity kappa M versus spin a from 0 to 0.99, starting at 0.25 for zero spin, falling gently to about 0.21 at the BBH:0305 and GW250114 remnant spins, then dropping sharply toward 0.06 near extremality, with both remnant spins marked."></canvas>
               <p class="chart-caption">
-                Characteristic radii vs spin <span class="math-var">a</span> (units of
-                <span class="math-var">M</span> = 1): horizon <span class="math-var">r<sub>+</sub></span>,
-                prograde photon orbit <span class="math-var">r<sub>ph,pro</sub></span>, prograde ISCO
-                <span class="math-var">r<sub>ISCO,pro</sub></span>, and critical impact parameter
-                <span class="math-var">b<sub>crit</sub></span>, from Bardeen&rsquo;s formulas —
-                the light-ring picture behind the eikonal (high-<span class="math-var">ℓ</span>)
-                correspondence <span class="math-var">ω ≈ ℓΩ<sub>ph</sub> − i(n+½)|λ<sub>L</sub>|</span>.
-                Provenance: <code>data/photon_orbit.json</code> (Mathematica reproduction).
+                Dimensionless surface gravity <span class="math-var">κ̂(a) ≡ Mκ</span> in own-mass units
+                (<code>data/horizons.json</code>): <span class="math-var">κ̂</span> = 0.25 at
+                <span class="math-var">a</span> = 0, <strong>0.20961 at <span class="math-var">a</span> = 0.692085</strong>
+                (the BBH:0305 remnant), <strong>≈0.2115 at <span class="math-var">a</span> = 0.68</strong> (the
+                GW250114 remnant), and → 0 only at extremality. The corresponding Hawking
+                temperature for a 62.7&nbsp;M<sub>☉</sub> hole is ≈0.825&nbsp;nK at
+                <span class="math-var">a</span> = 0.692 (source frame). The same data file carries
+                <span class="math-var">T<sub>H</sub>(a)</span> at 62.7&nbsp;M<sub>☉</sub> and
+                <span class="math-var">S/(πM<sup>2</sup>)(a)</span>.
               </p>
             </div>
             <div class="card chart-card">
-              <canvas id="mixing-canvas" class="tab-chart" role="img" aria-label="Chart of spherical to spheroidal harmonic mixing coefficients versus spin a from 0 to 0.95, showing leakage of the spheroidal 220 mode into the spherical 32 harmonic and the reverse leakage."></canvas>
-              <p class="chart-caption">
-                Spherical–spheroidal mixing vs spin <span class="math-var">a</span>
-                (<code>postmerger.spherical_spheroidal_mixing</code>, BK14 fits): e.g.
-                <span class="math-var">μ<sub>32←220</sub></span> ≈ 0.068 + 0.011i at the BBH:0305
-                remnant spin — the spheroidal (2,2,0) tone leaks into the spherical (3,2)
-                harmonic by ~7%. Basis matters: every amplitude on this site should say
-                which basis it was fitted in. Provenance: <code>data/mixing.json</code>.
-              </p>
-            </div>
-            <figure class="card chart-card teukolsky-fig">
-              <img src="assets/teukolsky_potential.png" alt="Plot of the Teukolsky effective potential for gravitational perturbations of a Kerr black hole, showing the potential barrier whose peak-and-trough structure traps ringdown waves between the photon orbit and infinity.">
-              <figcaption class="chart-caption">
-                The Teukolsky effective potential: ringdown tones are the quasi-bound
-                states trapped between the potential peak (near the photon orbit) and
-                infinity, leaking to both horizon and infinity — which is why their
-                frequencies are complex. Figure from the project&rsquo;s Teukolsky
-                exploration; also in the Animations gallery below.
-              </figcaption>
-            </figure>
-
-            <div class="tab-papers-wrap">
-              <h3 class="tab-papers-title">Key papers in this field</h3>
-              <div class="tab-papers" data-field="foundations"></div>
-            </div>
-          </section>
-
-          <section class="tab-panel" role="tabpanel" id="panel-surrogates" aria-labelledby="tab-surrogates" tabindex="0" hidden>
-            <p class="section-kicker">Surrogates &amp; catalogs</p>
-            <h2 id="surrogates-title">From one merger to a predictive map</h2>
-            <p class="section-lede">
-              The thesis fitted tones one simulation at a time (~590 of them). Modern
-              <strong>ringdown surrogates</strong> instead learn the whole map from
-              progenitor parameters to tone amplitudes: Pacilio et al.&rsquo;s
-              <code>postmerger</code> Gaussian-process surrogate (16 modes at 20M after the
-              peak, errors ~100× below detector errors) and the CCE-based
-              <code>NRSur3dq8_RD</code> surrogate. The chart below is Pacilio&rsquo;s map
-              evaluated here; the table is this project&rsquo;s matched-definition check
-              of <code>NRSur3dq8_RD</code>&rsquo;s remnant prediction for BBH:0305.
-            </p>
-            <div class="card chart-card">
-              <canvas id="surrogate-canvas" class="tab-chart" role="img" aria-label="Chart of Pacilio postmerger surrogate relative ringdown amplitudes versus mass ratio q from 1 to 6 at fixed spins chi1z equals 0.3 and chi2z equals 0, showing the 221 to 220 amplitude ratio and the 330 to 220 ratio."></canvas>
-              <p class="chart-caption">
-                <code>postmerger 3dq8_20M</code> (Pacilio et al. 2024, arXiv:2408.05276) at
-                fixed <span class="math-var">χ<sub>1z</sub></span> = 0.3,
-                <span class="math-var">χ<sub>2z</sub></span> = 0.0, native start time
-                <span class="math-var">t<sub>0</sub></span> = 20M after the (2,2) peak:
-                relative amplitudes <span class="math-var">Ã<sub>221</sub></span> and
-                <span class="math-var">Ã<sub>330</sub></span> (native ratios to
-                <span class="math-var">Ã<sub>220</sub></span>) vs mass ratio <span class="math-var">q</span>.
-                Provenance: <code>data/surrogate_pacilio.json</code> (stage-3.7).
-              </p>
-            </div>
-            <div class="card chart-card">
-              <h3>NRSur3dq8_RD remnant check for BBH:0305 (stage 3.8)</h3>
+              <h3>The area theorem, checked two ways</h3>
               <div class="table-wrap">
                 <table class="factor-table compact-table">
-                  <caption>Surrogate-predicted remnant vs the SXS BBH:0305 remnant values used throughout this page</caption>
+                  <caption>Isolated-Kerr plug-in areas A = 4π(r<sub>+</sub><sup>2</sup>+a<sup>2</sup>)m<sup>2</sup> per hole, evaluated at posterior medians — an analytic GR expectation, not a measurement (see the note below)</caption>
                   <thead>
                     <tr>
-                      <th scope="col">Quantity</th>
-                      <th scope="col">NRSur3dq8_RD prediction</th>
-                      <th scope="col">SXS BBH:0305</th>
+                      <th scope="col">Case</th>
+                      <th scope="col">A<sub>i</sub> (initial total)</th>
+                      <th scope="col">A<sub>f</sub> (final)</th>
+                      <th scope="col">A<sub>f</sub>/A<sub>i</sub></th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <th scope="row" class="factor-label">Final mass <span class="math-var">M<sub>f</sub></span></th>
-                      <td>0.952022 ± 0.000080</td>
-                      <td>0.952033</td>
+                      <th scope="row" class="factor-label">GW250114 baseline (m<sub>1</sub>=33.6, m<sub>2</sub>=32.2, M<sub>f</sub>=62.7&nbsp;M<sub>☉</sub>, χ<sub>f</sub>=0.68, χ<sub>i</sub>=0)</th>
+                      <td>108,865&nbsp;M<sub>☉</sub><sup>2</sup></td>
+                      <td>171,248&nbsp;M<sub>☉</sub><sup>2</sup></td>
+                      <td><strong>1.573</strong></td>
                     </tr>
                     <tr>
-                      <th scope="row" class="factor-label">Final spin <span class="math-var">χ<sub>f</sub></span></th>
-                      <td>0.692112 ± 0.000048</td>
-                      <td>0.692085</td>
+                      <th scope="row" class="factor-label">GW250114 sensitivity (χ<sub>i</sub>=0.25 both)</th>
+                      <td>107,137&nbsp;M<sub>☉</sub><sup>2</sup></td>
+                      <td>171,248&nbsp;M<sub>☉</sub><sup>2</sup></td>
+                      <td><strong>1.598</strong></td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="factor-label">SXS:BBH:0305 (M=1 units; A<sub>1</sub>=14.768 + A<sub>2</sub>=9.668)</th>
+                      <td>24.437</td>
+                      <td>39.222</td>
+                      <td><strong>1.605</strong></td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p class="chart-caption">
-                Both surrogate values agree with the SXS remnant well within the quoted
-                surrogate uncertainties (mass by 1.1×10<sup>−5</sup>, spin by
-                2.7×10<sup>−5</sup>) — a matched-definition check: amplitude comparisons
-                only agree when extraction definitions (start time, mode set, frame)
-                match, as stage 3.7&rsquo;s Pacilio-vs-fit comparison shows.
+                GW250114 areas are in units of (GM<sub>☉</sub>/c<sup>2</sup>)<sup>2</sup> (masses in
+                M<sub>☉</sub>); BBH:0305 areas are in total-mass units (M=1). Provenance:
+                <code>data/area_theorem.json</code> (initial-data parameters for BBH:0305; the
+                initial areas are isolated-Kerr estimates, not apparent-horizon areas from
+                SXS <code>Horizons.h5</code>, which are not in the local metadata — so the
+                BBH:0305 row is a consistency check, not a horizon measurement).
               </p>
             </div>
+            <div class="note">
+              <strong>Plug-in estimate vs the paper&rsquo;s inference — do not confuse
+              them.</strong> The table plugs posterior medians into the Kerr area formula: it
+              shows the GR expectation (A<sub>f</sub>/A<sub>i</sub> ≈ 1.57 for GW250114, 1.605 for
+              BBH:0305) but carries no posterior width, so it is <strong>not</strong> a measurement
+              significance. Abac et al. (LVK, arXiv:2509.08054) instead infer the pre- and
+              post-merger (m, χ) <em>independently</em> — discarding the merger peak, excluding
+              up to five of the strongest cycles — and find <strong>A<sub>f</sub> &gt; A<sub>i</sub> at
+              4.4σ</strong> for pre-merger truncation t<sub>&lt;</sub> = −40&nbsp;t<sub>M</sub> (≥3.4σ for all
+              t<sub>&lt;</sub> ≥ −250&nbsp;t<sub>M</sub>). Those σ values and their truncation definitions
+              belong to the <a href="#tab-detector">Detector</a> tab; this panel owns the
+              κ/T/S formulas and the plug-in arithmetic behind them.
+            </div>
             <p>
-              The catalog behind all of this is now <strong>SXS v3</strong>: 3,756
-              configurations (counters in the Story section above), all CoM- and
-              memory-corrected, with the thesis&rsquo;s ~590-simulation filter reproducing
-              “590 exactly” inside v3 (this project&rsquo;s stage-3.10 query). CCE /
-              superrest-frame waveforms are the reference standard for precision ringdown
-              work; extrapolated waveforms need the frame corrections stated.
+              Contested horizon claims — a direct-wave signal near 2<span class="math-var">Ω<sub>H</sub></span>
+              in GW250114 (Lu et al., arXiv:2510.01001), a proposed horizon-mode ladder
+              <span class="math-var">ω = mΩ<sub>H</sub> − ijκ</span>, and the counter-analyses — are
+              <a href="#tab-detector">Detector</a> territory with claim and counter paired.
+              <span class="math-var">κ</span> and <span class="math-var">Ω<sub>H</sub></span> are classical Kerr
+              quantities regardless of which early-excess label wins, which is why this panel
+              makes no claim of its own there.
             </p>
+            <div class="note">
+              <strong>Open questions.</strong> Does any event-independent horizon-scale signal
+              (direct wave / horizon-mode ladder) survive NR modelling, or is the early
+              excess purely light-ring/QNM? Can area inference reach ≳5σ with truncations
+              that exclude <em>all</em> merger cycles, not just five? And what would the true
+              apparent-horizon area track in BBH:0305 (SXS <code>Horizons.h5</code>, not yet
+              local) add to the plug-in check above?
+            </div>
 
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>
-              <div class="tab-papers" data-field="surrogates"></div>
+              <div class="tab-papers" data-field="horizons"></div>
+            </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" id="panel-binary" aria-labelledby="tab-binary" tabindex="0" hidden>
+            <span id="binary" class="anchor-span" aria-hidden="true"></span>
+            <p class="section-kicker">Binary dynamics</p>
+            <h2 id="binary-title">Two black holes, one ringdown</h2>
+        <p class="section-lede">
+          The merger that makes the ringdown, as a live shader: two black holes
+          (mass ratio q ≈ 1.22, like BBH:0305) orbit, inspiral as gravitational
+          waves carry energy away, coalesce, and leave a single remnant
+          (χ<sub>f</sub> ≈ 0.69) ringing at the quasinormal tones explored above.
+          Drag to orbit the camera, scrub the timeline, or jump between stages.
+        </p>
+        <div class="card binary-card">
+          <iframe class="binary-frame" src="binary/index.html" title="Interactive binary black hole merger animation: orbit, inspiral, merger and ringdown" loading="lazy"></iframe>
+          <p class="chart-caption">
+            Live binary shader — the same sequence captured as GIFs in the Animations
+            tab. <a href="binary/index.html">Open it fullscreen</a>.
+          </p>
+        </div>
+        <p>
+          <strong>Orbit</strong> (separation ~14M, slow) → <strong>inspiral</strong>
+          (separation shrinks toward ~5M, orbital frequency climbs as the ripples
+          tighten) → <strong>merger</strong> (horizons coalesce; the flash is a schematic
+          stand-in for the violent non-linear dynamics) →
+          <strong>ringdown</strong> (the remnant rings with τ<sub>220</sub> ≈ 12.3 M<sub>f</sub>).
+          This is an illustrative visualisation of the physics — Newtonian centres with
+          summed Schwarzschild-like light bending, not numerical-relativity data. There is
+          deliberately <strong>no accretion disk</strong>: a vacuum merger has no matter to
+          shine, and disk brightness would be an environment, not GR dynamics.
+        </p>
+
+            <div class="card chart-card">
+              <canvas id="chirp-canvas" class="tab-chart" role="img" aria-label="Chart of the instantaneous frequency of the BBH:0305 (2,2) waveform versus time relative to the peak from minus 100M to plus 120M: the frequency climbs through merger and settles onto the dashed remnant ringdown asymptote at 0.0885 per total mass, then becomes noise-dominated after about plus 80M."></canvas>
+              <p class="chart-caption">
+                Instantaneous frequency
+                <span class="math-var">f<sub>inst</sub>(t) = −(1/2π) d(arg h<sub>22</sub>)/dt</span>
+                for BBH:0305 (phase smoothed before differentiation, <span class="math-var">t</span>
+                relative to the peak of <span class="math-var">|h<sub>22</sub>|</span>), with the ringdown
+                asymptote dashed at <span class="math-var">Re ω<sub>220</sub>/2π = 0.0885/M</span>
+                (total-mass units; <span class="math-var">Re M<sub>f</sub>ω<sub>220</sub> = 0.5291</span> at
+                <span class="math-var">M<sub>f</sub></span> = 0.95203). The chirp climbs through merger and
+                settles onto the remnant&rsquo;s fundamental tone — the same (2,2,0) mode the
+                ringdown fits on this site start from. After ~<span class="math-var">+80M</span>,
+                <span class="math-var">|h<sub>22|</sub></span> falls below 10<sup>−3</sup> and
+                <span class="math-var">f<sub>inst</sub></span> is numerical-noise-floor dominated (still
+                shown, unsanitised, to +120M). Provenance: <code>data/chirp_track.json</code>.
+              </p>
+            </div>
+
+            <div class="tab-papers-wrap">
+              <h3 class="tab-papers-title">Key papers in this field</h3>
+              <div class="tab-papers" data-field="binary"></div>
             </div>
           </section>
 
@@ -739,39 +803,208 @@
             </div>
           </section>
 
-          <section class="tab-panel" role="tabpanel" id="panel-binary" aria-labelledby="tab-binary" tabindex="0" hidden>
-            <span id="binary" class="anchor-span" aria-hidden="true"></span>
-            <p class="section-kicker">Binary dynamics</p>
-            <h2 id="binary-title">Two black holes, one ringdown</h2>
-        <p class="section-lede">
-          The merger that makes the ringdown, as a live shader: two black holes
-          (mass ratio q ≈ 1.22, like BBH:0305) orbit, inspiral as gravitational
-          waves carry energy away, coalesce, and leave a single remnant
-          (χ<sub>f</sub> ≈ 0.69) ringing at the quasinormal tones explored above.
-          Drag to orbit the camera, scrub the timeline, or jump between stages.
-        </p>
-        <div class="card binary-card">
-          <iframe class="binary-frame" src="binary/index.html" title="Interactive binary black hole merger animation: orbit, inspiral, merger and ringdown" loading="lazy"></iframe>
-          <p class="chart-caption">
-            Live binary shader — the same sequence captured as GIFs in the Animations
-            tab. <a href="binary/index.html">Open it fullscreen</a>.
-          </p>
-        </div>
-        <p>
-          <strong>Orbit</strong> (separation ~14M, slow) → <strong>inspiral</strong>
-          (separation shrinks toward ~5M, orbital frequency climbs as the ripples
-          tighten) → <strong>merger</strong> (horizons coalesce; the flash is a schematic
-          stand-in for the violent non-linear dynamics) →
-          <strong>ringdown</strong> (the remnant rings with τ<sub>220</sub> ≈ 12.3 M<sub>f</sub>).
-          This is an illustrative visualisation of the physics — Newtonian centres with
-          summed Schwarzschild-like light bending, not numerical-relativity data. There is
-          deliberately <strong>no accretion disk</strong>: a vacuum merger has no matter to
-          shine, and disk brightness would be an environment, not GR dynamics.
-        </p>
+          <section class="tab-panel" role="tabpanel" id="panel-foundations" aria-labelledby="tab-foundations" tabindex="0" hidden>
+            <p class="section-kicker">Perturbation foundations</p>
+            <h2 id="foundations-title">The machinery under every tone</h2>
+            <p class="section-lede">
+              Every frequency and excitation factor on this page comes from one equation:
+              Teukolsky&rsquo;s master equation for perturbations of a Kerr black hole,
+              solved by the Mano–Suzuki–Takasugi (MST) series, by Leaver&rsquo;s continued
+              fractions, or — in the modern toolkit — by the maintained Black Hole
+              Perturbation Toolkit packages. The pieces plotted below from this project&rsquo;s own computations are the
+              spherical–spheroidal mixing that quietly contaminates mode-by-mode
+              amplitudes at high spin, and the Teukolsky potential whose barrier
+              peaks near the photon orbit (<span class="math-var">r<sub>ph</sub> = 2.028 M<sub>f</sub></span> at
+              <span class="math-var">a</span> = 0.692085 — the photon-orbit radii and
+              <span class="math-var">b<sub>crit</sub>(a)</span> are plotted in the
+              <a href="#tab-shadows">Shadows &amp; geodesics</a> tab).
+            </p>
+            
+            <div class="card chart-card">
+              <canvas id="mixing-canvas" class="tab-chart" role="img" aria-label="Chart of spherical to spheroidal harmonic mixing coefficients versus spin a from 0 to 0.95, showing leakage of the spheroidal 220 mode into the spherical 32 harmonic and the reverse leakage."></canvas>
+              <p class="chart-caption">
+                Spherical–spheroidal mixing vs spin <span class="math-var">a</span>
+                (<code>postmerger.spherical_spheroidal_mixing</code>, BK14 fits): e.g.
+                <span class="math-var">μ<sub>32←220</sub></span> ≈ 0.068 + 0.011i at the BBH:0305
+                remnant spin — the spheroidal (2,2,0) tone leaks into the spherical (3,2)
+                harmonic by ~7%. Basis matters: every amplitude on this site should say
+                which basis it was fitted in. Provenance: <code>data/mixing.json</code>.
+              </p>
+            </div>
+            <figure class="card chart-card teukolsky-fig">
+              <img src="assets/teukolsky_potential.png" alt="Plot of the Teukolsky effective potential for gravitational perturbations of a Kerr black hole, showing the potential barrier whose peak-and-trough structure traps ringdown waves between the photon orbit and infinity.">
+              <figcaption class="chart-caption">
+                The Teukolsky effective potential: ringdown tones are the quasi-bound
+                states trapped between the potential peak (near the photon orbit) and
+                infinity, leaking to both horizon and infinity — which is why their
+                frequencies are complex. Figure from the project&rsquo;s Teukolsky
+                exploration; also in the Animations gallery below. The photon-orbit radii chart that quantifies the barrier-peak location lives in the <a href="#tab-shadows">Shadows &amp; geodesics</a> tab.
+              </figcaption>
+            </figure>
 
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>
-              <div class="tab-papers" data-field="binary"></div>
+              <div class="tab-papers" data-field="foundations"></div>
+            </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" id="panel-shadows" aria-labelledby="tab-shadows" tabindex="0" hidden>
+            <p class="section-kicker">Shadows &amp; geodesics</p>
+            <h2 id="shadows-title">One light ring, two observables</h2>
+            <p class="section-lede">
+              Light orbiting at the photon sphere decides both the dark shadow a distant
+              telescope images and the pitch and damping of high-<span class="math-var">ℓ</span>
+              ringdown tones: the waves are trapped at the same unstable light ring that
+              bends the shadow&rsquo;s edge. This panel owns the <em>observed</em> shadow size;
+              the <a href="#tab-foundations">Foundations</a> tab owns the wave-trapping
+              picture, and each links the other.
+            </p>
+            <p>
+              For prograde equatorial orbits the photon-sphere radius is
+              <span class="math-var">r<sub>ph,pro</sub> = 2M{1 + cos[(2/3) arccos(−a/M)]}</span>, falling from
+              3M at <span class="math-var">a</span> = 0 to 2.028M at <span class="math-var">a</span> = 0.692085; the
+              innermost stable circular orbit (ISCO) falls from 6M to 3.429M over the same
+              range. A distant observer sees a shadow of angular scale
+              <span class="math-var">θ ~ b<sub>crit,pro</sub>·GM/(c<sup>2</sup>D)</span> — and at
+              <span class="math-var">a</span> = 0 only, the shadow diameter is
+              <span class="math-var">2b<sub>crit</sub> = 6√3 M ≈ 10.392M</span>. In the eikonal (high-<span class="math-var">ℓ</span>)
+              limit the same light ring sets the QNM spectrum,
+              <span class="math-var">ω ≈ (l + ½)Ω<sub>ph</sub> − i(n + ½)|λ<sub>L</sub>|</span> with
+              <span class="math-var">Ω<sub>ph</sub> = 1/(r<sub>ph</sub><sup>3/2</sup> + a)</span> (M=1, prograde
+              equatorial; <span class="math-var">Ω<sub>ph</sub></span> = 0.2793/M at <span class="math-var">a</span> = 0.692085).
+              Caution: ringdown proves a light ring, not by itself a horizon — very compact
+              objects with a light ring can ring similarly (Cardoso, Franzin &amp; Pani 2016).
+            </p>
+            <div class="card chart-card">
+              <canvas id="photon-canvas" class="tab-chart" role="img" aria-label="Chart of Kerr photon-orbit radii versus spin a from 0 to 0.99 in units of the remnant mass: horizon radius, prograde photon orbit, prograde ISCO, and critical impact parameter."></canvas>
+              <p class="chart-caption">
+                Characteristic radii vs spin <span class="math-var">a</span> (units of
+                <span class="math-var">M</span> = 1): horizon <span class="math-var">r<sub>+</sub></span>,
+                prograde equatorial photon orbit <span class="math-var">r<sub>ph,pro</sub></span>, prograde ISCO
+                <span class="math-var">r<sub>ISCO,pro</sub></span>, and prograde equatorial critical impact parameter
+                <span class="math-var">b<sub>crit</sub></span> — at <span class="math-var">a</span> = 0.692085:
+                <span class="math-var">r<sub>+</sub></span> = 1.72M, <span class="math-var">r<sub>ph</sub></span> = 2.03M,
+                <span class="math-var">r<sub>ISCO</sub></span> = 3.43M, <span class="math-var">b<sub>crit</sub></span> = 3.58M.
+                <strong>Reading <span class="math-var">b<sub>crit</sub>(a)</span>:</strong> it is the prograde
+                <em>equatorial</em> critical impact parameter of the spherical photon orbit —
+                <strong>not</strong> the Kerr shadow diameter at <span class="math-var">a</span> &gt; 0, where the
+                shadow is asymmetric (D-shaped) and its size depends on inclination and spin
+                direction. Only at <span class="math-var">a</span> = 0 is the shadow diameter
+                <span class="math-var">2b<sub>crit</sub> = 6√3 M ≈ 10.39M</span>. Provenance:
+                <code>data/photon_orbit.json</code> (Bardeen formulas, Mathematica reproduction).
+              </p>
+            </div>
+            <p>
+              <strong>Why the ISCO matters.</strong> Stable timelike circular orbits exist
+              only at <span class="math-var">r ≥ r<sub>ISCO</sub></span>; inside it geodesics plunge. Simple
+              accretion models (Novikov–Thorne) put a disk&rsquo;s inner edge near the ISCO, so
+              <span class="math-var">r<sub>ISCO</sub></span> (3.43M for the BBH:0305 remnant, against
+              <span class="math-var">r<sub>ph</sub></span> = 2.03M and <span class="math-var">r<sub>+</sub></span> = 1.72M) controls
+              where luminous matter can hover for EHT sources. In vacuum BBH mergers there
+              is no disk (see the <a href="#tab-binary">Binary</a> tab&rsquo;s honesty note),
+              but the GW inspiral likewise leaves the circular-orbit regime as it approaches
+              the ISCO/light-ring region.
+            </p>
+            <p>
+              <strong>EHT consistency.</strong> For M87* the Event Horizon Telescope resolves
+              a bright ring of diameter <strong>42 ± 3&nbsp;μas</strong> with a central brightness
+              depression, consistent with the shadow of a Kerr hole of
+              <strong>(6.5 ± 0.7)×10<sup>9</sup>&nbsp;M<sub>☉</sub></strong> at the independently
+              measured mass-to-distance ratio. For Sgr&nbsp;A* the ring diameter is
+              <strong>51.8 ± 2.3&nbsp;μas</strong>, consistent with a Kerr hole of
+              <strong>~4×10<sup>6</sup>&nbsp;M<sub>☉</sub></strong> as independently measured from stellar
+              orbits. The correct reading is &ldquo;ring/shadow size consistent with Kerr at
+              the independently measured M/D&rdquo;: the angular size tests the
+              M/D/shadow combination jointly, and the imaged ring is plasma emission lensed
+              by the photon sphere — not a photograph of the horizon.
+            </p>
+            <div class="note">
+              <strong>Open questions.</strong> At <span class="math-var">a</span> &gt; 0 the shadow is
+              asymmetric, so spin, inclination and M/D are entangled in its size and shape —
+              how cleanly can next-generation imaging separate
+              <span class="math-var">b<sub>crit</sub></span>(a) from inclination? And jointly, what does
+              imaging a shadow plus measuring its light-ring ringdown tones add beyond
+              either observable alone?
+            </div>
+
+            <div class="tab-papers-wrap">
+              <h3 class="tab-papers-title">Key papers in this field</h3>
+              <div class="tab-papers" data-field="shadows"></div>
+            </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" id="panel-surrogates" aria-labelledby="tab-surrogates" tabindex="0" hidden>
+            <p class="section-kicker">Surrogates &amp; catalogs</p>
+            <h2 id="surrogates-title">From one merger to a predictive map</h2>
+            <p class="section-lede">
+              The thesis fitted tones one simulation at a time (~590 of them). Modern
+              <strong>ringdown surrogates</strong> instead learn the whole map from
+              progenitor parameters to tone amplitudes: Pacilio et al.&rsquo;s
+              <code>postmerger</code> Gaussian-process surrogate (16 modes at 20M after the
+              peak, errors ~100× below detector errors) and the CCE-based
+              <code>NRSur3dq8_RD</code> surrogate. The chart below is Pacilio&rsquo;s map
+              evaluated here; the table is this project&rsquo;s matched-definition check
+              of <code>NRSur3dq8_RD</code>&rsquo;s remnant prediction for BBH:0305.
+            </p>
+            <div class="card chart-card">
+              <canvas id="surrogate-canvas" class="tab-chart" role="img" aria-label="Chart of Pacilio postmerger surrogate relative ringdown amplitudes versus mass ratio q from 1 to 6 at fixed spins chi1z equals 0.3 and chi2z equals 0, showing the 221 to 220 amplitude ratio and the 330 to 220 ratio."></canvas>
+              <p class="chart-caption">
+                <code>postmerger 3dq8_20M</code> (Pacilio et al. 2024, arXiv:2408.05276) at
+                fixed <span class="math-var">χ<sub>1z</sub></span> = 0.3,
+                <span class="math-var">χ<sub>2z</sub></span> = 0.0, native start time
+                <span class="math-var">t<sub>0</sub></span> = 20M after the (2,2) peak:
+                relative amplitudes <span class="math-var">Ã<sub>221</sub></span> and
+                <span class="math-var">Ã<sub>330</sub></span> (native ratios to
+                <span class="math-var">Ã<sub>220</sub></span>) vs mass ratio <span class="math-var">q</span>.
+                Provenance: <code>data/surrogate_pacilio.json</code> (stage-3.7).
+              </p>
+            </div>
+            <div class="card chart-card">
+              <h3>NRSur3dq8_RD remnant check for BBH:0305 (stage 3.8)</h3>
+              <div class="table-wrap">
+                <table class="factor-table compact-table">
+                  <caption>Surrogate-predicted remnant vs the SXS BBH:0305 remnant values used throughout this page</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Quantity</th>
+                      <th scope="col">NRSur3dq8_RD prediction</th>
+                      <th scope="col">SXS BBH:0305</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row" class="factor-label">Final mass <span class="math-var">M<sub>f</sub></span></th>
+                      <td>0.952022 ± 0.000080</td>
+                      <td>0.952033</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="factor-label">Final spin <span class="math-var">χ<sub>f</sub></span></th>
+                      <td>0.692112 ± 0.000048</td>
+                      <td>0.692085</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="chart-caption">
+                Both surrogate values agree with the SXS remnant well within the quoted
+                surrogate uncertainties (mass by 1.1×10<sup>−5</sup>, spin by
+                2.7×10<sup>−5</sup>) — a matched-definition check: amplitude comparisons
+                only agree when extraction definitions (start time, mode set, frame)
+                match, as stage 3.7&rsquo;s Pacilio-vs-fit comparison shows.
+              </p>
+            </div>
+            <p>
+              The catalog behind all of this is now <strong>SXS v3</strong>: 3,756
+              configurations (counters in the Story section above), all CoM- and
+              memory-corrected, with the thesis&rsquo;s ~590-simulation filter reproducing
+              “590 exactly” inside v3 (this project&rsquo;s stage-3.10 query). CCE /
+              superrest-frame waveforms are the reference standard for precision ringdown
+              work; extrapolated waveforms need the frame corrections stated.
+            </p>
+
+            <div class="tab-papers-wrap">
+              <h3 class="tab-papers-title">Key papers in this field</h3>
+              <div class="tab-papers" data-field="surrogates"></div>
             </div>
           </section>
 

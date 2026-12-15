@@ -57,7 +57,10 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 
-  --nav-height: 64px;
+  /* Two-row sticky header, measured: row 1 = 52px, row 2 tab bar =
+     61px, + 1px bottom border = 114px desktop. The ≤720px value
+     below is likewise the measured wrapped height (168px). */
+  --nav-height: 114px;
   --container: 1100px;
   --radius: 18px;
 }
@@ -198,12 +201,22 @@ code {
   border-bottom: 1px solid var(--border);
 }
 
+/* Header row 1: brand left, utility links + theme toggle right. */
 .nav-inner {
-  min-height: var(--nav-height);
+  min-height: 52px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
+  padding-block: 0.3rem;
+}
+
+.nav-row1-inner .brand {
+  margin-right: auto;
+}
+
+.nav-utility {
+  display: flex;
+  align-items: center;
 }
 
 .brand {
@@ -235,12 +248,16 @@ code {
 }
 
 .nav-links a {
-  display: inline-block;
-  padding: 0.45rem 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.4rem 0.7rem;
   border-radius: 999px;
   color: var(--ink-soft);
   font-size: 0.92rem;
+  line-height: 1.3;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -252,11 +269,14 @@ code {
 
 .hero {
   position: relative;
-  padding: 1.5rem 0 1.25rem;
+  /* Content-height hero: compact padding, no viewport-height stretch. */
+  padding: 2rem 0;
 }
 
-/* Landing hero fits ~one viewport: text+controls left, plate right
-   (stacked on narrow screens). */
+/* Landing hero: text column left (natural height), right column is a
+   flex stack — plate card, then controls card 1rem directly beneath it
+   (no void: the controls ride with the plate, not with the taller
+   text column's grid row). */
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -266,39 +286,23 @@ code {
   margin-inline: auto;
 }
 
-.hero-main {
-  /* Children become grid items (see placements below): text block in
-     column 1, plate + controls stacked in column 2 — hero ≈ one
-     viewport tall instead of two stacked columns. */
-  display: contents;
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
 }
 
 .hero-content {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.hero-plate-wrap {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.hero-controls-wrap {
-  grid-column: 2;
-  grid-row: 2;
-  margin-top: 0;
-}
-
-.hero-main .container {
   width: 100%;
   margin-inline: 0;
 }
 
-.hero-main .hero-controls-grid {
+.hero-side .hero-controls-grid {
   grid-template-columns: 1fr 1fr;
 }
 
-.hero-main .hero-controls-grid .button {
+.hero-side .hero-controls-grid .button {
   grid-column: 1 / -1;
   justify-self: start;
 }
@@ -317,7 +321,8 @@ code {
    keeps a definite box (absolute inset-0 in a height-set frame) that
    hero/blackhole.js sizes from clientWidth/clientHeight. */
 .hero-plate-wrap {
-  max-width: var(--container);
+  width: 100%;
+  min-width: 0;
 }
 
 .hero-plate {
@@ -449,8 +454,9 @@ code {
 }
 
 .hero-controls-wrap {
-  max-width: var(--container);
-  margin-top: 1rem;
+  width: 100%;
+  /* Stacked by .hero-side's flex gap (1rem) directly under the plate. */
+  margin-top: 0;
 }
 
 .hero-controls {
@@ -601,7 +607,7 @@ code {
 
 /* Compact landing story (no sprawl above the tabbed pages). */
 #story {
-  padding: 3rem 0 3.5rem;
+  padding: 2.5rem 0 3.5rem;
 }
 
 /* Tasteful drop cap on the story's opening paragraph only. */
@@ -999,16 +1005,8 @@ sup {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
-  :root {
-    --nav-height: 104px;
-  }
-
-  .nav-inner {
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.35rem;
-    padding: 0.6rem 0;
-  }
+  /* Two-row header still fits on one line in row 1 at this width, so
+     --nav-height keeps its desktop 114px value. */
 
   .hero-controls-grid {
     grid-template-columns: 1fr 1fr;
@@ -1024,8 +1022,7 @@ sup {
   }
 
   .hero-content,
-  .hero-plate-wrap,
-  .hero-controls-wrap {
+  .hero-side {
     grid-column: 1;
     grid-row: auto;
   }
@@ -1042,33 +1039,35 @@ sup {
 
 @media (max-width: 720px) {
   :root {
-    --nav-height: 112px;
+    /* Row 1 wraps (utility links drop to their own line) above the
+       scrolling tab bar; value set from the measured header height
+       at mobile widths — see the two-row header rules below. */
+    --nav-height: 168px;
   }
 
   .container {
     width: calc(100% - 2rem);
   }
 
-  .nav-inner {
-    flex-direction: column;
+  /* Row 1 wraps compactly: brand + theme toggle on line 1, the four
+     utility links centred on line 2. The tab bar (row 2) instead
+     scrolls horizontally and never wraps (see .nav-tablist). */
+  .nav-row1-inner {
+    flex-wrap: wrap;
+    min-height: 0;
+    gap: 0.25rem 0.75rem;
+    padding-block: 0.45rem;
+  }
+
+  .nav-row1-inner .nav-utility {
+    order: 3;
+    flex: 1 1 100%;
     justify-content: center;
-    gap: 0.35rem;
-    padding: 0.6rem 0;
   }
 
   .nav-links {
     justify-content: center;
-  }
-
-  .nav-links {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: flex-start;
-    scrollbar-width: none;
-  }
-
-  .nav-links::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
   }
 
   .nav-links a {
@@ -1085,7 +1084,7 @@ sup {
 
   .hero {
     min-height: 0;
-    padding-top: 2.5rem;
+    padding: 2rem 0;
   }
 
   .hero-content {
@@ -1453,28 +1452,79 @@ html[data-theme="dark"] .status-unknown {
   scroll-margin-top: calc(var(--nav-height) + 8px);
 }
 
+/* Header row 2: the realm tab bar. Full-width row whose inner track
+   matches the page container; the tablist itself never wraps to a
+   second line — on narrow screens it scrolls horizontally instead
+   (scrollbar hidden) so the two-row header height stays stable. */
+.nav-tabbar {
+  border-top: 1px solid var(--hairline);
+}
+
+.nav-tabbar-inner {
+  /* Full-width row (overrides .container's centred 1100px track) so
+     all twelve tabs fit on one line at desktop widths; it scrolls
+     horizontally only when the viewport is too narrow for them. */
+  width: 100%;
+  margin-inline: 0;
+  padding: 0.3rem clamp(0.75rem, 2vw, 1.75rem);
+}
+
 .tablist {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: stretch;
   gap: 0.5rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
+  margin: 0;
+  padding: 0.2rem 0.05rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-divider {
+  flex: 0 0 auto;
+  width: 1px;
+  margin: 0.3rem 0.25rem;
+  background: var(--border-strong);
 }
 
 /* Chosen pill pattern: inactive = transparent, ink-soft text, hairline
    border; active = filled ink (--on-ink text). Works in both themes
    because ink/on-ink invert together. */
 .tablist [role="tab"] {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   font: inherit;
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.35;
+  white-space: nowrap;
   color: var(--ink-soft);
   background: transparent;
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.55rem 1.05rem;
+  padding: 0.55rem 0.9rem;
   cursor: pointer;
+}
+
+/* Utility tabs (Animations/Papers/Data) after the divider: same pill
+   mechanics and 44px target, smaller and quieter than the realms. */
+.tablist .tab--utility {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding-inline: 0.8rem;
+  color: var(--muted);
+}
+
+.tablist .tab--utility:hover {
+  color: var(--ink);
 }
 
 .tablist [role="tab"]:hover {
@@ -1595,7 +1645,7 @@ html[data-theme="dark"] .status-unknown {
   border-radius: 10px;
 }
 
-/* Nav has 11 links now — tighten before it wraps. */
+/* Row 1 (brand + 4 utility links + toggle) tightens before it wraps. */
 
 @media (max-width: 1500px) {
   .nav-inner {
@@ -1620,12 +1670,20 @@ html[data-theme="dark"] .status-unknown {
   .tablist [role="tab"] {
     font-size: 0.88rem;
     padding: 0.5rem 0.8rem;
+    min-height: 44px;
+  }
+
+  .tablist .tab--utility {
+    font-size: 0.8rem;
+    padding-inline: 0.65rem;
   }
 }
 
 /* Theme toggle (nav): pill outline button, label set by js/tabs.js. */
 
 .theme-toggle {
+  flex: 0 0 auto;
+  min-height: 40px;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -1690,6 +1748,13 @@ html[data-theme="dark"] .status-unknown {
   }
 
   [role="tabpanel"] {
+    display: block !important;
+  }
+
+  /* .tab-panel[hidden] (screen rule above) has higher specificity than
+     the attribute selector alone, so hidden panels need this explicit
+     print override — otherwise only the active panel would print. */
+  .tab-panel[hidden] {
     display: block !important;
   }
 

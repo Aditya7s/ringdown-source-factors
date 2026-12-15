@@ -27,17 +27,24 @@
  *     dark via html[data-theme="dark"], persisted in localStorage
  *     'ringdown-theme' (stored > system > light). Toggling dispatches
  *     'rd-theme-change' and redraws charts for the active tab.
- *   Ten tabs total: the seven research fields plus Animations, Papers
- *   and Data & provenance as full panels (one visible at a time).
+ *   Twelve tabs total, living in the sticky header's second row
+ *   (role=tablist): the nine research realms — Ringdown, Excitation,
+ *   Nonlinear, Horizons, Binary, Detector, Foundations, Shadows,
+ *   Surrogates — then a visual divider, then Animations, Papers and
+ *   Data as smaller utility tabs (class tab--utility, same mechanics).
+ *   Panels (one visible at a time) sit in the #tabs wrapper below the
+ *   story; the header tab bar is sticky, so switching tabs never
+ *   scrolls, while the row-1 utility links (#tab-animations etc.) are
+ *   intercepted like the old nav links: activate + scroll to #tabs.
  */
 (function () {
   'use strict';
 
   if (typeof document === 'undefined') return;
 
-  var FIELDS = ['ringdown', 'excitation', 'nonlinear', 'foundations',
-                'surrogates', 'detector', 'binary', 'animations',
-                'papers', 'data'];
+  var FIELDS = ['ringdown', 'excitation', 'nonlinear', 'horizons',
+                'binary', 'detector', 'foundations', 'shadows',
+                'surrogates', 'animations', 'papers', 'data'];
 
   /* Legacy section anchors -> owning field (pre-tabs URLs). The old
    * standalone sections #gallery/#papers/#data are now the animations/
@@ -88,7 +95,7 @@
     /* --- Ringdown / foundations background (A1, A4) --- */
     '2510.13954': ['ringdown', 'nonlinear'],        /* Dyer & Moore Bayesian catalog audit (A1) */
     '2510.11783': ['ringdown'],                     /* Dyer & Moore methods companion (A1) */
-    '2502.03155': ['ringdown', 'foundations'],      /* qnmfits / KerrRingdown greedy fitters (A8) */
+    '2502.03155': ['ringdown', 'detector', 'foundations'], /* qnmfits / KerrRingdown greedy fitters (A8) */
     '1908.10377': ['foundations', 'ringdown'],      /* Stein qnm package (mixing coefficients) */
     '0905.2975': ['foundations', 'ringdown'],       /* Berti, Cardoso & Starinets review */
     '2010.08602': ['foundations', 'ringdown'],      /* Dhani mirror modes */
@@ -104,8 +111,13 @@
     '2609.07873': ['surrogates', 'binary'],         /* NRSur7dq4v2 precessing surrogate (A8) */
     '2504.10130': ['binary', 'detector'],           /* pSEOBNRv5PHM parametrized precession */
     '2512.05193': ['binary', 'detector'],           /* GW190521 precessing ringdown-only analysis */
+    /* --- Horizons & thermodynamics (docs/05 §2, §4.4) --- */
+    '2012.04486': ['horizons', 'detector'],         /* Isi et al. GW150914 area law (97%) — not yet in papers.json */
+    '1602.07309': ['shadows', 'horizons'],          /* Cardoso, Franzin & Pani: light ring != horizon proof (docs/05 §3) */
+    /* --- Shadows & geodesics (docs/05 §3, §4.8) --- */
+    '0812.1806': ['shadows', 'foundations'],        /* Cardoso et al.: eikonal QNMs from circular null geodesics / Lyapunov */
     /* --- Detector (A6, A8) --- */
-    '2509.08054': ['detector'],                     /* LVK GW250114 area-law companion */
+    '2509.08054': ['horizons', 'detector'],         /* LVK GW250114 area-law companion (docs/05 §4.4/§4.6) */
     '2605.03576': ['detector'],                     /* Suzuki orthonormal-mode basis (A8) */
     '2604.17558': ['detector'],                     /* Li GW250114 trust regions (A8) */
     '2510.01001': ['detector', 'foundations'],      /* Lu direct-wave/horizon claim (A8) */
@@ -187,6 +199,12 @@
       var btn = document.getElementById('tab-' + field);
       if (btn) {
         try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
+        /* The tab bar scrolls horizontally in the sticky header: bring
+         * the newly focused tab into view inside that container
+         * (block:'nearest' keeps the page itself put). */
+        try {
+          btn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' });
+        } catch (e2) { /* best-effort */ }
       }
     }
 
@@ -322,6 +340,8 @@
     if (/gw250114|detector|spectroscopy/.test(t)) return ['detector'];
     if (/nonlinear|quadratic|second-order/.test(t)) return ['nonlinear'];
     if (/excitation|source factor|factorisation|factorization/.test(t)) return ['excitation'];
+    if (/shadow|light ring|geodesic/.test(t)) return ['shadows'];
+    if (/horizon|area law|surface gravity|thermodynamic/.test(t)) return ['horizons'];
     if (/teukolsky|perturbation|photon/.test(t)) return ['foundations'];
     return ['ringdown'];
   }
