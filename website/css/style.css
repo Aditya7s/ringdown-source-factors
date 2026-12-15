@@ -28,8 +28,6 @@
   --plum: #7d4a68;          /* tabcharts series (both themes) */
   --on-ink: #faf6ee;        /* text on ink-filled buttons/tabs */
   --on-accent: #fff8ef;     /* text on clay fills */
-  --paper-line: rgba(41, 36, 32, 0.022);
-  --paper-dot: rgba(60, 48, 30, 0.035);
   --nav-bg: rgba(250, 246, 238, 0.88);
   --tint-sky: rgba(79, 109, 143, 0.10);
   --tint-sky-strong: rgba(79, 109, 143, 0.30);
@@ -61,7 +59,7 @@
      61px, + 1px bottom border = 114px desktop. The ≤720px value
      below is likewise the measured wrapped height (168px). */
   --nav-height: 114px;
-  --container: 1100px;
+  --container: 1360px;
   --radius: 18px;
 }
 
@@ -100,8 +98,6 @@ html[data-theme="dark"] {
   --axis: rgba(236, 229, 216, 0.38);
   --chart-panel: rgba(30, 26, 22, 0.94);
   --shadow-warm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);
-  --paper-line: rgba(236, 229, 216, 0.022);
-  --paper-dot: rgba(236, 229, 216, 0.03);
   --nav-bg: rgba(20, 18, 16, 0.88);
   --tint-sky: rgba(143, 180, 217, 0.12);
   --tint-sky-strong: rgba(143, 180, 217, 0.35);
@@ -123,12 +119,8 @@ html {
 
 body {
   margin: 0;
-  /* Warm paper substrate: faint ruled hairlines + dot grain (CSS only). */
+  /* Flat warm paper substrate (no ruled/dot texture). */
   background-color: var(--bg);
-  background-image:
-    repeating-linear-gradient(0deg, var(--paper-line) 0 1px, transparent 1px 28px),
-    radial-gradient(var(--paper-dot) 1px, transparent 1.2px);
-  background-size: auto, 22px 22px;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1.125rem;
@@ -270,16 +262,16 @@ code {
 .hero {
   position: relative;
   /* Content-height hero: compact padding, no viewport-height stretch. */
-  padding: 2rem 0;
+  padding: 1.5rem 0 2rem;
 }
 
 /* Landing hero: text column left (natural height), right column is a
-   flex stack — plate card, then controls card 1rem directly beneath it
+   flex stack — plate card, then controls card 0.75rem directly beneath it
    (no void: the controls ride with the plate, not with the taller
    text column's grid row). */
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.45fr);
   gap: 1.5rem;
   align-items: start;
   width: min(100% - 2.5rem, var(--container));
@@ -289,7 +281,7 @@ code {
 .hero-side {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
   min-width: 0;
 }
 
@@ -336,10 +328,12 @@ code {
 
 .hero-plate-frame {
   position: relative;
-  /* Landscape plate (the shader is composed for wide frames); the
-     two-column hero stays near one viewport tall. */
+  /* Taller 4/3 plate so the lensed disk fills more of the frame
+     (hero/blackhole.js keeps camDist=19 for aspect >= 1.05, and the
+     shader's horizontal uv scale shrinks with aspect, so the disk
+     occupies a larger share of the plate width). */
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   min-height: 220px;
   border-radius: 12px;
   overflow: hidden;
@@ -455,7 +449,7 @@ code {
 
 .hero-controls-wrap {
   width: 100%;
-  /* Stacked by .hero-side's flex gap (1rem) directly under the plate. */
+  /* Stacked by .hero-side's flex gap (0.75rem) directly under the plate. */
   margin-top: 0;
 }
 
@@ -550,7 +544,7 @@ code {
 /* ---------- Sections ---------- */
 
 .section {
-  padding: clamp(4rem, 9vw, 7rem) 0;
+  padding: clamp(3.5rem, 8vw, 5.5rem) 0;
   border-top: 1px solid var(--hairline);
 }
 
@@ -607,7 +601,7 @@ code {
 
 /* Compact landing story (no sprawl above the tabbed pages). */
 #story {
-  padding: 2.5rem 0 3.5rem;
+  padding: 2rem 0 3rem;
 }
 
 /* Tasteful drop cap on the story's opening paragraph only. */
@@ -1484,12 +1478,12 @@ html[data-theme="dark"] .status-unknown {
 }
 
 .nav-tabbar-inner {
-  /* Full-width row (overrides .container's centred 1100px track) so
-     all twelve tabs fit on one line at desktop widths; it scrolls
-     horizontally only when the viewport is too narrow for them. */
-  width: 100%;
-  margin-inline: 0;
-  padding: 0.3rem clamp(0.75rem, 2vw, 1.75rem);
+  /* Same .container track as row 1 and the page content, so the brand
+     left edge, the tab bar's left edge and the content left edge align
+     at every viewport width. The tablist inside scrolls horizontally
+     (starting at this same container inset) when the twelve tabs do
+     not fit the container. */
+  padding: 0.3rem 0;
 }
 
 .tablist {
@@ -1498,7 +1492,9 @@ html[data-theme="dark"] .status-unknown {
   align-items: stretch;
   gap: 0.5rem;
   margin: 0;
-  padding: 0.2rem 0.05rem;
+  /* No inline padding: the first pill's border sits exactly on the
+     container's left edge (aligned with the brand). */
+  padding: 0.2rem 0;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -1760,8 +1756,6 @@ html[data-theme="dark"] .status-unknown {
     --axis: rgba(0, 0, 0, 0.35);
     --chart-panel: #ffffff;
     --shadow-warm: none;
-    --paper-line: transparent;
-    --paper-dot: transparent;
     --tint-sky: rgba(0, 0, 0, 0.05);
     --tint-sky-strong: rgba(0, 0, 0, 0.3);
     --tint-clay: rgba(0, 0, 0, 0.04);
