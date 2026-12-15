@@ -221,16 +221,16 @@
 <body>
 <div class="canvas-wrap">
 <canvas id="horizonsviz-canvas" tabindex="0" role="img"
-  aria-label="Ray-marched schematic visualisation of two black-hole horizon spheres inspiralling, touching, merging into a single horizon through a smooth neck, and settling with a damped wobble. No accretion disk and no matter: a vacuum merger has none. Arrow keys orbit the camera."></canvas>
+  aria-label="Ray-marched schematic visualisation of two black-hole horizons, drawn as horizon spheres tidally deformed during inspiral, inspiralling, touching, merging into a single horizon through a smooth neck, and settling with a damped wobble. The readout shows the tidal lag angle. No accretion disk and no matter: a vacuum merger has none. Arrow keys orbit the camera."></canvas>
 
 <header class="overlay title-panel">
   <h1>Horizon Merger</h1>
-  <p>Orbit &middot; Inspiral &middot; Touch &middot; Merge &middot; Settling &mdash; two horizon
-     spheres sized by area, r&thinsp;=&thinsp;&radic;(A/4&pi;): 1.084M + 0.877M &rarr; 1.767M.
+  <p>Orbit &middot; Inspiral &middot; Touch &middot; Merge &middot; Settling &mdash; two horizon spheres
+     (tidally deformed during inspiral) sized by area (r&thinsp;=&thinsp;&radic;(A/4&pi;): 1.084M + 0.877M &rarr; 1.767M), stretching toward each other as they near.
      Drag to orbit the camera; double-click to reset.</p>
 </header>
 
-<a class="overlay back-link" href="../index.html#tab-horizons">&larr; Ringdown site</a>
+<a class="overlay back-link" href="../index.html#tab-horizons" target="_top">&larr; Ringdown site</a>
 </div>
 
 <div class="bottom-stack">
@@ -249,7 +249,15 @@
        <strong>schematic interpolation</strong> (monotonic Ai&rarr;Af during the merger); its endpoints are the
        isolated-Kerr estimates above. Sphere convention: each horizon is drawn as a sphere of radius
        r&thinsp;=&thinsp;&radic;(A/4&pi;) &mdash; r1&thinsp;=&thinsp;1.084M, r2&thinsp;=&thinsp;0.877M,
-       remnant 1.767M. The remnant sphere radius equals &radic;(r+&sup2;+a&sup2;) exactly (an area-equivalent
+       remnant 1.767M. Tidal elongation is schematic (Newtonian-scaling-inspired,
+       volume-preserving); real apparent horizons in NR deform more strongly and a
+       common horizon forms before the individual horizons touch &mdash; not simulated here.
+       Elongation axis lags the line of centres (tidal lag from orbital rotation) and
+       the surface grid shears tangentially &mdash; schematic; real apparent horizons
+       deform this way in NR (cf. Nordita slice visualisations). Rays are straight
+       camera rays (ray-marched SDF) with no gravitational lensing &mdash; the
+       background stars are not deflected around the horizons.
+       The remnant sphere radius equals &radic;(r+&sup2;+a&sup2;) exactly (an area-equivalent
        sphere, not a horizon extent in any direction): for the real Kerr remnant
        (Mf&thinsp;=&thinsp;0.952M, &chi;f&thinsp;=&thinsp;0.692085) r+&thinsp;=&thinsp;1.722&thinsp;Mf&thinsp;=&thinsp;1.639M
        in total-mass units, a&thinsp;=&thinsp;&chi;f&thinsp;Mf is the spin length parameter (not a polar radius),

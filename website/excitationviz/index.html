@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excitation Factors — Why the Overtones Ring So Loud (C = E × T)</title>
-<meta name="description" content="Interactive illustrative visualisation of a Kerr remnant struck by a perturbation: its surface glow follows the real stage-1 fitted overtone amplitudes of BBH:0305, then a ladder panel factorises each tone as C = E x T — the universal Kerr excitation factor times this merger's source factor. No accretion disk.">
+<meta name="description" content="Interactive illustrative visualisation of a Kerr remnant reached by a perturbation wavefront: its glow follows the real stage-1 fitted overtone amplitudes of BBH:0305 (pattern shape schematic), then a ladder panel factorises each tone as C = E x T — the universal Kerr excitation factor times this merger's source factor. No accretion disk.">
 <style>
   :root {
     --ink: #0a1120;
@@ -202,6 +202,13 @@
     margin: 7px 0 0;
     font-size: 11.5px; color: var(--muted);
   }
+  .schematic-disclaimer {
+    margin: 0;
+    padding: 8px 14px 0;
+    font-size: 11.5px; line-height: 1.45;
+    color: var(--muted);
+    font-style: italic;
+  }
   @media (max-width: 720px) {
     html, body { height: auto; }
     body { min-height: 100dvh; overflow: visible; }
@@ -227,17 +234,17 @@
 <body>
 <div class="canvas-wrap">
 <canvas id="excitation-canvas" role="img"
-  aria-label="Ray-marched oblate Kerr-like remnant spheroid, slowly rotating. A perturbation wavefront approaches from the left and strikes it; thereafter its surface glow follows the fitted BBH:0305 overtone amplitudes. In the last third an on-canvas ladder panel factorises each tone: the gold bar is the universal Kerr excitation factor E, the sky bar is this merger's source factor T, and the cream bar is their product, the fitted amplitude C. No accretion disk: a vacuum remnant has none."></canvas>
+  aria-label="Ray-marched oblate Kerr-like remnant spheroid stand-in, slowly rotating. A perturbation wavefront approaches from the left and reaches it; thereafter its glow follows the fitted BBH:0305 overtone amplitudes. The lobe/band surface pattern is a schematic device — its brightness/tint envelopes follow the fitted amplitudes, its shape is illustrative (straight rays, no lensing or shadow image, no physical surface). In the last third an on-canvas ladder panel factorises each tone: the gold bar is the universal Kerr excitation factor E, the sky bar is this merger's source factor T, and the cream bar is their product, the fitted amplitude C. No accretion disk: a vacuum remnant has none."></canvas>
 <canvas id="excitation-ladder" aria-hidden="true"></canvas>
 
 <header class="overlay title-panel">
   <h1>Why the Overtones Ring So Loud</h1>
-  <p>C = E &times; T &mdash; a perturbation strikes the BBH:0305 remnant
-     (<i>a</i> = 0.6921, &chi;<sub>f</sub> &asymp; 0.69) and it rings. Drag to orbit
-     the camera; double-click to reset.</p>
+  <p>C = E &times; T &mdash; a perturbation wavefront reaches the BBH:0305
+     remnant stand-in (<i>a</i> = 0.6921, &chi;<sub>f</sub> &asymp; 0.69) and
+     its tones ring. Drag to orbit the camera; double-click to reset.</p>
 </header>
 
-<a class="overlay back-link" href="../index.html#tab-excitation">&larr; Back to site</a>
+<a class="overlay back-link" href="../index.html#tab-excitation" target="_top">&larr; Back to site</a>
 </div>
 
 <div class="bottom-stack">
@@ -250,9 +257,11 @@
     <summary>About this visualisation</summary>
     <p class="honest-note">Schematic visualisation &mdash; <strong>not numerical-relativity data and not a
        ray-traced Kerr shadow</strong>. The oblate spheroid is a stand-in for the remnant
-       horizon/photon region (oblateness exaggerated); there is no physical surface, and
-       <strong>no accretion disk</strong> &mdash; a vacuum remnant has none. What is real: the
-       surface glow follows the fitted amplitudes,
+       horizon/photon region (oblateness exaggerated); there is no physical surface. The
+       lobe/band pattern is a schematic device &mdash; brightness/tint envelopes follow the
+       fitted amplitudes, pattern shape is illustrative, straight rays with no
+       lensing/shadow image &mdash; and <strong>no accretion disk</strong> &mdash; a vacuum
+       remnant has none. What is real: the glow follows the fitted amplitudes,
        <code>&Sigma; C<sub>n</sub> e<sup>&minus;i&omega;<sub>n</sub>&tau;</sup></code> with the stage-1
        N=7 coefficients of BBH:0305 at <i>t</i><sub>0</sub> = 0 (thesis tables
        <code>coeffs_0305.csv</code> / <code>qnm_omegas_0305.csv</code>, as in
@@ -264,6 +273,8 @@
        &tau; runs 0&rarr;20&nbsp;M<sub>f</sub> over t = 0.15&rarr;1 (24&nbsp;s loop).</p>
   </details>
 </section>
+
+<p class="schematic-disclaimer">Schematic pattern: glow brightness/tint follow the fitted amplitudes; the lobe/band shape is illustrative &mdash; straight rays, no lensing/shadow, no physical surface.</p>
 
 <div class="transport" role="group" aria-label="Excitation-factor animation controls">
   <div class="transport-row">

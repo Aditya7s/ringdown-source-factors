@@ -168,3 +168,85 @@ capture boundary, the closest-approach photon-ring locus can sit
 slightly off the distorted two-centre shadow edge (a thin crescent of
 lensed background inside the ring). This is the summed-field schematic
 showing through; it was hidden under the old disks.
+
+## Tidal-deformation revision (rotational lag) — supersedes the rigid shadows above
+
+The two shadow centres are no longer rigid spheres. Before the merger each
+hole's capture region (2.04·m) and photon region (≈2.9·m) are stretched into
+a volume-preserving prolate spheroid along an axis that **lags the line of
+centres, trailing the orbital motion** — the same schematic model as
+`../horizonsviz/horizonsviz.js`, adapted to this shadow (not horizon)
+raymarcher. Everything below is a pure function of t (`computeState`
+exports `eps1/eps2`, `axis12`, `axisLag12`, `lag/lagDeg`).
+
+### Model
+
+- **Lagged axis.** True line of centres `axis12` (hole 1 → hole 2) rotated by
+  −δ·sign(Ω) (Ω > 0 here, so −δ) in orbital phase: the elongation axis is the
+  line of centres at the earlier phase φ−δ. Hole 1 elongates toward
+  +axisLag12, hole 2 toward −axisLag12, so each bulge trails its companion's
+  current direction and the tips are *not* aimed exactly at each other.
+- **Lag.** δ = clamp(Ω(d)·0.05 s, 0, 0.58 rad) with Ω the visual orbital rate
+  `90·d^−3/2` rad/s (d clamped below at 4M): **4.9° at 14M, 17.5° at 6M,
+  23° at 5M, 32° near plunge** (cap 33°).
+- **Elongation ε.** Mass-weighted, soft-capped (≤0.36/hole) profile
+  normalised to **ε̄ ≈ 0.02 at 14M, ≈ 0.10 at 6M, ≈ 0.32 at 4.2M** (pair mean;
+  1.09×/0.89× per hole). The horizonsviz scaling is ε ∝ (m_comp/m_self)·(r/d)³
+  soft-capped; a pure cubic is too steep between 14M and 6M for this wider
+  binary (0.02 at 14M would imply 0.25 at 6M), so the profile is a log-log
+  interpolation through those anchors (local exponent ≈1.9 wide, ≈3.1 through
+  plunge, flattening into the cap). Actual ε in `computeState` peaks at
+  ε̄ ≈ 0.26 (ε₁ = 0.29) at t ≈ 0.63, then fades to **exactly 0 by coalescence
+  (t ≈ 0.66)**; the ringdown remnant is undeformed (ε = 0, so the shader
+  reduces exactly to the previous undeformed version there).
+- **Shape.** Axial semi-axis r(1+ε), transverse r/√(1+ε) (volume-preserving),
+  with the spheroid centre shifted 0.35·ε·r toward the lagged companion —
+  a teardrop/egg biased along the lagged axis.
+- **Shader.** One warped distance per centre (`tidalLen`: axial component
+  scaled by 1/(1+ε), transverse by √(1+ε), from the shifted centre) drives
+  the capture test, the closest-approach glow, the `minD` tracking behind
+  both explicit photon rings and the timeout-shadow test, **and** the radial
+  falloff of the summed bending acceleration (directions/centres stay
+  undeformed). Photon rings therefore follow the deformed shadow boundary by
+  construction — they are computed from the same deformed distance, verified
+  in the QA stills below (rings sit on the oval shadow edges at t = 0.55/0.63).
+  88-step budget unchanged (the warp is a few dot products per centre/step).
+- **2D fallback** mirrors it: shadow/photon-ring silhouettes are the projected
+  ellipses of the same lagged, centre-shifted spheroids (ε = 0 → old discs).
+
+### QA (headless Edge, SwiftShader, 1300×800, localhost:8123, `qa-tidal/`)
+
+- `t015.png` (Orbit, sep 13.2M, ε̄ ≈ 0.022, δ ≈ 5°): near-round shadows. ✔
+- `t035.png` (Inspiral, sep 10.6M, ε̄ ≈ 0.034, δ ≈ 7.5°): slight oval. ✔
+- `t055.png` (Inspiral, sep 6.7M, ε̄ ≈ 0.081, δ ≈ 15°): visibly oval shadows,
+  long axes rotated off the centre-line. ✔
+- `t063.png` (Merger approach, sep 4.5M, ε̄ ≈ 0.26, δ ≈ 27°): clear lagged
+  teardrops — both ovals tilted the same way, tips trailing the motion rather
+  than pointing at each other. ✔
+- `t066.png` (Coalescence): single round merged shadow, ε = 0, flash
+  suppressed inside the shadow — unchanged from the no-disk revision. ✔
+- `t085.png` (Ringdown): single round remnant, unchanged. ✔
+- `fallback2d.png` (`--disable-webgl`, t = 0.63): lagged ellipse silhouettes. ✔
+- Zero page console errors (only SwiftShader ReadPixels performance notices);
+  drag/scrub/stage controls, readouts and ripples unchanged.
+
+Known limitation: the apparent deformation is diluted by the summed
+point-mass bending (the critical curve is an emergent feature of the bent
+rays, not a material surface), so the on-screen ovality is smaller than ε
+itself — most noticeable at close separation where the companion's bending
+also distorts each shadow. The warped bending falloff above compensates
+partly, at the cost of making the "gravity" of a deformed hole schematic
+rather than a solution of any field equations.
+
+### Limitations (tidal model)
+
+Schematic, Newtonian-scaling-inspired — **not numerical-relativity data**.
+Real apparent horizons deform more strongly than this, a common horizon
+forms before the individual horizons touch, and isolated black holes have
+zero tidal Love numbers in GR (the real deformation is a non-linear merger
+phenomenon, not an equilibrium tide): the ε profile, the 0.35 teardrop
+shift, the lag response time (0.05 visual s) and the warped bending are
+stand-ins chosen to read correctly on screen, in the same honesty spirit as
+the horizonsviz caption. The pre-merger shadows are still summed
+Schwarzschild-like point-mass geodesics with no retardation, Kerr
+frame-dragging or spin effects beyond the existing scalings.

@@ -15,6 +15,25 @@
  * the two centres are driven smoothly together (m1 -> Mf, m2 -> 0), so
  * the two shadows crossfade into a single remnant shadow with no pop.
  *
+ * Tidal deformation with rotational lag (schematic, mirrors horizonsviz):
+ * before the merger each capture/photon region is stretched into a
+ * volume-preserving prolate spheroid (axial semi-axis (1+eps), transverse
+ * 1/sqrt(1+eps)) whose centre is shifted 0.35*eps*r toward the companion
+ * (teardrop bias), along an axis that LAGS the line of centres by
+ * delta = clamp(Omega(d)*0.05s, 0, 0.58 rad) trailing the orbital motion
+ * (axis at phase phi-delta: ~5deg at 14M, ~17deg at 6M, ~32deg near plunge).
+ * eps is a mass-weighted, soft-capped profile normalised to ~0.02 at 14M,
+ * ~0.10 at 6M and ~0.32 at 4.2M (see tidalProfileAt), faded to exactly 0
+ * through the merger (by coalescence t~0.66) so the ringdown remnant is
+ * undeformed.
+ * The SAME deformed distance (tidalLen in the shader) drives the capture
+ * test, the closest-approach glow and minD1/minD2, so the photon rings
+ * follow the deformed shadow boundary by construction. Geodesic bending
+ * keeps the undeformed centres/directions (summed point masses) but its
+ * radial falloff uses the same warped distance, so the critical curve --
+ * not just the capture surface -- follows the deformed masses; with
+ * eps = 0 this is exactly the previous undeformed bending.
+ *
  * Timeline (t in [0,1], 24 s loop at 1x):
  *   0.00-0.30 Orbit    sep 14M -> ~11.6M, slow wide orbit
  *   0.30-0.62 Inspiral sep -> 5M, Omega ~ sep^-3/2 integrated for phase
@@ -51,6 +70,13 @@
   var PHI0 = -0.78;                /* orbital phase at t=0 (chosen so the
                                       binary axis is ~side-on at t=0.15/0.50) */
   var T_INSP_END = 0.62, T_MERGE_END = 0.68, T_COAL = 0.66;
+  var TIDE_SHIFT = 0.35;            /* teardrop bias: deformed centre shifted
+                                       this * eps * r toward the lagged companion
+                                       (shader + 2D fallback use the same fraction) */
+  var TIDE_CAP = 0.36;              /* soft cap for per-hole eps */
+  var TIDE_LAG_TAU = 0.05;          /* tidal-lag response time, visual seconds:
+                                       delta = clamp(Omega(d)*tau, 0, TIDE_LAG_MAX) */
+  var TIDE_LAG_MAX = 0.58;          /* lag cap, rad (~33 deg) */
 
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -103,6 +129,60 @@
     var k = 0.75 * Math.pow(Math.max(ratio, 1), 0.9);
     if (t >= T_MERGE_END) k = lerp(k, 2.3, smoothstep(T_MERGE_END, T_MERGE_END + 0.04, t));
     return clamp(k, 0.75, 2.9);
+  }
+  /* Schematic tidal elongation profile eps_bar(d), mean over the two holes,
+     normalised to ~0.02 at 14M, ~0.10 at 6M, ~0.32 at 4.2M (deep plunge),
+     soft-saturating at 0.34 below 3.2M. The underlying tidal scaling in
+     horizonsviz is eps_raw ~ (m_companion/m_self)*(r_self/d)^3, soft-capped;
+     here the pure cubic is too steep between 14M and 6M for this wider
+     binary (it would give 0.25 at 6M for 0.02 at 14M), so the profile is a
+     log-log (local power-law) interpolation through the anchor points
+     above: local exponent ~1.9 wide, steepening to ~3.1 through plunge
+     (6M -> 4.2M), then flattening into the cap. It is a schematic
+     normalisation, not a derived NR result (see README). Per hole the
+     profile is multiplied by the mass-weighted factor below and capped. */
+  var TIDE_D = [3.2, 4.2, 6.0, 14.0];
+  var TIDE_E = [0.34, 0.32, 0.10, 0.02];
+  function tidalProfileAt(sep) {
+    if (!(sep > TIDE_D[0])) return TIDE_E[0];
+    if (sep >= TIDE_D[TIDE_D.length - 1]) return TIDE_E[TIDE_E.length - 1];
+    for (var i = 0; i < TIDE_D.length - 1; i++) {
+      if (sep <= TIDE_D[i + 1]) {
+        var f = (Math.log(sep) - Math.log(TIDE_D[i])) /
+                (Math.log(TIDE_D[i + 1]) - Math.log(TIDE_D[i]));
+        return Math.exp(lerp(Math.log(TIDE_E[i]), Math.log(TIDE_E[i + 1]), f));
+      }
+    }
+    return TIDE_E[TIDE_E.length - 1];
+  }
+  /* Mass-weighted per-hole factor: (m_companion/m_self)*(r_capture,self/r_ref)^3
+     with r_capture = 2.04*m and r_ref = 1.02 (m=0.5). Gives ~1.09 for the
+     heavier hole and ~0.89 for the lighter one (mean ~0.99), so the anchor
+     values above describe the pair mean. */
+  function tidalWeight(selfM, compM) {
+    return (compM / selfM) * Math.pow(2.04 * selfM / 1.02, 3);
+  }
+  function tidalEpsAt(selfM, compM, sep, blend) {
+    var eps = Math.min(tidalProfileAt(sep) * tidalWeight(selfM, compM), TIDE_CAP);
+    /* Fade out through the merger: 1 at blend <= 0.08 (t <= ~0.63, so the
+       plunge peak survives), 0 at blend >= 0.65 (t >= ~0.657) — exactly
+       zero by coalescence (t ~ 0.66) and throughout ringdown. */
+    var fade = 1 - smoothstep(0.08, 0.65, clamp(blend, 0, 1));
+    return eps * fade;
+  }
+  /* Rotational tidal lag (rad), pure function of separation (hence of t):
+     delta = clamp(Omega(d)*TIDE_LAG_TAU, 0, TIDE_LAG_MAX) with Omega the same
+     visual orbital rate as the phase table (KOMEGA*d^-3/2, rad/s) evaluated
+     at d clamped below at 4.0M (plunge floor), so delta holds near its cap
+     while eps fades through the merger. ~0.086 rad (5 deg) at 14M, ~0.31 rad
+     (17.5 deg) at 6M, ~0.56 rad (32 deg) at 4M. The lagged axis is the line
+     of centres at the earlier orbital phase phi-delta (Omega > 0 here, so
+     rotated by -delta*sign(Omega) = -delta): each bulge trails its
+     companion's current direction, tips not aimed exactly at each other. */
+  function tidalLagAt(sep) {
+    var dEff = clamp(Math.max(sep, 4.0), 4.0, 14);
+    var omega = KOMEGA * Math.pow(dEff, -1.5);
+    return clamp(omega * TIDE_LAG_TAU, 0, TIDE_LAG_MAX);
   }
 
   /* Precomputed integrated table: phi(t); wave phase = 2*phi.
@@ -175,6 +255,23 @@
     var photon1 = (3.0 - 0.25 * a1) * m1 * (1 + 0.065 * ringOsc);
     var photon2 = (3.0 - 0.25 * A2) * m2;
 
+    /* Tidal elongation + lagged axes (pure functions of t). axis12 is the
+       true line of centres, hole 1 -> hole 2. The elongation/teardrop axis
+       is axisLag12: the same direction rotated by -lag in orbital phase
+       (trailing the motion, aligned with the line of centres at phi-lag;
+       Omega > 0, so -delta*sign(Omega) = -lag). Hole 1 elongates toward
+       +axisLag12, hole 2 toward -axisLag12, so each bulge trails its
+       companion's current direction by lag radians (same lag for both:
+       lag1 = lag2 = lag). eps1/eps2 fade to exactly 0 by coalescence
+       (see tidalEpsAt) and are 0 for the ringdown remnant. Both axes stay well defined
+       (from phi) even as sep -> 0, by which point eps has faded to 0. */
+    var lag = tidalLagAt(sep);
+    var cosLagP = Math.cos(phi - lag), sinLagP = Math.sin(phi - lag);
+    var axis12 = { x: -cosP, y: 0, z: -sinP };
+    var axisLag12 = { x: -cosLagP, y: 0, z: -sinLagP };
+    var eps1 = tidalEpsAt(M1, M2, sep, blend);
+    var eps2 = tidalEpsAt(M2, M1, sep, blend);
+
     var camDist = clamp(9.5 + sep * 0.72, 15.5, 20);
     /* loop crossfade: fade out at the end; fade in from a 25% floor so a
        still at exactly t=0 is dimmed but never black (and no flash cut) */
@@ -186,6 +283,10 @@
       t: t, sep: sep, phi: phi, wavePhase: 2 * phi,
       c1: c1, c2: c2,
       m1: m1, m2: m2,
+      eps1: eps1, eps2: eps2,
+      axis12: axis12, axisLag12: axisLag12,
+      lag: lag, lag1: lag, lag2: lag, lagDeg: lag * 180 / Math.PI,
+      tidalShift: TIDE_SHIFT,
       photon1: photon1, photon2: photon2,
       camDist: camDist, flash: flash, ringOsc: ringOsc,
       rippleK: rippleKAt(t), rippleAmp: rippleAmpAt(t),
@@ -215,6 +316,9 @@
     'uniform float uCamDist;',
     'uniform vec3 uC1;',
     'uniform vec3 uC2;',
+    'uniform vec3 uAxisLag;',   /* lagged tidal axis hole1->hole2 (see tidalLen) */
+    'uniform float uEps1;',
+    'uniform float uEps2;',
     'uniform float uM1;',
     'uniform float uM2;',
     'uniform float uPhoton1;',
@@ -283,6 +387,21 @@
     '  col += starLayer(dir, 13.0, 0.920, 0.130) * 1.60;',
     '  return col;',
     '}',
+    '/* Tidally deformed distance to a centre: rel is measured from the',
+    '   teardrop-shifted centre (c + toward*0.35*eps*2.04*m, computed in main);',
+    '   the axial component is scaled by 1/(1+eps) and the transverse by',
+    '   sqrt(1+eps), mapping the volume-preserving prolate spheroid (axial',
+    '   semi-axis r*(1+eps), transverse r/sqrt(1+eps)) back to a sphere of',
+    '   radius r. length(tp) < r therefore tests inside the deformed region',
+    '   for ANY r (capture 2.04*m, photon radius), so capture, glow and the',
+    '   minD photon-ring locus all follow the same deformed boundary.',
+    '   eps = 0 reduces exactly to |rel|. sqEps = sqrt(1+eps) is passed in. */',
+    'float tidalLen(vec3 rel, vec3 toward, float eps, float sqEps) {',
+    '  float ax = dot(rel, toward);',
+    '  vec3 tr = rel - toward * ax;',
+    '  vec3 tp = toward * (ax / (1.0 + eps)) + tr * sqEps;',
+    '  return length(tp);',
+    '}',
     '',
     'void main() {',
     '  vec2 uv = vUv * 2.0 - 1.0;',
@@ -311,18 +430,28 @@
     '  float glow = 0.0;',
     '  bool captured = false;',
     '  bool escaped = false;',
+    '  /* teardrop-shifted centres + deformation factors (uniforms, so this',
+    '     is once per pixel, not per step): hole 1 toward +uAxisLag, hole 2',
+    '     toward -uAxisLag, each lagging behind its companion. */',
+    '  vec3 c1s = uC1 + uAxisLag * (0.35 * uEps1 * 2.04 * uM1);',
+    '  vec3 c2s = uC2 - uAxisLag * (0.35 * uEps2 * 2.04 * uM2);',
+    '  float sqE1 = sqrt(1.0 + uEps1);',
+    '  float sqE2 = sqrt(1.0 + uEps2);',
     '',
     '  for (int i = 0; i < 88; i++) {',
-    '    vec3 rel1 = p - uC1;',
+    '    vec3 rel1 = p - uC1;   /* undeformed: geodesic bending + step size */',
     '    vec3 rel2 = p - uC2;',
     '    float r21 = dot(rel1, rel1);',
     '    float r22 = dot(rel2, rel2);',
     '    float d1 = sqrt(r21);',
     '    float d2 = sqrt(r22);',
-    '    minD1 = min(minD1, d1);',
-    '    minD2 = min(minD2, d2);',
+    '    /* deformed distances drive capture, glow and minD (photon rings) */',
+    '    float deff1 = tidalLen(p - c1s, uAxisLag, uEps1, sqE1);',
+    '    float deff2 = tidalLen(p - c2s, -uAxisLag, uEps2, sqE2);',
+    '    minD1 = min(minD1, deff1);',
+    '    minD2 = min(minD2, deff2);',
     '    minOrigin = min(minOrigin, length(p));',
-    '    if (d1 < 2.04 * uM1 || (uM2 > 0.01 && d2 < 2.04 * uM2)) {',
+    '    if (deff1 < 2.04 * uM1 || (uM2 > 0.01 && deff2 < 2.04 * uM2)) {',
     '      captured = true; break;',
     '    }',
     '    if (length(p) > max(48.0, uCamDist + 18.0) && i > 3) {',
@@ -332,18 +461,18 @@
     '    float ds = clamp(0.075 * dmin, 0.045, 2.0);',
     '    vec3 hv1 = cross(rel1, v);',
     '    float h21 = dot(hv1, hv1);',
-    '    float s1 = r21 + 0.01;',
+    '    float s1 = deff1 * deff1 + 0.01;   /* warped distance: bending follows the deformed mass distribution */',
     '    vec3 accel = -1.5 * uM1 * h21 * rel1 / (s1 * s1 * sqrt(s1));',
     '    if (uM2 > 0.001) {',
     '      vec3 hv2 = cross(rel2, v);',
     '      float h22 = dot(hv2, hv2);',
-    '      float s2 = r22 + 0.01;',
+    '      float s2 = deff2 * deff2 + 0.01;',
     '      accel += -1.5 * uM2 * h22 * rel2 / (s2 * s2 * sqrt(s2));',
     '    }',
-    '    float gd1 = (d1 - uPhoton1) / (0.35 * uM1 + 0.04);',
+    '    float gd1 = (deff1 - uPhoton1) / (0.35 * uM1 + 0.04);',
     '    glow += trans * exp(-gd1 * gd1) * ds;',
     '    if (uM2 > 0.01) {',
-    '      float gd2 = (d2 - uPhoton2) / (0.35 * uM2 + 0.04);',
+    '      float gd2 = (deff2 - uPhoton2) / (0.35 * uM2 + 0.04);',
     '      glow += trans * exp(-gd2 * gd2) * ds;',
     '    }',
     '    v += accel * ds;',
@@ -370,6 +499,9 @@
     '  }',
     '',
     '  vec3 col = accCol;',
+    '  /* minD1/minD2 are minima of the DEFORMED distance deff, so the',
+    '     timeout-shadow test and both explicit photon rings below follow',
+    '     the tidally elongated shadow boundary, not the undeformed sphere. */',
     '  bool timeoutDark = (!captured && !escaped',
     '    && (minD1 < uPhoton1 + 0.40 * uM1',
     '        || (uM2 > 0.05 && minD2 < uPhoton2 + 0.40 * uM2))',
@@ -462,7 +594,8 @@
         new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       U = {};
       var names = ['uRes', 'uAzimuth', 'uElevation', 'uCamDist',
-        'uC1', 'uC2', 'uM1', 'uM2', 'uPhoton1', 'uPhoton2', 'uPhase',
+        'uC1', 'uC2', 'uAxisLag', 'uEps1', 'uEps2', 'uM1', 'uM2',
+        'uPhoton1', 'uPhoton2', 'uPhase',
         'uWavePhase', 'uRippleK', 'uRippleAmp', 'uFlash', 'uRingOsc', 'uFade'];
       for (var i = 0; i < names.length; i++) {
         U[names[i]] = gl.getUniformLocation(program, names[i]);
@@ -494,6 +627,10 @@
         gl.uniform1f(U.uCamDist, view.camDist);
         gl.uniform3f(U.uC1, st.c1.x, st.c1.y, st.c1.z);
         gl.uniform3f(U.uC2, st.c2.x, st.c2.y, st.c2.z);
+        var axLag = st.axisLag12 || st.axis12 || { x: 1, y: 0, z: 0 };
+        gl.uniform3f(U.uAxisLag, axLag.x, axLag.y, axLag.z);
+        gl.uniform1f(U.uEps1, st.eps1 || 0);
+        gl.uniform1f(U.uEps2, st.eps2 || 0);
         gl.uniform1f(U.uM1, st.m1);
         gl.uniform1f(U.uM2, st.m2);
         gl.uniform1f(U.uPhoton1, st.photon1);
@@ -608,42 +745,85 @@
           }
         }
 
+        /* Tidal lag in the fallback too: axisLag12 (line of centres rotated
+           by -lag trailing the orbit) is hole 1's elongation direction;
+           hole 2 elongates toward -axisLag12. With eps = 0 (ringdown) the
+           ellipses below reduce exactly to the old discs. */
+        var axLagF = st.axisLag12 || st.axis12 || { x: 1, y: 0, z: 0 };
         var holes = [
-          { c: st.c1, m: st.m1, photon: st.photon1, remnant: true },
-          { c: st.c2, m: st.m2, photon: st.photon2, remnant: false }
+          { c: st.c1, m: st.m1, photon: st.photon1, remnant: true,
+            eps: st.eps1 || 0, toward: axLagF },
+          { c: st.c2, m: st.m2, photon: st.photon2, remnant: false,
+            eps: st.eps2 || 0,
+            toward: { x: -axLagF.x, y: -axLagF.y, z: -axLagF.z } }
         ];
 
-        /* No disks in the fallback either: black shadow disc + photon ring
-           only, over the starfield and GW ripple rings. */
+        /* No disks in the fallback either: black shadow silhouette + photon
+           ring only, over the starfield and GW ripple rings. The silhouette
+           is the projected ellipse of the same tidally elongated,
+           centre-shifted spheroid used in the WebGL capture test
+           (orthographic silhouette: Q = B^2 I + (A^2-B^2) pa pa^T in the
+           screen basis, eigen-decomposed below, as in horizonsviz). */
         function drawHole(h) {
           if (h.m <= 0.005 || h.photon <= 0.01) return;
-          var pc = project(h.c);
-          var sc = scale0 * pc.persp;
+          var shiftFrac = (typeof st.tidalShift === 'number') ? st.tidalShift : 0.35;
           var osc = h.remnant ? st.ringOsc : 0;
-          var shadowR = h.photon * 1.38 * sc * (1 + 0.065 * osc);
+          var rBaseW = h.photon * 1.38 * (1 + 0.065 * osc); /* world units */
+          var cc = {
+            x: h.c.x + h.toward.x * shiftFrac * h.eps * rBaseW,
+            y: h.c.y + h.toward.y * shiftFrac * h.eps * rBaseW,
+            z: h.c.z + h.toward.z * shiftFrac * h.eps * rBaseW
+          };
+          var pc = project(cc);
+          var sc = scale0 * pc.persp;
+          var shadowR = rBaseW * sc;
+          var semiAxW = rBaseW * (1 + h.eps);
+          var semiTrW = rBaseW / Math.sqrt(1 + h.eps);
+          var upW = { x: pfwd.x * Math.sin(el), y: Math.cos(el), z: pfwd.z * Math.sin(el) };
+          var pax = h.toward.x * right.x + h.toward.y * right.y + h.toward.z * right.z;
+          var pay = -(h.toward.x * upW.x + h.toward.y * upW.y + h.toward.z * upW.z);
+          var dd = semiAxW * semiAxW - semiTrW * semiTrW;
+          var qxx = semiTrW * semiTrW + dd * pax * pax;
+          var qyy = semiTrW * semiTrW + dd * pay * pay;
+          var qxy = dd * pax * pay;
+          var avg = 0.5 * (qxx + qyy);
+          var disc = Math.sqrt(Math.max(0, 0.25 * (qxx - qyy) * (qxx - qyy) + qxy * qxy));
+          var lamMax = Math.max(0, avg + disc), lamMin = Math.max(0, avg - disc);
+          var semiMajor = Math.sqrt(lamMax) * sc;
+          var semiMinor = Math.sqrt(lamMin) * sc;
+          var v1x = lamMax - qyy, v1y = qxy, v2x = qxy, v2y = lamMax - qxx;
+          var evx = (v1x * v1x + v1y * v1y >= v2x * v2x + v2y * v2y) ? v1x : v2x;
+          var evy = (v1x * v1x + v1y * v1y >= v2x * v2x + v2y * v2y) ? v1y : v2y;
+          var rot = (evx === 0 && evy === 0) ? 0 : Math.atan2(evy, evx);
+          var maxSemi = Math.max(semiMajor, semiMinor, shadowR);
           var fade2 = h.remnant ? 1 : clamp(h.m * 2.2, 0.2, 1);
           var ringA = clamp(fade2 * (1 + 0.4 * osc) * (1 + 0.15 * st.flash), 0, 1);
           /* faint lensed-starlight halo just outside the shadow */
-          var halo = ctx.createRadialGradient(pc.x, pc.y, shadowR * 0.9, pc.x, pc.y, shadowR * 1.55);
+          var halo = ctx.createRadialGradient(pc.x, pc.y, maxSemi * 0.9, pc.x, pc.y, maxSemi * 1.55);
           halo.addColorStop(0, 'rgba(240,225,190,0)');
           halo.addColorStop(0.55, 'rgba(240,225,190,' + (0.10 * fade2).toFixed(3) + ')');
           halo.addColorStop(1, 'rgba(240,225,190,0)');
           ctx.fillStyle = halo;
           ctx.beginPath();
-          ctx.arc(pc.x, pc.y, shadowR * 1.55, 0, 6.2832);
+          ctx.arc(pc.x, pc.y, maxSemi * 1.55, 0, 6.2832);
           ctx.fill();
-          /* shadow */
-          var shG = ctx.createRadialGradient(pc.x, pc.y, shadowR * 0.55, pc.x, pc.y, shadowR * 1.02);
+          /* shadow: ellipse-clipped black fill */
+          var shG = ctx.createRadialGradient(pc.x, pc.y, maxSemi * 0.55, pc.x, pc.y, maxSemi * 1.02);
           shG.addColorStop(0, '#000000');
           shG.addColorStop(0.88, '#000000');
           shG.addColorStop(1, 'rgba(0,0,0,0.65)');
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(pc.x, pc.y, Math.max(semiMajor, 0.01), Math.max(semiMinor, 0.01), rot, 0, 6.2832);
+          ctx.clip();
           ctx.fillStyle = shG;
+          ctx.fillRect(pc.x - maxSemi, pc.y - maxSemi, maxSemi * 2, maxSemi * 2);
+          ctx.restore();
+          /* photon ring (white/amber) on the deformed silhouette,
+             oscillating in ringdown */
+          var ringF = 1.04 * (1 + 0.04 * osc);
           ctx.beginPath();
-          ctx.arc(pc.x, pc.y, shadowR * 1.02, 0, 6.2832);
-          ctx.fill();
-          /* photon ring (white/amber), oscillating in ringdown */
-          ctx.beginPath();
-          ctx.arc(pc.x, pc.y, shadowR * 1.04 * (1 + 0.04 * osc), 0, 6.2832);
+          ctx.ellipse(pc.x, pc.y, semiMajor * ringF, semiMinor * ringF, rot, 0, 6.2832);
           ctx.lineWidth = Math.max(1.2, S * 0.005);
           ctx.strokeStyle = 'rgba(255,240,205,' + (0.95 * ringA).toFixed(3) + ')';
           ctx.shadowBlur = S * 0.02;
@@ -931,6 +1111,10 @@
       sepAt: sepAt,
       stageAt: stageAt,
       orbitsBeforeInspiralEnd: orbitsBefore(T_INSP_END),
+      tidalProfileAt: tidalProfileAt, tidalEpsAt: tidalEpsAt,
+      tidalLagAt: tidalLagAt, tidalWeight: tidalWeight,
+      TIDE_CAP: TIDE_CAP, TIDE_SHIFT: TIDE_SHIFT,
+      TIDE_LAG_TAU: TIDE_LAG_TAU, TIDE_LAG_MAX: TIDE_LAG_MAX,
       TOTAL_SEC: TOTAL_SEC,
       M1: M1, M2: M2, MF: MF, CHI_F: CHI_F
     };

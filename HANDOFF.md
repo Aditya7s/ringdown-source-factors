@@ -200,6 +200,7 @@ integration + papers.json 24 entries).
 | Stage-05 papers | **Done + integrated**: 6 new charts (Mitman44, Dhani mirror/mixing, BMS-CCE, Gao greedy, Baibhav bias); see §3 stage-5 table |
 | New graphics (photon/ringdownviz/spectrogram/area) | **Done + integrated**: live pages `website/photon/`, `website/ringdownviz/` (?t=&still=1), 8 GIFs+posters, gallery 23 entries; QA raw frames regenerable, not committed |
 | Five more 3D showcases | **Done + integrated**: `horizonsviz/` (3D horizon merger, below the kept 2D area GIF), `excitationviz/`, `nonlinearviz/`, `foundationsviz/`, `surrogatesviz/` (real postmerger grid `surrogate_grid.json`); 15 GIFs, gallery 38 entries, 8 shader iframes total |
+| 3D quality round | **Done**: audit `docs/audit-3d-quality.md`; tidal lag deformation in binary+horizonsviz (δ→~32°, ε→0.27); ringdownviz→WebGL (limb rename, b_crit ref); photon caption, excitation disclaimer, hero/horizons copy fixes; back-links target=_top |
 | Hero perf | Committed & measured under SwiftShader (paused +0 frames, slider +1, Low tier). Offscreen IO + adaptive step-down still only code-inspected headless; real-GPU drive outstanding |
 | Known minor defects | Headless-only: hidden hero backing store falls back to window size (corrected on return); 1280px tab bar scrolls (by design); print hero canvas may be blank (pre-existing) |
 

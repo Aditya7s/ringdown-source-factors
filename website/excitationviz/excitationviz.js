@@ -1,7 +1,7 @@
 /*
  * excitationviz/excitationviz.js — excitation-factor showcase
  *
- * A Kerr remnant is struck by an incoming perturbation wavefront, rings with
+ * A perturbation wavefront reaches a Kerr remnant stand-in, whose tones ring,
  * surface glow following the real stage-1 BBH:0305 overtone amplitudes, and
  * then (last third of the loop) an on-canvas ladder panel factorises each
  * tone: C_n = E_n x T_n. Sibling of ../binary (chrome, URL contract, capture
@@ -14,7 +14,7 @@
  *   spin axis, drag to orbit. The incoming wavefront is an expanding
  *   spherical shell (carrier bands + envelope, limb-brightened arc) centred
  *   far to the left at the default camera; it reaches the spheroid at
- *   t = 0.15 (strike flash). Surface glow afterwards follows the summed
+ *   t = 0.15 (flash at closest approach). Surface glow afterwards follows the summed
  *   fitted waveform h(tau) = sum_n C_n exp(-i omega_n tau)
  *   (magnitude |h| drives brightness; an m=2 lobe pattern rotates with
  *   arg h; tint runs gold (overtone-rich) -> sky (fundamental only)).
@@ -201,7 +201,7 @@
 
   var STAGES = [
     { key: 'approach', name: 'Approach', t0: 0.00, t1: 0.15,
-      text: 'A perturbation wavefront speeds in from the left and strikes the remnant at t≈0.15 — ' +
+      text: 'A perturbation wavefront speeds in from the left and reaches the remnant stand-in at t≈0.15 — ' +
             'the merger that populates the tones C_n.' },
     { key: 'ringing', name: 'Ringing', t0: 0.15, t1: 0.55,
       text: 'Glow follows |Σ C_n e^(−iωn τ)| (stage-1 BBH:0305 fit): overtones beat, then decay ' +

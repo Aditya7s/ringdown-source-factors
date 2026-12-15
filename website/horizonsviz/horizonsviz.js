@@ -28,6 +28,30 @@
  * equal-area sphere discards that oblateness — it is a schematic
  * device, and the on-page caption says so.
  *
+ * Tidal deformation (schematic): before the merge each sphere is stretched
+ * into a volume-preserving prolate spheroid along an axis that LAGS the
+ * line of centres by delta, trailing behind the orbital motion (tidal lag:
+ * the bulge points slightly backward relative to the companion's current
+ * position, as if aligned with the line of centres at the earlier phase
+ * phi - delta; delta = clamp(Omega(d) * 0.12s, 0, 0.55 rad) with Omega the
+ * visual orbital rate KOMEGA*d^-3/2 — ~5 deg at d = 7.2M, ~31 deg at touch).
+ * It is a teardrop/egg biased along that lagged axis (the ellipsoid centre
+ * is shifted slightly along it, see tidalDistance() in the shader), and the
+ * surface grid shears tangentially by up to ~0.70*eps rad near the
+ * companion-facing equator, so the warp reads as rotational dragging
+ * rather than a static stretch. The fractional elongation
+ * eps follows the Newtonian tidal scaling
+ * eps_raw = 10 * (m_companion/m_self) * (r_self/d)^3, soft-capped at 0.34
+ * (so it saturates near touch instead of diverging as d -> 0), and fades by
+ * (1 - mergeBlend) as the individual horizons give way to the common
+ * horizon. eps ~= 0.02 at d = 7.2M, ~0.08-0.10 at d = 4.2M and ~0.25-0.27 at
+ * sphere touch (d = r1 + r2 = 1.96M), per hole (see computeState). Axial
+ * semi-axis = r*(1+eps), transverse = r/sqrt(1+eps): volume is preserved
+ * (exactly for this scaling, hence to first order). Real apparent horizons
+ * in numerical relativity deform more strongly and a common horizon forms
+ * before the individual horizons touch — that is not simulated here; the
+ * elongation and the slightly earlier smooth-min neck are stand-ins.
+ *
  * A(t) is a SCHEMATIC monotonic interpolation Ai -> Af during the merger
  * (smoothstep over t = 0.55..0.70); only its endpoints are the
  * isolated-Kerr estimates above. It is NOT a measured Horizons.h5
@@ -84,11 +108,20 @@
   var CHI_F = 0.6920851868170271;
   var KAPPA_HAT = 0.2096;              /* kappa-hat(chi_f) ~ 0.20960, horizons.json grid */
   var TAU220_MF = 12.33;               /* real (2,2,0) damping time, Mf units */
-  var KOMEGA = 12.0;                   /* visual Omega = KOMEGA * sep^-3/2 (rad/s), tapered in merger */
-  var PHI0 = -0.99;                    /* orbital phase at t=0 (tuned: pair/peanut axis side-on near t=0.20/0.50/0.62) */
+  var KOMEGA = 14.0;                   /* visual Omega = KOMEGA * sep^-3/2 (rad/s), tapered in merger */
+  var PHI0 = 2.00;                     /* orbital phase at t=0 (retuned after the chirp retiming:
+                                          pair axis side-on near t=0.20/0.45/0.62, readable at 0.09/0.50/0.54) */
   var T_TOUCH0 = 0.35, T_MERGE0 = 0.55, T_MERGE1 = 0.70;
   var TAU_VIS = 0.10;                  /* settling e-folding, in t units (visual) */
   var PERIOD_VIS = 0.075;              /* settling period, in t units (visual) */
+  var TIDE_K = 10.0;                   /* normalisation of the Newtonian tidal scaling eps_raw */
+  var TIDE_CAP = 0.34;                 /* soft-cap asymptote for eps (saturates near touch) */
+  var TIDE_SHIFT = 0.35;               /* teardrop bias: ellipsoid centre shifted this * eps * r
+                                          toward the companion (shader uses the same fraction) */
+  var TIDE_LAG_TAU = 0.12;             /* tidal-lag response time, visual seconds: delta = Omega(d)*tau */
+  var TIDE_LAG_MAX = 0.55;             /* lag cap, rad (~31.5 deg) */
+  var TIDE_TWIST = 0.70;               /* grid tangential shear coefficient: twist(rad) <= TIDE_TWIST*eps
+                                          (shader hard-codes the same 0.70) */
 
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -106,7 +139,16 @@
     }
     if (t <= T_MERGE0) {
       var u = (t - T_TOUCH0) / (T_MERGE0 - T_TOUCH0);
-      return 4.2 - 2.35 * Math.pow(u, 1.6);           /* 4.2 -> 1.85 (touch at sep=1.961) */
+      /* Chirp plunge profile (supersedes the old u^1.6): separation falls
+         rapidly into the close regime (4.2M at t=0.35 -> ~2.9M at t=0.45,
+         ~2.36M at t=0.50) and then whirls there while closing slowly to
+         touch (sep = r1+r2 = 1.961M at t~0.539, 1.85M at t=0.55). With
+         Omega ∝ sep^-3/2 the pair spins up dramatically: ~0.29 orbits in
+         t=0..0.1 vs ~1.42 orbits in t=0.44..0.54 (last 0.1 before touch),
+         ~1.87 orbits in the last 15% before touch (t=0.39..0.54), ~3.7
+         orbits total before the merger band. Anchors at t=0.35/0.55 and
+         the touch time are unchanged. */
+      return 4.2 - 2.35 * Math.pow(u, 0.85);          /* 4.2 -> 1.85 (touch at sep=1.961, t~0.54) */
     }
     if (t < T_MERGE1) {
       var u2 = (t - T_MERGE0) / (T_MERGE1 - T_MERGE0);
@@ -128,11 +170,48 @@
   }
   /* smooth-min strength: small before touch (no bridging of the gap),
      peaks mid-merger (the neck), relaxes to ~0.1 as the remnant becomes
-     a single sphere (at coincidence smin would otherwise shrink it) */
+     a single sphere (at coincidence smin would otherwise shrink it).
+     The rise now starts at t = 0.50 (was 0.52) so a common-horizon neck
+     begins to form just as the tidally elongated tips meet, slightly
+     before the undeformed sphere centres reach d = r1 + r2 (t ~ 0.54). */
   function smoothKAt(t) {
-    var up = smoothstep(0.52, 0.62, t);
+    var up = smoothstep(0.50, 0.62, t);
     var down = 1 - smoothstep(0.64, 0.70, t);
     return 0.08 + 0.34 * up * down;
+  }
+  /* Schematic tidal elongation (fractional, per hole). Newtonian tidal
+     scaling: distortion ~ (tidal acceleration across the hole)/(its own
+     gravity) ~ (m_companion/m_self)*(r_self/d)^3, i.e. roughly the
+     (r_companion/d)^3 scaling since r_i is roughly proportional to m_i.
+     Soft-capped: eps = CAP*raw/(CAP+raw) (behaves like raw when small,
+     saturates at CAP near touch instead of diverging as d -> 0; d is
+     also clamped below at sphere-touch separation). Fades with
+     (1 - mergeBlend) as the individual horizons are replaced by the
+     common horizon, so the settled remnant is again a sphere (plus the
+     separate settling wobble). */
+  function tidalEpsAt(selfR, selfFrac, compFrac, sep, blend) {
+    var dEff = Math.max(sep, R1 + R2);
+    var raw = TIDE_K * (compFrac / selfFrac) * Math.pow(selfR / dEff, 3);
+    var capped = TIDE_CAP * raw / (TIDE_CAP + raw);
+    return capped * (1 - clamp(blend, 0, 1));
+  }
+  /* Rotational tidal lag (rad), pure function of separation (hence of t).
+     delta = clamp(Omega(d) * TIDE_LAG_TAU, 0, TIDE_LAG_MAX), with Omega the
+     same visual orbital rate used for the phase table (KOMEGA * d^-3/2,
+     rad/s) but evaluated at the clamped separation and WITHOUT the merger
+     taper, so delta holds its touch value while eps fades through the
+     merger instead of swinging back. ~0.087 rad (5 deg) at d = 7.2M,
+     ~0.20 rad (11 deg) at 4.2M, capped at 0.55 rad (31.5 deg) at touch
+     (reached at d ~2.1M). The lagged
+     axis is the line of centres at the earlier orbital phase phi - delta:
+     in (x,z) angle terms (orbital phase increases with phi) the axis is
+     rotated by -delta from unit(c_companion - c_self) for each hole, i.e.
+     it trails the companion's current direction. Both holes share the
+     same delta (reported as lag1 = lag2). */
+  function tidalLagAt(sep) {
+    var dEff = Math.max(sep, R1 + R2);
+    var omega = KOMEGA * Math.pow(dEff, -1.5);
+    return clamp(omega * TIDE_LAG_TAU, 0, TIDE_LAG_MAX);
   }
   function ringOscAt(t) {
     if (t < T_MERGE1) return 0;
@@ -182,15 +261,16 @@
   var STAGES = [
     { key: 'orbit', name: 'Orbit', t0: 0.00, t1: 0.20,
       text: 'Two horizon spheres (r1 = 1.084M, r2 = 0.877M from their areas) circle their centre of mass ' +
-            'at \u2248 7.2M separation. No disk: vacuum.' },
+            'at \u2248 7.2M separation, still nearly round (tidal stretch \u2248 2%). No disk: vacuum.' },
     { key: 'inspiral', name: 'Inspiral', t0: 0.20, t1: 0.35,
-      text: 'Waves shrink the orbit (\u2248 5.8M \u2192 4.2M); the grid shows the horizons barely change shape yet ' +
-            '\u2014 most area arrives at merger.' },
+      text: 'Waves shrink the orbit (\u2248 5.8M \u2192 4.2M); each horizon bulges toward its companion but lags ' +
+            'behind the orbit (schematic tidal lag, \u2248 10% stretch by 4.2M) \u2014 area mostly arrives at merger.' },
     { key: 'touch', name: 'Touch', t0: 0.35, t1: 0.55,
-      text: 'Plunge: separation falls to the touching point r1 + r2 \u2248 1.96M near this band\u2019s end. ' +
-            'Still vacuum \u2014 no matter, no disk.' },
+      text: 'Plunge: whirling ever faster, the lagging tips meet before the sphere centres reach r1 + r2 \u2248 1.96M ' +
+            '(near its end) and a neck starts to form. Still vacuum \u2014 no matter, no disk.' },
     { key: 'merge', name: 'Merge', t0: 0.55, t1: 0.70,
-      text: 'Common horizon: the spheres fuse through a smooth neck. A(t) is a schematic interpolation; ' +
+      text: 'Common horizon: the deformed horizons fuse through a smooth neck; the individual ' +
+            'elongation fades as the common horizon takes over. A(t) is a schematic interpolation; ' +
             'endpoints are the isolated-Kerr estimates (Ai \u2192 Af, \u00D71.605).' },
     { key: 'settling', name: 'Settling', t0: 0.70, t1: 1.01,
       text: 'Remnant sphere r = 1.767M settles with a damped wobble; Af/Ai = 1.605. Real: \u03C7f \u2248 0.692085, ' +
@@ -225,6 +305,22 @@
     var r1 = lerp(R1, RF, morph) * breath;
     var r2 = lerp(R2, RF, morph) * breath;
 
+    /* Tidal elongation per hole + the (pure function of t) axes. axis12 is
+       the true line of centres, hole 1 -> hole 2. The elongation/teardrop
+       axis is axisLag12: the same direction rotated by -lag in orbital
+       phase (trailing the motion, aligned with the line of centres at
+       phi - lag). Hole 1 elongates toward +axisLag12, hole 2 toward
+       -axisLag12, so each bulge trails its companion's current direction
+       by lag radians (same lag for both holes: lag1 = lag2 = lag).
+       Both axes stay well defined (from phi) even as sep -> 0, by which
+       point eps has faded to 0 with (1 - blend). */
+    var axis12 = { x: -cosP, y: 0, z: -sinP };
+    var lag = tidalLagAt(sep);
+    var cosLagP = Math.cos(phi - lag), sinLagP = Math.sin(phi - lag);
+    var axisLag12 = { x: -cosLagP, y: 0, z: -sinLagP };
+    var eps1 = tidalEpsAt(R1, M1FRAC, M2FRAC, sep, blend);
+    var eps2 = tidalEpsAt(R2, M2FRAC, M1FRAC, sep, blend);
+
     var area = areaAt(t);
     var camDist = camDistAt(sep, r1, r2);
     /* loop crossfade: fade out at the end; fade in from a 25% floor so a
@@ -236,6 +332,9 @@
     return {
       t: t, sep: sep, phi: phi,
       c1: c1, c2: c2, r1: r1, r2: r2,
+      eps1: eps1, eps2: eps2, axis12: axis12, axisLag12: axisLag12,
+      lag: lag, lag1: lag, lag2: lag, lagDeg: lag * 180 / Math.PI,
+      tidalShift: TIDE_SHIFT, tidalTwist: TIDE_TWIST,
       blend: blend, kSmooth: smoothKAt(t), ringOsc: ringOsc,
       area: area, areaRatio: area / AI,
       camDist: camDist,
@@ -267,6 +366,11 @@
     'uniform float uCamDist;',
     'uniform vec3 uC1;',
     'uniform vec3 uC2;',
+    'uniform vec3 uAxis;',   /* LAGGED elongation axis hole1 -> hole2: line of centres
+                                rotated by -lag trailing orbital motion (pure function of t);
+                                hole 1 elongates along +uAxis, hole 2 along -uAxis */
+    'uniform float uEps1;',  /* tidal elongation of hole 1 toward hole 2 */
+    'uniform float uEps2;',  /* tidal elongation of hole 2 toward hole 1 */
     'uniform float uR1;',
     'uniform float uR2;',
     'uniform float uK;',
@@ -293,6 +397,10 @@
     '  vec3 tint = mix(vec3(0.72, 0.84, 1.0), vec3(1.0, 0.90, 0.74), step(0.78, rnd.y));',
     '  return tint * star * bright;',
     '}',
+    '/* background starfield is deliberately NOT gravitationally deflected:',
+    '   this raymarcher casts straight camera rays (no gravitational lensing',
+    '   or geodesic bending in this schematic), and deflecting only the backdrop would risk artifacts',
+    '   without adding horizon information. So: plain procedural stars. */',
     'vec3 background(vec3 dir) {',
     '  float h = dir.y * 0.5 + 0.5;',
     '  vec3 col = mix(vec3(0.006, 0.0045, 0.012), vec3(0.0015, 0.003, 0.008), h);',
@@ -310,11 +418,30 @@
     'vec3 wobbleScale() {',
     '  return vec3(1.0 + 0.075 * uWobble, 1.0 - 0.045 * uWobble, 1.0 - 0.028 * uWobble);',
     '}',
+    '/* Tidally deformed horizon: volume-preserving prolate spheroid elongated',
+    '   along toward (unit axis to the companion). Local coords rel to the',
+    '   centre shifted slightly toward the companion (teardrop bias, 0.35*eps*r):',
+    '   axial semi-axis r*(1+eps), transverse r/sqrt(1+eps) — the sample point is',
+    '   mapped back to sphere coords by scaling the axial coordinate by',
+    '   1/(1+eps) and the transverse by sqrt(1+eps). Dividing by sqrt(1+eps)',
+    '   (the largest singular value of that map) makes the result a',
+    '   conservative distance underestimate, safe for sphere tracing. */',
+    'float tidalDist(vec3 q, vec3 c, float r, vec3 toward, float eps) {',
+    '  vec3 cc = c + toward * (0.35 * eps * r);',
+    '  vec3 rel = q - cc;',
+    '  float ax = dot(rel, toward);',
+    '  vec3 tr = rel - toward * ax;',
+    '  vec3 tp = toward * (ax / (1.0 + eps)) + tr * sqrt(1.0 + eps);',
+    '  return (length(tp) - r) / sqrt(1.0 + eps);',
+    '}',
     'float scene(vec3 p) {',
     '  vec3 sc = wobbleScale();',
     '  vec3 q = p / sc;',
-    '  float d1 = length(q - uC1 / sc) - uR1;',
-    '  float d2 = length(q - uC2 / sc) - uR2;',
+    '  /* tidal axis in q-space (wobble is zero whenever eps > 0, so this is',
+    '     just uAxis in practice; eps has faded to 0 by the settling phase) */',
+    '  vec3 axisQ = normalize(uAxis / sc);',
+    '  float d1 = tidalDist(q, uC1 / sc, uR1, axisQ, uEps1);',
+    '  float d2 = tidalDist(q, uC2 / sc, uR2, -axisQ, uEps2);',
     '  return smin(d1, d2, uK) * 0.98;',
     '}',
     'vec3 calcNormal(vec3 p) {',
@@ -376,15 +503,44 @@
     '    col = vec3(0.010, 0.014, 0.020) + diff * vec3(0.026, 0.034, 0.046);',
     '    /* latitude/longitude grid: direction from the nearer centre,',
     '       blended toward the origin through the merger so the grid',
-    '       stretches across the neck instead of tearing at a seam; the',
-    '       frame co-rotates with the binary (uPhase) */',
-    '    float d1r = length(hitP - uC1) - uR1;',
-    '    float d2r = length(hitP - uC2) - uR2;',
-    '    vec3 cN = mix(uC1, uC2, smoothstep(-0.4, 0.4, d1r - d2r));',
+    '       stretches across the neck instead of tearing at a seam (the',
+    '       nearer-centre weight is widened to +/-1.8 in d1-d2 so the source',
+    '       hands over smoothly across the deformed neck, avoiding a kink); the',
+    '       frame co-rotates with the binary (uPhase). The direction is taken',
+    '       in the same tidally deformed local coordinates as the SDF',
+    '       (axial component scaled by 1/(1+eps), transverse by sqrt(1+eps),',
+    '       from the shifted ellipsoid centre), so grid lines stretch with',
+    '       the deformed surface instead of clinging to the undeformed sphere. */',
+    '    vec3 c1s = uC1 + uAxis * (0.35 * uEps1 * uR1);',
+    '    vec3 c2s = uC2 - uAxis * (0.35 * uEps2 * uR2);',
+    '    float d1r = length(hitP - c1s) - uR1;',
+    '    float d2r = length(hitP - c2s) - uR2;',
+    '    float wNear = smoothstep(-1.8, 1.8, d1r - d2r);',
+    '    vec3 cN = mix(c1s, c2s, wNear);',
+    '    float epsN = mix(uEps1, uEps2, wNear);',
     '    vec3 gridSrc = mix(cN, vec3(0.0), uBlend);',
-    '    vec3 ld = normalize(hitP - gridSrc + vec3(1e-5));',
+    '    vec3 ldRaw = hitP - gridSrc + vec3(1e-5);',
+    '    float ldAx = dot(ldRaw, uAxis);',
+    '    vec3 ldTr = ldRaw - uAxis * ldAx;',
+    '    vec3 ld = normalize(uAxis * (ldAx / (1.0 + epsN)) + ldTr * sqrt(1.0 + epsN));',
     '    float cp = cos(-uPhase), sp = sin(-uPhase);',
     '    vec3 lg = vec3(cp * ld.x - sp * ld.z, ld.y, sp * ld.x + cp * ld.z);',
+    '    /* tangential shear (rotational dragging of the surface grid): rotate',
+    '       the local longitude by a small trailing twist that grows with eps,',
+    '       peaks at the equator (1-lg.y^2: nil at the poles) on the side',
+    '       facing the companion (faceX = -1 for hole 1, +1 for hole 2 in this',
+    '       co-rotating frame, blended by wNear), and vanishes on the far side.',
+    '       Max twist = 0.70*eps rad (~6 deg at eps=0.15, ~10 deg at touch).',
+    '       Rotating lg.xz by +twist shifts iso-longitude contours to smaller',
+    '       longitude = trailing behind the orbital motion. */',
+    '    float faceX = mix(-1.0, 1.0, wNear);',
+    '    float horizLen = length(lg.xz) + 1e-5;',
+    '    float facing = clamp(0.5 + 0.5 * dot(lg.xz / horizLen, vec2(faceX, 0.0)), 0.0, 1.0);',
+    '    float twist = 0.70 * epsN * (1.0 - lg.y * lg.y) * facing;',
+    '    float ctw = cos(twist), stw = sin(twist);',
+    '    float lgx2 = ctw * lg.x - stw * lg.z;',
+    '    float lgz2 = stw * lg.x + ctw * lg.z;',
+    '    lg.x = lgx2; lg.z = lgz2;',
     '    float lon = atan(lg.z, lg.x);',
     '    float lonLine = gridLine(lon / 6.2831853 * 12.0, 0.015, 0.10)',
     '                  * (0.45 + 0.55 * (1.0 - abs(lg.y)));',
@@ -459,7 +615,7 @@
         new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       U = {};
       var names = ['uRes', 'uAzimuth', 'uElevation', 'uCamDist',
-        'uC1', 'uC2', 'uR1', 'uR2', 'uK', 'uWobble', 'uPhase', 'uBlend',
+        'uC1', 'uC2', 'uAxis', 'uEps1', 'uEps2', 'uR1', 'uR2', 'uK', 'uWobble', 'uPhase', 'uBlend',
         'uMergeGlow', 'uFade'];
       for (var i = 0; i < names.length; i++) {
         U[names[i]] = gl.getUniformLocation(program, names[i]);
@@ -491,6 +647,9 @@
         gl.uniform1f(U.uCamDist, view.camDist);
         gl.uniform3f(U.uC1, st.c1.x, st.c1.y, st.c1.z);
         gl.uniform3f(U.uC2, st.c2.x, st.c2.y, st.c2.z);
+        gl.uniform3f(U.uAxis, st.axisLag12.x, st.axisLag12.y, st.axisLag12.z);
+        gl.uniform1f(U.uEps1, st.eps1);
+        gl.uniform1f(U.uEps2, st.eps2);
         gl.uniform1f(U.uR1, st.r1);
         gl.uniform1f(U.uR2, st.r2);
         gl.uniform1f(U.uK, st.kSmooth);
@@ -566,25 +725,56 @@
           ctx.arc(stt.x * W, stt.y * H, stt.r * (S / 900 + 0.4) + 0.4, 0, 6.2832);
           ctx.fill();
         }
-        /* schematic spheres, far to near; the same dark fill makes the
-           overlapping pair read as one body through the merger */
+        /* schematic spheroids, far to near; the same dark fill makes the
+           overlapping pair read as one body through the merger. The 2D
+           fallback draws the projected silhouette ellipse of the same
+           tidally elongated, centre-shifted spheroid used in the WebGL SDF
+           (orthographic silhouette of a spheroid: Q = B^2 I + (A^2-B^2) pa pa^T
+           in screen basis, eigen-decomposed below). With eps = 0 this
+           reduces exactly to the old disc. */
         var holes = [
-          { c: st.c1, r: st.r1 },
-          { c: st.c2, r: st.r2 }
+          { c: st.c1, r: st.r1, eps: st.eps1 || 0, toward: st.axisLag12 },
+          { c: st.c2, r: st.r2, eps: st.eps2 || 0,
+            toward: { x: -st.axisLag12.x, y: -st.axisLag12.y, z: -st.axisLag12.z } }
         ];
         holes.sort(function (a, b) {
           return project(a.c).toward - project(b.c).toward;
         });
         function drawHole(h) {
-          var pc = project(h.c);
+          var shiftFrac = (typeof st.tidalShift === 'number') ? st.tidalShift : 0.35;
+          var cc = {
+            x: h.c.x + h.toward.x * shiftFrac * h.eps * h.r,
+            y: h.c.y + h.toward.y * shiftFrac * h.eps * h.r,
+            z: h.c.z + h.toward.z * shiftFrac * h.eps * h.r
+          };
+          var pc = project(cc);
           var R = h.r * scale0 * pc.persp;
           if (R < 1) return;
+          var semiAx = h.r * (1 + h.eps);
+          var semiTr = h.r / Math.sqrt(1 + h.eps);
+          var upW = { x: pfwd.x * Math.sin(el), y: Math.cos(el), z: pfwd.z * Math.sin(el) };
+          var pax = h.toward.x * right.x + h.toward.y * right.y + h.toward.z * right.z;
+          var pay = -(h.toward.x * upW.x + h.toward.y * upW.y + h.toward.z * upW.z);
+          var dd = semiAx * semiAx - semiTr * semiTr;
+          var qxx = semiTr * semiTr + dd * pax * pax;
+          var qyy = semiTr * semiTr + dd * pay * pay;
+          var qxy = dd * pax * pay;
+          var avg = 0.5 * (qxx + qyy);
+          var disc = Math.sqrt(Math.max(0, 0.25 * (qxx - qyy) * (qxx - qyy) + qxy * qxy));
+          var lamMax = Math.max(0, avg + disc), lamMin = Math.max(0, avg - disc);
+          var semiMajor = Math.sqrt(lamMax) * scale0 * pc.persp;
+          var semiMinor = Math.sqrt(lamMin) * scale0 * pc.persp;
+          var v1x = lamMax - qyy, v1y = qxy, v2x = qxy, v2y = lamMax - qxx;
+          var evx = (v1x * v1x + v1y * v1y >= v2x * v2x + v2y * v2y) ? v1x : v2x;
+          var evy = (v1x * v1x + v1y * v1y >= v2x * v2x + v2y * v2y) ? v1y : v2y;
+          var rot = (evx === 0 && evy === 0) ? 0 : Math.atan2(evy, evx);
+          var maxSemi = Math.max(semiMajor, semiMinor, R);
           ctx.save();
           ctx.beginPath();
-          ctx.arc(pc.x, pc.y, R, 0, 6.2832);
+          ctx.ellipse(pc.x, pc.y, semiMajor, semiMinor, rot, 0, 6.2832);
           ctx.clip();
           ctx.fillStyle = '#04060b';
-          ctx.fillRect(pc.x - R, pc.y - R, R * 2, R * 2);
+          ctx.fillRect(pc.x - maxSemi, pc.y - maxSemi, maxSemi * 2, maxSemi * 2);
           /* faint latitude/longitude grid, clipped to the disc */
           ctx.strokeStyle = 'rgba(140,180,255,0.30)';
           ctx.lineWidth = Math.max(1, S * 0.0025);
@@ -610,7 +800,7 @@
           ctx.restore();
           /* amber Fresnel rim */
           ctx.beginPath();
-          ctx.arc(pc.x, pc.y, R, 0, 6.2832);
+          ctx.ellipse(pc.x, pc.y, semiMajor, semiMinor, rot, 0, 6.2832);
           ctx.lineWidth = Math.max(1.4, S * 0.006);
           ctx.strokeStyle = 'rgba(255,179,92,0.85)';
           ctx.shadowBlur = S * 0.02;
@@ -720,8 +910,11 @@
         readoutEl.textContent =
           't = ' + st.t.toFixed(2) +
           (st.sep > 0.05
-            ? ' \u00B7 separation ' + st.sep.toFixed(1) + 'M'
+            ? ' \u00B7 sep ' + st.sep.toFixed(1) + 'M'
             : ' \u00B7 remnant') +
+          (st.eps1 > 0.01
+            ? ' \u00B7 lag \u2248' + st.lagDeg.toFixed(0) + '\u00B0'
+            : '') +
           ' \u00B7 ' + (st.t * TOTAL_SEC).toFixed(1) + 's';
       }
       if (areaEl) {
@@ -738,7 +931,12 @@
           phaseKey: st.stage.key,
           sep: st.sep,
           area: st.area,
-          areaRatio: st.areaRatio
+          areaRatio: st.areaRatio,
+          eps1: st.eps1,
+          eps2: st.eps2,
+          lag1: st.lag1,
+          lag2: st.lag2,
+          lagDeg: st.lagDeg
         };
       } catch (e) { /* ignore */ }
     }
@@ -936,6 +1134,10 @@
       TOTAL_SEC: TOTAL_SEC,
       A1: A1, A2: A2, AI: AI, AF: AF, AREA_RATIO: AREA_RATIO,
       R1: R1, R2: R2, RF: RF,
+      tidalEpsAt: tidalEpsAt, TIDE_K: TIDE_K, TIDE_CAP: TIDE_CAP, TIDE_SHIFT: TIDE_SHIFT,
+      tidalLagAt: tidalLagAt, TIDE_LAG_TAU: TIDE_LAG_TAU, TIDE_LAG_MAX: TIDE_LAG_MAX,
+      TIDE_TWIST: TIDE_TWIST,
+      smoothKAt: smoothKAt,
       M1FRAC: M1FRAC, M2FRAC: M2FRAC, MF: MF, CHI_F: CHI_F, KAPPA_HAT: KAPPA_HAT
     };
   }

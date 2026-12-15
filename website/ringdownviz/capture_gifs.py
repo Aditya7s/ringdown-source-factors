@@ -8,7 +8,12 @@ Adapted from ../binary/capture_gifs.py (same pipeline, same contract):
   2. For each (mode, t), render ONE deterministic still frame with Edge
      headless (--use-angle=swiftshader) at ?t=<t>&still=1&mode=<mode>
      (ringdownviz.js: stillMode renders a single frame, no rAF loop;
-     every drawn quantity is computeState(t, mode), a pure function).
+     every drawn quantity — including the WebGL auto-orbit camera — is
+     computeState(t, mode), a pure function of t.)
+     NOTE (WebGL upgrade recapture): frame_ok() skips frames already on
+     disk, so old 2D-canvas raw frames MUST be deleted before recapturing
+     a changed page (done for the WebGL upgrade: qa-capture/frames_raw/
+     was cleared once, then all frames recaptured fresh).
   3. Crop/resize/quantize with Pillow and assemble:
         ringdownviz_fundamental.gif     mode=fundamental, t in [0.02, 0.98]
         ringdownviz_overtones.gif       mode=overtones,   t in [0.02, 0.50]
@@ -31,9 +36,10 @@ Frame sets (union per segment, raw files keyed by mode+t):
 Poster ts (added to the union): fundamental 0.30, overtones 0.15,
 auto 0.80.
 
-Crop box: the canvas is `position:absolute; inset:0` inside .canvas-wrap
-and the transport/stage stack below it is retained deliberately (as in
-the binary captures): no rectangular crop can exclude the chrome without
+Crop box: the WebGL canvas is `position:absolute; inset:0` inside
+.canvas-wrap with the waveform-strip canvas overlaid at its bottom, and
+the transport/stage stack below it is retained deliberately (as in the
+binary captures): no rectangular crop can exclude the chrome without
 amputating the waveform strip, and the retained stage pill + t/Mf readout
 + mode buttons make each GIF's segment/mode self-verifying. CROP_BOX is
 the full 1180x760 screenshot.

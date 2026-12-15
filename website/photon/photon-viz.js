@@ -243,9 +243,13 @@
     if (t < 0.03) return { name: 'Ready', text: 'The horizon (r\u2092), prograde photon ring (r_ph), retrograde photon orbit and ISCO are marked. A photon is already circling the light ring; the ray family fires next.' };
     if (t < 0.26) return { name: 'Firing the ray family', text: 'Rays stream in from the left in the equatorial plane. Rust rays (b small) fall straight in; sky-blue rays with b above critical bend around the hole and escape.' };
     if (t < SWEEP_T0) return { name: 'Near-critical winding', text: 'The gold rays sit within a fraction of a percent of b_crit: they spiral around the photon ring at r_ph, some dropping in, some escaping — the unstable light ring deciding their fate.' };
-    if (t < SWEEP_T1) return { name: 'Spin sweep \u2192 0', text: 'Spin is swept down to a = 0 (Schwarzschild). The photon ring moves out to r_ph = 3M and b_crit grows to 3\u221a3 \u2248 5.196M — the only spin where 2b_crit is a shadow diameter.' };
-    if (t < SWEEP_T2) return { name: 'Spin sweep \u2192 0.9', text: 'Spin is swept up to a = 0.9. Frame dragging pulls the prograde photon ring in (r_ph \u2248 1.56M), the ISCO closes in, and the prograde b_crit shrinks to \u2248 2.84M.' };
-    return { name: 'Spin sweep \u2192 a\u2080', text: 'Spin returns to its starting value (default a\u2080 = 0.692085, the BBH:0305-like remnant: r_ph \u2248 2.028M, b_crit \u2248 3.580M) and the loop restarts.' };
+    // Sweep captions describe direction only (audit-3d defect #1): no
+    // endpoint radii/b_crit numbers are hardcoded here, because mid-sweep
+    // they would contradict the live readout. The readout row below the
+    // transport shows the current a, r_ph and b_crit throughout the sweep.
+    if (t < SWEEP_T1) return { name: 'Spin sweep \u2192 0', text: 'Spin is swept downward toward zero (Schwarzschild): the photon ring and ISCO move outward and b_crit grows \u2014 the readout tracks current a, r_ph and b_crit.' };
+    if (t < SWEEP_T2) return { name: 'Spin sweep \u2192 0.9', text: 'Spin is swept upward toward high spin: frame dragging pulls the horizon, photon ring and ISCO inward and b_crit shrinks \u2014 the readout tracks current values.' };
+    return { name: 'Spin sweep \u2192 a\u2080', text: 'Spin returns toward its starting value and the loop restarts; the readout tracks current a, r_ph and b_crit on the way back.' };
   }
 
   /* Pure timeline state (the binary/ contract). aBase/sweepOn default to

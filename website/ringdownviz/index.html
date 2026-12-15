@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ringdown Modes — Newborn Kerr Remnant (BBH:0305)</title>
-<meta name="description" content="Interactive schematic of a newborn Kerr remnant ringing down: its photon ring and gravitational-wave ripples follow the real stage-1 fitted BBH:0305 waveform, with (2,2,0), (2,2,1) and quadratic 220x220 components you can toggle. No accretion disk — vacuum remnant.">
+<meta name="description" content="Interactive schematic of a newborn Kerr remnant ringing down: its Fresnel limb rim (at the body radius — not a photon ring or shadow; straight rays) and gravitational-wave ripples follow the real stage-1 fitted BBH:0305 waveform, with (2,2,0), (2,2,1) and quadratic 220x220 components you can toggle. A faint dashed circle marks the shadow scale b_crit≈3.58M_f for reference only. No accretion disk — vacuum remnant.">
 <style>
   :root {
     --ink: #0a1120;
@@ -32,7 +32,37 @@
     position: absolute; inset: 0;
     width: 100%; height: 100%;
     display: block;
+    touch-action: none;
   }
+  #ringdown-canvas:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  /* Waveform strip: separate 2D-canvas overlay along the bottom of the
+     3D scene (the WebGL canvas centres the remnant above it). */
+  #ringdown-strip {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    width: 100%; height: clamp(118px, 24%, 175px);
+    display: block;
+    pointer-events: none;
+    z-index: 2;
+  }
+  /* Scene annotation overlay (labels the dashed b_crit reference circle) */
+  #ringdown-scene-labels {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .gl-fallback-msg {
+    position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+    z-index: 4; max-width: min(520px, calc(100vw - 48px));
+    background: var(--panel); border: 1px solid var(--panel-edge);
+    border-radius: 14px; padding: 18px 22px; text-align: center;
+    font-size: 14px; line-height: 1.55; color: var(--text);
+  }
+  .gl-fallback-msg strong { color: var(--accent); }
   .overlay { position: absolute; z-index: 3; }
   .title-panel {
     top: 18px; left: 20px;
@@ -168,17 +198,27 @@
 </head>
 <body>
 <div class="canvas-wrap">
-<canvas id="ringdown-canvas" role="img"
-  aria-label="Schematic newborn Kerr black-hole remnant: a bare shadow and photon ring modulated by the fitted BBH:0305 ringdown waveform, with expanding gravitational-wave ripples and a waveform strip below showing the total, the (2,2,0) fundamental, the (2,2,1) overtone and, in quadratic mode, the quadratic 220x220 term. No accretion disk — a vacuum remnant has none."></canvas>
+<canvas id="ringdown-canvas" tabindex="0" role="img"
+  aria-label="Raymarched schematic newborn Kerr black-hole remnant: a bare oblate spheroid body with an amber Fresnel limb rim at the body radius (not a photon ring and not a shadow — straight rays are marched), a faint latitude/longitude grid, and a quadrupole wobble, all modulated by the fitted BBH:0305 ringdown waveform, with expanding gravitational-wave ripples in its equatorial plane, a faint dashed reference circle at the shadow scale b_crit≈3.58M_f, and a waveform strip below showing the total, the (2,2,0) fundamental, the (2,2,1) overtone and, in quadratic mode, the quadratic 220x220 term. No accretion disk — a vacuum remnant has none. Drag to orbit the camera; arrow keys scrub or orbit."></canvas>
+<canvas id="ringdown-scene-labels" aria-hidden="true"></canvas>
+<canvas id="ringdown-strip" aria-hidden="true"></canvas>
+<div id="ringdown-gl-msg" class="gl-fallback-msg" hidden role="alert">
+  <strong>The 3D remnant could not be drawn.</strong><br>
+  This browser does not provide a usable WebGL or 2D-canvas context, so the
+  raymarched Kerr remnant cannot be rendered here. The waveform strip and
+  controls below still work — try a current browser with hardware
+  acceleration enabled to see the 3D remnant.
+</div>
 
 <header class="overlay title-panel">
   <h1>Newborn Kerr Remnant — Ringdown Modes</h1>
   <p>The merged hole (M<sub>f</sub>&asymp;0.952M, &chi;<sub>f</sub>&asymp;0.692, BBH:0305) rings down.
-     Its photon ring breathes with the real fitted waveform below —
-     toggle (2,2,0), the (2,2,1) overtone, the quadratic term, or the full sum.</p>
+     Its oblate body wobbles and its limb rim breathes with the real fitted
+     waveform below — toggle (2,2,0), the (2,2,1) overtone, the quadratic
+     term, or the full sum. Drag to orbit.</p>
 </header>
 
-<a class="overlay back-link" href="../index.html#tab-ringdown">&larr; Back to site</a>
+<a class="overlay back-link" href="../index.html#tab-ringdown" target="_top">&larr; Back to site</a>
 </div>
 
 <div class="bottom-stack">
@@ -189,13 +229,24 @@
   <p id="ringdown-stage-text">Just after the peak the higher overtones are still ringing with the fundamental.</p>
   <details class="about-details">
     <summary>About this visualisation</summary>
-    <p class="honest-note">Schematic: remnant/photon-ring modulation follows the real stage-1 fitted
+    <p class="honest-note">Schematic raymarched rendering — not NR data, not a ray-traced Kerr
+       shadow, and not the true horizon embedding: the remnant is drawn as an oblate spheroid
+       (equatorial/polar semi-axes 1.78/1.38 in scene units, ratio illustrative of Kerr
+       oblateness) whose radius, amber Fresnel limb rim, surface brightness and quadrupole
+       wobble (along the (2,2,0) phase, &prop; Re&nbsp;h) follow the real stage-1 fitted
        waveform of BBH:0305 (<code>h(t)=&Sigma; C<sub>n</sub> e<sup>&minus;i&omega;<sub>n</sub>(t&minus;t<sub>0</sub>)</sup></code>,
-       N=7 fit at t<sub>0</sub>=0); times stretched for visibility — 30&nbsp;M<sub>f</sub> plays over 24&nbsp;s at 1&times;
-       (0.8&nbsp;s per M<sub>f</sub>), so the &tau;<sub>220</sub>=12.33&nbsp;M<sub>f</sub> e-fold takes ~10&nbsp;s on screen.
+       N=7 fit at t<sub>0</sub>=0); modulation depths are illustrative.
+       <strong>The amber rim is the body's limb at its own radius (R&asymp;1.78 scene units) —
+       it is NOT a photon ring and NOT a shadow</strong>: straight rays are marched, so no
+       shadow forms. The faint dashed circle is the shadow scale
+       b<sub>crit</sub>&asymp;3.58M<sub>f</sub> drawn for size reference only
+       (labelled on the scene), not a rendered shadow edge. Expanding equatorial
+       ripples are tinted by the selected mode. Times stretched for visibility — 30&nbsp;M<sub>f</sub>
+       plays over 24&nbsp;s at 1&times; (0.8&nbsp;s per M<sub>f</sub>), so the
+       &tau;<sub>220</sub>=12.33&nbsp;M<sub>f</sub> e-fold takes ~10&nbsp;s on screen.
        Mode buttons sum truncations of that one N=7 fit (not separate refits). The quadratic curve is drawn
        &times;200 amplified (true |A<sub>quad</sub>|/|C<sub>220</sub>| = 0.23%, stage-3 h22 fit) but summed at true size.
-       No accretion disk — vacuum remnant.</p>
+       No accretion disk — vacuum remnant. Drag to orbit; double-click resets the camera.</p>
   </details>
 </section>
 
@@ -218,7 +269,7 @@
     <button type="button" class="ringdown-mode-btn" data-mode="overtones" aria-pressed="true">220+221</button>
     <button type="button" class="ringdown-mode-btn" data-mode="quad" aria-pressed="false">220+221+quad</button>
     <button type="button" class="ringdown-mode-btn" data-mode="full" aria-pressed="false">full N=7</button>
-    <span class="hint">URL: <code>?t=0.5&amp;still=1&amp;mode=quad</code> renders one deterministic frame (used for GIF capture). Keys: Space, &larr;/&rarr;, 1&ndash;4.</span>
+    <span class="hint">URL: <code>?t=0.5&amp;still=1&amp;mode=quad</code> renders one deterministic frame (used for GIF capture). Keys: Space, &larr;/&rarr; scrub, &uarr;/&darr; orbit, 1&ndash;4 modes. Drag canvas to orbit.</span>
   </div>
 </div>
 </div>

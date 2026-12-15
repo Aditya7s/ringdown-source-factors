@@ -20,8 +20,8 @@ from `../data/factorization.json`.
   at the default camera), with radial carrier bands
   (`sin(6·shellD − phase)`, sharpened) inside a Gaussian envelope,
   limb-brightened where rays graze it. Its closest point reaches the
-  spheroid surface along waveDir at t = 0.15 (strike flash, Gaussian
-  in t), then the shell sweeps past and decays.
+  spheroid surface along waveDir at t = 0.15 (flash at closest
+  approach, Gaussian in t), then the shell sweeps past and decays.
 - **Ringing glow:** surface brightness follows the fitted waveform
   |h(τ)|, h(τ) = Σₙ Cₙ e^(−iωₙτ) (stage-1 joint N=7 fit, §Provenance),
   normalised by |h|max = 0.3893 (at τ=0, the NR peak). Tint mixes
@@ -45,13 +45,13 @@ from `../data/factorization.json`.
 
 ## Timeline (t ∈ [0,1], 24 s loop at 1×)
 
-τ (ringing clock) starts at the strike: τ_Mf = (t−0.15)/0.85 × 20,
+τ (ringing clock) starts at closest approach: τ_Mf = (t−0.15)/0.85 × 20,
 i.e. τ: 0 → 20 Mf over t = 0.15 → 1 (~1.02 s on screen per Mf).
 
 | t | stage | content |
 |---|-------|---------|
 | 0.00–0.15 | Approach | shell arc sweeps in from the left; remnant dark |
-| 0.15 | strike | flash; τ starts; glow jumps to |h(0)| peak |
+| 0.15 | closest approach | flash; τ starts; glow jumps to |h(0)| peak |
 | 0.15–0.55 | Ringing | τ: 0 → 9.4 Mf; overtone-rich gold glow decaying/cooling (τ₂₂₁≈4.08 Mf vs τ₂₂₀≈12.33 Mf); HUD shows τ and |h|/|h|max |
 | 0.55–1.00 | Ladder | panel fades in, n cycles 0→7 in 8 equal slices (n=4 spans t∈[0.775,0.83125)); τ → 20 Mf behind it |
 
@@ -149,13 +149,16 @@ Screenshots viewed at t = 0.10 / 0.30 / 0.80 (`qa-capture/frames_raw/`):
   exaggerated oblateness (polar/equatorial 0.75); there is no
   physical surface, no geodesic lensing/bending, and no
   frame-dragging in the image. Rays are straight SDF marches.
-- The wavefront shell (source position, carrier bands, strike
-  flash) is an illustrative device for "the merger excited these
+- The wavefront shell (source position, carrier bands, flash at
+  closest approach) is an illustrative device for "the merger excited these
   tones", not a propagated GW waveform in curved spacetime.
 - Surface pattern *shape* (m=2 lobes + diagonal bands) is
   schematic modulation; only its brightness envelope (|h(τ)|) and
   tint (incoherent overtone share) follow the fitted amplitudes
-  quantitatively. |h(τ)| itself only falls by ~×2 over
+  quantitatively. This is stated in a visible one-line disclaimer
+  in the bottom stack (not only in the About popover), per
+  docs/audit-3d-quality.md defect #4 (wording); the spheroid is
+  not a rigid glowing solid remnant. |h(τ)| itself only falls by ~×2 over
   τ=0→20 Mf (the τ=0 peak is a near-cancellation of large
   components), so the late glow stays visible by design.
 - Times are stretched (τ: 0→20 Mf over t=0.15→1 of a 24 s loop).

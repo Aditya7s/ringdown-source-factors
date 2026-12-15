@@ -112,3 +112,17 @@ forced fetch-failure paths passed.
   `python tests/check_assets.py` **ALL PASS** (media n=38). 8 shader iframes total
   (binary, photon, ringdownviz, + these five… minus overlaps = binary/photon/
   ringdownviz/horizons/excitation/nonlinear/foundations/surrogates).
+
+## Quality round: tidal lag everywhere + audit fixes (2026-12-15)
+
+- Audit `docs/audit-3d-quality.md`: hero/binary/photon meet the binary bar;
+  nonlinear/foundations/surrogates/horizons close; ringdownviz/excitation below.
+- Tidal deformation with ROTATIONAL LAG in binary + horizonsviz shaders
+  (ε→0.26–0.27 at plunge, δ→~32°/31.5°, volume-preserving, tips meeting before
+  sphere-touch); horizons orbit chirps (1.42 orbits in last 0.1t vs 0.29 first).
+- Ringdownviz rewritten WebGL (limb rim rename; b_crit reference circle);
+  photon sweep captions de-numbered; excitation on-page schematic disclaimer;
+  hero Plate I + horizons tab copy corrected (no-disk/remnant wording).
+- All showcase back-links `target="_top"` (no iframe recursion — owner-reported).
+- Verified in-app browser (lagged teardrops at t=0.5, lag≈27°, no centre-line,
+  zero console errors); `check_assets.py` **ALL PASS**.

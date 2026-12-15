@@ -100,9 +100,9 @@ Segments as captured (all < 8 MiB, verified with PIL):
 
 | GIF | t range | frames × ms | width | duration | bytes |
 |-----|---------|-------------|-------|----------|-------|
-| `photon_critical_rays.gif` | 0.05–0.70 | 66 × 120 | 640 | 7.92 s | 6,217,349 |
-| `photon_orbit_spin.gif` | 0.60–0.99 | 40 × 150 | 640 | 6.00 s | 4,058,755 |
-| `photon_full_sequence.gif` | 0.00–0.99 | 100 × 140 | 560 | 14.00 s | 6,940,828 |
+| `photon_critical_rays.gif` | 0.05–0.70 | 66 × 120 | 640 | 7.92 s | 6,216,955 |
+| `photon_orbit_spin.gif` | 0.60–0.99 | 40 × 150 | 640 | 6.00 s | 4,049,529 |
+| `photon_full_sequence.gif` | 0.00–0.99 | 100 × 140 | 560 | 14.00 s | 6,932,668 |
 
 Design note: `photon_orbit_spin` covers t∈[0.60,0.99] rather than the
 whole timeline — its subject is the orbiting photon at the held full
@@ -126,7 +126,11 @@ three GIFs (title/src/caption/details/kind, numbers from
   spiral ~2 turns on r_ph, rust rays plunge to the horizon rim, blue
   rays escape east/north-east, all canvas labels legible (dark pills). ✔
 - t=0.85 (Spin sweep →0.9, a_eff=0.164): rings/readouts show the sweep
-  mid-flight (r_ph=2.804M, b_crit=4.859M on screen). ✔
+  mid-flight (r_ph=2.804M, b_crit=4.859M on screen). ✔ Sweep phase
+  captions are direction-only (audit-3d defect #1 fix): they hardcode no
+  endpoint radii/b_crit, so they cannot contradict the live readout
+  mid-sweep; the readout row shows the current values. Re-verified by
+  screenshot at t=0.85 after the fix. ✔
 - t=0.82 spin-sweep zero point and `?a=0` still: readout a=0.000,
   r₊=2.000M, r_ph=3.000M, r_ISCO=6.000M, **b_crit=5.196M** ✔; `?a=0.9`:
   b_crit=2.844M, r_ph=1.558M, r_ISCO=2.321M ✔.
