@@ -201,6 +201,10 @@ integration + papers.json 24 entries).
 | New graphics (photon/ringdownviz/spectrogram/area) | **Done + integrated**: live pages `website/photon/`, `website/ringdownviz/` (?t=&still=1), 8 GIFs+posters, gallery 23 entries; QA raw frames regenerable, not committed |
 | Five more 3D showcases | **Done + integrated**: `horizonsviz/` (3D horizon merger, below the kept 2D area GIF), `excitationviz/`, `nonlinearviz/`, `foundationsviz/`, `surrogatesviz/` (real postmerger grid `surrogate_grid.json`); 15 GIFs, gallery 38 entries, 8 shader iframes total |
 | 3D quality round | **Done**: audit `docs/audit-3d-quality.md`; tidal lag deformation in binary+horizonsviz (δ→~32°, ε→0.27); ringdownviz→WebGL (limb rename, b_crit ref); photon caption, excitation disclaimer, hero/horizons copy fixes; back-links target=_top |
+| Tab tops + captions | **Done**: intro → WIDE animation → charts (stacked; two-column tested + reverted per owner); `.card p{max-width:none}` adaptive captions, chips nowrap |
+| Mergersync duo | **Done**: `website/mergersync/` synced binary+spectrogram/chirp (setT drive, u=0.66↔t_rel=0); embedded Detector (spec) + Binary (chirp); gallery 41 |
+| Hero tiers + Threaded | **Done**: budgets 128/96/80 + radius step clamp (Medium/Low coherent); new Threaded (2D) preset (laminar arcs fallback) |
+| Final audit + Rust docs | **Done**: `docs/FINAL_AUDIT.md` (inventory/checklist/defects), `docs/rust-conversion-plan.md` (egui native recommended; Tauri fallback; MST stays tables), `docs/rust-learning-roadmap.md` (10-week Rust+textbook plan) |
 | Hero perf | Committed & measured under SwiftShader (paused +0 frames, slider +1, Low tier). Offscreen IO + adaptive step-down still only code-inspected headless; real-GPU drive outstanding |
 | Known minor defects | Headless-only: hidden hero backing store falls back to window size (corrected on return); 1280px tab bar scrolls (by design); print hero canvas may be blank (pre-existing) |
 

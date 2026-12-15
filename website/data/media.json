@@ -84,6 +84,27 @@
     "kind": "animation"
   },
   {
+    "title": "Merger sync: binary shader beside the BBH:0305 spectrogram, one clock",
+    "src": "assets/mergersync_spectrogram.gif",
+    "caption": "Live capture of the synced duo page: the illustrative binary-merger shader (left) and the real SXS:BBH:0305 spectrogram (right) share one clock, aligned at coalescence (u≈0.66 ↔ t=0). Watch the shader's flash coincide with the playhead crossing t=0, the chirp sweep up the white f_inst track, and the remnant settle onto the dashed (2,2,0) tone at 0.0885/M.",
+    "details": "Captured from the interactive synced-duo page (mergersync/index.html, view=spec): one shared timeline u∈[0,1] (24 s loop at 1×) drives both panels — binary at its own t_b=u (coalescence flash at t_b≈0.66), waveform time warped piecewise u∈[0,0.66]→t_rel∈[−120,0]M and u∈[0.66,1]→t_rel∈[0,+90]M, anchored at u≈0.66↔t_rel=0. The warp is stated on the page: the binary loop is stretched/schematic, the spectrogram window is real BBH:0305 time. Left: ray-marched point-mass shader from binary/ (summed bending, photon rings, schematic tidally-lagged shadows, no accretion disk — a vacuum merger has none); illustrative, not NR data. Right: STFT of conj(h22) from website/data/waveform.json (SXS:BBH:0305 Lev6, SXS v3.0.0), Hann 1024 samples = 102.4M, hop 64 = 6.4M, nfft=2048, power clipped −28 dB, precomputed into mergersync/spectrogram_grid.json; the 102M window smears time by ±51M, so the coloured ridge is broad near merger. White curve: exact f_inst phase track from chirp_track.json (5-point median de-glitched), to +58M only; dashed line: remnant (2,2,0) at Re ω220/2π=0.0885/M. 49 frames, 640 px wide, ~6.4 s, captured as deterministic stills (?t=&still=1&view=spec); poster is the coalescence frame (t=0.66).",
+    "kind": "animation"
+  },
+  {
+    "title": "Merger sync: same clock, chirp-track view (f_inst settles on the (2,2,0) tone)",
+    "src": "assets/mergersync_chirp.gif",
+    "caption": "Same synced duo with the right panel switched to the instantaneous-frequency track: the amber playhead dot rides f_inst(t) up through merger (t=0, u=0.66, dot at 0.057/M) and settles onto the dashed remnant asymptote at 0.0885/M, in step with the shader merging and ringing down on the left.",
+    "details": "Captured from mergersync/index.html in chirp view (?view=chirp): the right panel draws f_inst(t)=−(1/2π)d(arg h22)/dt from website/data/chirp_track.json (raw, unsanitised, full tail to +120M) with y∈[−0.04,0.13]/M so the noisy sign-changing tail stays in frame; beyond ~+80M |h22| is at the NR noise floor and a few extreme spikes (10 of 490 points past +95M) exceed the domain and clip at the panel edge, as labelled. The shared clock, piecewise warp (u=0.66↔t_rel=0) and readout chip are identical to the spectrogram view; the bright amber segment is revealed up to the playhead, the faint blue remainder is future context. Left panel and honesty notes as in the spectrogram capture. 49 frames, 640 px wide, ~6.4 s, deterministic stills (?t=&still=1&view=chirp); poster is the coalescence frame (t=0.66).",
+    "kind": "animation"
+  },
+  {
+    "title": "Merger sync: full sequence, orbit to ringdown (spectrogram view)",
+    "src": "assets/mergersync_full_sequence.gif",
+    "caption": "The whole synced sequence in one clip: wide orbit and low-frequency inspiral (left pair beside the spectrogram's low bright band), coalescence flash exactly as the playhead crosses t=0, then a single ringing remnant beside the settled 0.0885/M tone until the f_inst track stops at the +58M noise floor.",
+    "details": "Captured from mergersync/index.html in spectrogram view over the full shared timeline u=0.02–0.98: piecewise warp u∈[0,0.66]→t_rel∈[−120,0]M, u∈[0.66,1]→t_rel∈[0,+90]M (coalescence anchor u≈0.66↔t_rel=0, stated on-page; the binary 24 s loop is schematic/stretched, the right window is real SXS:BBH:0305 time from website/data/waveform.json). Spectrogram: STFT of conj(h22), Hann 102.4M window, 6.4M hop, nfft=2048, −28 dB clip (±51M time smearing; broad ridge near merger); white f_inst track (chirp_track.json, median-deglitched) to +58M; dashed remnant (2,2,0) line at 0.0885/M. Left: illustrative binary/ shader (point-mass bending, tidally-lagged shadow schematic, no disk), driven frame-by-frame by the parent clock via BinaryMerger.setT. 65 frames, 560 px wide, ~9.1 s, deterministic stills (?t=&still=1&view=spec); poster is the settled-ringdown frame (t=0.85, t_rel=+50M).",
+    "kind": "animation"
+  },
+  {
     "title": "Ringdown modes: the (2,2,0) fundamental (visualisation)",
     "src": "assets/ringdownviz_fundamental.gif",
     "caption": "Live visualisation capture: the newborn BBH:0305 remnant rings in its least-damped (2,2,0) mode alone (tau_220 = 12.33 M_f) — limb rim breathing and ripples following the real stage-1 fitted waveform, slowed for visibility. The amber rim is the body's Fresnel limb, not a photon ring or shadow (straight rays); the faint dashed circle is the shadow scale b_crit ≈ 3.58 M_f, reference only.",

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merger Sync — Binary Shader × BBH:0305 Spectrogram</title>
+<meta name="description" content="Synced duo: the illustrative binary black-hole merger shader (binary/) beside the real SXS:BBH:0305 spectrogram / chirp track, both driven by one shared clock aligned at coalescence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23ffb35c' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23000'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0a1120;
+    --panel: rgba(8, 14, 28, 0.85);
+    --panel-edge: rgba(140, 180, 255, 0.22);
+    --text: #e8eefc;
+    --muted: #a9b8d8;
+    --accent: #ffb35c;
+    --accent2: #8ec5ff;
+    --focus: #ffd28a;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 11px 18px 14px; }
+  header.top { display: flex; align-items: flex-start; gap: 16px; }
+  header.top .titles { flex: 1 1 auto; min-width: 0; }
+  header.top h1 { margin: 0 0 4px; font-size: clamp(20px, 2.6vw, 32px); line-height: 1.12; }
+  header.top p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 900px; }
+  .back-link {
+    flex: 0 0 auto; color: var(--text); text-decoration: none; font-size: 14px;
+    background: var(--panel); border: 1px solid var(--panel-edge);
+    border-radius: 999px; padding: 8px 14px; white-space: nowrap;
+  }
+  .back-link:hover { border-color: var(--accent2); }
+  .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible,
+  #msync-canvas:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 2px;
+  }
+  .map-bar {
+    margin: 10px 0 0; padding: 7px 14px;
+    background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 12px;
+    font-size: 12.5px; line-height: 1.5; color: var(--muted);
+  }
+  .map-bar strong { color: var(--text); }
+  .map-bar code { color: var(--accent2); }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 14px;
+    padding: 10px 12px 8px; min-width: 0;
+  }
+  .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 26px; }
+  .panel-head h2 { margin: 0; font-size: 15px; line-height: 1.25; }
+  .panel-head .tag { font-size: 11px; color: var(--accent2); white-space: nowrap; }
+  .stage-wrap { position: relative; height: clamp(290px, 39vh, 430px); margin-top: 6px; border-radius: 10px; overflow: hidden; background: #060b16; }
+  #msync-binary-iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #060b16; }
+  #msync-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .binary-fallback {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 18px; font-size: 13px; line-height: 1.55; color: var(--muted);
+    background: #060b16;
+  }
+  .binary-fallback[hidden] { display: none; }
+  .binary-fallback strong { color: var(--accent); }
+  .chip {
+    position: absolute; top: 8px; left: 8px; z-index: 3;
+    background: rgba(8, 14, 28, 0.88); border: 1px solid rgba(255, 179, 92, 0.55);
+    color: var(--text); border-radius: 999px; padding: 5px 12px;
+    font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
+    max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis;
+  }
+  .panel-caption { margin: 6px 2px 1px; font-size: 11.5px; line-height: 1.4; color: var(--muted); min-height: 2.8em; }
+  .transport {
+    margin-top: 12px; padding: 11px 14px 12px;
+    background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 14px;
+  }
+  .transport-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  button, select {
+    font: inherit; font-size: 13.5px; color: var(--text);
+    background: rgba(30, 46, 78, 0.85); border: 1px solid rgba(150, 185, 255, 0.35);
+    border-radius: 9px; padding: 7px 12px; cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--accent2); }
+  #msync-playpause {
+    min-width: 86px; background: rgba(122, 72, 20, 0.85);
+    border-color: rgba(255, 179, 92, 0.6); font-weight: 600;
+  }
+  .view-btn.is-active {
+    background: rgba(122, 72, 20, 0.9); border-color: var(--accent); color: #ffe3bb;
+  }
+  label.scrub-label { font-size: 13px; color: var(--muted); }
+  #msync-scrub { flex: 1 1 180px; accent-color: var(--accent); height: 22px; cursor: pointer; }
+  #msync-readout { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hint { margin: 7px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .hint code { color: var(--accent2); }
+  .about-details { margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+  .about-details summary { cursor: pointer; color: var(--text); font-size: 13px; padding: 4px 0; }
+  .about-details summary:hover { color: var(--accent2); }
+  .about-details p { margin: 6px 0 8px; max-width: 980px; }
+  .about-details strong { color: var(--text); }
+  .about-details code { color: var(--accent2); }
+  @media (max-width: 760px) {
+    .duo { grid-template-columns: 1fr; }
+    .stage-wrap { height: 320px; }
+    header.top { flex-direction: column; }
+    .wrap { padding: 12px 10px 16px; }
+    #msync-readout { white-space: normal; }
+    .panel-caption { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="titles">
+      <h1>Merger Sync — shader &amp; spectrogram on one clock</h1>
+      <p>The illustrative binary-merger shader (left) and the real BBH:0305
+         spectrogram / chirp track (right) share one timeline, aligned at
+         coalescence, so the flash on the left and <em>t</em>&thinsp;=&thinsp;0 on the right happen together.</p>
+    </div>
+    <a class="back-link" href="../index.html#tab-detector" target="_top">&larr; Back to site</a>
+  </header>
+
+  <p class="map-bar" role="note">
+    <strong>Sync mapping (stated plainly).</strong> Shared clock
+    <code>u &isin; [0,1]</code> (24&thinsp;s loop at 1&times;): binary time
+    <code>t<sub>b</sub> = u</code>, and waveform time warps piecewise —
+    <code>u &isin; [0, 0.66] &rarr; t<sub>rel</sub> &isin; [&minus;120, 0]&thinsp;M</code>;
+    <code>u &isin; [0.66, 1] &rarr; t<sub>rel</sub> &isin; [0, +90]&thinsp;M</code>.
+    Coalescence <code>u&asymp;0.66 &harr; t<sub>rel</sub>=0</code> is the anchor.
+    The binary loop is stretched/schematic; the spectrogram window is real BBH:0305 time.
+  </p>
+
+  <main class="duo">
+    <section class="panel" aria-label="Left panel: illustrative binary merger shader">
+      <div class="panel-head">
+        <h2>Binary merger &mdash; illustrative shader</h2>
+        <span class="tag">binary/ &middot; driven by setT(u)</span>
+      </div>
+      <div class="stage-wrap">
+        <iframe id="msync-binary-iframe" src="../binary/index.html"
+          title="Binary black hole merger shader animation (orbit, inspiral, merger, ringdown), driven by the shared clock on this page"></iframe>
+        <div id="msync-binary-fallback" class="binary-fallback" hidden role="alert">
+          <p><strong>The binary panel could not be driven.</strong><br>
+             Its same-origin <code>BinaryMerger</code> API did not become available
+             (e.g. opened as a local file, where iframes are cross-origin).
+             The spectrogram side still works &mdash; open
+             <code>binary/index.html</code> directly, or serve <code>website/</code>
+             over http (e.g. <code>python -m http.server 8123</code>) and reload.</p>
+        </div>
+      </div>
+      <p class="panel-caption">Ray-marched point-mass shader (no accretion disk &mdash; vacuum
+        merger): summed bending, photon rings, coalescence flash at <em>t</em><sub>b</sub>&asymp;0.66,
+        schematic tidally-lagged shadows. <strong>Illustrative, not NR data</strong>; times stretched.
+        Parent pauses the child loop and drives it via <code>BinaryMerger.setT(u)</code>
+        (best-effort, same-origin), hiding the child&rsquo;s own chrome.</p>
+    </section>
+
+    <section class="panel" aria-label="Right panel: spectrogram or chirp track">
+      <div class="panel-head">
+        <h2 id="msync-right-title">Spectrogram &mdash; real BBH:0305 data</h2>
+        <span class="tag" id="msync-right-tag">STFT &middot; Hann 102.4M</span>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="msync-canvas" tabindex="0" role="img"
+          aria-label="Spectrogram of SXS:BBH:0305 h22 versus time from merger peak (minus 120M to plus 90M) and frequency (0 to 0.25 per total mass), dark viridis STFT power, with a white instantaneous-frequency track to plus 58M, a dashed remnant (2,2,0) line at 0.0885 per M, a merger line at t equals 0, and a yellow playhead at the current shared-clock waveform time. Switch to the chirp view for the f_inst(t) line chart. Space toggles play, arrow keys scrub."></canvas>
+        <div id="msync-chip" class="chip" aria-live="polite">t<sub>rel</sub> = &mdash; | f<sub>inst</sub> = &mdash; | &mdash;</div>
+      </div>
+      <p class="panel-caption" id="msync-right-caption">Spectrogram of real SXS:BBH:0305
+        <em>h</em><sub>22</sub>: dark viridis STFT power (Hann 102.4M window, 6.4M hop,
+        clipped &minus;28&thinsp;dB); white curve = exact <em>f</em><sub>inst</sub>(<em>t</em>) phase track
+        (median-deglitched, to +58M only); dashed line = remnant (2,2,0) tone at
+        0.0885/M. Left of the playhead is revealed; right is dimmed future.</p>
+    </section>
+  </main>
+
+  <div class="transport" role="group" aria-label="Synced playback controls">
+    <div class="transport-row">
+      <button id="msync-playpause" type="button" aria-pressed="true">Pause</button>
+      <label class="scrub-label" for="msync-scrub">Scrub</label>
+      <input id="msync-scrub" type="range" min="0" max="1000" step="1" value="0"
+             aria-label="Shared timeline position u, 0 to 1000 (coalescence at 660)">
+      <span id="msync-readout">u = 0.000 &middot; t<sub>rel</sub> = &mdash;</span>
+      <label class="scrub-label" for="msync-speed">Speed</label>
+      <select id="msync-speed" aria-label="Playback speed">
+        <option value="0.5">0.5&times;</option>
+        <option value="1" selected>1&times;</option>
+        <option value="2">2&times;</option>
+      </select>
+    </div>
+    <div class="transport-row" style="margin-top:8px;" role="group" aria-label="Right-panel view">
+      <button type="button" class="view-btn" id="msync-view-spec" data-view="spec" aria-pressed="true">Spectrogram</button>
+      <button type="button" class="view-btn" id="msync-view-chirp" data-view="chirp" aria-pressed="false">Chirp track f<sub>inst</sub>(t)</button>
+      <button type="button" id="msync-jump-merger">Jump to merger (u=0.66)</button>
+      <span class="hint">Keys: <strong>Space</strong> play/pause, <strong>&larr;/&rarr;</strong> scrub (&plusmn;0.01, Shift &plusmn;0.05).
+        URL: <code>?t=0.66&amp;still=1&amp;view=spec</code> (or <code>view=chirp</code>) renders one deterministic
+        frame &mdash; used for GIF capture; <code>window.__MSYNC_STATS__</code> reports {playing, u, tRel, view}.</span>
+    </div>
+  </div>
+
+  <details class="about-details">
+    <summary>About this visualisation &mdash; sync, provenance, limitations</summary>
+    <p><strong>Shared clock.</strong> One timeline <code>u&isin;[0,1]</code> (24&thinsp;s loop at 1&times;)
+      drives both sides. Left, the binary shader runs at its own timeline position
+      <code>t<sub>b</sub>=u</code> (its coalescence flash is at <code>t<sub>b</sub>&asymp;0.66</code>).
+      Right, waveform time <code>t<sub>rel</sub></code> (total-mass units <em>M</em>, relative to the
+      <code>|h<sub>22</sub>|</code> peak of SXS:BBH:0305) follows the piecewise warp
+      <code>u&isin;[0,0.66]&rarr;t<sub>rel</sub>&isin;[&minus;120,0]M</code> and
+      <code>u&isin;[0.66,1]&rarr;t<sub>rel</sub>&isin;[0,+90]M</code>. The anchor is coalescence:
+      <code>u&asymp;0.66 &harr; t<sub>rel</sub>=0</code>. This warp is a deliberate, stated
+      editorial alignment &mdash; the shader&rsquo;s 24-second loop is schematic and stretched,
+      while the right-hand window is real NR time; there is no claim the two run at the same
+      physical rate.</p>
+    <p><strong>Left panel honesty.</strong> Illustrative ray-marched visualisation, <strong>not
+      numerical-relativity data</strong>: Newtonian centres, instantaneous summed bending,
+      no Kerr frame-dragging; the tidally elongated, rotationally lagged shadows are a
+      schematic stand-in; no accretion disk (a vacuum merger has none &mdash; the glow is
+      lensed starlight and photon rings); merger/ringdown timescales are stretched.
+      See <code>../binary/README.md</code>.</p>
+    <p><strong>Right panel provenance.</strong> Data: SXS:BBH:0305 Lev6 (SXS v3.0.0) via
+      <code>../data/waveform.json</code> (<em>h</em><sub>22</sub> series); STFT exactly as in
+      <code>../../visuals/scripts/make_spectrogram_horizons_gifs.py</code> &mdash; conj(<em>h</em><sub>22</sub>)
+      on a uniform <em>dt</em>=0.1M grid, Hann window 1024 samples = 102.4M, hop 64 samples = 6.4M,
+      <em>nfft</em>=2048, power 10&thinsp;log<sub>10</sub>(<em>P/P</em><sub>max</sub>) clipped at &minus;28&thinsp;dB,
+      <em>t&isin;[&minus;120,+90]M</em>, <em>f&isin;[0,0.25]/M</em> &mdash; precomputed by
+      <code>build_spectrogram_grid.py</code> into <code>spectrogram_grid.json</code> (52&times;33 grid, dB to 1&thinsp;dp).
+      The white curve is <em>not</em> the STFT ridge: it is the exact instantaneous-frequency
+      phase track <em>f</em><sub>inst</sub>=&minus;(1/2&pi;)&thinsp;<em>d</em>(arg&nbsp;<em>h</em><sub>22</sub>)/<em>dt</em>
+      from <code>../data/chirp_track.json</code>, 5-point median de-glitched, shown only to +58M
+      (beyond that <code>|h<sub>22</sub>|</code> reaches the NR noise floor). Dashed line: remnant
+      (2,2,0) tone, Re&thinsp;&omega;<sub>220</sub>/2&pi;&asymp;0.0885/M.</p>
+    <p><strong>Window caveat.</strong> A 102.4M Hann window is long: it smears time by &plusmn;51M
+      and broadens the ridge by ~0.02/M (Hann main lobe), so the coloured band is broad
+      especially near merger and cannot be read as an exact instantaneous frequency &mdash;
+      that is what the white phase track is for. The chirp view instead plots
+      <em>f</em><sub>inst</sub>(<em>t</em>) directly (raw <code>chirp_track.json</code>, full tail to +120M,
+      <em>y&isin;[&minus;0.04,0.13]/M</em> so the noisy sign-changing tail stays in frame; a handful of
+      extreme noise-floor spikes past ~+95M exceed even that domain and clip at the panel edge,
+      as labelled). Phase labels: Inspiral (<em>t</em><sub>rel</sub>&lt;&minus;15M), Merger (&minus;15&hellip;+12M),
+      Ringdown (&gt;+12M).</p>
+  </details>
+</div>
+<script src="mergersync.js"></script>
+</body>
+</html>

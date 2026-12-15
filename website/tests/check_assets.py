@@ -41,8 +41,9 @@ missing = []
 for ref in refs:
     if ref.startswith(("http://", "https://", "mailto:", "#", "data:")):
         continue
-    target = (SITE / ref.split("#")[0]).resolve()
-    if ref.split("#")[0] and not target.exists():
+    path_part = ref.split("#")[0].split("?")[0]
+    target = (SITE / path_part).resolve()
+    if path_part and not target.exists():
         missing.append(ref)
 check("all local src/href targets exist", not missing, f"missing={missing}")
 

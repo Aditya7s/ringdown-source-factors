@@ -49,7 +49,9 @@ forced fetch-failure paths passed.
 - Playing onscreen: continuous frames (fps 60 reported).
 - Paused: **+0 frames over 1.6 s** (637→637 after the pause frame).
 - Slider input while paused: **exactly +1 frame**.
-- Quality=Low: tier 3, 32 raymarch steps, 0.55 render scale
+- Quality=Low: tier 3, 80 raymarch steps, 0.55 render scale (radius-aware step
+  clamp; pre-fix 32 steps truncated back-disk rays — see hero README measured results.
+  Threaded (2D) preset additionally forces the laminar threaded-arc fallback.)
   (canvas 1231×994 → 677×547), +1 frame for the change.
 - Offscreen IntersectionObserver pause and adaptive auto step-down
   share the tested loop path but were not separately driven in
@@ -126,3 +128,20 @@ forced fetch-failure paths passed.
 - All showcase back-links `target="_top"` (no iframe recursion — owner-reported).
 - Verified in-app browser (lagged teardrops at t=0.5, lag≈27°, no centre-line,
   zero console errors); `check_assets.py` **ALL PASS**.
+
+## Final round: stacked wide tops, synced duos, hero tiers, audit + Rust plan (2026-12-15)
+
+- Tab tops restacked (owner revision): intro → WIDE animation card → charts
+  (two-column hero tested and reverted — compressed embeds were cluttered);
+  card captions adaptive full-width (`.card p{max-width:none}`), chips nowrap.
+- Mergersync synced duo (binary shader via `BinaryMerger.setT` + spectrogram/chirp
+  playhead, coalescence anchored) embedded in Detector (spec view) and Binary
+  (chirp view); gallery 38 → **41 entries**.
+- Hero tiers fixed (128/96/80 budgets + radius step clamp; Medium/Low coherent
+  at all tilts) and **Threaded (2D)** preset added (laminar threaded arcs).
+- `docs/FINAL_AUDIT.md` (full inventory + consistency checklist + defects register),
+  `docs/rust-conversion-plan.md` + `docs/rust-learning-roadmap.md` (conversion
+  feasibility: native egui recommended, Tauri fallback; 10-week learning plan).
+- `check_assets.py` query-string fix (`?view=` refs); all back-links `target="_top"`.
+  Verified in-app browser: duos render/sync, hero dropdown incl. Threaded,
+  **zero console errors**; `check_assets.py` **ALL PASS** (media n=41).

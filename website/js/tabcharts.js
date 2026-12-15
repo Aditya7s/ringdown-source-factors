@@ -908,13 +908,17 @@
       yLabel: 'f_inst (1/M)',
       xMin: -100, xMax: 120,
       xTicks: [-100, -50, 0, 50, 100],
-      yMin: 0, yMax: 0.12,
-      yTicks: [0, 0.03, 0.06, 0.09, 0.12],
+      // Domain covers the true f_inst extremes in [-100,120]
+      // (-0.067 at ~+112M, +0.204 at ~+101M) with headroom, so the
+      // noise tail is never sliced at the axes.
+      yMin: -0.08, yMax: 0.22,
+      yTicks: [-0.06, -0.03, 0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21],
       series: [
         { xs: xs, ys: ys, color: cols.accent, width: 2, label: 'f_inst (BBH:0305 h22)' },
         { xs: [-100, 120], ys: [0.0885, 0.0885], color: cols.muted, width: 1.6,
           dash: [6, 4], label: 'Re ω220/2π = 0.0885/M' }
       ],
+      hlines: [{ y: 0, color: cols.muted }],
       vlines: [{ x: 0, color: cols.fg, label: 'peak' }],
       annotate: function (ctx, box, xFn, yFn, c) {
         var lines = [

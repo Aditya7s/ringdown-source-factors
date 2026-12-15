@@ -585,6 +585,27 @@ code {
   color: var(--ink-soft);
 }
 
+/* Inside wide cards, body/caption prose spans the card's inner width
+   (aligned with the chart edges) instead of stopping at the 68ch
+   section measure — the 68ch cap still applies to prose outside cards,
+   including the stacked panel intro text. */
+.card p {
+  max-width: none;
+}
+
+/* Provenance chips inside cards stay on one line at desktop widths;
+   on narrow screens they may wrap inside the chip rather than overflow. */
+.card code {
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .card code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 .section p strong {
   color: var(--ink);
 }

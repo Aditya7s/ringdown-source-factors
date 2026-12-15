@@ -23,19 +23,24 @@
  *     - rays whose closest approach nears the photon sphere accumulate
  *       a soft photon-ring glow; rays inside r = 2 are captured (shadow);
  *     - the background is a procedural starfield + faint galactic band.
- *   Up to 64 integration steps per ray (uniform uSteps budget, lowered
- *   by the adaptive-quality tiers below), adaptive step size — comfortably
- *   60 fps on a typical laptop GPU at hero sizes when actually playing.
+ *   Up to 128 integration steps per ray (uniform uSteps budget, lowered
+ *   by the adaptive-quality tiers below; 160-step compile cap), with a
+ *   radius-aware step size tight near the photon sphere so every tier
+ *   reaches the lensed back-disk crossing (see march loop below).
  *   Rendering is ON-DEMAND (see README "Performance optimisation"):
  *   frames are drawn only while playing onscreen, or once per parameter
  *   change while paused/idle — never continuously when idle, paused,
  *   at speed 0, hidden, or scrolled offscreen. A <select id="bh-quality">
- *   (Auto/High/Medium/Low) is injected into .hero-controls when present,
- *   and window.__BH_STATS__ reports {framesRendered, qualityTier, mode}.
+ *   (Auto/High/Medium/Low/Threaded (2D)) is injected into .hero-controls
+ *   when present, and window.__BH_STATS__ reports {framesRendered,
+ *   qualityTier, mode, renderer, ...}.
  *
  * Fallback: if WebGL (or shader compilation) is unavailable, a stylised
  * 2D-canvas rendering (lensed elliptical disk arcs + shadow + photon
- * ring + starfield) is drawn instead. It never throws.
+ * ring + starfield) is drawn instead. It never throws. The Threaded
+ * (2D) quality preset forces that same 2D renderer (full arc/knot
+ * fidelity) even when WebGL is available; it is manual-only and the
+ * Auto ladder never selects it.
  *
  * Controls wired when present (see INTERFACE_CONTRACT.md):
  *   #bh-spin  (0..0.95)  -> Kerr ISCO radius => disk inner edge,
@@ -79,6 +84,16 @@
     '  vUv = aPos * 0.5 + 0.5;',
     '  gl_Position = vec4(aPos, 0.0, 1.0);',
     '}'
+  ].join('\n');
+
+  /* Blit program: presents the 2D fallback's offscreen canvas as a
+     fullscreen texture on the (already WebGL-locked) #bh-canvas.
+     Used only by the Threaded (2D) quality preset. */
+  var BLIT_FRAG_SRC = [
+    'precision mediump float;',
+    'uniform sampler2D uTex;',
+    'varying vec2 vUv;',
+    'void main() { gl_FragColor = texture2D(uTex, vUv); }'
   ].join('\n');
 
   var FRAG_SRC = [
@@ -208,7 +223,7 @@
     '  float rInEff = uDiskInner * (0.92 + 0.18 * turb);',
     '  float edgeIn = smoothstep(rInEff - 0.35, rInEff + 0.55, r);',
     '  float edgeOut = 1.0 - smoothstep(uDiskOuter * 0.55,',
-    '                                   uDiskOuter * (0.90 + 0.25 * detail), r);',
+    '                                   uDiskOuter * (1.02 + 0.28 * detail), r);',
     '  float density = edgeIn * edgeOut * (0.22 + 1.05 * smoothstep(0.22, 0.85, n));',
     '  float alpha = clamp(density * 1.45, 0.0, 0.96);',
     '  /* temperature gradient: white-amber inside -> orange -> dull red */',
@@ -268,8 +283,8 @@
     '  bool captured = false;',
     '  bool escaped = false;',
     '',
-    '  for (int i = 0; i < 64; i++) {',
-    '    if (i >= uSteps) break; /* MAX_STEPS=64; tier budget (64/48/32) */',
+    '  for (int i = 0; i < 160; i++) {',
+    '    if (i >= uSteps) break; /* MAX_STEPS=160; tier budgets 128/112/96/80 */',
     '    float r2 = dot(p, p);',
     '    float r = sqrt(r2);',
     '    minR = min(minR, r);',
@@ -277,7 +292,14 @@
     '    if (r > max(27.0, uCamDist + 10.0) && i > 2) { escaped = true; break; }',
     '    vec3 hv = cross(p, v);',
     '    float h2 = dot(hv, hv);',
-    '    float ds = clamp(0.062 * r, 0.09, 1.6);',
+    '    /* Radius-aware step cap: ds <= 0.040*r near the photon sphere',
+    '       (0.08 at the horizon, ~0.12 at r=3 -- a step cannot jump',
+    '       across the capture region or the segment where lensed',
+    '       back-disk crossings occur), relaxing to 0.090*r by r=8',
+    '       where gravity is weak so the inbound leg stays cheap',
+    '       enough for every tier budget to reach the back disk. */',
+    '    float prox = smoothstep(3.0, 8.0, r);',
+    '    float ds = clamp(mix(0.040, 0.090, prox) * r, 0.06, 1.9);',
     '    vec3 accel = -1.5 * h2 * p / (r2 * r2 * max(r, 0.001));',
     '    v += accel * ds;',
     '    prevP = p;',
@@ -288,7 +310,7 @@
     '      float tt = prevP.y / (prevP.y - p.y);',
     '      vec3 hit = mix(prevP, p, tt);',
     '      float hr = length(hit.xz);',
-    '      if (hr > uDiskInner * 0.72 && hr < uDiskOuter) {',
+    '      if (hr > uDiskInner * 0.72 && hr < uDiskOuter * 1.35) {',
     '        vec4 samp = diskSample(hit, normalize(v));',
     '        accCol += trans * samp.rgb * samp.a;',
     '        trans *= (1.0 - samp.a);',
@@ -302,14 +324,24 @@
     '     runs out are effectively captured: treat them as shadow. */',
     '  bool timeoutDark = (!captured && !escaped && minR < uPhotonR + 0.45',
     '                      && length(p) < 11.0);',
-    '  if (!captured && !timeoutDark) {',
+    '  /* Near-critical rays (minR within 0.45 of the photon sphere) form',
+    '     the shadow edge: suppress their background whether they escape',
+    '     within budget or time out, so the gap between shadow and disk',
+    '     inner rim stays black at every tier (disk samples already',
+    '     accumulated along the way are unaffected). */',
+    '  bool nearCritical = (minR < uPhotonR + 0.45);',
+    '  if (!captured && !timeoutDark && !nearCritical) {',
     '    col += trans * background(rd);',
     '  }',
     '  /* photon-ring glow (pale cyan-white), accumulated near r = uPhotonR;',
-    '     suppressed for captured rays so the shadow interior stays black */',
+    '     suppressed for captured rays so the shadow interior stays black.',
+    '     Capped + rescaled: with the larger tier budgets near-critical',
+    '     rays now escape after long photon-sphere orbits instead of',
+    '     timing out (suppressed), so uncapped accumulation would paint',
+    '     a thick grey annulus at High that the baseline did not have. */',
     '  if (captured) { glow *= 0.02; }',
-    '  else if (timeoutDark) { glow *= 0.05; }',
-    '  col += vec3(0.92, 0.94, 1.06) * glow * 0.015;',
+    '  else if (timeoutDark || nearCritical) { glow *= 0.05; }',
+    '  col += vec3(0.92, 0.94, 1.06) * min(glow, 0.35) * 0.005;',
     '  /* explicit thin photon ring from closest approach (near-critical',
     '     rays from either side of the capture boundary); occluded by',
     '     any opaque disk crossings via trans */',
@@ -343,6 +375,9 @@
 
     var lost = false;
     var program = null;
+    var blitProgram = null;
+    var blitTex = null;
+    var blitUniforms = {};
     var buffer = null;
     var uniforms = {};
 
@@ -396,6 +431,31 @@
         uDetail: gl.getUniformLocation(program, 'uDetail'),
         aPos: gl.getAttribLocation(program, 'aPos')
       };
+      /* Threaded (2D) blit program; failure only disables that preset's
+         texture path (drawTexture then no-ops), never the raymarch. */
+      blitProgram = null;
+      var bvs = compile(gl.VERTEX_SHADER, VERT_SRC);
+      var bfs = compile(gl.FRAGMENT_SHADER, BLIT_FRAG_SRC);
+      if (bvs && bfs) {
+        var bp = gl.createProgram();
+        if (bp) {
+          gl.attachShader(bp, bvs);
+          gl.attachShader(bp, bfs);
+          gl.linkProgram(bp);
+          if (gl.getProgramParameter(bp, gl.LINK_STATUS)) {
+            blitProgram = bp;
+            blitUniforms = {
+              uTex: gl.getUniformLocation(bp, 'uTex'),
+              aPos: gl.getAttribLocation(bp, 'aPos')
+            };
+            if (!blitTex) blitTex = gl.createTexture();
+          } else {
+            gl.deleteProgram(bp);
+          }
+        }
+      }
+      if (bvs) gl.deleteShader(bvs);
+      if (bfs) gl.deleteShader(bfs);
       return true;
     }
 
@@ -428,10 +488,31 @@
         gl.uniform1f(uniforms.uDiskInner, derived.diskInner);
         gl.uniform1f(uniforms.uDiskOuter, derived.diskOuter);
         gl.uniform1f(uniforms.uPhotonR, derived.photonR);
-        gl.uniform1i(uniforms.uSteps, derived.steps || 64);
+        gl.uniform1i(uniforms.uSteps, derived.steps || 128);
         gl.uniform1f(uniforms.uDetail, derived.detail == null ? 1 : derived.detail);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.disableVertexAttribArray(uniforms.aPos);
+      },
+      /* Present a 2D-canvas source (Threaded preset) fullscreen. */
+      drawTexture: function (src) {
+        if (lost || !blitProgram || !blitTex || !src || !src.width || !src.height) return;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(blitProgram);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.enableVertexAttribArray(blitUniforms.aPos);
+        gl.vertexAttribPointer(blitUniforms.aPos, 2, gl.FLOAT, false, 0, 0);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, blitTex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.uniform1i(blitUniforms.uTex, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.disableVertexAttribArray(blitUniforms.aPos);
       }
     };
   }
@@ -538,8 +619,8 @@
           outerRx * 2.4, outerRx * 2.4);
 
         /* back (lensed) disk arcs — drawn first, shadow covers middle */
-        /* Low tier (steps<=32): halve arc bands (2D fallback cheap win). */
-        var bands = (derived && derived.steps && derived.steps <= 32) ? 8 : 16, b;
+        /* Low tier (steps<=80): halve arc bands (2D fallback cheap win). */
+        var bands = (derived && derived.steps && derived.steps <= 80) ? 8 : 16, b;
         for (b = 0; b < bands; b++) {
           var tb = b / (bands - 1);
           arcBand(
@@ -595,7 +676,7 @@
         }
 
         /* bright knots orbiting along the front and back arcs (skipped at Low) */
-        var knotCount = (derived && derived.steps && derived.steps <= 32) ? 0 : knots.length;
+        var knotCount = (derived && derived.steps && derived.steps <= 80) ? 0 : knots.length;
         for (var k = 0; k < knotCount; k++) {
           var kn = knots[k];
           var ang = kn.a0 + state.time * (0.55 / (0.35 + kn.f)) * (0.6 + 0.4 * state.spin);
@@ -678,31 +759,55 @@
       if (speedVal) speedVal.textContent = state.speed.toFixed(2) + '×';
     }
 
-    /* renderer: WebGL first, 2D fallback, never throws */
-    var renderer = null;
-    try { renderer = createWebGLRenderer(canvas); } catch (e) { renderer = null; }
-    if (!renderer) {
+    /* renderers: WebGL raymarch first, 2D fallback, never throws.
+       A canvas that holds a WebGL context cannot also vend a 2d
+       context, so when WebGL exists the fallback renders into an
+       offscreen canvas and the Threaded (2D) preset blits it via the
+       WebGL texture path; without WebGL the fallback owns #bh-canvas
+       directly (the original fallback behaviour). */
+    var glRenderer = null;
+    try { glRenderer = createWebGLRenderer(canvas); } catch (e) { glRenderer = null; }
+    var renderer = glRenderer;
+    var fallbackRenderer = null;
+    var fallbackCanvas = null;
+    if (glRenderer) {
+      fallbackCanvas = document.createElement('canvas');
+      try { fallbackRenderer = create2DRenderer(fallbackCanvas); } catch (e) { fallbackRenderer = null; }
+      if (!fallbackRenderer) fallbackCanvas = null;
+    } else {
+      fallbackCanvas = canvas;
       try { renderer = create2DRenderer(canvas); } catch (e) { renderer = null; }
+      fallbackRenderer = renderer;
     }
     if (!renderer) return;
 
     /* ---- quality tiers (adaptive Auto ladder + manual override) ----
-       Auto ladder (tier 0..3): scale 1.0/0.85/0.70/0.55, steps 64/48/48/32,
-       detail off only at tier 3. Auto peak DPR capped at 1.75 (2.0 only in
-       explicit High). Manual: High = DPR<=2 + 64 steps, Medium = 0.75 +
-       48 steps, Low = 0.55 + 32 steps. */
+       Auto ladder (tier 0..3): scale 1.0/0.85/0.70/0.55, steps
+       128/112/96/80, detail off only at tier 3. Auto peak DPR capped
+       at 1.75 (2.0 only in explicit High). Manual: High = DPR<=2 +
+       128 steps, Medium = 0.75 + 96 steps, Low = 0.55 + 80 steps.
+       Every budget exceeds the step index at which lensed back-disk
+       crossings occur (median ~43, tilt-0 band ~63-68 at the old step
+       size; see README), so no tier times out into a wedge/bowl.
+       Threaded (2D) is a manual-only preset forcing the 2D fallback
+       renderer at full fidelity (steps sentinel 128 > the low-tier
+       cutoff, so 16 arc bands + orbiting knots stay on); the Auto
+       ladder never selects it. */
     var TIERS = [
-      { scale: 1.0, steps: 64, detail: 1 },
-      { scale: 0.85, steps: 48, detail: 1 },
-      { scale: 0.7, steps: 48, detail: 1 },
-      { scale: 0.55, steps: 32, detail: 0 }
+      { scale: 1.0, steps: 128, detail: 1 },
+      { scale: 0.85, steps: 112, detail: 1 },
+      { scale: 0.7, steps: 96, detail: 1 },
+      { scale: 0.55, steps: 80, detail: 0 }
     ];
-    var qualityMode = 'auto'; /* 'auto' | 'high' | 'medium' | 'low' */
+    var qualityMode = 'auto'; /* 'auto'|'high'|'medium'|'low'|'threaded' */
     var qualityTier = 0;      /* Auto ladder index 0..3 */
     function currentQuality() {
-      if (qualityMode === 'high') return { scale: 1.0, steps: 64, detail: 1, dprCap: 2.0 };
-      if (qualityMode === 'medium') return { scale: 0.75, steps: 48, detail: 1, dprCap: 1.75 };
-      if (qualityMode === 'low') return { scale: 0.55, steps: 32, detail: 0, dprCap: 1.75 };
+      if (qualityMode === 'high') return { scale: 1.0, steps: 128, detail: 1, dprCap: 2.0 };
+      if (qualityMode === 'medium') return { scale: 0.75, steps: 96, detail: 1, dprCap: 1.75 };
+      if (qualityMode === 'low') return { scale: 0.55, steps: 80, detail: 0, dprCap: 1.75 };
+      /* Threaded (2D): scale 1.0; steps=128 is a full-fidelity sentinel
+         for the 2D renderer (above its <=80 low-tier reductions). */
+      if (qualityMode === 'threaded') return { scale: 1.0, steps: 128, detail: 1, dprCap: 1.75 };
       var t = TIERS[clamp(qualityTier, 0, 3)];
       return { scale: t.scale, steps: t.steps, detail: t.detail, dprCap: 1.75 };
     }
@@ -710,7 +815,12 @@
       if (qualityMode === 'high') return 0;
       if (qualityMode === 'medium') return 2;
       if (qualityMode === 'low') return 3;
+      if (qualityMode === 'threaded') return 0; /* full scale; mode/renderer disambiguate */
       return clamp(qualityTier, 0, 3);
+    }
+    function activeRendererName() {
+      if (qualityMode === 'threaded' && fallbackRenderer) return 'fallback2d';
+      return (renderer && renderer.isGL) ? 'webgl' : 'fallback2d';
     }
 
     /* ---- sizing (only touches canvas backing store when size changes) ---- */
@@ -770,6 +880,8 @@
       stats.steps = q.steps;
       stats.renderScale = q.scale;
       stats.detail = q.detail;
+      stats.renderer = activeRendererName();
+      stats.fallback = (stats.renderer !== 'webgl');
       stats.fps = lastFps;
       stats.playing = isPlayingActive();
       stats.paused = state.paused;
@@ -780,7 +892,25 @@
     }
     function drawNow() {
       fitCanvas();
-      try { renderer.draw(state, derived()); } catch (e) { /* never throw in frame */ }
+      try {
+        var d = derived();
+        if (qualityMode === 'threaded' && fallbackRenderer) {
+          if (glRenderer && fallbackCanvas && fallbackCanvas !== canvas) {
+            /* WebGL-locked canvas: fallback drew offscreen, blit it up. */
+            if (fallbackCanvas.width !== canvas.width ||
+                fallbackCanvas.height !== canvas.height) {
+              fallbackCanvas.width = canvas.width;
+              fallbackCanvas.height = canvas.height;
+            }
+            fallbackRenderer.draw(state, d);
+            glRenderer.drawTexture(fallbackCanvas);
+          } else {
+            fallbackRenderer.draw(state, d);
+          }
+        } else {
+          renderer.draw(state, d);
+        }
+      } catch (e) { /* never throw in frame */ }
       framesRendered++;
       dirty = false;
       updateStats();
@@ -891,7 +1021,7 @@
           sel.id = 'bh-quality';
           sel.setAttribute('aria-label', 'Render quality');
           sel.style.font = 'inherit';
-          var opts = [['auto', 'Auto'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']];
+          var opts = [['auto', 'Auto'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low'], ['threaded', 'Threaded (2D)']];
           for (var oi = 0; oi < opts.length; oi++) {
             var opt = document.createElement('option');
             opt.value = opts[oi][0];
@@ -907,13 +1037,24 @@
       } catch (e) { qualitySelect = null; }
     }
     if (qualitySelect) {
+      /* Reused static select: ensure the Threaded (2D) preset exists. */
+      var hasThreaded = false;
+      for (var ti = 0; ti < qualitySelect.options.length; ti++) {
+        if (qualitySelect.options[ti].value === 'threaded') hasThreaded = true;
+      }
+      if (!hasThreaded) {
+        var tOpt = document.createElement('option');
+        tOpt.value = 'threaded';
+        tOpt.textContent = 'Threaded (2D)';
+        qualitySelect.appendChild(tOpt);
+      }
       var qv = String(qualitySelect.value || 'auto').toLowerCase();
-      if (qv === 'high' || qv === 'medium' || qv === 'low') qualityMode = qv;
+      if (qv === 'high' || qv === 'medium' || qv === 'low' || qv === 'threaded') qualityMode = qv;
     }
     function onQuality() {
       if (!qualitySelect) return;
       var v = String(qualitySelect.value || 'auto').toLowerCase();
-      var next = (v === 'high' || v === 'medium' || v === 'low') ? v : 'auto';
+      var next = (v === 'high' || v === 'medium' || v === 'low' || v === 'threaded') ? v : 'auto';
       if (next === qualityMode) return; /* dedupe change+input double-fire */
       qualityMode = next;
       qualityTier = 0;
