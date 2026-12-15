@@ -1,0 +1,155 @@
+--- cell 0 [markdown] ---
+# Example usage of the `3dq8_20M` fitting model
+
+`3dq8_20M` models ampitudes and phases of the ringdown from a quasi-circular, non-precessing black-hole binary. It is calibrated up to mass ratio 8 and at a starting time $t_{\rm start}=20M$ from the peak of the $(2,2)$ strain.
+
+The model natively fits for the effective cartesian coordinates $\tilde A^{x,y}$ defined by
+$$
+\tilde A_{\rm mode}^x+i\tilde A^y_{\rm mode}=\tilde A_{\rm mode}e^{i\beta\tilde\phi_{\rm mode}}
+$$
+
+where $\beta=1$ if we are computing predictions for a mode corresponding to spherical-harmonic indices $(l,m)$ with even $m$, while $\beta=2$ for odd $m$.
+
+The amplitudes $\tilde A$ are the relative amplitudes $\tilde A_{\rm mode}=A_{\rm mode}/A_{220}$, with the only exception that $\tilde A_{220}\equiv A_{220}$.
+
+The relative phases are defined as $\tilde\phi_{\rm mode}=\phi_{\rm mode}-\frac{m}{2}\phi_{220}$.
+
+They are extracted from $\tilde A_{\rm mode}^{x,y}$ as
+$$
+\tilde A_{\rm mode}={\rm abs}(\tilde A_{\rm mode}^x+i\tilde A_{\rm mode}^y)
+$$
+$$
+\tilde\phi_{\rm mode}=\frac{{\rm angle}(\tilde A_{\rm mode}^x+i\tilde A_{\rm mode}^y)}{\beta}~{\rm rad}
+$$
+meaning that $\tilde\phi_{\rm mode}$ has support in the interval $[-\pi,\pi]$.
+
+1-$\sigma$ uncertainties are propagated as
+$$
+\sigma_{\tilde A}=\frac{\sqrt{\left(\sigma^x\tilde A^x\right)^2+\left(\sigma^y\tilde A^y\right)^2}}{\tilde A}
+$$
+$$
+\sigma_{\tilde \phi}=\frac{\sqrt{\left(\sigma^y\tilde A^x\right)^2+\left(\sigma^x\tilde A^y\right)^2}}{\beta\tilde A^2}~{\rm rad}
+$$
+
+__Note:__ the model does not return predictions for mixing modes, i.e. modes $(l',m,n)$ contributing to a spherical harmonic $(l,m)$ with $l'\neq l$. Rather, it is assumed that they are derived from the non-mixing modes $(l',m,n)$ and from the corresponding spherical-spheroidal mixing coefficients $\mu_{mll'n}$.
+
+--- cell 1 [code] ---
+import sys
+sys.path.append('..')
+
+--- cell 2 [code] ---
+import numpy as np
+import matplotlib.pyplot as plt
+
+--- cell 3 [code] ---
+import postmerger as pm
+
+--- cell 4 [markdown] ---
+## Load fit
+
+--- cell 5 [code] ---
+fitname = '3dq8_20M'
+fit = pm.load_fit(fitname)
+fit
+
+--- cell 6 [markdown] ---
+## Read documentation
+
+--- cell 7 [code] ---
+help(fit)
+
+--- cell 8 [markdown] ---
+## Predict relative amplitudes and phases
+
+--- cell 9 [code] ---
+## inspect available modes
+## syntax: {(l,m): lm_modes}
+fit.modes
+
+--- cell 10 [code] ---
+## binary parameters
+mass_ratio = 1.5 # defined to be >=1
+chi1z = 0.1
+chi2z = 0.
+
+## spherical-harmonic indices
+lm = (3,3)
+
+## mode indices
+mode = (3,3,0)
+
+## predict
+amp, sigma_amp = fit.predict_amp(mass_ratio,chi1z,chi2z,lm,mode,return_std=True)
+phi, sigma_phi = fit.predict_phase(mass_ratio,chi1z,chi2z,lm,mode,return_std=True)
+
+## results
+print(f'relative amplitude 330:\t  {amp[0]:.3f}(+/-){sigma_amp[0]:.3f}')
+print(f'relative phase 330:\t  {phi[0]:.3f}(+/-){sigma_phi[0]:.3f}')
+
+--- cell 11 [markdown] ---
+You can convert relative amplitudes to absolute ones by simple multiplication to $A_{220}$:
+
+--- cell 12 [code] ---
+amp, sigma_amp = fit.predict_amp(mass_ratio,chi1z,chi2z,lm,mode,return_std=True)
+amp_220, sigma_amp_220 = fit.predict_amp(mass_ratio,chi1z,chi2z,(2,2),(2,2,0),return_std=True)
+amp_abs = amp*amp_220
+sigma_amp_abs = np.sqrt(sigma_amp**2+sigma_amp_220**2)
+
+print(f'Absolute amplitude 220:\t  {amp_220[0]:.3f}(+/-){sigma_amp_220[0]:.3f}')
+print(f'Absolute amplitude 330:\t  {amp_abs[0]:.3f}(+/-){sigma_amp_abs[0]:.3f}')
+
+--- cell 13 [markdown] ---
+You can also predict $\tilde A^{x,y}$ directly:
+
+--- cell 14 [code] ---
+## predict x and y
+amp_x, amp_y, sigma_x, sigma_y = fit.predict_xy_amp(mass_ratio,chi1z,chi2z,lm,mode,return_std=True)
+
+## results
+print(f'relative amplitude x:\t  {amp_x[0]:.3f}(+/-){sigma_x[0]:.3f}')
+print(f'relative amplitude y:\t  {amp_y[0]:.3f}(+/-){sigma_y[0]:.3f}')
+
+--- cell 15 [markdown] ---
+By default, predicitions are returned at a starting time $20M$ after the peak. You can retrodict (or postdict) the predictions to a different starting time using the `start_time` argument:
+
+--- cell 16 [code] ---
+## start time in units of the initial total mass M
+start_time = 10
+
+## predict
+amp, sigma_amp = fit.predict_amp(mass_ratio,chi1z,chi2z,lm,mode,return_std=True,start_time=start_time)
+phi, sigma_phi = fit.predict_phase(mass_ratio,chi1z,chi2z,lm,mode,return_std=True,start_time=start_time)
+
+## results
+print(f'relative amplitude 330:\t  {amp[0]:.3f}(+/-){sigma_amp[0]:.3f}')
+print(f'relative phase 330:\t  {phi[0]:.3f}(+/-){sigma_phi[0]:.3f}')
+
+--- cell 17 [markdown] ---
+## Batch evaluation
+
+--- cell 18 [code] ---
+## binary parameters
+mass_ratio = np.linspace(1,8,100)
+chi1z = 0.
+chi2z = 0.
+
+## spherical-harmonic indices
+lm = (3,3)
+
+## mode indices
+mode = (3,3,0)
+
+## predict
+amp, sigma_amp = fit.predict_amp(mass_ratio,chi1z,chi2z,lm,mode,return_std=True)
+phi, sigma_phi = fit.predict_phase(mass_ratio,chi1z,chi2z,lm,mode,return_std=True)
+
+--- cell 19 [code] ---
+fig, axs = plt.subplots(1,1,figsize=(6,4))
+axs.plot(mass_ratio,amp,color='k',linestyle='--',label=r'$\mu_{\rm GPR}$')
+axs.fill_between(mass_ratio,amp-2*sigma_amp,amp+2*sigma_amp,alpha=0.5,\
+                 color='cornflowerblue',label=r'$2\sigma_{\rm GPR}$')
+axs.set_xlabel('mass ratio',fontsize=12)
+axs.set_ylabel(r'$A_{330}/A_{220}$',fontsize=13)
+axs.minorticks_on()
+axs.legend(fontsize=12,frameon=False)
+plt.show()

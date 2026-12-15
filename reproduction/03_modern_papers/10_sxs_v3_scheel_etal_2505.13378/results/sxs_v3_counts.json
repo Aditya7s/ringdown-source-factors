@@ -1,0 +1,21 @@
+{
+ "sxs_version": "2026.0.8",
+ "catalog_tag": "3.0.0",
+ "dataframe_rows": 4170,
+ "bhbh_total": 4150,
+ "bhbh_nondeprecated": 3756,
+ "band_chi_065_075_all": 1341,
+ "band_chi_065_075_nondeprecated": 1188,
+ "band_plus_initial_q_1_2_all": 597,
+ "band_plus_reference_q_1_2_ecc_le_001_all": 590,
+ "bbh0305": {
+  "q_initial": 1.2212121220112677,
+  "q_reference": 1.2212024489714988,
+  "M_f": 0.9520329397043087,
+  "chi_f": 0.6920851868170296,
+  "ecc_reference": 0.000961,
+  "chi1z_reference": 0.32997399703936237,
+  "chi2z_reference": -0.4399431407122121,
+  "deprecated": false
+ }
+}

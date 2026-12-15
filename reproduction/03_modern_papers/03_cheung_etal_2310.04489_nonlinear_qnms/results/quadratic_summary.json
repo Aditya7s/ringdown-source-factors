@@ -1,0 +1,67 @@
+{
+ "omega_220_total_mass": {
+  "re": 0.5557819110474262,
+  "im": -0.08517234578279005
+ },
+ "omega_quad_220x220_total_mass": {
+  "re": 1.1115638220948525,
+  "im": -0.1703446915655801
+ },
+ "rows": [
+  {
+   "t0_over_M": -10.0,
+   "mismatch_linear_N7": 0.00064398205158267,
+   "mismatch_plus_quad220x220": 0.00040270846935042126,
+   "mismatch_plus_two_quadratics": 0.000170687314503426,
+   "abs_A_quad_ratio_to_C0": 0.059898794447090675,
+   "A_quad_re": -0.11009809188103858,
+   "A_quad_im": 0.08505659809262944,
+   "quad_freq_re_over_Mf": 1.0582453732179196,
+   "quad_freq_im_over_Mf": -0.16217375747420298
+  },
+  {
+   "t0_over_M": -5.0,
+   "mismatch_linear_N7": 1.3124298838929072e-05,
+   "mismatch_plus_quad220x220": 6.638155131355461e-06,
+   "mismatch_plus_two_quadratics": 2.1683635570424187e-06,
+   "abs_A_quad_ratio_to_C0": 0.013677927042392126,
+   "A_quad_re": 0.020365220108597093,
+   "A_quad_im": -0.002703017225557547,
+   "quad_freq_re_over_Mf": 1.0582453732179196,
+   "quad_freq_im_over_Mf": -0.16217375747420298
+  },
+  {
+   "t0_over_M": 0.0,
+   "mismatch_linear_N7": 6.729890235090963e-07,
+   "mismatch_plus_quad220x220": 5.673993731525329e-07,
+   "mismatch_plus_two_quadratics": 5.053657914366738e-07,
+   "abs_A_quad_ratio_to_C0": 0.0022958102670456704,
+   "A_quad_re": -0.0005690384072103427,
+   "A_quad_im": 0.0021694595475540424,
+   "quad_freq_re_over_Mf": 1.0582453732179196,
+   "quad_freq_im_over_Mf": -0.16217375747420298
+  },
+  {
+   "t0_over_M": 10.0,
+   "mismatch_linear_N7": 1.0822700410306751e-06,
+   "mismatch_plus_quad220x220": 9.392401038033071e-07,
+   "mismatch_plus_two_quadratics": 8.383872402983883e-07,
+   "abs_A_quad_ratio_to_C0": 0.003861509107342761,
+   "A_quad_re": 0.0015796958088030964,
+   "A_quad_im": -0.0002826378700406529,
+   "quad_freq_re_over_Mf": 1.0582453732179196,
+   "quad_freq_im_over_Mf": -0.16217375747420298
+  },
+  {
+   "t0_over_M": 20.0,
+   "mismatch_linear_N7": 3.072443880203224e-06,
+   "mismatch_plus_quad220x220": 3.0016148907519025e-06,
+   "mismatch_plus_two_quadratics": 2.9868021714785087e-06,
+   "abs_A_quad_ratio_to_C0": 0.0030295846544433603,
+   "A_quad_re": -0.00011176313654082115,
+   "A_quad_im": -0.0005259013368833082,
+   "quad_freq_re_over_Mf": 1.0582453732179196,
+   "quad_freq_im_over_Mf": -0.16217375747420298
+  }
+ ]
+}

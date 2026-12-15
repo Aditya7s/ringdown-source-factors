@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Sound of Spacetime Settling — Black-Hole Ringdown</title>
+  <meta name="description" content="An interactive introduction to black-hole ringdown, quasinormal overtones, and source factors C = E × T, based on Aditya Sharma's UT Austin thesis (Dec 2022) and SXS simulation BBH:0305.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">Ringdown<span class="brand-dot" aria-hidden="true">.</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#story">Story</a></li>
+          <li><a href="#overtones">Overtones</a></li>
+          <li><a href="#mismatch">Mismatch</a></li>
+          <li><a href="#spectrum">Spectrum</a></li>
+          <li><a href="#factorization">C = E × T</a></li>
+          <li><a href="#gallery">Animations</a></li>
+          <li><a href="#papers">Papers</a></li>
+          <li><a href="#data">Data</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the canvas is absolutely positioned inside this section and animated by hero/blackhole.js -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas id="bh-canvas" aria-hidden="true"></canvas>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <p class="eyebrow">Black-hole ringdown · Quasinormal modes · SXS BBH:0305</p>
+        <h1 id="hero-title">The Sound of <em>Spacetime</em> Settling</h1>
+        <p class="hero-subtitle">
+          When two black holes merge, the newborn remnant rings like a struck bell —
+          then settles into a Kerr black hole. Its fading tones, the quasinormal
+          overtones, carry a fingerprint that can be separated into what the black
+          hole <em>can</em> do and what this particular merger <em>did</em>.
+        </p>
+        <p class="hero-thesis">
+          Based on Aditya Sharma, <cite>Extracting Source Factors from the Ringdown
+          of Binary Black Hole Mergers</cite>, Senior Honors Thesis, UT Austin (Dec 2022).
+        </p>
+        <p class="scroll-cue">
+          <a href="#story">Begin the story <span class="scroll-cue-arrow" aria-hidden="true">↓</span></a>
+        </p>
+      </div>
+
+      <div class="container hero-controls-wrap">
+        <div class="hero-controls glass-card" role="group" aria-labelledby="bh-controls-title">
+          <p class="controls-title" id="bh-controls-title">Black hole</p>
+          <div class="hero-controls-grid">
+            <div class="control">
+              <label for="bh-spin"><span class="control-label">Spin χ</span> <span class="control-value" id="bh-spin-val">0.70</span></label>
+              <input id="bh-spin" type="range" min="0" max="0.95" step="0.01" value="0.7">
+            </div>
+            <div class="control">
+              <label for="bh-tilt"><span class="control-label">Tilt</span> <span class="control-value" id="bh-tilt-val">18°</span></label>
+              <input id="bh-tilt" type="range" min="-60" max="60" step="1" value="18">
+            </div>
+            <div class="control">
+              <label for="bh-speed"><span class="control-label">Speed</span> <span class="control-value" id="bh-speed-val">1.00×</span></label>
+              <input id="bh-speed" type="range" min="0" max="2" step="0.05" value="1">
+            </div>
+            <button class="button" id="bh-pause" type="button" aria-pressed="false">Pause animation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 · Story -->
+    <section class="section" id="story" aria-labelledby="story-title">
+      <div class="container">
+        <p class="section-kicker">01 · The thesis in brief</p>
+        <h2 id="story-title">A bell, a merger, and a factorisation</h2>
+        <p class="section-lede">
+          When two black holes merge, the newborn remnant does not become perfectly
+          still at once. It rings, shedding its distortions as gravitational waves
+          whose frequencies and damping times are fixed by its mass and spin alone —
+          the <strong>quasinormal modes (QNMs)</strong>. Aditya Sharma&rsquo;s December 2022
+          UT Austin senior honors thesis, <cite>Extracting Source Factors from the
+          Ringdown of Binary Black Hole Mergers</cite>, asked a sharper question:
+          can the measured strength of each ringdown tone be separated into what the
+          black hole can do, and what this particular merger did?
+        </p>
+        <p>
+          The thesis fits the (2,2) waveform of SXS simulation <strong>BBH:0305</strong>
+          with a sum of damped overtones. Each tone <span class="math-var">n</span> has a
+          fixed Kerr frequency <span class="math-var">ω<sub>n</sub></span> and a complex amplitude
+          <span class="math-var">C<sub>n</sub></span> measured from the numerical-relativity (NR)
+          waveform. Following Oshita and collaborators, Sharma factorised each amplitude
+          as <span class="math-var">C<sub>n</sub> = E<sub>n</sub> × T<sub>n</sub></span>: the
+          <strong>excitation factor</strong> <span class="math-var">E<sub>n</sub></span> depends only
+          on the remnant Kerr black hole — it is computable from Teukolsky / Mano–Suzuki–Takasugi
+          scattering theory, and says how readily Kerr <em>can</em> ring at that tone — while the
+          <strong>source factor</strong> <span class="math-var">T<sub>n</sub></span> encodes how this
+          particular plunge and merger populated the tones.
+        </p>
+        <p>
+          The punchline is how much of the drama is universal. The measured amplitudes
+          <span class="math-var">C<sub>n</sub></span> rise by a factor of about 35 from the
+          fundamental to the strongest overtone, then fall — but most of that rise-and-fall
+          is already present in <span class="math-var">E<sub>n</sub></span>. Dividing it out leaves
+          <span class="math-var">T<sub>n</sub></span> of order unity: flat to within about ±50%
+          through <span class="math-var">n</span> = 5 at the headline fit start time
+          <span class="math-var">t<sub>0</sub></span> = 0, before dropping at the highest overtones.
+          In other words, overtone amplitudes measured from a merger mostly tell us about
+          universal Kerr excitation; the merger-specific source information is a comparatively
+          gentle modulation on top. The interactive sections below also show the caveats —
+          that neat picture is tied to where the fit is started,
+          <span class="math-var">t<sub>0</sub></span>.
+        </p>
+
+        <ul class="stats-row" aria-label="Key numbers">
+          <li class="stat card">
+            <span class="stat-number"><span class="counter" data-target="3756">3756</span></span>
+            <span class="stat-label">SXS v3 simulations</span>
+          </li>
+          <li class="stat card">
+            <span class="stat-number"><span class="counter" data-target="590">590</span></span>
+            <span class="stat-label">simulations passing the thesis sweep filter</span>
+          </li>
+          <li class="stat card">
+            <span class="stat-number"><span class="counter" data-target="6.63e-7">6.63×10<sup>−7</sup></span></span>
+            <span class="stat-label">best mismatch, <span class="math-var">N</span> = 7 fit to BBH:0305</span>
+          </li>
+          <li class="stat card">
+            <span class="stat-number"><span class="stat-prefix">n =</span> <span class="counter" data-target="5">5</span></span>
+            <span class="stat-label">peak overtone in the thesis sweep average</span>
+          </li>
+          <li class="stat card">
+            <span class="stat-number"><span class="counter" data-target="0.692085">0.692085</span></span>
+            <span class="stat-label">remnant spin χ<sub>f</sub> of BBH:0305</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 · Overtone explorer -->
+    <section class="section section--alt" id="overtones" aria-labelledby="overtones-title">
+      <div class="container">
+        <p class="section-kicker">02 · Overtone explorer</p>
+        <h2 id="overtones-title">Watching overtones build a waveform</h2>
+        <p class="section-lede">
+          After the peak, the (2,2) waveform is modelled as a sum of damped tones,
+          one for the fundamental (<span class="math-var">n</span> = 0) and one for each
+          overtone. Including more tones lets the model follow the waveform right from
+          the peak — where all the overtones are still alive.
+        </p>
+        <p class="eq" aria-label="Equation: h sub N of t equals the sum from n equals 0 to N of C sub n times e to the minus i omega sub n times t minus t 0">
+          h<sub>N</sub>(t) = <span class="sum-stack"><span class="sum-limit sum-upper">N</span><span class="sum-symbol">Σ</span><span class="sum-limit sum-lower"><span class="sum-index">n</span>=0</span></span> C<sub>n</sub> e<sup class="exp-sup">−iω<sub>n</sub>(t−t<sub>0</sub>)</sup>
+        </p>
+        <p>
+          Here <span class="math-var">ω<sub>n</sub></span> are the fixed Kerr quasinormal-mode
+          frequencies of the remnant (mass <span class="math-var">M<sub>f</sub></span>, spin
+          χ<sub>f</sub> = 0.692085 for BBH:0305), <span class="math-var">t<sub>0</sub></span> is the
+          chosen ringdown start time, and the complex amplitudes
+          <span class="math-var">C<sub>n</sub></span> are refitted at each start time. Higher
+          overtones have the same oscillation character but damp away much faster, so they
+          matter most near the peak and are essentially gone a few tens of <span class="math-var">M</span>
+          later — which is why the fit-start time matters so much in the next section.
+        </p>
+
+        <div class="card chart-card">
+          <canvas id="overtone-canvas" role="img" aria-label="Interactive plot of the BBH:0305 ringdown waveform reconstructed from up to N quasinormal overtones, with a comparison to the numerical-relativity waveform."></canvas>
+          <div class="controls-row">
+            <div class="control">
+              <label for="ov-n"><span class="control-label">Include tones up to n = N</span> <span class="control-value" id="ov-n-val">7</span></label>
+              <input id="ov-n" type="range" min="0" max="7" step="1" value="7">
+            </div>
+            <div class="control">
+              <label for="ov-t0"><span class="control-label">Fit start time <span class="math-var">t<sub>0</sub></span></span> <span class="control-value" id="ov-t0-val">0 M</span></label>
+              <input id="ov-t0" type="range" min="-10" max="40" step="1" value="0">
+            </div>
+          </div>
+          <div id="ov-stats" class="stats-note" aria-live="polite">
+            At t<sub>0</sub> = 0 for BBH:0305, going from the fundamental alone
+            (N = 0, mismatch ≈ 0.184) to all eight tones (N = 7) drops the mismatch
+            to 6.73×10<sup>−7</sup>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Mismatch / start time -->
+    <section class="section" id="mismatch" aria-labelledby="mismatch-title">
+      <div class="container">
+        <p class="section-kicker">03 · Mismatch &amp; start time</p>
+        <h2 id="mismatch-title">When can the ringdown be trusted to start?</h2>
+        <p class="section-lede">
+          The mismatch <span class="math-var">M</span>(t<sub>0</sub>, N) measures how badly a
+          ringdown model with tones up to <span class="math-var">N</span>, fitted from start
+          time <span class="math-var">t<sub>0</sub></span>, misses the numerical waveform
+          (thesis Eq. 21: an inner-product distance, smaller is better).
+        </p>
+        <p>
+          At every (<span class="math-var">t<sub>0</sub></span>, <span class="math-var">N</span>)
+          on this scan the amplitudes <span class="math-var">C<sub>n</sub></span> were refitted by
+          linear least squares over [<span class="math-var">t<sub>0</sub></span>, <span class="math-var">t<sub>peak</sub></span> + 90M]
+          (the upper end fixed at the peak time + 90M) with the frequencies fixed at the remnant-spin (a = 0.6921) QNM values. Started at the
+          peak (<span class="math-var">t<sub>0</sub></span> ≈ 0) with only the fundamental, the fit
+          misses at the <span class="math-var">M</span> ≈ 0.18 level; with all eight tones the scan
+          minimum reaches <strong>6.63×10<sup>−7</sup></strong> at <span class="math-var">N</span> = 7,
+          <span class="math-var">t<sub>0</sub></span> = −0.71M. Started ≳ 20M later the overtones have
+          decayed away, the curves merge, and the fundamental alone suffices. The rising branch at
+          <span class="math-var">t<sub>0</sub></span> ≳ 30M, where all curves converge near
+          10<sup>−3</sup>, is the numerical noise floor on a shortening tail — not new physics.
+        </p>
+
+        <div class="card chart-card">
+          <canvas id="mismatch-canvas" role="img" aria-label="Interactive log plot of mismatch versus fit start time for ringdown models including up to N overtones, from N equals 0 to N equals 7."></canvas>
+          <p class="chart-caption">
+            Mismatch versus start time for BBH:0305. Each curve refits the amplitudes at that
+            start time; the best fit overall is N = 7 tones started at t<sub>0</sub> = −0.71M,
+            with mismatch 6.63×10<sup>−7</sup>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · QNM spectrum -->
+    <section class="section section--alt" id="spectrum" aria-labelledby="spectrum-title">
+      <div class="container">
+        <p class="section-kicker">04 · QNM spectrum explorer</p>
+        <h2 id="spectrum-title">The spectrum behind the ringing</h2>
+        <p class="section-lede">
+          Every tone in the fits above is one point in the complex frequency plane:
+          its real part sets the oscillation frequency, its imaginary part (always
+          negative) sets the damping time, τ<sub>n</sub> = −1 / Im(M<sub>f</sub>ω<sub>n</sub>).
+        </p>
+        <p>
+          At zero spin all (2,2) overtones share nearly the same oscillation frequency
+          (Re M<sub>f</sub>ω ≈ 0.35–0.37) and differ mainly in how fast they die. As the
+          remnant spins up, rotation splits the frequencies upward and stretches the
+          damping times — the fundamental&rsquo;s τ<sub>0</sub> grows from about
+          11.2 M<sub>f</sub> at a = 0 to 15.4 M<sub>f</sub> at a = 0.9, for example.
+          Drag the spin slider to trace how the whole overtone ladder moves; the
+          BBH:0305 remnant sits at χ<sub>f</sub> = 0.692085.
+        </p>
+
+        <div class="card chart-card">
+          <canvas id="qnm-canvas" role="img" aria-label="Interactive complex-frequency diagram of the (2,2) quasinormal modes as a function of remnant spin, with overtone number n colour-coded."></canvas>
+          <div class="controls-row controls-row--single">
+            <div class="control">
+              <label for="qnm-spin"><span class="control-label">Remnant spin <span class="math-var">χ<sub>f</sub></span></span> <span class="control-value" id="qnm-spin-val">0.692085</span></label>
+              <input id="qnm-spin" type="range" min="0" max="0.95" step="0.01" value="0.692085">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Factorization C = E × T -->
+    <section class="section" id="factorization" aria-labelledby="factorization-title">
+      <div class="container">
+        <p class="section-kicker">05 · C = E × T</p>
+        <h2 id="factorization-title">How much is the black hole, how much is the merger?</h2>
+        <p class="section-lede">
+          Following Oshita et al., each fitted amplitude factorises (thesis Eq. 24) as
+          <span class="math-var">C<sub>22n</sub> = E<sub>22n</sub> × T<sub>22n</sub></span>. The
+          excitation factor <span class="math-var">E<sub>22n</sub></span> depends only on the
+          remnant Kerr black hole — “how well Kerr can ring at this tone” — while the source
+          factor <span class="math-var">T<sub>22n</sub></span> encodes how this particular
+          plunge/merger populated the tones.
+        </p>
+        <p>
+          Normalised to the fundamental (n = 0) for BBH:0305 at a = 0.6921, t<sub>0</sub> = 0,
+          the ×35 rise-and-fall of |C<sub>n</sub>| is mostly the universal rise-and-fall of
+          |E<sub>n</sub>|; the merger-specific remainder |T<sub>n</sub>| stays of order unity
+          (1.00 → 1.49 through n = 4) before dropping to 0.20 at n = 7. Note the single-simulation
+          C<sub>n</sub> profile above peaks at n = 4, whereas the average profile over the thesis
+          sweep peaks at n = 5 — the two statements describe different data sets.
+        </p>
+
+        <div id="factor-bars" class="card factor-card">
+          <div class="table-wrap">
+            <table class="factor-table">
+              <caption>
+                Amplitude ratios normalised to n = 0 (BBH:0305, a = 0.6921, t<sub>0</sub> = 0, joint N = 7 fit).
+                Interactive bars replace this table when JavaScript is available.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Ratio</th>
+                  <th scope="col">n = 0</th>
+                  <th scope="col">n = 1</th>
+                  <th scope="col">n = 2</th>
+                  <th scope="col">n = 3</th>
+                  <th scope="col">n = 4</th>
+                  <th scope="col">n = 5</th>
+                  <th scope="col">n = 6</th>
+                  <th scope="col">n = 7</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="factor-label factor-label--c">|C<sub>n</sub>| / |C<sub>0</sub>|</th>
+                  <td>1</td><td>4.38</td><td>11.90</td><td>24.17</td><td>34.62</td><td>30.63</td><td>14.69</td><td>2.96</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="factor-label factor-label--e">|E<sub>n</sub>| / |E<sub>0</sub>|</th>
+                  <td>1</td><td>4.06</td><td>9.37</td><td>16.4</td><td>23.3</td><td>24.6</td><td>20.0</td><td>14.7</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="factor-label factor-label--t">|T<sub>n</sub>| / |T<sub>0</sub>|</th>
+                  <td>1</td><td>1.08</td><td>1.27</td><td>1.47</td><td>1.49</td><td>1.25</td><td>0.74</td><td>0.20</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note">
+          Caveat from the reproduction: the flat-T behaviour is a t<sub>0</sub> = 0 slice —
+          at later fit start times (t<sub>0</sub> = 5…25M) the T ratios change shape
+          qualitatively, as the fast-dying overtones leave the fit. See the stage-1
+          README in the project source.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6 · Gallery -->
+    <section class="section section--alt" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <p class="section-kicker">06 · Animations</p>
+        <h2 id="gallery-title">The ringdown, animated</h2>
+        <p class="section-lede">
+          Short animations built from the same BBH:0305 fits explored above — the
+          inspiral-to-ringdown story, overtones building up, the mismatch scan,
+          the C = E × T factorisation, and the spectrum moving with spin — plus the
+          Teukolsky-potential figure.
+        </p>
+        <div id="gallery-grid" class="gallery-grid"></div>
+        <noscript>
+          <p class="note">
+            The animation gallery is populated by JavaScript from <code>data/media.json</code>.
+            Please enable JavaScript to view the animations, or see the
+            <code>visuals/</code> folder in the project source.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- 7 · Papers -->
+    <section class="section" id="papers" aria-labelledby="papers-title">
+      <div class="container">
+        <p class="section-kicker">07 · Modern papers</p>
+        <h2 id="papers-title">After the thesis: a timeline</h2>
+        <p class="section-lede">
+          From Giesler et al.&rsquo;s 2019 demonstration that overtones matter at the peak,
+          through the thesis itself, to recent work computing quasinormal excitation
+          factors directly — modern tabulated QNEFs, ringdown reconstruction, and
+          detector-side tests of overtones. Each card notes how that paper relates
+          to the C = E × T story on this page.
+        </p>
+        <div id="papers-grid" class="papers-grid"></div>
+        <noscript>
+          <p class="note">
+            The papers timeline is populated by JavaScript from <code>data/papers.json</code>.
+            Please enable JavaScript to view it, or see
+            <a href="../references/bibliography.md">references/bibliography.md</a>
+            in the project source.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- 8 · Data & provenance -->
+    <section class="section section--alt" id="data" aria-labelledby="data-title">
+      <div class="container">
+        <p class="section-kicker">08 · Data &amp; provenance</p>
+        <h2 id="data-title">Where every number came from</h2>
+        <p class="section-lede">
+          This page is a static, offline-capable companion to the project source.
+          Nothing on it is fetched from a CDN; every chart is drawn from data
+          shipped alongside the page.
+        </p>
+
+        <div class="data-grid">
+          <div class="card data-card">
+            <h3>The simulation</h3>
+            <p>
+              All waveform fits use SXS simulation <strong>BBH:0305</strong> at its
+              Level-6 resolution (Lev6): the (2,2) strain mode of the merger remnant,
+              whose final mass and spin are M<sub>f</sub> = 0.95203 (total-mass units)
+              and χ<sub>f</sub> = 0.692085. The catalog is the Simulating eXtreme
+              Spacetimes (SXS) v3 catalog —
+              <a href="https://data.black-holes.org/simulations/index.html">data.black-holes.org/simulations/index.html</a>
+              — whose 3756 simulations include the 590-simulation set passing the
+              thesis sweep filter.
+            </p>
+          </div>
+
+          <div class="card data-card">
+            <h3>Local data</h3>
+            <p>
+              The explorers on this page read downsampled JSON exports from the
+              <code>website/data/</code> folder (waveform, overtone coefficients,
+              mismatch scan, QNM spectrum, factorisation ratios), produced from the
+              project&rsquo;s analysis tables. The full numerical-relativity files and
+              the thesis archive stay in the project&rsquo;s local data folders and are
+              not copied into this website.
+            </p>
+          </div>
+
+          <div class="card data-card">
+            <h3>Reproducibility</h3>
+            <p>Every figure here can be regenerated from the staged project source:</p>
+            <ul class="stage-list">
+              <li><code>reproduction/01_thesis_python_mathematica/</code> — stage 1: Python <code>qnm</code> fits + Mathematica MST excitation factors (thesis Figs. 1–5)</li>
+              <li><code>reproduction/02_thesis_python_only/</code> — stage 2: pure-Python MST (mpmath + qnm), no Mathematica needed</li>
+              <li><code>reproduction/03_modern_papers/</code> — stage 3: one folder per modern paper, with an <code>EXPLANATION.md</code> each</li>
+              <li><code>visuals/</code> — animation scripts and QA frames</li>
+              <li><code>tests/</code> — verifiable checks of the headline numbers</li>
+            </ul>
+          </div>
+
+          <div class="card data-card">
+            <h3>Running this site</h3>
+            <p>
+              Serve the <code>website/</code> folder with any static server — for
+              example <code>python -m http.server 8000</code> from inside
+              <code>website/</code> — then open the page in a browser. There is no
+              build step and no external dependency.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-citation">
+        A. Sharma, <cite>Extracting Source Factors from the Ringdown of Binary Black
+        Hole Mergers</cite>, Senior Honors Thesis, The University of Texas at Austin
+        (December 2022).
+      </p>
+      <ul class="references-list">
+        <li><a href="../references/bibliography.md">Full bibliography (references/bibliography.md)</a></li>
+        <li><a href="https://doi.org/10.1103/PhysRevX.9.041060">Giesler, Isi, Scheel &amp; Teukolsky, “Black Hole Ringdown: The Importance of Overtones”, Phys. Rev. X 9, 041060 (2019)</a></li>
+        <li><a href="https://arxiv.org/abs/0905.2975">Berti, Cardoso &amp; Starinets, “Quasinormal modes of black holes and black branes”, arXiv:0905.2975</a></li>
+        <li><a href="https://arxiv.org/abs/1908.10377">Stein, “qnm: Kerr quasinormal modes, separation constants, and mixing coefficients”, arXiv:1908.10377</a></li>
+        <li><a href="https://arxiv.org/abs/2504.00084">Lo, Sabani &amp; Cardoso, “Quasinormal modes and excitation factors of Kerr black holes”, arXiv:2504.00084</a></li>
+      </ul>
+      <p class="footer-built">
+        Built with a static no-build site — procedural canvas hero, canvas explorers,
+        and system fonts, with no external CDNs — so it runs offline from a local server.
+        <a href="#top">Back to top ↑</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="hero/blackhole.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

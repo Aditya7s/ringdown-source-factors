@@ -1,0 +1,21 @@
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Tool caches / local data caches
+.sxs-cache/
+node_modules/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Temp scratch files from interactive sessions
+website/tests/screenshot_shot_*.png

@@ -1,0 +1,102 @@
+[
+  {
+    "year": 2023,
+    "title": "Extracting linear and nonlinear quasinormal modes from black hole merger simulations",
+    "authors": "Cheung, Berti, Baibhav & Cotesta",
+    "arxiv": "2310.04489",
+    "doi": "10.1103/PhysRevD.109.044069",
+    "url": "https://arxiv.org/abs/2310.04489",
+    "status": "PARTIAL",
+    "blurb": "They extract linear, retrograde and quadratic QNMs simultaneously from more than 500 SXS simulations and show the near-peak ringdown is not purely linear, adding the first nonlinear correction to the thesis linear overtone model."
+  },
+  {
+    "year": 2024,
+    "title": "Overtones and Nonlinearities in Binary Black Hole Ringdowns",
+    "authors": "Giesler, Ma, Mitman, Oshita, Teukolsky et al.",
+    "arxiv": "2411.11269",
+    "doi": "10.1103/PhysRevD.111.084041",
+    "url": "https://arxiv.org/abs/2411.11269",
+    "status": "PARTIAL",
+    "blurb": "They revisit the thesis overtone program with second-order modes included and start-time stability tests, confirming early linear overtones while identifying quadratic content inside the (2,2) mode itself."
+  },
+  {
+    "year": 2024,
+    "title": "Reconstruction of ringdown with excitation factors",
+    "authors": "N. Oshita & V. Cardoso",
+    "arxiv": "2407.02563",
+    "doi": "10.1103/PhysRevD.111.104043",
+    "url": "https://arxiv.org/abs/2407.02563",
+    "status": "REPRODUCED",
+    "blurb": "They reconstruct ringdown waveforms forward from excitation factors and confront the normalization and time-shift conventions head-on, turning the thesis post-hoc split C = E x T into a predictive waveform model."
+  },
+  {
+    "year": 2024,
+    "title": "postmerger: A flexible mapping of ringdown amplitudes for non-precessing binary black holes",
+    "authors": "C. Pacilio, S. Bhagwat, F. Nobili & D. Gerosa",
+    "arxiv": "2408.05276",
+    "doi": "10.1103/PhysRevD.110.103037",
+    "url": "https://arxiv.org/abs/2408.05276",
+    "status": "REPRODUCED",
+    "blurb": "They build a Gaussian-process surrogate mapping progenitor parameters directly to ringdown amplitudes and phases at 20M after the peak, the predictive catalog-wide counterpart to the thesis per-simulation fits."
+  },
+  {
+    "year": 2024,
+    "title": "High-precision ringdown surrogate model for non-precessing binary black holes",
+    "authors": "Magaña Zertuche, Stein, Mitman, Field, Varma et al.",
+    "arxiv": "2408.05300",
+    "doi": "10.1103/q7sy-g3kl",
+    "url": "https://arxiv.org/abs/2408.05300",
+    "status": "REPRODUCED",
+    "blurb": "They predict remnant properties and complex QNM amplitudes with the independent NRSur3dq8_RD surrogate on CCE superrest-frame waveforms, providing a second predictive benchmark for thesis amplitude extractions."
+  },
+  {
+    "year": 2025,
+    "title": "Quasinormal modes and excitation factors of Kerr black holes",
+    "authors": "R. K. L. Lo, L. Sabani & V. Cardoso",
+    "arxiv": "2504.00084",
+    "doi": "10.1103/PhysRevD.111.124002",
+    "url": "https://arxiv.org/abs/2504.00084",
+    "status": "REPRODUCED",
+    "blurb": "They compute Kerr QNM frequencies and excitation factors in a generalized Sasaki-Nakamura formalism and release public tables, giving the thesis factorization C = E x T a modern single-convention excitation-factor input cross-checked here against earlier MST-based values."
+  },
+  {
+    "year": 2025,
+    "title": "Robustness of extracting quasinormal mode information from black hole merger simulations",
+    "authors": "Gao, Cook, Kidder, Pfeiffer, Scheel et al.",
+    "arxiv": "2502.15921",
+    "doi": "10.48550/arXiv.2502.15921",
+    "url": "https://arxiv.org/abs/2502.15921",
+    "status": "PARTIAL",
+    "blurb": "They show that reliable QNM extraction from merger waveforms requires scanning start times and model orders and checking coefficient stability, formalizing the robustness discipline behind the thesis mismatch scan."
+  },
+  {
+    "year": 2025,
+    "title": "Resonance in black hole ringdown: Benchmarking quasinormal mode excitation and extraction",
+    "authors": "K. Kubota & H. Motohashi",
+    "arxiv": "2509.06411",
+    "doi": "10.1103/pwyd-nv6v",
+    "url": "https://arxiv.org/abs/2509.06411",
+    "status": "PARTIAL",
+    "blurb": "They benchmark QNM excitation and extraction on controlled Teukolsky waveforms whose amplitudes are known by construction from excitation factors, providing the cleanest unit test of the thesis C = E x T pipeline."
+  },
+  {
+    "year": 2025,
+    "title": "Black Hole Spectroscopy and Tests of General Relativity with GW250114",
+    "authors": "LIGO Scientific, Virgo & KAGRA Collaborations",
+    "arxiv": "2509.08099",
+    "doi": "10.48550/arXiv.2509.08099",
+    "url": "https://arxiv.org/abs/2509.08099",
+    "status": "PARTIAL",
+    "blurb": "They perform black-hole spectroscopy of GW250114 requiring at least the (2,2) fundamental and first overtone and finding Kerr consistency, carrying the thesis overtone program onto detector data where only the lowest modes survive the noise."
+  },
+  {
+    "year": 2025,
+    "title": "The SXS Collaboration's third catalog of binary black hole simulations",
+    "authors": "H. P. Scheel et al. (SXS Collaboration)",
+    "arxiv": "2505.13378",
+    "doi": "10.1088/1361-6382/adfd34",
+    "url": "https://arxiv.org/abs/2505.13378",
+    "status": "REPRODUCED",
+    "blurb": "They release SXS catalog v3 with 3756 non-deprecated binary black hole simulations, replacing the thesis era dataset and requiring thesis fits such as BBH:0305 to be re-derived against the version-pinned v3 waveforms."
+  }
+]

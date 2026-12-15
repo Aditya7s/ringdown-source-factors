@@ -1,0 +1,79 @@
+[
+  {
+    "title": "Inspiral, merger and ringdown in one waveform",
+    "src": "assets/inspiral_merger_ringdown.gif",
+    "caption": "The (2,2) waveform of SXS:BBH:0305 from inspiral through merger into ringdown, with the instantaneous frequency settling onto the remnant Kerr (2,2,0) quasinormal mode (Re M_f omega_220 = 0.5291, tau_220 = 12.33 M_f).",
+    "details": "The animation follows |h_22|, Re h_22 and the instantaneous frequency omega_inst = -d arg h_22/dt through one BBH:0305 waveform, with merger at t = 0 (peak |h_22| = 0.389). The frequency rises from about 0.07/M at t = -500M through 0.36/M at the peak and then settles onto the (2,2,0) mode, so the late waveform is a single damped sinusoid of the remnant Kerr black hole. The frequency trace stops at t = +58M, labelled on screen, because beyond that |h_22| reaches the numerical-relativity noise floor and omega_inst is meaningless.",
+    "kind": "animation"
+  },
+  {
+    "title": "Overtone superposition at t0 = +20M",
+    "src": "assets/overtone_superposition.gif",
+    "caption": "Adding tones one at a time to the joint N=7 fit at t0=+20M: the intermediate amplitudes are huge and cancel almost exactly, and only the full sum collapses onto the numerical-relativity waveform (mismatch 3.07e-6).",
+    "details": "Each frame holds the joint N=7 coefficients fixed and adds one more tone, h_N = sum_{n=0}^{N} C_n exp(-i omega_n (t - t0)), which is not the same as refitting with N tones. The fitted amplitudes are huge (|C_n| reaches 7.84 at n = 5) while the higher overtones decay within a few M (tau_7 = 0.74M), so intermediate partial sums overshoot the data by factors of about 20 before the full sum collapses onto it with mismatch 3.07e-6. The residual floor near 1e-4 is the numerical-relativity waveform's own level, not the fit.",
+    "kind": "animation"
+  },
+  {
+    "title": "Mismatch versus fit start time",
+    "src": "assets/mismatch_start_time.gif",
+    "caption": "Mismatch as a function of start time for N=0 to 7 overtones: early starts need many overtones (best mismatch 6.63e-7 at N=7, t0=-0.71M), while fits started 20M or more after the peak are described by the fundamental alone.",
+    "details": "Here each curve is a genuine refit at every start time t0 and overtone count N, scored by the thesis mismatch M = 1 - |<h_NR|h_N>| over [t0, +90M]. Starting near the peak with only the fundamental misses at about M = 0.18, while eight tones reach the scan minimum of 6.63e-7 at N = 7, t0 = -0.71M. Started 20M or more after the peak the overtones have decayed and the curves merge onto the fundamental-only result; the later rise toward about 1e-3 is the numerical-relativity noise floor on a shortening tail, not new physics.",
+    "kind": "animation"
+  },
+  {
+    "title": "Excitation and source factorization: C = E x T",
+    "src": "assets/excitation_source_factorization_slow.gif",
+    "caption": "The fitted overtone amplitudes factorize into a universal Kerr excitation factor E and a merger-specific source factor T; normalized to n=0, T stays of order unity through n=5 while C rises by a factor of about 35 peaking at n=4.",
+    "details": "Following Oshita et al., each fitted amplitude factorises as C_22n = E_22n x T_22n, where E depends only on the remnant Kerr black hole (how well Kerr can ring at that tone) and T encodes how this particular merger populated the tones. Normalised to n = 0 at a = 0.6921, |C_n|/|C_0| peaks at n = 4 (x34.6) following the universal rise of |E_n|/|E_0|, while |T_n|/|T_0| stays of order unity (flat to within about 50 percent through n = 5, then dropping to 0.20 at n = 7). The dramatic overtone hierarchy is therefore mostly a property of Kerr itself, not of this merger's source.",
+    "kind": "animation"
+  },
+  {
+    "title": "QNM spectrum versus remnant spin",
+    "src": "assets/qnm_spectrum_vs_spin.gif",
+    "caption": "The (2,2,n) quasinormal frequencies and damping times as remnant spin rises from 0 to 0.9: the frequencies split upward from their near-degenerate Schwarzschild-starting values and the damping times stretch, with BBH:0305 at a=0.6921 marked.",
+    "details": "The left panel tracks M_f omega_22n(a) as spin rises from 0 to 0.9, with damping plotted upward as -Im M_f omega so the physical half-plane Im omega < 0 is visible. At a = 0 all overtones share Re M_f omega of about 0.35-0.37 and differ mainly in damping, while spin splits the frequencies upward and stretches the damping times (tau_0 from 11.2 M_f at a = 0 to 15.4 M_f at a = 0.9). Gold markers show BBH:0305 at a = 0.6921 (M_f omega_220 = 0.529 - 0.081i, tau_0 = 12.33 M_f) and a comparison spin a = 0.8; the n = 5 branch bending toward n = 6 and 7 for a above about 0.85 is a real feature of the computed spectrum, plotted as computed.",
+    "kind": "animation"
+  },
+  {
+    "title": "Light-ring barrier behind the ringdown",
+    "src": "assets/teukolsky_potential.png",
+    "caption": "Perturbations are trapped at the unstable photon orbit (light ring) and leak to infinity and down the horizon; those leakage rates are the imaginary parts of the quasinormal frequencies. The barrier shown is the scalar (s=0) tortoise-coordinate equivalent, with the photon-ring level of the gravitational (2,2,0) mode marked.",
+    "details": "This is the physical picture behind quasinormal modes: perturbations are temporarily trapped at the unstable photon orbit (the light ring, r_ph = 2.028 M_f at a = 0.6921) and leak away both to infinity and down the horizon (r_+ = 1.722 M_f), and those leakage rates are the imaginary parts of the QNM frequencies. The barrier plotted is the scalar (s = 0) tortoise-coordinate equivalent, evaluated at each spin's scalar fundamental, with the gravitational (2,2,0) level (Re M_f omega_220)^2 = 0.280 marked as a dotted line. Spin-weight terms would change the barrier height but not the light-ring peak location or the leakage interpretation, and the exact a = 0 gravitational Regge-Wheeler potential is shown for scale.",
+    "kind": "figure"
+  },
+  {
+    "title": "Stage 1, Fig. 1: BBH:0305 waveform and fit window",
+    "src": "assets/figures-stage1/fig1_waveform_window.png",
+    "caption": "Stage-1 reproduction of thesis Fig. 1: |h_22| for SXS:BBH:0305 with the fit window [-25, +90]M around the peak shaded.",
+    "details": "This is the waveform every fit in the project targets: |h_22| for SXS:BBH:0305, with time measured from the peak of |h_22|. The shaded window from -25M to +90M around the peak is where the QNM sum h_N(t) = sum_n C_n exp(-i omega_n (t - t0)) is fitted and scored by the mismatch M = 1 - |<h_NR|h_N>|. It starts shortly before the peak so early-time fits can test how many overtones are needed, and extends to +90M so the fundamental dominates the late-time fit.",
+    "kind": "figure"
+  },
+  {
+    "title": "Stage 1, Fig. 2: fundamental-only fit",
+    "src": "assets/figures-stage1/fig2_fundamental_fit.png",
+    "caption": "Stage-1 reproduction of thesis Fig. 2: the (2,2,0) fundamental alone fitted from t0=+20M, shown with its residual below; starting this late is why a single mode can work here.",
+    "details": "Starting the fit at t0 = +20M means the higher overtones, with damping times of only a few M or less, have already decayed away, so the single fundamental (2,2,0) tone can describe the remaining waveform. The panel below shows the residual against the numerical-relativity data, which is what 'fits well' means quantitatively in the mismatch of Eq. 21. Starting this late is also why this figure cannot test the early-time overtone claims of the thesis.",
+    "kind": "figure"
+  },
+  {
+    "title": "Stage 1, Fig. 3: N=7 overtone fit",
+    "src": "assets/figures-stage1/fig3_overtone_fit_n7.png",
+    "caption": "Stage-1 reproduction of thesis Fig. 3: all eight tones (n=0 to 7) fitted from t0=+20M, with the residual below dropping to the numerical-relativity noise floor.",
+    "details": "All eight tones n = 0 to 7 are fitted jointly from t0 = +20M, h_7(t) = sum_{n=0}^{7} C_n exp(-i omega_n (t - t0)), with the omega_n fixed at the remnant-spin QNM values. The residual below drops to the numerical-relativity noise floor (mismatch 3.07e-6 for this fit), which is the level at which the data itself stops distinguishing models. The individual tone amplitudes are nevertheless large and cancelling, the uncomfortable fact explored by the overtone-superposition animation.",
+    "kind": "figure"
+  },
+  {
+    "title": "Stage 1, Fig. 4: mismatch scan over start time and tone count",
+    "src": "assets/figures-stage1/fig4_mismatch_scan.png",
+    "caption": "Stage-1 reproduction of thesis Fig. 4: mismatch versus fit start time for each overtone count N, showing early starts needing many overtones and late starts converging to the fundamental-only curve.",
+    "details": "Each curve refits all amplitudes at every start time t0 (50 start times, N = 0 to 7) and scores the result with the Eq. 21 mismatch over [t0, +90M]. Early starts near the peak need many overtones to reach a small mismatch, while late starts converge to the fundamental-only curve because the overtones have decayed. The scan minimum is 6.63e-7 at N = 7, t0 = -0.71M, and the upturn at late t0 is the numerical-relativity noise floor on a shortening tail.",
+    "kind": "figure"
+  },
+  {
+    "title": "Stage 1, Fig. 5: overtone amplitude ratios",
+    "src": "assets/figures-stage1/fig5_amplitude_ratios.png",
+    "caption": "Stage-1 reproduction of thesis Fig. 5: fitted |C_22n|/|C_220| at start times t0=0, +10M and +20M compared with Oshita (2021) excitation-factor ratios, whose rise and fall the fitted amplitudes largely follow.",
+    "details": "The fitted ratios |C_22n|/|C_220| rise steeply with overtone number n and then fall, and they largely follow the shape of Oshita's universal Kerr excitation-factor ratios |E_22n|/|E_220| at all three start times t0 = 0, +10M and +20M. That agreement is the empirical motivation for the factorisation C = E x T: after dividing out the universal factor E, the merger-specific remainder T is of order unity for this source. The remaining start-time dependence shows how much of the apparent amplitude hierarchy is fit-window artefact rather than source physics.",
+    "kind": "figure"
+  }
+]

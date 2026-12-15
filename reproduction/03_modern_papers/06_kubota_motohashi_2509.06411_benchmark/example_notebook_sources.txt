@@ -1,0 +1,357 @@
+--- cell 0 [code] ---
+versioninfo()
+using  Base.Threads, Plots, CSV, DataFrames, DelimitedFiles, LaTeXStrings, Printf, Interpolations, ProgressMeter
+
+--- cell 1 [code] ---
+l = 2
+m = 2
+a = 0.7
+
+--- cell 2 [markdown] ---
+# $\Psi_4$
+
+--- cell 3 [code] ---
+# Load waveform
+data = CSV.read("./waveform/psi4/l$(l)m$(m)/psi4_waveform_l$(l)m$(m)a$(@sprintf("%.3f",a)).csv", DataFrame, header=true)
+t_list = data[:,1]
+psi4_list = data[:,2] .+ 1im .* data[:,3]
+
+# Plot waveform
+fig = plot(t_list, abs.(real.(psi4_list)),
+        yaxis   =:log,
+        title   = "l=$(l), m=$(m), a=$(@sprintf("%.3f",a))",
+        xlabel  = L"t/M",
+        ylabel  = L"|\mathrm{Re}(\Psi_4)|",
+        framestyle=:box,
+        legend  = :topright,
+        label   =:false
+)
+
+--- cell 4 [code] ---
+# Get QNM frequencies and Excitation factors from Motohashi's data
+
+B_prograde_list = Complex{BigFloat}[]
+qnm_prograde_list = Complex{BigFloat}[]
+for n in 0:7
+    data = readdlm("./data/Motohashi_data/KerrQNMEFs-2/l$(l)/s-2l$(l)m$(m)n$(n).dat", ',', BigFloat)
+    f_qnm = linear_interpolation(data[:,1], data[:,2] .+ 1im * data[:,3])
+    f_excitation = linear_interpolation(data[:,1], data[:,8] .+ 1im * data[:,9])
+    qnmlist = f_qnm(a) / 2 # change unit from 2M=1 to M=1
+    B = (1/16) * f_excitation(a) # change unit from 2M=1 to M=1
+    append!(qnm_prograde_list, qnmlist)
+    append!(B_prograde_list, B)
+end
+B_retrograde_list = Complex{BigFloat}[]
+qnm_retrograde_list = Complex{BigFloat}[]
+for n in 0:7
+    data = readdlm("./data/Motohashi_data/KerrQNMEFs-2/l$(l)/s-2l$(l)m$(-m)n$(n).dat", ',', BigFloat)
+    f_qnm = linear_interpolation(data[:,1], data[:,2] .+ 1im * data[:,3])
+    f_excitation = linear_interpolation(data[:,1], data[:,8] .+ 1im * data[:,9])
+    qnmlist = -conj(f_qnm(a))/2 # change unit from 2M=1 to M=1
+    B = (1/16) * conj(f_excitation(a)) # change unit from 2M=1 to M=1
+    append!(qnm_retrograde_list , qnmlist)
+    append!(B_retrograde_list, B)
+end
+
+df = DataFrame(
+    "n" => 0:7,  
+    "prograde ω" => qnm_prograde_list,
+    "prograde B" => B_prograde_list,
+    "retrograde ω" => qnm_retrograde_list,
+    "retrograde B" => B_retrograde_list)
+
+--- cell 5 [code] ---
+# using CSV
+
+# df = DataFrame(
+#     "n" => 0:7,  
+#     "prograde Re(ω)" => real.(qnm_prograde_list),
+#     "prograde Im(ω)" => imag.(qnm_prograde_list),
+#     "prograde Re(B)" => real.(B_prograde_list),
+#     "prograde Im(B)" => imag.(B_prograde_list),
+#     "retrograde Re(ω)" => real.(qnm_retrograde_list),
+#     "retrograde Im(ω)" => imag.(qnm_retrograde_list),
+#     "retrograde Re(B)" => real.(B_retrograde_list),
+#     "retrograde Im(B)" => imag.(B_retrograde_list)
+# )
+
+# CSV.write("qnmf_and_B/data_s-2l$(l)m$(m)a$(@sprintf("%.3f",a)).csv", df)
+
+--- cell 6 [markdown] ---
+$$\Psi_4(t) = \sum_n (-B_n) \exp(-i\omega_n t) + \text{(power-law tail)}$$
+
+--- cell 7 [code] ---
+# Comparing waveform with the sum of QNMs (up to n=7)
+
+psi(qnmf, t) = exp(-1im*qnmf* t )
+prograde_qnm_table = [ -1 * B_prograde_list[n+1] * psi(qnm_prograde_list[n+1], t) for n in 0:7, t in t_list ];
+retrograde_qnm_table = [ -1 * B_retrograde_list[n+1] * psi(qnm_retrograde_list[n+1], t) for n in 0:7, t in t_list ];
+
+fig = plot(
+        ylim = (1e-15, 1e0),
+        yaxis   =:log,
+        title   = "l=$(l), m=$(m), a=$(@sprintf("%.3f",a))",
+        xlabel  = L"t/M",
+        ylabel  = L"|\mathrm{Re}(\Psi_4)|",
+        c       =:black,
+        framestyle=:box,
+        legend  = :topright
+)
+plot!(fig, t_list, abs.(real.(psi4_list)), label = "waveform")
+plot!(t_list, abs.(real.(sum(prograde_qnm_table[n+1,:] .+ retrograde_qnm_table[n+1,:] for n in 0:7))), label = "sum of QNMs")
+
+--- cell 8 [code] ---
+# Substraction QNMs from waveform
+
+colors = palette(:default)
+fig = plot(
+        xlim = (0, 200),
+        ylim = (1e-12, 1e0),
+        yaxis   =:log,
+        title   = "l=$(l), m=$(m), a=$(@sprintf("%.3f",a))",
+        xlabel  = L"t/M",
+        ylabel  = L"|\mathrm{Re}(\Psi_4)|",
+        c       =:black,
+        framestyle=:box,
+        legend  = :topright
+)
+
+tmp_waveform_list = []
+tmp_waveform = psi4_list
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"\Psi_4", c=colors[1])
+plot!(fig_waveform , t_list, abs.(real.(prograde_qnm_table[0+1,:])), label = L"\Psi_{4,+0}", c=colors[1], ls=:dot)
+append!(tmp_waveform_list, [tmp_waveform]);
+p1 = fig_waveform
+
+tmp_waveform = tmp_waveform .- prograde_qnm_table[0+1,:]
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"\Psi_4 - \Psi_{4,+0}" , c=colors[2])
+plot!(fig_waveform , t_list, abs.(real.(retrograde_qnm_table[0+1,:])), label = L"\Psi_{4,-0}", c=colors[2], ls=:dot)
+for i in 1:length(tmp_waveform_list)
+    plot!(fig_waveform, t_list, abs.(real.(tmp_waveform_list[i])), alpha=0.3, label=:false, c=colors[i])
+end
+append!(tmp_waveform_list, [tmp_waveform]);
+p2 = fig_waveform
+
+tmp_waveform = tmp_waveform .- retrograde_qnm_table[0+1,:]
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"\Psi_4 - \Psi_{4,+0}- \Psi_{4,-0}" , c=colors[3])
+plot!(fig_waveform , t_list, abs.(real.(prograde_qnm_table[1+1,:])), label = L"\Psi_{4,+1}", c=colors[3], ls=:dot)
+for i in 1:length(tmp_waveform_list)
+    plot!(fig_waveform, t_list, abs.(real.(tmp_waveform_list[i])), alpha=0.3, label=:false, c=colors[i])
+end
+append!(tmp_waveform_list, [tmp_waveform]);
+p3 = fig_waveform
+
+tmp_waveform = tmp_waveform .- prograde_qnm_table[1+1,:]
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"\Psi_4 - \Psi_{4,+0} - \Psi_{4,-0} - \Psi_{4,+1}" , c=colors[4])
+plot!(fig_waveform , t_list, abs.(real.(prograde_qnm_table[2+1,:])), label = L"\Psi_{4,+2}", c=colors[4], ls=:dot)
+for i in 1:length(tmp_waveform_list)
+    plot!(fig_waveform, t_list, abs.(real.(tmp_waveform_list[i])), alpha=0.3, label=:false, c=colors[i])
+end
+p4 = fig_waveform
+
+tmp_waveform = tmp_waveform .- prograde_qnm_table[2+1,:]
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"\Psi_4 - \Psi_{4,+0}- \Psi_{4,-0} - \Psi_{4,+2} - \Psi_{4,+2}" , c=colors[5])
+plot!(fig_waveform , t_list, abs.(real.(prograde_qnm_table[3+1,:])), label = L"\Psi_{4,+3}", c=colors[5], ls=:dot)
+for i in 1:length(tmp_waveform_list)
+    plot!(fig_waveform, t_list, abs.(real.(tmp_waveform_list[i])), alpha=0.3, label=:false, c=colors[i])
+end
+append!(tmp_waveform_list, [tmp_waveform]);
+p5 = fig_waveform
+
+tmp_waveform = tmp_waveform .- prograde_qnm_table[3+1,:]
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"\Psi_4 - \Psi_{4,+0}- \Psi_{4,-0} - \Psi_{4,+2} - \Psi_{4,+2} - \Psi_{4,+3}" , c=colors[6])
+plot!(fig_waveform , t_list, abs.(real.(prograde_qnm_table[4+1,:])), label = L"\Psi_{4,+4}", c=colors[6], ls=:dot)
+for i in 1:length(tmp_waveform_list)
+    plot!(fig_waveform, t_list, abs.(real.(tmp_waveform_list[i])), alpha=0.3, label=:false, c=colors[i])
+end
+append!(tmp_waveform_list, [tmp_waveform]);
+p6 = fig_waveform
+
+figall = plot(p1, p2, p3, p4, p5, p6, layout=(3, 2), size=(1000,1000))
+display(figall)
+# savefig(figall, "substraction.png")
+
+--- cell 9 [markdown] ---
+# $\tilde{\Psi}_4$
+
+--- cell 10 [code] ---
+data = CSV.read("./waveform/tildepsi4/l$(l)m$(m)/tildepsi4_l$(l)m$(m)a$(@sprintf("%.3f",a)).csv", DataFrame, header=true)
+ω_list = data[:,1]
+tildepsi4_list = data[:,2] .+ 1im .* data[:,3]
+
+# Plot waveform
+fig = plot(ω_list, abs.(tildepsi4_list),
+        yaxis   =:log,
+        title   = "l=$(l), m=$(m), a=$(@sprintf("%.3f",a))",
+        xlabel  = L"M\omega",
+        ylabel  = L"|\mathrm{Re}(\tilde{\Psi}_4)|",
+        framestyle=:box,
+        legend  = :topright,
+        label   =:false,
+        ylims   = (1e-20, 1e0)
+)
+
+--- cell 11 [code] ---
+# Inverse Fourier transform
+t_list = -100:1//10:600
+δω = ω_list[2] - ω_list[1] 
+psi4(t) = δω * sum(tildepsi4_list .* exp.(-1im * ω_list * t)) / (2 * pi )
+psi4_list_from_tildepsi4 = [psi4(t) for t in t_list]
+
+fig = plot(
+        yaxis   =:log,
+        title   = "l=$(l), m=$(m), a=$(@sprintf("%.3f",a))",
+        xlabel  = L"t/M",
+        ylabel  = L"|\mathrm{Re}(\Psi_4)|",
+        c       =:black,
+        framestyle=:box,
+        legend  = :topright
+)
+plot!(fig, t_list, abs.(real.(psi4_list_from_tildepsi4)), label = "waveform")
+
+--- cell 12 [markdown] ---
+# strain $h$
+
+--- cell 13 [code] ---
+data = CSV.read("./waveform/h/l$(l)m$(m)/h_waveform_l$(l)m$(m)a$(@sprintf("%.3f",a)).csv", DataFrame, header=true)
+t_list = data[:,1]
+h_list = data[:,2] .+ 1im .* data[:,3]
+
+# Plot waveform
+fig = plot(t_list, abs.(real.(h_list)),
+        ylims   = (1e-15, 1e0),
+        yaxis   =:log,
+        title   = "l=$(l), m=$(m), a=$(@sprintf("%.3f",a))",
+        xlabel  = L"t/M",
+        ylabel  = L"|\mathrm{Re}(\Psi_4)|",
+        framestyle=:box,
+        legend  = :topright,
+        label   =:false
+)
+
+--- cell 14 [markdown] ---
+$$ B_n^\mathrm{strain} = - B_n^\mathrm{Teukolsky} /\omega_n^2$$
+
+--- cell 15 [code] ---
+# Get QNM frequencies and Excitation factors from Motohashi's data
+
+B_prograde_list = Complex{BigFloat}[]
+qnm_prograde_list = Complex{BigFloat}[]
+for n in 0:7
+    data = readdlm("./data/Motohashi_data/KerrQNMEFs-2/l$(l)/s-2l$(l)m$(m)n$(n).dat", ',', BigFloat)
+    f_qnm = linear_interpolation(data[:,1], data[:,2] .+ 1im * data[:,3])
+    f_excitation = linear_interpolation(data[:,1], data[:,8] .+ 1im * data[:,9])
+    qnmlist = f_qnm(a) / 2 # change unit from 2M=1 to M=1
+    B = - (1/16) * f_excitation(a) / (qnmlist^2) # change unit from 2M=1 to M=1
+    append!(qnm_prograde_list, qnmlist)
+    append!(B_prograde_list, B)
+end
+B_retrograde_list = Complex{BigFloat}[]
+qnm_retrograde_list = Complex{BigFloat}[]
+for n in 0:7
+    data = readdlm("./data/Motohashi_data/KerrQNMEFs-2/l$(l)/s-2l$(l)m$(-m)n$(n).dat", ',', BigFloat)
+    f_qnm = linear_interpolation(data[:,1], data[:,2] .+ 1im * data[:,3])
+    f_excitation = linear_interpolation(data[:,1], data[:,8] .+ 1im * data[:,9])
+    qnmlist = -conj(f_qnm(a))/2 # change unit from 2M=1 to M=1
+    B = - (1/16) * conj(f_excitation(a)) / (qnmlist^2)  # change unit from 2M=1 to M=1
+    append!(qnm_retrograde_list , qnmlist)
+    append!(B_retrograde_list, B)
+end
+
+df = DataFrame(
+    "n" => 0:7,  
+    "prograde ω" => qnm_prograde_list,
+    "prograde B" => B_prograde_list,
+    "retrograde ω" => qnm_retrograde_list,
+    "retrograde B" => B_retrograde_list)
+
+--- cell 16 [code] ---
+# Comparing waveform with the sum of QNMs (up to n=7)
+
+psi(qnmf, t) = exp(-1im*qnmf*t)
+prograde_qnm_table = [ -1 * B_prograde_list[n+1] * psi(qnm_prograde_list[n+1], t) for n in 0:7, t in t_list ];
+retrograde_qnm_table = [ -1 * B_retrograde_list[n+1] * psi(qnm_retrograde_list[n+1], t) for n in 0:7, t in t_list ];
+
+fig = plot(
+        yaxis   =:log,
+        ylims   = (1e-15, 1e0),
+        title   = "l=$(l), m=$(m), a=$(@sprintf("%.3f",a))",
+        xlabel  = L"t/M",
+        ylabel  = L"|\mathrm{Re}(h)|",
+        c       =:black,
+        framestyle=:box,
+        legend  = :topright
+)
+plot!(fig, t_list, abs.(real.(h_list)), label = "waveform")
+plot!(t_list, abs.(real.(sum(prograde_qnm_table[n+1,:] .+ retrograde_qnm_table[n+1,:] for n in 0:7))), label = "sum of QNMs")
+
+--- cell 17 [code] ---
+# Substraction QNMs from waveform
+
+colors = palette(:default)
+fig = plot(
+        xlim = (0, 200),
+        ylim = (1e-12, 1e0),
+        yaxis   =:log,
+        title   = "l=$(l), m=$(m), a=$(@sprintf("%.3f",a))",
+        xlabel  = L"t/M",
+        ylabel  = L"|\mathrm{Re}(h)|",
+        c       =:black,
+        framestyle=:box,
+        legend  = :topright
+)
+
+tmp_waveform_list = []
+tmp_waveform = h_list
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"h", c=colors[1])
+plot!(fig_waveform , t_list, abs.(real.(prograde_qnm_table[0+1,:])), label = L"h_{+0}", c=colors[1], ls=:dot)
+append!(tmp_waveform_list, [tmp_waveform]);
+p1 = fig_waveform
+
+tmp_waveform = tmp_waveform .- prograde_qnm_table[0+1,:]
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"h - h_{+0}" , c=colors[2])
+plot!(fig_waveform , t_list, abs.(real.(retrograde_qnm_table[0+1,:])), label = L"h_{-0}", c=colors[2], ls=:dot)
+for i in 1:length(tmp_waveform_list)
+    plot!(fig_waveform, t_list, abs.(real.(tmp_waveform_list[i])), alpha=0.3, label=:false, c=colors[i])
+end
+append!(tmp_waveform_list, [tmp_waveform]);
+p2 = fig_waveform
+
+tmp_waveform = tmp_waveform .- retrograde_qnm_table[0+1,:]
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"h - h_{+0}- h_{-0}" , c=colors[3])
+plot!(fig_waveform , t_list, abs.(real.(prograde_qnm_table[1+1,:])), label = L"h_{+1}", c=colors[3], ls=:dot)
+for i in 1:length(tmp_waveform_list)
+    plot!(fig_waveform, t_list, abs.(real.(tmp_waveform_list[i])), alpha=0.3, label=:false, c=colors[i])
+end
+append!(tmp_waveform_list, [tmp_waveform]);
+p3 = fig_waveform
+
+tmp_waveform = tmp_waveform .- prograde_qnm_table[1+1,:]
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"h - h_{+0} - h_{-0} - h_{+1}" , c=colors[4])
+plot!(fig_waveform , t_list, abs.(real.(prograde_qnm_table[2+1,:])), label = L"h_{+2}", c=colors[4], ls=:dot)
+for i in 1:length(tmp_waveform_list)
+    plot!(fig_waveform, t_list, abs.(real.(tmp_waveform_list[i])), alpha=0.3, label=:false, c=colors[i])
+end
+append!(tmp_waveform_list, [tmp_waveform]);
+p4 = fig_waveform
+
+tmp_waveform = tmp_waveform .- prograde_qnm_table[2+1,:]
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"h - h_{+0}- h_{-0} - h_{+2} - h_{+2}" , c=colors[5])
+plot!(fig_waveform , t_list, abs.(real.(prograde_qnm_table[3+1,:])), label = L"h_{+3}", c=colors[5], ls=:dot)
+for i in 1:length(tmp_waveform_list)
+    plot!(fig_waveform, t_list, abs.(real.(tmp_waveform_list[i])), alpha=0.3, label=:false, c=colors[i])
+end
+append!(tmp_waveform_list, [tmp_waveform]);
+p5 = fig_waveform
+
+tmp_waveform = tmp_waveform .- prograde_qnm_table[3+1,:]
+fig_waveform = plot(fig, t_list, abs.(real.(tmp_waveform)), label = L"h - h_{+0}- h_{-0} - h_{+2} - h_{+2} - h_{+3}" , c=colors[6])
+plot!(fig_waveform , t_list, abs.(real.(prograde_qnm_table[4+1,:])), label = L"h_{+4}", c=colors[6], ls=:dot)
+for i in 1:length(tmp_waveform_list)
+    plot!(fig_waveform, t_list, abs.(real.(tmp_waveform_list[i])), alpha=0.3, label=:false, c=colors[i])
+end
+append!(tmp_waveform_list, [tmp_waveform]);
+p6 = fig_waveform
+
+figall = plot(p1, p2, p3, p4, p5, p6, layout=(3, 2), size=(1000,1000))
+display(figall)

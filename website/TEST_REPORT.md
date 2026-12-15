@@ -1,0 +1,45 @@
+# Website test report
+
+Site: `ringdown-source-factors/website/` (static, no build step).
+Served locally: `python -m http.server 8123` from `website/`.
+
+## Automated tests (all pass)
+
+```
+python tests/check_assets.py     # contract IDs, local links, JSON parse, media assets, node --check ×4 — ALL PASS
+node tests/test_core.js          # RingdownCore: single-mode sum, two-mode sum, mismatch identity/scale-invariance — ALL PASS (7/7)
+```
+
+Charts agent also verified independently: Python recomputation from
+the website JSONs reproduces stage-1 mismatches (6.7298e-7 @t0=0,
+1.0823e-6 @10M, 3.0725e-6 @20M) and coefficient-propagation
+invariance to 1.8×10⁻¹⁴; headless-Edge render + slider extremes +
+forced fetch-failure paths passed.
+
+## Browser QA (in-app browser, this session)
+
+- Page loads with **zero console errors** (checked on load and after
+  interactions).
+- Live DOM: 11 gallery cards, 10 paper cards populated; overtone
+  stats read "N=7 … Mismatch vs NR over [0,90]M = 6.73e-7" with the
+  correct |Cₙ|/|C₀| ladder.
+- Slider interactions verified live: overtone count 7→2 updates
+  stats/mismatch; hero spin slider updates readout (0.70→0.30);
+  QNM spin slider updates readout (0.690→0.400). Page then reloaded
+  to defaults.
+- Screenshots visually inspected (hero, story, overtone explorer +
+  chart, QNM spectrum chart, mismatch chart, C=E×T bars, gallery,
+  papers): all render correctly, legible, no overlaps/clipping.
+  Hero screenshot retained at `tests/screenshot_hero.png`
+  (1400×950, headless Edge/SwiftShader).
+- HTTP smoke test: `/`, all `data/*.json`, all JS, and GIF assets
+  return 200 with correct sizes.
+
+## Known minor cosmetics
+
+- QNM spin slider (step 0.01) sanitises the initial 0.692085 to
+  0.690 in the readout — consistent labelling, no functional issue.
+- Overtone/QNM slider rows show value + unit in separate spans
+  (slight duplication in layout, readable).
+- Charts require http serving (fetch of JSON); on file:// they show
+  a graceful error message instead of data.
