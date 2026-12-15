@@ -206,19 +206,26 @@
           (the upper end fixed at the peak time + 90M) with the frequencies fixed at the remnant-spin (a = 0.6921) QNM values. Started at the
           peak (<span class="math-var">t<sub>0</sub></span> ≈ 0) with only the fundamental, the fit
           misses at the <span class="math-var">M</span> ≈ 0.18 level; with all eight tones the scan
-          minimum reaches <strong>6.63×10<sup>−7</sup></strong> at <span class="math-var">N</span> = 7,
-          <span class="math-var">t<sub>0</sub></span> = −0.71M. Started ≳ 20M later the overtones have
-          decayed away, the curves merge, and the fundamental alone suffices. The rising branch at
-          <span class="math-var">t<sub>0</sub></span> ≳ 30M, where all curves converge near
-          10<sup>−3</sup>, is the numerical noise floor on a shortening tail — not new physics.
+          minimum reaches <strong>≈3×10<sup>−7</sup></strong> at <span class="math-var">N</span> = 7
+          near <span class="math-var">t<sub>0</sub></span> ≈ 0. Started ≳ 20M later the overtones have
+          decayed away, the curves merge, and the fundamental alone suffices. This plot uses the
+          <strong>memory-removed</strong> v3 waveform (Giesler-era convention): the raw v3 strain carries a
+          constant gravitational-wave memory offset (|Δh<sub>22</sub>| ≈ 1.2×10<sup>−4</sup>) that the
+          decaying QNM model cannot fit, driving every curve up to ~10<sup>−3</sup> by
+          <span class="math-var">t<sub>0</sub></span> = 60M &mdash; with memory removed they stay flat to
+          ~30M and reach only ~2×10<sup>−5</sup> at 60M, matching the thesis-era v2 file. The shallow
+          late rise beyond ~30M is residual numerical systematics (~8&times; above the Lev5&ndash;Lev6
+          resolution floor), Giesler et al.&rsquo;s turnover regime &mdash; not new physics.
         </p>
 
         <div class="card chart-card">
           <canvas id="mismatch-canvas" role="img" aria-label="Interactive log plot of mismatch versus fit start time for ringdown models including up to N overtones, from N equals 0 to N equals 7."></canvas>
           <p class="chart-caption">
-            Mismatch versus start time for BBH:0305. Each curve refits the amplitudes at that
-            start time; the best fit overall is N = 7 tones started at t<sub>0</sub> = −0.71M,
-            with mismatch 6.63×10<sup>−7</sup>.
+            Mismatch versus start time for BBH:0305 (memory-removed v3 strain, Giesler window
+            [t<sub>0</sub>, t<sub>peak</sub>+90M]). Each curve refits the amplitudes at that
+            start time; the best fit is N = 7 tones near t<sub>0</sub> ≈ 0, with mismatch
+            ≈3×10<sup>−7</sup> (the raw-v3 curve with memory rises to 8×10<sup>−4</sup> at
+            t<sub>0</sub> = 60M &mdash; see text).
           </p>
         </div>
       </div>
