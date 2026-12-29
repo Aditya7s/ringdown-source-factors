@@ -964,12 +964,19 @@
     // Slider labels + wiring (safe even before data arrives).
     updateOvertoneLabels();
     var spinVal = el('qnm-spin-val');
-    if (spinVal) spinVal.textContent = sliderFloat('qnm-spin', 0.692085).toFixed(3);
+    if (spinVal) spinVal.textContent = sliderFloat('qnm-spin', 0.692085).toFixed(6);
 
-    var ovN = el('ov-n'), ovT0 = el('ov-t0'), qnmSpin = el('qnm-spin');
+    var ovN = el('ov-n'), ovT0 = el('ov-t0'), qnmSpin = el('qnm-spin'), qnmSpinReset = el('qnm-spin-reset');
     if (ovN) ovN.addEventListener('input', function () { updateOvertoneLabels(); drawOvertone(); });
     if (ovT0) ovT0.addEventListener('input', function () { updateOvertoneLabels(); drawOvertone(); });
     if (qnmSpin) qnmSpin.addEventListener('input', drawQnm);
+    if (qnmSpinReset && qnmSpin) {
+      qnmSpinReset.addEventListener('click', function () {
+        qnmSpin.value = '0.692085';
+        if (spinVal) spinVal.textContent = '0.692085';
+        drawQnm();
+      });
+    }
 
     bindMismatchHover();
 

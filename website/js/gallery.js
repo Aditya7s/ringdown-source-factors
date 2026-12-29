@@ -27,6 +27,76 @@
   var MEDIA_URL = 'data/media.json';
   var PAPERS_URL = 'data/papers.json';
 
+  function isLocalHost() {
+    if (typeof window === 'undefined' || !window.location) return false;
+    var h = window.location.hostname || '';
+    return window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
+  }
+
+  function prefersReducedMotion() {
+    try {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function posterFor(src) {
+    var base = String(src || '').split('/').pop().split('?')[0].split('#')[0];
+    var stem = base.replace(/\.[^.]*$/, '');
+    return 'assets/posters/' + stem + '.png';
+  }
+
+  function makeVideoEl(mp4Src, posterSrc, altText) {
+    var video = document.createElement('video');
+    video.loop = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('muted', '');
+    video.preload = 'none';
+    if (!prefersReducedMotion()) {
+      video.autoplay = true;
+      video.setAttribute('autoplay', '');
+    }
+    if (posterSrc) video.poster = posterSrc;
+    if (altText) video.setAttribute('aria-label', altText);
+    var source = document.createElement('source');
+    source.src = mp4Src;
+    source.type = 'video/mp4';
+    video.appendChild(source);
+    video.style.display = 'block';
+    video.style.maxWidth = '100%';
+    video.style.height = 'auto';
+    return video;
+  }
+
+  function upgradeInlineGifs() {
+    var imgs = document.querySelectorAll('img[data-mp4]');
+    if (!imgs.length) return;
+    var useVideo = !isLocalHost();
+    var reduce = prefersReducedMotion();
+    imgs.forEach(function (img) {
+      var mp4 = img.getAttribute('data-mp4');
+      var poster = img.getAttribute('data-poster') || posterFor(img.getAttribute('src'));
+      if (reduce) {
+        img.src = poster;
+        return;
+      }
+      if (useVideo && mp4) {
+        var v = makeVideoEl(mp4, poster, img.alt || '');
+        if (img.className) v.className = img.className;
+        img.parentNode.replaceChild(v, img);
+      } else if (mp4) {
+        img.addEventListener('error', function () {
+          if (!img.parentNode) return;
+          var v = makeVideoEl(mp4, poster, img.alt || '');
+          img.parentNode.replaceChild(v, img);
+        }, { once: true });
+      }
+    });
+  }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -72,15 +142,39 @@
       figure.setAttribute('role', 'button');
       figure.setAttribute('aria-label', 'Enlarge ' + String(item.title));
 
-      var img = document.createElement('img');
-      img.src = String(item.src);
-      img.alt = '';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.style.display = 'block';
-      img.style.maxWidth = '100%';
-      img.style.height = 'auto';
-      figure.appendChild(img);
+      var useVideo = !isLocalHost() && !!item.mp4;
+      var reduce = prefersReducedMotion();
+      var poster = posterFor(item.src);
+      if (reduce) {
+        var pImg = document.createElement('img');
+        pImg.src = poster;
+        pImg.alt = '';
+        pImg.loading = 'lazy';
+        pImg.decoding = 'async';
+        pImg.style.display = 'block';
+        pImg.style.maxWidth = '100%';
+        pImg.style.height = 'auto';
+        figure.appendChild(pImg);
+      } else if (useVideo) {
+        figure.appendChild(makeVideoEl(String(item.mp4), poster, String(item.title)));
+      } else {
+        var img = document.createElement('img');
+        img.src = String(item.src);
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.style.display = 'block';
+        img.style.maxWidth = '100%';
+        img.style.height = 'auto';
+        if (item.mp4) {
+          img.addEventListener('error', function () {
+            if (img.parentNode === figure) {
+              figure.replaceChild(makeVideoEl(String(item.mp4), poster, String(item.title)), img);
+            }
+          }, { once: true });
+        }
+        figure.appendChild(img);
+      }
 
       var caption = document.createElement('figcaption');
       caption.appendChild(el('strong', 'gallery-title', item.title));
@@ -184,6 +278,7 @@
   }
 
   function init() {
+    upgradeInlineGifs();
     var gallery = document.getElementById('gallery-grid');
     var papers = document.getElementById('papers-grid');
     if (!gallery && !papers) return;

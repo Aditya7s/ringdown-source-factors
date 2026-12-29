@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Sound of Spacetime Settling — Black-Hole Ringdown</title>
   <meta name="description" content="An interactive introduction to black-hole ringdown, quasinormal overtones, and source factors C = E × T, based on Aditya Sharma's UT Austin thesis (Dec 2022) and SXS simulation BBH:0305.">
+  <meta property="og:title" content="The Sound of Spacetime Settling — Black-Hole Ringdown">
+  <meta property="og:description" content="Interactive black-hole ringdown, quasinormal overtones, C = E × T source factors, and neural SBI benchmarks on SXS BBH:0305 and GW250114.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/posters/excitation_source_factorization_slow.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Sound of Spacetime Settling — Black-Hole Ringdown">
+  <meta name="twitter:description" content="Interactive black-hole ringdown, quasinormal overtones, and source factors C = E × T.">
   <script>
     /* Theme pre-paint: stored choice > system preference > light.
        Sets html[data-theme] before CSS paints (no flash); js/tabs.js
@@ -37,6 +44,7 @@
           <li><a href="#tab-data">Data</a></li>
         </ul>
       </nav>
+      <button class="button button--small" id="share-view-btn" type="button" title="Copy a permalink to the current explorer state">Share view</button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
     </div>
     <div class="nav-tabbar">
@@ -364,8 +372,9 @@
           <div class="controls-row controls-row--single">
             <div class="control">
               <label for="qnm-spin"><span class="control-label">Remnant spin <span class="math-var">χ<sub>f</sub></span></span> <span class="control-value" id="qnm-spin-val">0.692085</span></label>
-              <input id="qnm-spin" type="range" min="0" max="0.95" step="0.001" value="0.692085">
+              <input id="qnm-spin" type="range" min="0" max="0.95" step="0.000001" value="0.692085">
             </div>
+            <button class="button button--small" id="qnm-spin-reset" type="button">BBH:0305 (0.692085)</button>
           </div>
         </div>
 
@@ -865,7 +874,7 @@
 
             <h3 id="horizons-area-title">Watch the area grow</h3>
             <figure class="card chart-card teukolsky-fig">
-              <img src="assets/horizons_area_theorem.gif" alt="Animation of the horizon area theorem: the two BBH:0305 horizon areas, 14.77 and 9.67 in total-mass squared units, merge into a remnant area of 39.22, with a GW250114 inset showing the same growth.">
+              <img src="assets/horizons_area_theorem.gif" loading="lazy" decoding="async" data-mp4="assets/videos/horizons_area_theorem.mp4" data-poster="assets/posters/horizons_area_theorem.png" alt="Animation of the horizon area theorem: the two BBH:0305 horizon areas, 14.77 and 9.67 in total-mass squared units, merge into a remnant area of 39.22, with a GW250114 inset showing the same growth.">
               <figcaption class="chart-caption">
                 Two holes become one larger hole: for SXS:BBH:0305 the initial areas
                 <span class="math-unit">A<sub>1</sub> = 14.77M<sup>2</sup></span> and
@@ -984,7 +993,7 @@
             
 <h3 id="spectrogram-title">The chirp as a spectrogram: sweep up, then lock on</h3>
             <figure class="card chart-card teukolsky-fig">
-              <img src="assets/detector_spectrogram.gif" alt="Time-frequency spectrogram of the BBH:0305 waveform: coloured power sweeps upward in frequency through merger at t=0 and then settles onto the remnant tone, with a white instantaneous-frequency track and a dashed remnant-frequency line.">
+              <img src="assets/detector_spectrogram.gif" loading="lazy" decoding="async" data-mp4="assets/videos/detector_spectrogram.mp4" data-poster="assets/posters/detector_spectrogram.png" alt="Time-frequency spectrogram of the BBH:0305 waveform: coloured power sweeps upward in frequency through merger at t=0 and then settles onto the remnant tone, with a white instantaneous-frequency track and a dashed remnant-frequency line.">
               <figcaption class="chart-caption">
                 Time-frequency spectrogram of SXS:BBH:0305
                 <span class="math-var">h<sub>22</sub></span> from
@@ -1637,5 +1646,7 @@
   <script src="js/tabcharts.js"></script>
   <script src="js/gallery.js"></script>
   <script src="js/tabs.js"></script>
+  <script src="js/runtime-config.js"></script>
+  <script src="js/supabase-bridge.js"></script>
 </body>
 </html>

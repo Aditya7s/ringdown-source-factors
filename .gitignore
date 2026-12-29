@@ -39,3 +39,13 @@ website/surrogatesviz/qa-capture/
 website/binary/qa-tidal/
 website/mergersync/qa/
 website/mergersync/qa-capture/
+
+# Heavy local media & research archives (kept on disk; MP4s/posters tracked for Vercel)
+website/assets/*.gif
+visuals/*.gif
+references/papers/*.pdf
+data/sxs/
+*.h5
+*.npz
+*.pt
+*.pth

@@ -30,6 +30,7 @@
   var overlay = null;
   var dialog = null;
   var imgEl = null;
+  var videoEl = null;
   var titleEl = null;
   var captionEl = null;
   var detailsEl = null;
@@ -55,10 +56,28 @@
     return out;
   }
 
+  function isLocalHost() {
+    if (typeof window === 'undefined' || !window.location) return false;
+    var h = window.location.hostname || '';
+    return window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
+  }
+
+  function prefersReducedMotion() {
+    try {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function useVideoFor(item) {
+    return !!(item && item.mp4 && !isLocalHost() && !prefersReducedMotion());
+  }
+
   function isAnimated(item) {
     if (!item) return false;
     if (item.kind && /anim/i.test(String(item.kind))) return true;
-    return /\.gif($|\?|#)/i.test(String(item.src || ''));
+    return /\.(gif|mp4)($|\?|#)/i.test(String(item.src || '')) || !!item.mp4;
   }
 
   function posterUrl(item) {
@@ -85,6 +104,17 @@
   function togglePlay() {
     var item = items[currentIndex];
     if (!item || !isAnimated(item)) return;
+    if (videoEl && !videoEl.hidden) {
+      if (paused) {
+        try { videoEl.play(); } catch (e) {}
+        paused = false;
+      } else {
+        try { videoEl.pause(); } catch (e) {}
+        paused = true;
+      }
+      updatePlayButton();
+      return;
+    }
     if (paused) {
       imgEl.src = String(item.src);
       paused = false;
@@ -100,6 +130,11 @@
     if (!item || !isAnimated(item)) return;
     paused = false;
     updatePlayButton();
+    if (videoEl && !videoEl.hidden) {
+      videoEl.currentTime = 0;
+      try { videoEl.play(); } catch (e) {}
+      return;
+    }
     var src = String(item.src);
     imgEl.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'rd-restart=' + Date.now();
   }
@@ -111,9 +146,8 @@
     var item = items[currentIndex];
     var animated = isAnimated(item);
 
-    dialog.setAttribute('aria-label', String(item.title));
     titleEl.textContent = String(item.title);
-    imgEl.alt = '';
+    imgEl.alt = String(item.title);
 
     captionEl.textContent = item.caption ? String(item.caption) : '';
     captionEl.hidden = !item.caption;
@@ -124,7 +158,22 @@
     restartBtn.hidden = !animated;
     paused = false;
     updatePlayButton();
-    imgEl.src = String(item.src);
+    if (useVideoFor(item) && videoEl) {
+      imgEl.hidden = true;
+      videoEl.hidden = false;
+      videoEl.poster = posterUrl(item);
+      videoEl.src = String(item.mp4);
+      videoEl.setAttribute('aria-label', String(item.title));
+      videoEl.currentTime = 0;
+      try { videoEl.play(); } catch (e) {}
+    } else {
+      if (videoEl) {
+        try { videoEl.pause(); } catch (e) {}
+        videoEl.hidden = true;
+      }
+      imgEl.hidden = false;
+      imgEl.src = prefersReducedMotion() && animated ? posterUrl(item) : String(item.src);
+    }
 
     counterEl.textContent = (currentIndex + 1) + ' / ' + len;
     if (dialog.scrollTop != null) dialog.scrollTop = 0;
@@ -238,6 +287,15 @@
     imgEl = el('img', 'rd-lightbox-media');
     imgEl.alt = '';
     wrap.appendChild(imgEl);
+    videoEl = document.createElement('video');
+    videoEl.className = 'rd-lightbox-media';
+    videoEl.loop = true;
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('muted', '');
+    videoEl.hidden = true;
+    wrap.appendChild(videoEl);
     nextBtn = el('button', 'rd-lightbox-nav rd-lightbox-next', '›');
     nextBtn.type = 'button';
     nextBtn.setAttribute('aria-label', 'Next media');

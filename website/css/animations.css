@@ -147,7 +147,7 @@ body.rd-lightbox-open {
   height: 44px;
   border: 1px solid var(--rd-border);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--card, rgba(255, 255, 255, 0.06));
   color: var(--rd-ink);
   font-size: 1.4rem;
   line-height: 1;
@@ -190,7 +190,7 @@ body.rd-lightbox-open {
   height: 4.5rem;
   border: 1px solid var(--rd-border);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--card, rgba(255, 255, 255, 0.06));
   color: var(--rd-ink);
   font-size: 2rem;
   line-height: 1;
@@ -227,7 +227,7 @@ body.rd-lightbox-open {
   padding: 0.75rem 0.9rem;
   border-left: 3px solid var(--rd-sky);
   border-radius: 0 10px 10px 0;
-  background: rgba(86, 180, 233, 0.08);
+  background: var(--tint-sky, rgba(86, 180, 233, 0.08));
   font-size: 0.98rem;
   line-height: 1.6;
   color: var(--rd-ink);
@@ -250,7 +250,7 @@ body.rd-lightbox-open {
   padding: 0.55rem 1.05rem;
   border-radius: 999px;
   border: 1px solid var(--rd-border);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--card, rgba(255, 255, 255, 0.06));
   color: var(--rd-ink);
   cursor: pointer;
 }

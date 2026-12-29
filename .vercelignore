@@ -1,0 +1,26 @@
+# Heavy research data, offline scripts & local GIFs — never upload to Vercel free tier
+data/sxs/
+references/papers/
+reproduction/
+visuals/
+tests/
+docs/
+supabase/
+website/tests/
+website/assets/*.gif
+website/**/*.py
+website/**/README.md
+website/**/*_DONE.txt
+website/**/qa*
+**/qa-capture/
+**/qa/
+*.h5
+*.npz
+*.pdf
+*.pt
+*.pth
+*.wls
+*.nb
+*.m
+.git/
+__pycache__/

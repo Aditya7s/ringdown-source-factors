@@ -1,0 +1,160 @@
+{
+  "sxs_catalog_fits": [
+    {
+      "sim_id": "SXS:BBH:0305",
+      "catalog_version": "v3.0.0_memory_removed",
+      "mass_ratio_q": 1.221,
+      "chi_eff": 0.125196,
+      "chi_f": 0.692085,
+      "m_f": 0.952033,
+      "t0_over_m": 13.163265306122447,
+      "n_overtones": 7,
+      "mismatch_n7": 2.879188003568345e-07,
+      "peak_overtone_n": 4,
+      "memory_removed": true,
+      "c_ratios": [
+        1.0,
+        4.38349877208074,
+        11.903904826953111,
+        24.17215505514122,
+        34.617309136293585,
+        30.63378915492275,
+        14.69135175569699,
+        2.9640010168416966
+      ],
+      "e_ratios": [
+        1.0,
+        4.06,
+        9.37,
+        16.4,
+        23.3,
+        24.6,
+        20.0,
+        14.7
+      ],
+      "t_ratios": [
+        1.0,
+        1.0796795005124977,
+        1.2704274094933952,
+        1.4739118936061721,
+        1.4857214221585229,
+        1.2452759819074288,
+        0.7345675877848495,
+        0.20163272223412904
+      ]
+    }
+  ],
+  "sbi_posterior_runs": [
+    {
+      "run_id": "ringdown-sbi-phase1-gw250114-synth",
+      "event_label": "GW250114-like synthetic (2,2,0)+(2,2,1)",
+      "phase": "phase1_gw250114_synthetic_benchmark",
+      "model_arch": "OT-CFM + FiLM ResNet (FMPE)",
+      "optimal_snr": 98.11,
+      "n_proposals": 16384,
+      "ess": 828.9,
+      "efficiency_pct": 5.06,
+      "log_z_is": -113.7851,
+      "log_z_err": 0.0338,
+      "ln_b_221_vs_220": 8.845,
+      "summary": {
+        "project": "ringdown-sbi",
+        "phase": "phase1_gw250114_synthetic_benchmark",
+        "device": "NVIDIA GeForce RTX 5080",
+        "torch_version": "2.10.0+cu128",
+        "model": {
+          "architecture": "OT-CFM + FiLM ResNet (FMPE)",
+          "parameters": 1618822,
+          "online_simulations": 3072000,
+          "train_time_sec": 45.03,
+          "sims_per_sec": 68215.8,
+          "final_loss": 0.42418
+        },
+        "window": {
+          "n_samples": 205,
+          "sample_rate_hz": 4096.0,
+          "duration_ms": 50.05,
+          "psd_model": "analytic_aligo_o4_20_1800Hz",
+          "strain_scale_sigma": 9.628436044618924e-22
+        },
+        "injection": {
+          "label": "GW250114-like synthetic (2,2,0)+(2,2,1)",
+          "M_f_det_msun": 68.343,
+          "chi_f": 0.68,
+          "A_220_sigma": 7.2,
+          "R_221": 0.45,
+          "optimal_ringdown_snr": 98.11
+        },
+        "importance_sampling": {
+          "n_proposals": 16384,
+          "inference_time_sec": 7.06,
+          "ess": 828.9,
+          "efficiency_pct": 5.06,
+          "log_Z_is_220_221": -113.7851,
+          "log_Z_is_err": 0.0338,
+          "log_Z_grid_220_221": -113.8105,
+          "log_Z_grid_220": -122.6305,
+          "ln_B_221_vs_220_is": 8.845,
+          "ln_B_221_vs_220_grid": 8.82,
+          "R_221_mean": 0.6008,
+          "R_221_std": 0.123
+        },
+        "parameters": {
+          "M_f_det": {
+            "truth": 68.34300231933594,
+            "is_mean": 68.42717742919922,
+            "is_std": 1.84817636013031,
+            "raw_mean": 67.9516372680664,
+            "raw_std": 1.8372613191604614
+          },
+          "chi_f": {
+            "truth": 0.6800000071525574,
+            "is_mean": 0.6873159408569336,
+            "is_std": 0.0338367223739624,
+            "raw_mean": 0.6837003231048584,
+            "raw_std": 0.03463178500533104
+          },
+          "x_0": {
+            "truth": 6.631639003753662,
+            "is_mean": 6.60166597366333,
+            "is_std": 0.4757314622402191,
+            "raw_mean": 6.5322113037109375,
+            "raw_std": 0.48902690410614014
+          },
+          "y_0": {
+            "truth": 2.803812026977539,
+            "is_mean": 3.27992844581604,
+            "is_std": 0.49102646112442017,
+            "raw_mean": 3.6989991664886475,
+            "raw_std": 0.5145108699798584
+          },
+          "x_1": {
+            "truth": 1.469651460647583,
+            "is_mean": 1.7709847688674927,
+            "is_std": 0.6716272830963135,
+            "raw_mean": 2.0161561965942383,
+            "raw_std": 0.7049288153648376
+          },
+          "y_1": {
+            "truth": -2.887511730194092,
+            "is_mean": -4.008675575256348,
+            "is_std": 0.8389137387275696,
+            "raw_mean": -4.428361415863037,
+            "raw_std": 0.9141837954521179
+          }
+        },
+        "pp_calibration_100": {
+          "n_injections": 100,
+          "ks_pvalues": {
+            "M_f_det": 0.4251,
+            "chi_f": 0.729,
+            "x_0": 0.3583,
+            "y_0": 0.1906,
+            "x_1": 0.3041,
+            "y_1": 0.288
+          }
+        }
+      }
+    }
+  ]
+}

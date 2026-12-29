@@ -2,9 +2,9 @@
  * Nonlinear ringdown visualisation: the (4,4) harmonic of a newborn remnant.
  *
  * A WebGL raymarched (sphere-traced) sphere whose SURFACE is deformed by the
- * schematic (4,4) angular pattern cos(4phi)*sin^2(theta):
+ * (4,4) angular pattern cos(4phi)*sin^4(theta):
  *   deform(phi,theta,t) = Re[(A440 e^(-i*w440*u) + Aq e^(-2i*w220*u))]
- *                          * cos(4phi) * sin^2(theta)
+ *                          * cos(4phi) * sin^4(theta)
  * with amplitudes/frequencies/damping from the stage-05 Mitman/Bucciotti
  * (4,4) fit to SXS:BBH:0305 at t0 = 20M (suppDQ model; see CONSTANTS below).
  * Expanding GW ripples in the equatorial plane: bright rings at the ACTIVE
@@ -14,10 +14,9 @@
  * Timeline t in [0,1], 24 s loop at 1x. Each half replays the same 15 Mf
  * window from the fit point (0.8 s per Mf at 1x): first half linear-only,
  * second half + quadratic (auto mode; manual override buttons/mode param).
- * Honest limits (also on the page): schematic pattern and phases (the true
- * (4,4) pattern is ~ sin^4(theta) e^(i4phi)); exaggerated deformation;
- * Mitman et al. factor out spheroidal mixing, this viz does not; the (4,4,1)
- * overtone is omitted. NOT NR data and NOT a ray-traced Kerr shadow.
+ * Honest limits (also on the page): schematic phases; exaggerated
+ * deformation; Mitman et al. factor out spheroidal mixing, this viz does not;
+ * the (4,4,1) overtone is omitted. NOT NR data and NOT a ray-traced Kerr shadow.
  *
  * URL contract (for GIF capture):
  *   ?t=<0..1>            timeline position
@@ -282,7 +281,7 @@
     '  vec3 d = p / max(length(p), 1e-5);',
     '  float st2 = 1.0 - d.y * d.y;',
     '  float phi = atan(d.z, d.x);',
-    '  return cos(4.0 * phi) * st2;',
+    '  return cos(4.0 * phi) * st2 * st2;',
     '}',
     'float sdfScene(vec3 p){',
     '  float r = length(p);',
@@ -480,7 +479,7 @@
     g.beginPath();
     for (i = 0; i <= 180; i++) {
       var a = (i / 180) * Math.PI * 2;
-      var pat = Math.cos(4 * a) * Math.pow(Math.abs(Math.cos(a)), 2);
+      var pat = Math.cos(4 * a) * Math.pow(Math.abs(Math.cos(a)), 4);
       var rad = R * (1 + st.deformTotal * pat);
       var x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad * 0.92;
       if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
@@ -493,7 +492,7 @@
     g.beginPath();
     for (i = 0; i <= 180; i++) {
       var a2 = (i / 180) * Math.PI * 2;
-      var pat2 = Math.cos(4 * a2) * Math.pow(Math.abs(Math.cos(a2)), 2);
+      var pat2 = Math.cos(4 * a2) * Math.pow(Math.abs(Math.cos(a2)), 4);
       var v = st.quadIncluded ? st.deformQuad * pat2 : st.deform440 * pat2;
       if (v > 0.004) {
         var rad2 = R * (1 + st.deformTotal * pat2);

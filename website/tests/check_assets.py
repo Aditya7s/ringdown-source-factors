@@ -63,12 +63,17 @@ media_p = SITE / "data" / "media.json"
 if media_p.exists():
     media = json.loads(media_p.read_text(encoding="utf-8"))
     miss = [m["src"] for m in media if not (SITE / m["src"]).exists()]
+    miss_mp4 = [m["mp4"] for m in media if m.get("mp4") and not (SITE / m["mp4"]).exists()]
     check("media.json assets exist", not miss and len(media) >= 6,
           f"n={len(media)} missing={miss}")
+    check("media.json mp4 assets exist", not miss_mp4 and sum(1 for m in media if m.get("mp4")) >= 30,
+          f"mp4_missing={miss_mp4}")
 
 node = shutil.which("node")
 if node:
-    for js in ["hero/blackhole.js", "js/core.js", "js/charts.js", "js/gallery.js"]:
+    for js in ["hero/blackhole.js", "js/core.js", "js/charts.js", "js/tabcharts.js",
+               "js/gallery.js", "js/lightbox.js", "js/tabs.js", "js/runtime-config.js",
+               "js/supabase-bridge.js", "nonlinearviz/nonlinearviz.js"]:
         p = SITE / js
         r = subprocess.run([node, "--check", str(p)], capture_output=True, text=True) \
             if p.exists() else None
@@ -76,6 +81,20 @@ if node:
               (r.stderr.strip()[:200] if r else "missing"))
 else:
     print("SKIP node --check (node not on PATH)")
+
+# Validate Vercel deployment config parses cleanly
+vercel_cfg = SITE.parent / "vercel.json"
+if vercel_cfg.exists():
+    try:
+        vc = json.loads(vercel_cfg.read_text(encoding="utf-8"))
+        check("vercel.json parses and targets website/", vc.get("outputDirectory") == "website")
+    except Exception as e:
+        check("vercel.json parses", False, str(e))
+
+# Validate all showcase subpage index.html files exist
+for sub in ["binary", "photon", "ringdownviz", "horizonsviz", "excitationviz",
+            "nonlinearviz", "foundationsviz", "surrogatesviz", "mergersync"]:
+    check(f"showcase {sub}/index.html present", (SITE / sub / "index.html").exists())
 
 print(f"\n{'ALL PASS' if not fails else str(len(fails)) + ' FAILURES: ' + str(fails)}")
 sys.exit(1 if fails else 0)
