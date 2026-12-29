@@ -1132,6 +1132,57 @@
               </p>
             </div>
 
+            <div class="callout" style="margin-top: 1.5rem;">
+              <h3 class="card-title">Neural SBI &amp; SXS Source-Factor Priors (Phase 1 &amp; 2)</h3>
+              <p>
+                Conditioning the overtone amplitude ratio
+                <span class="math-unit"><span class="math-var">C</span><sub>221</sub>/<span class="math-var">C</span><sub>220</sub></span>
+                on 472 <code>D:\.sxs</code> training binaries yields an astrophysical prior
+                over ringdown excitation factors that breaks the fundamental–overtone degeneracy.
+                At <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 3<span class="math-var">M<sub>f</sub></span></span>,
+                the SXS-informed posterior (<code>FMPE-SXS (alpha=1)</code>) tightens the 90%
+                <span class="math-unit">(<span class="math-var">M<sub>f</sub></span>, <span class="math-var">χ<sub>f</sub></span>)</span>
+                credible area by 3.2× at SNR 15 and 1.7× at SNR 35 relative to an agnostic prior.
+              </p>
+              <table class="factor-table compact-table">
+                <thead>
+                  <tr>
+                    <th>SNR</th>
+                    <th>FMPE-Agnostic (90% area)</th>
+                    <th>FMPE-SXS (α=1, 90% area)</th>
+                    <th>Tightening</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>15</td>
+                    <td>4.194</td>
+                    <td>1.300</td>
+                    <td>3.23×</td>
+                  </tr>
+                  <tr>
+                    <td>25</td>
+                    <td>1.482</td>
+                    <td>0.658</td>
+                    <td>2.25×</td>
+                  </tr>
+                  <tr>
+                    <td>35</td>
+                    <td>0.651</td>
+                    <td>0.392</td>
+                    <td>1.66×</td>
+                  </tr>
+                  <tr>
+                    <td>50</td>
+                    <td>0.303</td>
+                    <td>0.219</td>
+                    <td>1.38×</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p id="sbi-live-status" class="chart-caption">Provenance: <code>data/sbi_phase2.json</code> (with live Supabase sync when online).</p>
+            </div>
+
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>
               <div class="tab-papers" data-field="detector"></div>
