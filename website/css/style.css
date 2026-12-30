@@ -1436,8 +1436,8 @@ html[data-theme="dark"] .status-unknown {
 
 @media (max-width: 720px) {
   .binary-frame {
-    height: 440px;
-    min-height: 360px;
+    height: min(74dvh, 580px);
+    min-height: 480px;
   }
 }
 

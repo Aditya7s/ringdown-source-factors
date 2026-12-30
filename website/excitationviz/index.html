@@ -232,13 +232,14 @@
     .back-link { top: 12px; right: 12px; }
     #excitation-readout { white-space: normal; }
     button, select { min-height: 44px; }
-    .title-panel p {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    html.embedded .title-panel { max-width: calc(100% - 2rem); }
+    html.embedded .title-panel { display: none !important; }
+    .title-panel { top: 10px; left: 10px; padding: 6px 10px; }
+    .title-panel h1 { font-size: 1.05rem; line-height: 1.2; }
+    .title-panel p { display: none; }
+    .canvas-wrap { height: 46dvh; min-height: 250px; }
+    .stage-bar { padding: 6px 10px; font-size: 0.82rem; }
+    .transport { padding: 8px 10px; gap: 6px; }
+    .hint { display: none; }
   }
 </style>
 </head>

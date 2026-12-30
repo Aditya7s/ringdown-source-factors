@@ -105,8 +105,10 @@
   .about-details strong { color: var(--text); }
   .about-details code { color: var(--accent2); }
   @media (max-width: 760px) {
+    html.embedded header.top, html.embedded .map-bar, .hint, .panel-caption { display: none !important; }
     .duo { grid-template-columns: 1fr; }
-    .stage-wrap { height: 320px; }
+    .stage-wrap { height: 220px; }
+    .transport { padding: 8px 10px; }
     header.top { flex-direction: column; }
     .wrap { padding: 12px 10px 16px; }
     #msync-readout { white-space: normal; }
