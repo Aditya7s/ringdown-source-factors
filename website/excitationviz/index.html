@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <title>Excitation Factors — Why the Overtones Ring So Loud (C = E × T)</title>
 <meta name="description" content="Interactive illustrative visualisation of a Kerr remnant reached by a perturbation wavefront: its glow follows the real stage-1 fitted overtone amplitudes of BBH:0305 (pattern shape schematic), then a ladder panel factorises each tone as C = E x T — the universal Kerr excitation factor times this merger's source factor. No accretion disk.">
 <style>
@@ -82,6 +83,7 @@
     padding: 8px 14px;
   }
   .back-link:hover { border-color: var(--accent2); }
+  html.embedded .back-link, html.embedded a[href^="../index.html"] { display: none !important; }
   .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
@@ -295,7 +297,6 @@
     <button type="button" class="excitation-stage-btn" data-stage="ringing" data-t="0.35" aria-pressed="false">Ringing</button>
     <button type="button" class="excitation-stage-btn" data-stage="ladder" data-t="0.80" aria-pressed="false">Ladder</button>
     <button type="button" class="excitation-stage-btn" data-stage="full" data-t="0" aria-pressed="false">Full</button>
-    <span class="hint">URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for GIF capture).</span>
   </div>
 </div>
 </div>

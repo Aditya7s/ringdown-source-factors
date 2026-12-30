@@ -7,6 +7,11 @@ tests/
 docs/
 supabase/
 website/tests/
+website/AUDIT.md
+website/INTERFACE_CONTRACT.md
+website/TABS_CONTRACT.md
+website/TEST_REPORT.md
+website/horizonsviz/content_draft.md
 website/assets/*.gif
 website/**/*.py
 website/**/README.md

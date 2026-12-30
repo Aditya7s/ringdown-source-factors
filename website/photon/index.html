@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <title>Photon Orbits &amp; the Kerr Light Ring — Equatorial Geodesics</title>
 <meta name="description" content="Interactive equatorial-plane Kerr photon geodesics: rays with impact parameters below, at and above b_crit, the prograde photon ring, horizon and ISCO vs spin. Illustrative numerical integration — not a radiative-transfer image.">
 <style>
@@ -77,6 +78,7 @@
     padding: 8px 14px;
   }
   .back-link:hover { border-color: var(--accent2); }
+  html.embedded .back-link, html.embedded a[href^="../index.html"] { display: none !important; }
   .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
@@ -318,8 +320,7 @@
   </div>
   <p class="hint">Illustrative equatorial geodesics integrated numerically; not a radiative-transfer
      image. b<sub>crit</sub>(a&gt;0) is the equatorial critical impact parameter, not the shadow
-     diameter. &middot; URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for
-     GIF capture); <code>?a=0</code> sets the spin. Canvas is keyboard-focusable: &larr;/&rarr; scrub,
+     diameter. Canvas is keyboard-focusable: &larr;/&rarr; scrub,
      Home/End jump.</p>
 </div>
 </div>

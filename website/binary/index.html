@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <title>Binary Black Hole Merger — Orbit · Inspiral · Merger · Ringdown</title>
 <meta name="description" content="Interactive illustrative visualisation of a binary black-hole merger (BBH:0305-like, q≈1.22, remnant χ_f≈0.69): orbit, inspiral, merger and ringdown, ray-marched in WebGL. Not numerical-relativity data.">
 <style>
@@ -71,6 +72,7 @@
     padding: 8px 14px;
   }
   .back-link:hover { border-color: var(--accent2); }
+  html.embedded .back-link, html.embedded a[href^="../index.html"] { display: none !important; }
   .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
@@ -261,7 +263,6 @@
     <button type="button" class="binary-stage-btn" data-stage="merger" data-t="0.66" aria-pressed="false">Merger</button>
     <button type="button" class="binary-stage-btn" data-stage="ringdown" data-t="0.85" aria-pressed="false">Ringdown</button>
     <button type="button" class="binary-stage-btn" data-stage="full" data-t="0" aria-pressed="false">Full</button>
-    <span class="hint">URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for GIF capture).</span>
   </div>
 </div>
 </div>

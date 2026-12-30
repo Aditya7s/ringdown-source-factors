@@ -278,7 +278,7 @@
           <iframe class="binary-frame" src="ringdownviz/index.html" title="Interactive ringdown visualisation: the BBH:0305 remnant ringing in its (2,2,0) fundamental and overtones" loading="lazy"></iframe>
           <p class="chart-caption">
             Live remnant ringdown visualisation — the same sequence captured as GIFs in the
-            Animations tab. The remnant modulation follows the real stage-1 BBH:0305 fit
+            Animations tab. The remnant modulation follows the real BBH:0305 ringdown fit
             (the joint <span class="math-unit">N = 7</span> fit at
             <span class="math-unit">t<sub>0</sub> = 0</span>, truncated to the modes shown), and the
             strip below draws Re&nbsp;<span class="math-var">h</span> with a playhead synced to the
@@ -334,7 +334,7 @@
           late rise traces a residual quasi-constant offset <span class="math-unit">(|d| ≈ 2.2×10<sup>−5</sup>)</span>, shared with the
           v2 file; adding thesis Eq. 23&rsquo;s constant collapses the 60M mismatch ×268 to
           8×10<sup>−8</sup>) divided by the decaying signal in the shrinking window &mdash; Giesler
-          et al.&rsquo;s turnover regime, not new physics (docs/03c).
+          et al.&rsquo;s turnover regime, not new physics (see technical notes).
         </p>
 
         <div class="card chart-card">
@@ -346,7 +346,7 @@
             Dotted: Lev5&ndash;Lev6 resolution and N2&ndash;N4 extraction floors. Faint dashed:
             Giesler Fig. 1 digitised. Memory-removed curves plateau at ~3×10<sup>−7</sup> <span class="math-unit">(N = 7)</span> to
             <span class="math-unit">t<sub>0</sub> ≈ 30M</span>, then rise shallowly to 2.1×10<sup>−5</sup> at 60M &mdash; a residual
-            quasi-constant offset over the decaying signal (docs/03c).
+            quasi-constant offset over the decaying signal (see technical notes).
           </p>
         </div>
 
@@ -536,14 +536,14 @@
           The bar chart above uses the thesis-era excitation factors. The chart below
           compares, at the BBH:0305 remnant spin, Lo et al.&rsquo;s Teukolsky excitation
           factors <span class="math-var math-unit">B<sup>Teuk</sup><sub>22n</sub></span> (the modern
-          Sasaki–Nakamura table, arXiv:2504.00084) against the stage-2 MST values in the
+          Sasaki–Nakamura table, arXiv:2504.00084) against the MST calculation values in the
           older Zhang–Berti normalisation, <span class="math-var math-unit">E<sup>(ZB)</sup><sub>22n</sub></span>.
         </p>
         <div class="card chart-card">
-          <canvas id="lo-canvas" class="tab-chart" role="img" aria-label="Comparison chart of excitation-factor magnitudes from Lo et al. 2025 against the stage-2 MST Zhang-Berti-normalised values, for overtone indices n from 0 to 7 at remnant spin a equals 0.692085, with their ratio."></canvas>
+          <canvas id="lo-canvas" class="tab-chart" role="img" aria-label="Comparison chart of excitation-factor magnitudes from Lo et al. 2025 against the MST calculation Zhang-Berti-normalised values, for overtone indices n from 0 to 7 at remnant spin a equals 0.692085, with their ratio."></canvas>
           <p class="chart-caption">
             |<span class="math-var math-unit">B<sup>Teuk</sup><sub>22n</sub></span>| (Lo et al. 2025) vs
-            |<span class="math-var math-unit">E<sup>(ZB)</sup><sub>22n</sub></span>| (stage-2 MST), and the
+            |<span class="math-var math-unit">E<sup>(ZB)</sup><sub>22n</sub></span>| (MST calculation), and the
             ratio of the two, at <span class="math-unit"><span class="math-var">a</span> = 0.692085</span> for
             <span class="math-unit"><span class="math-var">n</span> = 0…7</span>. The ratio is smooth and nearly spin-independent
             at fixed <span class="math-var">n</span> but drifts with <span class="math-var">n</span>
@@ -1049,9 +1049,9 @@
                 <span class="math-unit"><span class="math-var">χ<sub>f</sub></span> ≈ 0.68</span>, source frame; observed
                 frequencies are redshifted, <span class="math-unit"><span class="math-var">z</span> ≈ 0.09</span>):
                 220 at ≈248 Hz / <span class="math-unit">τ ≈ 3.79 ms</span>, 221 at ≈242 Hz / <span class="math-unit">τ ≈ 1.25 ms</span>, 440 at
-                ≈532 Hz (stage-3.9 <code>gw250114_qnm.py</code>). The mass slider rescales
+                ≈532 Hz (Kerr frequency table). The mass slider rescales
                 <span class="math-var math-unit">f ∝ 1/M<sub>f</sub></span>, <span class="math-var math-unit">τ ∝ M<sub>f</sub></span>
-                at fixed spin. Provenance: stage-3.9 Kerr frequencies.
+                at fixed spin. Provenance: Kerr QNM frequencies.
               </p>
             </div>
             <div class="card chart-card">
@@ -1132,12 +1132,12 @@
               </p>
             </div>
 
-            <div class="callout" style="margin-top: 1.5rem;">
+            <div class="card chart-card" style="margin-top: 1.5rem;">
               <h3 class="card-title">Neural SBI &amp; SXS Source-Factor Priors (Phase 1 &amp; 2)</h3>
               <p>
                 Conditioning the overtone amplitude ratio
                 <span class="math-unit"><span class="math-var">C</span><sub>221</sub>/<span class="math-var">C</span><sub>220</sub></span>
-                on 472 <code>D:\.sxs</code> training binaries yields an astrophysical prior
+                on 472 SXS catalog training binaries yields an astrophysical prior
                 over ringdown excitation factors that breaks the fundamental–overtone degeneracy.
                 At <span class="math-unit"><span class="math-var">t</span><sub>0</sub> = 3<span class="math-var">M<sub>f</sub></span></span>,
                 the SXS-informed posterior (<code>FMPE-SXS (alpha=1)</code>) tightens the 90%
@@ -1551,7 +1551,7 @@
               The catalog behind all of this is now <strong>SXS v3</strong>: 3,756
               configurations (counters in the Story section above), all CoM- and
               memory-corrected, with the thesis&rsquo;s ~590-simulation filter reproducing
-              “590 exactly” inside v3 (this project&rsquo;s stage-3.10 query). CCE /
+              “590 exactly” inside v3 (SXS v3 catalog query). CCE /
               superrest-frame waveforms are the reference standard for precision ringdown
               work; extrapolated waveforms need the frame corrections stated.
             </p>

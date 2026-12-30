@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <title>Surrogate Parameter Space — |A221/A220| (Pacilio postmerger)</title>
 <meta name="description" content="Interactive 3D parameter-space surface of the Pacilio et al. postmerger GP surrogate: |A221/A220| at 20M after the (2,2) peak versus mass ratio q and effective spin chi_eff on the chi1z=chi2z=chi_eff slice, with a BBH:0305 marker. Surrogate output, not numerical-relativity data.">
 <style>
@@ -108,6 +109,7 @@
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
+  html.embedded .back-link, html.embedded a[href^="../index.html"] { display: none !important; }
   .colorbar {
     right: 16px; top: 54%;
     transform: translateY(-50%);
@@ -326,7 +328,6 @@
     <button type="button" class="surrogates-stage-btn" data-stage="orbit" data-t="0.2" aria-pressed="true">Wide orbit</button>
     <button type="button" class="surrogates-stage-btn" data-stage="zoom" data-t="0.7" aria-pressed="false">Zoom to marker</button>
     <button type="button" class="surrogates-stage-btn" data-stage="marker" data-t="0.9" aria-pressed="false">Marker close-up</button>
-    <span class="hint">URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for GIF capture).</span>
   </div>
 </div>
 </div>

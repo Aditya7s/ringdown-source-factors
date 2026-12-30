@@ -186,6 +186,16 @@
     } else {
       requestAnimationFrame(restoreFromParams);
     }
+
+    var statusEl = el('sbi-live-status');
+    if (statusEl && cfg().enabled) {
+      fetchSbiRuns().then(function (rows) {
+        if (!Array.isArray(rows)) return;
+        statusEl.textContent = 'Live from Supabase (' + rows.length + ' benchmark run' + (rows.length === 1 ? '' : 's') + ' synced) · Offline fallback: data/sbi_phase2.json';
+      }).catch(function () {
+        // Silently keep existing fallback caption
+      });
+    }
   }
 
   window.RingdownBackend = {

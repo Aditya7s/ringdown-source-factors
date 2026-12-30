@@ -693,6 +693,12 @@
       else if (ev.key === 'End') { setT(1); ev.preventDefault(); }
     });
     window.addEventListener('resize', resize);
+    if (typeof ResizeObserver !== 'undefined') {
+      try {
+        var ro = new ResizeObserver(function () { resize(); });
+        ro.observe(wrap);
+      } catch (e) { /* resize listener covers us */ }
+    }
     document.addEventListener('visibilitychange', function () { lastTs = 0; });
 
     /* ---- exports ---- */

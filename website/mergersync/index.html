@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <title>Merger Sync — Binary Shader × BBH:0305 Spectrogram</title>
 <meta name="description" content="Synced duo: the illustrative binary black-hole merger shader (binary/) beside the real SXS:BBH:0305 spectrogram / chirp track, both driven by one shared clock aligned at coalescence.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23ffb35c' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23000'/%3E%3C/svg%3E">
@@ -40,6 +41,7 @@
   #msync-canvas:focus-visible, summary:focus-visible {
     outline: 2px solid var(--focus); outline-offset: 2px;
   }
+  html.embedded .back-link, html.embedded a[href^="../index.html"] { display: none !important; }
   .map-bar {
     margin: 10px 0 0; padding: 7px 14px;
     background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 12px;
@@ -195,9 +197,7 @@
       <button type="button" class="view-btn" id="msync-view-spec" data-view="spec" aria-pressed="true">Spectrogram</button>
       <button type="button" class="view-btn" id="msync-view-chirp" data-view="chirp" aria-pressed="false">Chirp track f<sub>inst</sub>(t)</button>
       <button type="button" id="msync-jump-merger">Jump to merger (u=0.66)</button>
-      <span class="hint">Keys: <strong>Space</strong> play/pause, <strong>&larr;/&rarr;</strong> scrub (&plusmn;0.01, Shift &plusmn;0.05).
-        URL: <code>?t=0.66&amp;still=1&amp;view=spec</code> (or <code>view=chirp</code>) renders one deterministic
-        frame &mdash; used for GIF capture; <code>window.__MSYNC_STATS__</code> reports {playing, u, tRel, view}.</span>
+      <span class="hint">Keys: <strong>Space</strong> play/pause, <strong>&larr;/&rarr;</strong> scrub (&plusmn;0.01, Shift &plusmn;0.05).</span>
     </div>
   </div>
 

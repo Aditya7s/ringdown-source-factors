@@ -559,7 +559,7 @@
 
     function draw() {
       var W = canvas.clientWidth, H = canvas.clientHeight;
-      if (!W || !H) return;
+      if (W <= 0 || H <= 0) return;
       var st = computeState(state.t, state.aBase, state.sweepOn);
       lastState = st;
       drawScene(ctx, W, H, st);
@@ -569,7 +569,7 @@
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var W = canvas.clientWidth, H = canvas.clientHeight;
-      if (!W || !H) return;
+      if (W <= 0 || H <= 0) return;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       draw();
@@ -639,6 +639,9 @@
       else if (!state.paused) start();
     });
     window.addEventListener('resize', resize);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(resize).observe(canvas.parentElement || canvas);
+    }
 
     resize();
     setPaused(state.paused);

@@ -713,8 +713,9 @@ var EMBEDDED_GRID = {"q": [1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25
 
     var renderScale = 1.0;
     function fitCanvas() {
-      var w = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || window.innerWidth || 1280;
-      var h = canvas.clientHeight || (canvas.parentElement && canvas.parentElement.clientHeight) || window.innerHeight || 720;
+      var w = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || 0;
+      var h = canvas.clientHeight || (canvas.parentElement && canvas.parentElement.clientHeight) || 0;
+      if (w <= 0 || h <= 0) return null;
       var dpr = Math.min(window.devicePixelRatio || 1, 2) * renderScale;
       var W = Math.max(2, Math.round(w * dpr)), H = Math.max(2, Math.round(h * dpr));
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
@@ -757,6 +758,7 @@ var EMBEDDED_GRID = {"q": [1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25
 
     function draw() {
       var dims = fitCanvas();
+      if (!dims) return;
       var st = computeState(state.t);
       if (state.azOff || state.elOff) {
         st = Object.assign({}, st, {

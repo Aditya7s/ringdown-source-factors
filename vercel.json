@@ -3,8 +3,6 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "website",
-  "cleanUrls": true,
-  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",

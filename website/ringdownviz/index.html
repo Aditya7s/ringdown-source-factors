@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <title>Ringdown Modes — Newborn Kerr Remnant (BBH:0305)</title>
 <meta name="description" content="Interactive schematic of a newborn Kerr remnant ringing down: its Fresnel limb rim (at the body radius — not a photon ring or shadow; straight rays) and gravitational-wave ripples follow the real stage-1 fitted BBH:0305 waveform, with (2,2,0), (2,2,1) and quadratic 220x220 components you can toggle. A faint dashed circle marks the shadow scale b_crit≈3.58M_f for reference only. No accretion disk — vacuum remnant.">
 <style>
@@ -89,6 +90,7 @@
     border-radius: 999px; padding: 8px 14px;
   }
   .back-link:hover { border-color: var(--accent2); }
+  html.embedded .back-link, html.embedded a[href^="../index.html"] { display: none !important; }
   .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
     outline: 2px solid var(--focus); outline-offset: 2px;
   }
@@ -269,7 +271,7 @@
     <button type="button" class="ringdown-mode-btn" data-mode="overtones" aria-pressed="true">220+221</button>
     <button type="button" class="ringdown-mode-btn" data-mode="quad" aria-pressed="false">220+221+quad</button>
     <button type="button" class="ringdown-mode-btn" data-mode="full" aria-pressed="false">full N=7</button>
-    <span class="hint">URL: <code>?t=0.5&amp;still=1&amp;mode=quad</code> renders one deterministic frame (used for GIF capture). Keys: Space, &larr;/&rarr; scrub, &uarr;/&darr; orbit, 1&ndash;4 modes. Drag canvas to orbit.</span>
+    <span class="hint">Keys: Space, &larr;/&rarr; scrub, &uarr;/&darr; orbit, 1&ndash;4 modes. Drag canvas to orbit.</span>
   </div>
 </div>
 </div>

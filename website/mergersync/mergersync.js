@@ -262,7 +262,8 @@
       accent2: '#8ec5ff', coral: '#ff8a75', inkLine: '#0e1626'
     };
     function fitCanvas() {
-      var w = canvas.clientWidth || 300, h = canvas.clientHeight || 300;
+      var w = canvas.clientWidth || 0, h = canvas.clientHeight || 0;
+      if (w <= 0 || h <= 0) return null;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -491,7 +492,9 @@
     function draw() {
       var st = publish();
       var dim = fitCanvas();
-      if (state.view === 'chirp') drawChirp(st, dim); else drawSpec(st, dim);
+      if (dim) {
+        if (state.view === 'chirp') drawChirp(st, dim); else drawSpec(st, dim);
+      }
       driveBinary(state.u);
     }
 

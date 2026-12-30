@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <title>Nonlinear Ringdown — the (4,4) Harmonic and the Quadratic Mode (BBH:0305)</title>
 <meta name="description" content="Interactive 3D schematic of a newborn BBH:0305 remnant whose surface is deformed by the fitted (4,4) ringdown harmonic: linear (4,4,0) only in the first half of the loop, plus the quadratic 220x220 mode — 4.83x larger peak-referenced, damping twice as fast — in the second. No accretion disk: a vacuum remnant has none.">
 <style>
@@ -77,6 +78,7 @@
   .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
     outline: 2px solid var(--focus); outline-offset: 2px;
   }
+  html.embedded .back-link, html.embedded a[href^="../index.html"] { display: none !important; }
   /* Slim caption bar + transport share one docked stack below the canvas,
      so the bar can never cover the canvas centre or the remnant. */
   .bottom-stack {
@@ -247,7 +249,7 @@
     <button type="button" class="nonlinear-mode-btn" data-mode="auto" aria-pressed="true">Auto (switch at t=0.5)</button>
     <button type="button" class="nonlinear-mode-btn" data-mode="linear" aria-pressed="false">Linear (4,4) only</button>
     <button type="button" class="nonlinear-mode-btn" data-mode="quad" aria-pressed="false">+ Quadratic 220&times;220</button>
-    <span class="hint">URL: <code>?t=0.5&amp;still=1&amp;mode=quad</code> renders one deterministic frame (used for GIF capture). Keys: Space, &larr;/&rarr;, 1&ndash;3.</span>
+    <span class="hint">Keys: Space, &larr;/&rarr;, 1&ndash;3.</span>
   </div>
 </div>
 </div>

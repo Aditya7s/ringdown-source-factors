@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <title>The Potential Barrier — Scattering, Trapping &amp; QNM Leakage</title>
 <meta name="description" content="Interactive 3D heightfield of the real scalar (s=0) tortoise potential barrier at a=0.6921: a schematic wavepacket reflects, transmits and rings on the peak near the light ring. Not a time-domain Teukolsky evolution.">
 <style>
@@ -98,6 +99,7 @@
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
+  html.embedded .back-link, html.embedded a[href^="../index.html"] { display: none !important; }
   /* Slim caption bar + transport share one docked stack below the canvas,
      so the bar can never cover the canvas centre or the barrier peak. */
   .bottom-stack {
@@ -288,7 +290,6 @@
     <button type="button" class="foundations-stage-btn" data-stage="scattering" data-t="0.45" aria-pressed="false">Scattering</button>
     <button type="button" class="foundations-stage-btn" data-stage="leakage" data-t="0.78" aria-pressed="false">Leakage</button>
     <button type="button" class="foundations-stage-btn" data-stage="full" data-t="0" aria-pressed="false">Full</button>
-    <span class="hint">URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for GIF capture).</span>
   </div>
 </div>
 </div>

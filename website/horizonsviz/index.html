@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <title>Horizon Merger — Two Horizons Become One</title>
 <meta name="description" content="Interactive schematic visualisation of two black-hole horizons merging (BBH:0305 isolated-Kerr areas A1=14.768, A2=9.668, Af=39.222 M², ratio 1.605): two sphere-convention horizons inspiral, touch, merge through a neck and settle. Not numerical-relativity Horizons.h5 data. No accretion disk.">
 <link rel="icon" href="data:,">
@@ -77,6 +78,7 @@
     padding: 8px 14px;
   }
   .back-link:hover { border-color: var(--accent2); }
+  html.embedded .back-link, html.embedded a[href^="../index.html"] { display: none !important; }
   .back-link:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
@@ -292,7 +294,6 @@
     <button type="button" class="horizonsviz-stage-btn" data-stage="merge" data-t="0.62" aria-pressed="false">Merge</button>
     <button type="button" class="horizonsviz-stage-btn" data-stage="settling" data-t="0.85" aria-pressed="false">Settling</button>
     <button type="button" class="horizonsviz-stage-btn" data-stage="full" data-t="0" aria-pressed="false">Full</button>
-    <span class="hint">URL: <code>?t=0.5&amp;still=1</code> renders one deterministic frame (used for GIF capture).</span>
   </div>
 </div>
 </div>

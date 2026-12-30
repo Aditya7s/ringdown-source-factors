@@ -505,8 +505,9 @@
 
   /* ---------------- rendering / UI ---------------- */
   function resize() {
-    var w = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || window.innerWidth || 1280;
-    var h = canvas.clientHeight || (canvas.parentElement && canvas.parentElement.clientHeight) || window.innerHeight || 720;
+    var w = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || 0;
+    var h = canvas.clientHeight || (canvas.parentElement && canvas.parentElement.clientHeight) || 0;
+    if (w <= 0 || h <= 0) return null;
     var dpr = Math.min(window.devicePixelRatio || 1, 2) * state.renderScale;
     var bw = Math.max(2, Math.round(w * dpr)), bh = Math.max(2, Math.round(h * dpr));
     if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
@@ -519,7 +520,7 @@
   var lastStageKey = '';
   function draw() {
     var st = computeState(state.t, state.modeRequested);
-    resize();
+    if (!resize()) return st;
     if (gl && prog) {
       gl.useProgram(prog);
       gl.uniform2f(uni.uRes, canvas.width, canvas.height);
