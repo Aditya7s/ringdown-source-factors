@@ -204,8 +204,8 @@
       text: 'A perturbation wavefront speeds in from the left and reaches the remnant stand-in at t≈0.15 — ' +
             'the merger that populates the tones C_n.' },
     { key: 'ringing', name: 'Ringing', t0: 0.15, t1: 0.55,
-      text: 'Glow follows |Σ C_n e^(−iωn τ)| (stage-1 BBH:0305 fit): overtones beat, then decay ' +
-            '(τ₂₂₁≈4.08 Mf) leaving the fundamental.' },
+      text: 'Glow follows |&Sigma; C<sub>n</sub> e<sup>&minus;i&omega;<sub>n</sub>&tau;</sup>| (stage-1 BBH:0305 fit): overtones beat, then decay ' +
+            '(&tau;<sub>221</sub> &asymp; 4.08 M<sub>f</sub>) leaving the fundamental.' },
     { key: 'ladder', name: 'Ladder C = E × T', t0: 0.55, t1: 1.01,
       text: 'C_n = E_n × T_n: E (gold) is universal Kerr; T (sky) is this merger’s source factor, ' +
             'O(1) — the ×35 peak at n=4 is mostly E.' }
@@ -1013,7 +1013,7 @@
       if (st.stage.key !== lastStageKey) {
         lastStageKey = st.stage.key;
         if (stageNameEl) stageNameEl.textContent = st.stage.name;
-        if (stageTextEl) stageTextEl.textContent = st.stage.text;
+        if (stageTextEl) stageTextEl.innerHTML = st.stage.text;
         for (var i = 0; i < stageBtns.length; i++) {
           var k = stageBtns[i].getAttribute('data-stage');
           var active = (k === st.stage.key);
@@ -1027,12 +1027,12 @@
         if (st.n >= 0) {
           txt = 't = ' + st.t.toFixed(2) + ' · ' + (st.equation || '');
         } else if (st.struck) {
-          txt = 't = ' + st.t.toFixed(2) + ' · τ = ' + st.tauMf.toFixed(1) + ' Mf' +
-            ' · |h|/|h|max = ' + st.glow.hNorm.toFixed(2);
+          txt = 't = ' + st.t.toFixed(2) + ' · τ = ' + st.tauMf.toFixed(1) + ' M<sub>f</sub>' +
+            ' · |h|/|h|<sub>max</sub> = ' + st.glow.hNorm.toFixed(2);
         } else {
           txt = 't = ' + st.t.toFixed(2) + ' · wavefront approaching';
         }
-        readoutEl.textContent = txt;
+        readoutEl.innerHTML = txt;
       }
       try {
         window.__EXC_STATS__ = {

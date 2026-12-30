@@ -140,7 +140,7 @@ var EMBEDDED_GRID = {"q": [1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25
   /* ---------------- timeline: camera + marker (pure functions of t) ---------------- */
   var STAGES = [
     { key: 'orbit', name: 'Orbit — wide view', t0: 0.00, t1: 0.55,
-      text: 'The camera orbits the full (q, \u03C7eff) slice of |A221/A220| at 20M. Height and colour both encode the ratio.' },
+      text: 'The camera orbits the full (q, &chi;<sub>eff</sub>) slice of |A<sub>221</sub>/A<sub>220</sub>| at 20M. Height and colour both encode the ratio.' },
     { key: 'zoom', name: 'Zoom to BBH:0305', t0: 0.55, t1: 0.84,
       text: 'The camera dollies in on the amber BBH:0305 marker (q\u22481.22, \u03C7eff\u2248\u22120.017 on this \u03C7eff slice).' },
     { key: 'marker', name: 'Marker close-up', t0: 0.84, t1: 1.01,
@@ -665,7 +665,7 @@ var EMBEDDED_GRID = {"q": [1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25
       addLabel('axis', 'q', { x: 1.5, y: -1.5, z: ratioToZ(ratioAt(Q_MAX, CHI_MIN)) }, 24, 22);
       addLabel('axis', '\u03C7eff = \u03C71z = \u03C72z',
         { x: -1.5, y: 1.5, z: ratioToZ(ratioAt(Q_MIN, CHI_MAX)) }, -46, -20);
-      addLabel('axis', '|A221/A220| @20M', { x: -1.5, y: -1.5, z: SURF_Z1 }, -64, -6);
+      addLabel('axis', '|A\u2082\u2082\u2081/A\u2082\u2082\u2080| @20M', { x: -1.5, y: -1.5, z: SURF_Z1 }, -64, -6);
       addLabel('marker', 'BBH:0305 q=1.22 \u03C7eff = \u22120.017', MARKER_WORLD, 108, -42);
     }
     function updateLabels(st, mvp, cssW, cssH) {
@@ -728,7 +728,7 @@ var EMBEDDED_GRID = {"q": [1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25
       if (st.stage.key !== lastStageKey) {
         lastStageKey = st.stage.key;
         if (stageNameEl) stageNameEl.textContent = st.stage.name;
-        if (stageTextEl) stageTextEl.textContent = st.stage.text;
+        if (stageTextEl) stageTextEl.innerHTML = st.stage.text;
         for (var i = 0; i < stageBtns.length; i++) {
           var active = stageBtns[i].getAttribute('data-stage') === st.stage.key;
           stageBtns[i].classList.toggle('is-active', active);

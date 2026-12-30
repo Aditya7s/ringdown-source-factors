@@ -27,7 +27,7 @@
     "doi": "10.1103/PhysRevD.97.044048",
     "url": "https://arxiv.org/abs/1710.02156",
     "status": "PARTIAL",
-    "blurb": "They show that a 1% fundamental-mode determination requires at least the first overtone (preferably two or three), and that omitted modes bias early-time fits. This site's seeded white-noise injections reproduce the −12.8% Re(ω220) bias at t0 = 0M and its collapse by t0 = 30M."
+    "blurb": "They show that a 1% fundamental-mode determination requires at least the first overtone (preferably two or three), and that omitted modes bias early-time fits. This site's seeded white-noise injections reproduce the −12.8% Re(ω220) bias at t₀ = 0M and its collapse by t₀ = 30M."
   },
   {
     "year": 2019,
@@ -47,7 +47,7 @@
     "doi": "10.1103/PhysRevD.103.104048",
     "url": "https://arxiv.org/abs/2010.08602",
     "status": "PARTIAL",
-    "blurb": "He shows that retrograde mirror modes can extend early-time linear fits. This site's full prograde + mirror n = 0..7 fit improves the t0 = −10M mismatch by 419× and matches Dhani Table II amplitudes to a few percent."
+    "blurb": "He shows that retrograde mirror modes can extend early-time linear fits. This site's full prograde + mirror n = 0…7 fit improves the t₀ = −10M mismatch by 419× and matches Dhani Table II amplitudes to a few percent."
   },
   {
     "year": 2021,
@@ -57,7 +57,7 @@
     "doi": "10.48550/arXiv.2107.14195",
     "url": "https://arxiv.org/abs/2107.14195",
     "status": "PARTIAL",
-    "blurb": "They show overtones dominate the leading mode for each m, mirror modes matter most for m = 1 and high mass ratio, and spherical–spheroidal mixing dominates sub-leading modes. Here the m-correct h32 mixing amplitude matches μ32←220 × C220 to 0.05% at t0 = 20M."
+    "blurb": "They show overtones dominate the leading mode for each m, mirror modes matter most for m = 1 and high mass ratio, and spherical–spheroidal mixing dominates sub-leading modes. Here the m-correct h32 mixing amplitude matches μ32←220 × C220 to 0.05% at t₀ = 20M."
   },
   {
     "year": 2022,
@@ -77,7 +77,7 @@
     "doi": "10.1103/PhysRevLett.130.081402",
     "url": "https://arxiv.org/abs/2208.07380",
     "status": "PARTIAL",
-    "blurb": "They fit the (4,4) harmonic and find the quadratic (2,2,0)×(2,2,0) mode can exceed the linear (4,4,0). Here R = Aquad/A220² = 0.188e^(−0.008i) at t0 = 20M, inside their 0.15–0.20 band, though the ~100× mismatch gain is only 23.7× in our equal-parameter comparison."
+    "blurb": "They fit the (4,4) harmonic and find the quadratic (2,2,0)×(2,2,0) mode can exceed the linear (4,4,0). Here R = Aquad/A220² = 0.188exp(−0.008i) at t₀ = 20M, inside their 0.15–0.20 band, though the ~100× mismatch gain is only 23.7× in our equal-parameter comparison."
   },
   {
     "year": 2023,
@@ -107,7 +107,7 @@
     "doi": "10.1103/PhysRevD.110.104048",
     "url": "https://arxiv.org/abs/2405.06012",
     "status": "PARTIAL",
-    "blurb": "Second-order perturbation theory for Schwarzschild predicts quadratic-QNM amplitudes; for ℓ = 4, R ≈ 0.154e^(−0.068i). Our Kerr BBH:0305 fit gives R = 0.188e^(−0.008i) at t0 = 20M (+22% magnitude), with the spin/definition caveat included."
+    "blurb": "Second-order perturbation theory for Schwarzschild predicts quadratic-QNM amplitudes; for ℓ = 4, R ≈ 0.154exp(−0.068i). Our Kerr BBH:0305 fit gives R = 0.188exp(−0.008i) at t₀ = 20M (+22% magnitude), with the spin/definition caveat included."
   },
   {
     "year": 2024,
@@ -127,7 +127,7 @@
     "doi": "10.1103/PhysRevD.111.104043",
     "url": "https://arxiv.org/abs/2407.02563",
     "status": "REPRODUCED",
-    "blurb": "They reconstruct ringdown waveforms forward from excitation factors and confront the normalization and time-shift conventions head-on, turning the thesis post-hoc split C = E x T into a predictive waveform model."
+    "blurb": "They reconstruct ringdown waveforms forward from excitation factors and confront the normalization and time-shift conventions head-on, turning the thesis post-hoc split C = E × T into a predictive waveform model."
   },
   {
     "year": 2024,
@@ -157,7 +157,7 @@
     "doi": "10.1103/PhysRevD.111.124002",
     "url": "https://arxiv.org/abs/2504.00084",
     "status": "REPRODUCED",
-    "blurb": "They compute Kerr QNM frequencies and excitation factors in a generalized Sasaki-Nakamura formalism and release public tables, giving the thesis factorization C = E x T a modern single-convention excitation-factor input cross-checked here against earlier MST-based values."
+    "blurb": "They compute Kerr QNM frequencies and excitation factors in a generalized Sasaki-Nakamura formalism and release public tables, giving the thesis factorization C = E × T a modern single-convention excitation-factor input cross-checked here against earlier MST-based values."
   },
   {
     "year": 2025,
@@ -177,7 +177,7 @@
     "doi": "10.1088/1361-6382/ae0233",
     "url": "https://arxiv.org/abs/2502.03155",
     "status": "PARTIAL",
-    "blurb": "They release two cross-verified greedy fitters (Python qnmfits, Mathematica KerrRingdown) for extracting quasinormal amplitudes, demonstrated on SXS:BBH:0305 — the reusable tooling counterpart to this site's fixed-mode fits. Audited here against this site's fitter at t0 = 0M: qnmfits mismatch 6.725×10⁻⁷ vs ours 6.730×10⁻⁷ (−0.08%), same ladder order."
+    "blurb": "They release two cross-verified greedy fitters (Python qnmfits, Mathematica KerrRingdown) for extracting quasinormal amplitudes, demonstrated on SXS:BBH:0305 — the reusable tooling counterpart to this site's fixed-mode fits. Audited here against this site's fitter at t₀ = 0M: qnmfits mismatch 6.725×10⁻⁷ vs ours 6.730×10⁻⁷ (−0.08%), same ladder order."
   },
   {
     "year": 2025,
@@ -187,7 +187,7 @@
     "doi": "10.1103/pwyd-nv6v",
     "url": "https://arxiv.org/abs/2509.06411",
     "status": "PARTIAL",
-    "blurb": "They benchmark QNM excitation and extraction on controlled Teukolsky waveforms whose amplitudes are known by construction from excitation factors, providing the cleanest unit test of the thesis C = E x T pipeline."
+    "blurb": "They benchmark QNM excitation and extraction on controlled Teukolsky waveforms whose amplitudes are known by construction from excitation factors, providing the cleanest unit test of the thesis C = E × T pipeline."
   },
   {
     "year": 2025,

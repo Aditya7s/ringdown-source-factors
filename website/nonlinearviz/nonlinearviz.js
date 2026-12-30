@@ -556,12 +556,12 @@
     }
     if (scrub && document.activeElement !== scrub) scrub.value = String(Math.round(st.t * 1000));
     if (readout) {
-      var s = 't = ' + fmt(st.t, 2) + ' \u00b7 replay ' + fmt(st.tRelMf, 1) + '/15 Mf \u00b7 |A440| ' +
+      var s = 't = ' + fmt(st.t, 2) + ' \u00b7 replay ' + fmt(st.tRelMf, 1) + '/15 M<sub>f</sub> \u00b7 |A<sub>440</sub>| ' +
         fmt(st.amp440, 4);
       if (st.quadIncluded) {
-        s += ' \u00b7 |Aq| ' + fmt(st.ampQuad, 4) + ' \u00b7 Aq/A440 env ' + fmt(st.ratioEnv, 2) + '\u00d7';
+        s += ' \u00b7 |A<sub>q</sub>| ' + fmt(st.ampQuad, 4) + ' \u00b7 A<sub>q</sub>/A<sub>440</sub> env ' + fmt(st.ratioEnv, 2) + '\u00d7';
       }
-      readout.textContent = s;
+      readout.innerHTML = s;
     }
     try {
       window.__NL_STATS__ = {

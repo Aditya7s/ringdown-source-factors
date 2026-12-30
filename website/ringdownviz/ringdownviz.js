@@ -217,12 +217,12 @@
     if (tMf < 16) return {
       key: 'mid',
       name: 'Overtones die away',
-      text: '(2,2,1) decays with τ≈4.08 Mf, far faster than the fundamental — by ~15 Mf only one tone remains.'
+      text: '(2,2,1) decays with &tau;<sub>221</sub> &asymp; 4.08 M<sub>f</sub>, far faster than the fundamental — by ~15 M<sub>f</sub> only one tone remains.'
     };
     return {
       key: 'late',
       name: 'Single-tone ringdown',
-      text: 'Only (2,2,0) survives (τ₂₂₀=12.33 Mf): the remnant settles to stationary Kerr.'
+      text: 'Only (2,2,0) survives (&tau;<sub>220</sub> = 12.33 M<sub>f</sub>): the remnant settles to stationary Kerr.'
     };
   }
 
@@ -1069,7 +1069,7 @@
       if (key !== lastUiKey) {
         lastUiKey = key;
         if (stageNameEl) stageNameEl.textContent = st.segment.name + ' — ' + st.modeLabel;
-        if (stageTextEl) stageTextEl.textContent = st.segment.text;
+        if (stageTextEl) stageTextEl.innerHTML = st.segment.text;
       }
       for (var i = 0; i < modeBtns.length; i++) {
         var on = modeBtns[i].getAttribute('data-mode') === st.mode;
@@ -1077,8 +1077,8 @@
         modeBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
       }
       if (readoutEl) {
-        readoutEl.textContent = 't/Mf = ' + st.tRelMf.toFixed(1) + ' / 30 · |h| = ' +
-          st.h.abs.toFixed(3) + ' · 0.8 s per Mf at 1× (24 s loop)';
+        readoutEl.innerHTML = 't/M<sub>f</sub> = ' + st.tRelMf.toFixed(1) + ' / 30 · |h| = ' +
+          st.h.abs.toFixed(3) + ' · 0.8 s per M<sub>f</sub> at 1× (24 s loop)';
       }
       try { window.__RDVIZ_STATS__ = { playing: (!state.paused && !stillMode), t: st.t, mode: st.mode, modeRequested: st.modeRequested, tRelMf: st.tRelMf }; } catch (e) { /* ignore */ }
       try { canvas.dataset.t = st.t.toFixed(4); canvas.dataset.mode = st.mode; } catch (e) { /* ignore */ }

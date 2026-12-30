@@ -273,8 +273,8 @@
             'elongation fades as the common horizon takes over. A(t) is a schematic interpolation; ' +
             'endpoints are the isolated-Kerr estimates (Ai \u2192 Af, \u00D71.605).' },
     { key: 'settling', name: 'Settling', t0: 0.70, t1: 1.01,
-      text: 'Remnant sphere r = 1.767M settles with a damped wobble; Af/Ai = 1.605. Real: \u03C7f \u2248 0.692085, ' +
-            '\u03BA\u0302 \u2248 0.210, \u03C4\u2082\u2082\u2080 \u2248 12.33 Mf \u2014 wobble stretched.' }
+      text: 'Remnant sphere r = 1.767M settles with a damped wobble; A<sub>f</sub>/A<sub>i</sub> = 1.605. Real: &chi;<sub>f</sub> &asymp; 0.692085, ' +
+            '&kappa;&#770; &asymp; 0.210, &tau;<sub>220</sub> &asymp; 12.33 M<sub>f</sub> \u2014 wobble stretched.' }
   ];
   function stageAt(t) {
     for (var i = 0; i < STAGES.length; i++) {
@@ -897,7 +897,7 @@
       if (st.stage.key !== lastStageKey) {
         lastStageKey = st.stage.key;
         if (stageNameEl) stageNameEl.textContent = st.stage.name;
-        if (stageTextEl) stageTextEl.textContent = st.stage.text;
+        if (stageTextEl) stageTextEl.innerHTML = st.stage.text;
         for (var i = 0; i < stageBtns.length; i++) {
           var k = stageBtns[i].getAttribute('data-stage');
           var active = (k === st.stage.key);

@@ -217,13 +217,13 @@
             'Gravitational waves already carry away orbital energy, but at a separation of ~14M the inspiral is still slow.' },
     { key: 'inspiral', name: 'Inspiral', t0: 0.30, t1: 0.62,
       text: 'Gravitational-wave emission shrinks the orbit from ~14M toward ~5M. ' +
-            'The orbital frequency climbs roughly as r\u2212\u00B3/\u00B2 and the ripple wavelength shortens; starlight is lensed ever more strongly around the two shadows.' },
+            'The orbital frequency climbs roughly as r<sup>&minus;3/2</sup> and the ripple wavelength shortens; starlight is lensed ever more strongly around the two shadows.' },
     { key: 'merger', name: 'Merger', t0: 0.62, t1: 0.70,
       text: 'The horizons overlap and coalesce into a single remnant, with a burst of gravitational radiation. ' +
             'The brief flash here is a schematic stand-in for the violent non-linear dynamics near coalescence.' },
     { key: 'ringdown', name: 'Ringdown', t0: 0.70, t1: 1.01,
       text: 'The remnant rings like a struck bell: its photon ring oscillates with a damped sinusoid. ' +
-            'For BBH:0305 the real (2,2,0) mode has \u03C7f \u2248 0.69, Mf \u2248 0.952M and \u03C4\u2082\u2082\u2080 \u2248 12.3 Mf \u2014 the oscillation is slowed here so it can be seen.' }
+            'For BBH:0305 the real (2,2,0) mode has &chi;<sub>f</sub> &asymp; 0.69, M<sub>f</sub> &asymp; 0.952M and &tau;<sub>220</sub> &asymp; 12.3 M<sub>f</sub> \u2014 the oscillation is slowed here so it can be seen.' }
   ];
   function stageAt(t) {
     for (var i = 0; i < STAGES.length; i++) {
@@ -927,7 +927,7 @@
       if (st.stage.key !== lastStageKey) {
         lastStageKey = st.stage.key;
         if (stageNameEl) stageNameEl.textContent = st.stage.name;
-        if (stageTextEl) stageTextEl.textContent = st.stage.text;
+        if (stageTextEl) stageTextEl.innerHTML = st.stage.text;
         for (var i = 0; i < stageBtns.length; i++) {
           var k = stageBtns[i].getAttribute('data-stage');
           var active = (k === st.stage.key);

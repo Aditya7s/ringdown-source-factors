@@ -172,10 +172,10 @@
       window.__MSYNC_STATS__.tRel = st.tRel;
       window.__MSYNC_STATS__.view = state.view;
       window.__MSYNC_STATS__.phase = st.phase;
-      var fTxt = (f === null || f === undefined) ? 'f_inst = --'
-        : (state.view === 'spec' && st.tRel > TRACK_END ? 'f_inst = -- (noise floor)' : 'f_inst = ' + f.toFixed(4) + '/M');
-      if (chip) chip.textContent = 't_rel = ' + (st.tRel >= 0 ? '+' : '') + st.tRel.toFixed(1) + 'M  |  ' + fTxt + '  |  ' + st.phase;
-      if (readout) readout.textContent = 'u = ' + st.u.toFixed(3) + ' · t_rel = ' + (st.tRel >= 0 ? '+' : '') + st.tRel.toFixed(1) + 'M · ' + st.phase + (state.view === 'chirp' ? ' · chirp view' : ' · spectrogram');
+      var fTxt = (f === null || f === undefined) ? 'f<sub>inst</sub> = --'
+        : (state.view === 'spec' && st.tRel > TRACK_END ? 'f<sub>inst</sub> = -- (noise floor)' : 'f<sub>inst</sub> = ' + f.toFixed(4) + '/M');
+      if (chip) chip.innerHTML = 't<sub>rel</sub> = ' + (st.tRel >= 0 ? '+' : '') + st.tRel.toFixed(1) + 'M  |  ' + fTxt + '  |  ' + st.phase;
+      if (readout) readout.innerHTML = 'u = ' + st.u.toFixed(3) + ' · t<sub>rel</sub> = ' + (st.tRel >= 0 ? '+' : '') + st.tRel.toFixed(1) + 'M · ' + st.phase + (state.view === 'chirp' ? ' · chirp view' : ' · spectrogram');
       if (scrub && document.activeElement !== scrub) scrub.value = String(Math.round(st.u * 1000));
       if (playBtn) {
         var playing = !state.paused && !stillMode;
