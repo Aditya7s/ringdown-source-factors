@@ -21,10 +21,18 @@
   var state = {
     data: null,
     error: null,
-    eventId: 'gw150914',
+    eventId: 'gw250114_nr',
     priorId: 'both',
+    waveMaxMs: 25,
     benchTab: 't0_bias',
     diagTab: 'pp_cal'
+  };
+
+  var EVENT_INSIGHTS = {
+    gw150914: 'Real open GWOSC O1 strain aligned at +6.84 ms H1\u2013L1 light-travel delay, showing coherent H1+L1 ringdown inference on the first detected binary black hole merger.',
+    gw250114_nr: 'Full numerical-relativity GW250114-class injection at SNR 35: conditioning the overtone ratio on SXS source factors (FMPE-SXS) visibly tightens the 90% (M\u1da0, \u03c7\u1da0) credible area.',
+    o5_high_snr: 'Next-generation O5 high-SNR injection (SNR 60): the likelihood dominates both priors, collapsing Agnostic and SXS posteriors tightly onto the true remnant.',
+    precessing_nr: 'Precessing NR injection at SNR 35: strong spin precession shifts the effective overtone excitation relative to an aligned-spin SXS prior, highlighting prior-mismatch bias.'
   };
 
   var canvases = {
@@ -192,7 +200,34 @@
     return { l1: l1, l2: l2, angle: angle };
   }
 
-  function drawCovEllipse(ctx, mx, my, cov, scale, tx, ty, fill, stroke, lineWidth) {
+  function updateInsight() {
+    var el = document.getElementById('sbi-event-insight');
+    if (!el) return;
+    var evt = getEvent();
+    var text = (evt && evt.insight) || EVENT_INSIGHTS[state.eventId] || '';
+    el.textContent = text;
+    el.hidden = !text;
+  }
+
+  function safeCov2x2(p) {
+    if (!p) return null;
+    var cov = p.cov_m_chi;
+    var valid = Array.isArray(cov) && cov.length === 2 &&
+      Array.isArray(cov[0]) && cov[0].length === 2 &&
+      Array.isArray(cov[1]) && cov[1].length === 2 &&
+      Number.isFinite(cov[0][0]) && Number.isFinite(cov[0][1]) &&
+      Number.isFinite(cov[1][0]) && Number.isFinite(cov[1][1]) &&
+      cov[0][0] > 0 && cov[1][1] > 0;
+    if (valid) return cov;
+    var sx = Number(p.m_f_std);
+    var sy = Number(p.chi_f_std);
+    if (Number.isFinite(sx) && sx > 0 && Number.isFinite(sy) && sy > 0) {
+      return [[sx * sx, 0], [0, sy * sy]];
+    }
+    return null;
+  }
+
+  function drawCovEllipse(ctx, mx, my, cov, scale, tx, ty, fill, stroke, lineWidth, dash) {
     if (!cov || !Array.isArray(cov) || cov.length !== 2) return;
     var eig = eigen2x2(cov);
     var r1 = Math.sqrt(eig.l1) * scale;
@@ -216,9 +251,12 @@
       ctx.fill();
     }
     if (stroke) {
+      ctx.save();
+      if (dash && dash.length) ctx.setLineDash(dash);
       ctx.strokeStyle = stroke;
       ctx.lineWidth = lineWidth || 1.5;
       ctx.stroke();
+      ctx.restore();
     }
   }
 
@@ -324,30 +362,31 @@
     // Filled 90% then 68% covariance ellipses
     keys.forEach(function (k) {
       var p = getPrior(evt, k);
-      if (!p || !p.cov_m_chi) return;
+      var cov = safeCov2x2(p);
+      if (!p || !cov) return;
       var isSxs = k === 'sxs_alpha1';
       drawCovEllipse(
-        ctx, p.m_f_mean, p.chi_f_mean, p.cov_m_chi, CHI2_90, tx, ty,
+        ctx, p.m_f_mean, p.chi_f_mean, cov, CHI2_90, tx, ty,
         isSxs ? 'rgba(199, 91, 57, 0.14)' : 'rgba(79, 109, 143, 0.14)',
-        isSxs ? 'rgba(199, 91, 57, 0.55)' : 'rgba(79, 109, 143, 0.55)',
-        1.1
+        isSxs ? 'rgba(199, 91, 57, 0.72)' : 'rgba(79, 109, 143, 0.72)',
+        1.0, [4, 3]
       );
       drawCovEllipse(
-        ctx, p.m_f_mean, p.chi_f_mean, p.cov_m_chi, CHI2_68, tx, ty,
+        ctx, p.m_f_mean, p.chi_f_mean, cov, CHI2_68, tx, ty,
         isSxs ? 'rgba(199, 91, 57, 0.24)' : 'rgba(79, 109, 143, 0.24)',
         isSxs ? COLOR_SXS1 : COLOR_AGNOSTIC,
         1.75
       );
     });
 
-    // Translucent scatter dots
+    // Higher-contrast scatter dots
     keys.forEach(function (k) {
       var p = getPrior(evt, k);
       if (!p || !Array.isArray(p.samples_m_chi)) return;
-      ctx.fillStyle = k === 'sxs_alpha1' ? 'rgba(199, 91, 57, 0.32)' : 'rgba(79, 109, 143, 0.30)';
+      ctx.fillStyle = k === 'sxs_alpha1' ? 'rgba(199, 91, 57, 0.42)' : 'rgba(79, 109, 143, 0.40)';
       p.samples_m_chi.forEach(function (pt) {
         ctx.beginPath();
-        ctx.arc(tx(pt[0]), ty(pt[1]), 2.1, 0, Math.PI * 2);
+        ctx.arc(tx(pt[0]), ty(pt[1]), 2.5, 0, Math.PI * 2);
         ctx.fill();
       });
     });
@@ -456,18 +495,25 @@
     var ml = 46, mr = 14, mt = 14, mb = 36, gap = 18;
     var panelH = (h - mt - mb - gap) / 2;
     var pw = w - ml - mr;
-    var minT = t[0], maxT = t[t.length - 1];
+    var maxLimit = state.waveMaxMs || 25;
+    var maxIdx = t.length;
+    for (var kIdx = 0; kIdx < t.length; kIdx++) {
+      if (t[kIdx] > maxLimit) { maxIdx = kIdx; break; }
+    }
+    if (maxIdx < 2) maxIdx = t.length;
+    var tView = t.slice(0, maxIdx);
+    var minT = tView[0], maxT = tView[tView.length - 1];
     function tx(v) { return ml + ((v - minT) / (maxT - minT || 1)) * pw; }
 
     detectors.forEach(function (det, idx) {
       var top = mt + idx * (panelH + gap);
       var maxAbs = 1;
-      det.strain.forEach(function (v) { maxAbs = Math.max(maxAbs, Math.abs(v)); });
+      det.strain.slice(0, maxIdx).forEach(function (v) { maxAbs = Math.max(maxAbs, Math.abs(v)); });
       keys.forEach(function (k) {
         var p = getPrior(evt, k);
         if (!p) return;
-        (p[det.p05Key] || []).forEach(function (v) { maxAbs = Math.max(maxAbs, Math.abs(v)); });
-        (p[det.p95Key] || []).forEach(function (v) { maxAbs = Math.max(maxAbs, Math.abs(v)); });
+        (p[det.p05Key] || []).slice(0, maxIdx).forEach(function (v) { maxAbs = Math.max(maxAbs, Math.abs(v)); });
+        (p[det.p95Key] || []).slice(0, maxIdx).forEach(function (v) { maxAbs = Math.max(maxAbs, Math.abs(v)); });
       });
       maxAbs *= 1.14;
       function ty(v) { return top + panelH / 2 - (v / maxAbs) * (panelH / 2); }
@@ -503,12 +549,12 @@
         var p05 = p[det.p05Key], p95 = p[det.p95Key];
         ctx.fillStyle = k === 'sxs_alpha1' ? 'rgba(199, 91, 57, 0.22)' : 'rgba(79, 109, 143, 0.22)';
         ctx.beginPath();
-        for (var i = 0; i < t.length && i < p95.length; i++) {
-          var px = tx(t[i]), py = ty(p95[i]);
+        for (var i = 0; i < tView.length && i < p95.length; i++) {
+          var px = tx(tView[i]), py = ty(p95[i]);
           if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
         }
-        for (var j = Math.min(t.length, p05.length) - 1; j >= 0; j--) {
-          ctx.lineTo(tx(t[j]), ty(p05[j]));
+        for (var j = Math.min(tView.length, p05.length) - 1; j >= 0; j--) {
+          ctx.lineTo(tx(tView[j]), ty(p05[j]));
         }
         ctx.closePath();
         ctx.fill();
@@ -519,8 +565,8 @@
         ctx.strokeStyle = pal.muted;
         ctx.lineWidth = 1.25;
         ctx.beginPath();
-        for (var i = 0; i < t.length && i < det.strain.length; i++) {
-          var sx = tx(t[i]), sy = ty(det.strain[i]);
+        for (var i = 0; i < tView.length && i < det.strain.length; i++) {
+          var sx = tx(tView[i]), sy = ty(det.strain[i]);
           if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
         }
         ctx.stroke();
@@ -534,8 +580,8 @@
         ctx.strokeStyle = k === 'sxs_alpha1' ? COLOR_SXS1 : COLOR_AGNOSTIC;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        for (var i = 0; i < t.length && i < med.length; i++) {
-          var mx = tx(t[i]), my = ty(med[i]);
+        for (var i = 0; i < tView.length && i < med.length; i++) {
+          var mx = tx(tView[i]), my = ty(med[i]);
           if (i === 0) ctx.moveTo(mx, my); else ctx.lineTo(mx, my);
         }
         ctx.stroke();
@@ -988,6 +1034,7 @@
 
   function renderAll() {
     updateExplainer();
+    updateInsight();
     updateMetrics();
     renderPosterior();
     renderWaveforms();
@@ -1000,9 +1047,23 @@
       btn.addEventListener('click', function () {
         state.eventId = btn.getAttribute('data-event');
         document.querySelectorAll('[data-event]').forEach(function (b) {
-          b.classList.toggle('is-active', b === btn);
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
         renderAll();
+      });
+    });
+
+    document.querySelectorAll('[data-wave-max]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.waveMaxMs = Number(btn.getAttribute('data-wave-max')) || 25;
+        document.querySelectorAll('[data-wave-max]').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        renderWaveforms();
       });
     });
 

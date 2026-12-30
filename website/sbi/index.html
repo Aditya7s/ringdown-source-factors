@@ -373,6 +373,17 @@
       display: none;
     }
 
+    .sbi-insight {
+      margin: -0.5rem 0 1.15rem;
+      padding: 0.72rem 1rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: var(--bg-2);
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
     @media (max-width: 1024px) {
       .sbi-explainer {
         grid-template-columns: 1fr;
@@ -464,8 +475,10 @@
     <section class="sbi-controls" aria-label="Explorer controls">
       <div class="sbi-control-group" role="group" aria-label="Event selector">
         <span class="sbi-control-label">Event</span>
-        <button type="button" class="sbi-btn is-active" data-event="gw150914">Real LIGO GW150914 (H1+L1)</button>
-        <button type="button" class="sbi-btn" data-event="gw250114_nr">GW250114-class NR (SNR 35)</button>
+        <button type="button" class="sbi-btn" data-event="gw150914" aria-pressed="false">Real GW150914</button>
+        <button type="button" class="sbi-btn is-active" data-event="gw250114_nr" aria-pressed="true">GW250114 NR (SNR 35)</button>
+        <button type="button" class="sbi-btn" data-event="o5_high_snr" aria-pressed="false">High-SNR O5 (SNR 60)</button>
+        <button type="button" class="sbi-btn" data-event="precessing_nr" aria-pressed="false">Precessing NR (SNR 35)</button>
       </div>
       <div class="sbi-control-group" role="group" aria-label="Prior selector">
         <span class="sbi-control-label">Prior</span>
@@ -474,6 +487,8 @@
         <button type="button" class="sbi-btn is-active" data-prior="both">Compare Both</button>
       </div>
     </section>
+
+    <p id="sbi-event-insight" class="sbi-insight"></p>
 
     <section class="sbi-metrics" aria-label="Summary metrics">
       <div class="sbi-metric-card">
@@ -526,6 +541,10 @@
           <div>
             <h2 class="sbi-card-title">Whitened H1 &amp; L1 Strain + 90% Band</h2>
             <p class="sbi-card-note">Stacked H1 (top) and L1 (bottom) data with posterior predictive median and 90% credible band.</p>
+          </div>
+          <div class="sbi-tabs" role="group" aria-label="Waveform time window">
+            <button type="button" class="sbi-tab-btn is-active" data-wave-max="25" aria-pressed="true">0&ndash;25 ms</button>
+            <button type="button" class="sbi-tab-btn" data-wave-max="50" aria-pressed="false">0&ndash;50 ms</button>
           </div>
         </div>
         <div class="sbi-canvas-wrap">
