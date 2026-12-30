@@ -77,9 +77,9 @@
     }
 
     .sbi-header {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 1.25rem;
+      padding-bottom: 1.15rem;
     }
 
     .sbi-kicker {
@@ -103,7 +103,56 @@
       margin: 0;
       color: var(--ink-soft);
       font-size: 1rem;
-      max-width: 72ch;
+      max-width: 76ch;
+    }
+
+    .sbi-explainer {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sbi-step {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .sbi-step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tint-sky);
+      color: var(--sky);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+
+    .sbi-step-body h3 {
+      margin: 0 0 0.2rem;
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .sbi-step-body p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
     }
 
     .sbi-controls {
@@ -112,12 +161,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem 1.5rem;
-      padding: 1rem 1.15rem;
+      padding: 0.95rem 1.15rem;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--card);
       box-shadow: var(--shadow-warm);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     .sbi-control-group {
@@ -164,36 +213,39 @@
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 0.85rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
     }
 
     .sbi-metric-card {
-      padding: 0.9rem 1rem;
+      padding: 0.85rem 1rem;
       border: 1px solid var(--border);
       border-radius: 14px;
       background: var(--card);
       box-shadow: var(--shadow-warm);
+      min-width: 0;
     }
 
     .sbi-metric-label {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-bottom: 0.25rem;
     }
 
     .sbi-metric-value {
       font-family: var(--mono);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.3;
+      overflow-wrap: anywhere;
     }
 
     .sbi-metric-sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-top: 0.15rem;
+      margin-top: 0.2rem;
+      line-height: 1.3;
     }
 
     .sbi-grid {
@@ -209,39 +261,38 @@
       border-radius: var(--radius);
       background: var(--card);
       box-shadow: var(--shadow-warm);
-      padding: 1.15rem 1.25rem 1.25rem;
+      padding: 1.1rem 1.2rem 1.2rem;
       min-width: 0;
-    }
-
-    .sbi-card-wide {
-      grid-column: 1 / -1;
     }
 
     .sbi-card-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
+      gap: 0.65rem 0.9rem;
+      margin-bottom: 0.8rem;
     }
 
     .sbi-card-title {
       font-family: var(--serif);
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       margin: 0;
       color: var(--ink);
+      line-height: 1.25;
     }
 
     .sbi-card-note {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin: 0.25rem 0 0;
+      line-height: 1.4;
     }
 
     .sbi-tabs {
       display: inline-flex;
-      gap: 0.35rem;
+      flex-wrap: wrap;
+      gap: 0.25rem;
       background: var(--bg-2);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -249,14 +300,14 @@
     }
 
     .sbi-tab-btn {
-      min-height: 44px;
-      padding: 0.35rem 0.85rem;
+      min-height: 36px;
+      padding: 0.3rem 0.72rem;
       border: none;
-      border-radius: 8px;
+      border-radius: 7px;
       background: transparent;
       color: var(--ink-soft);
       font-family: var(--sans);
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -269,15 +320,11 @@
     .sbi-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 340px;
+      height: 360px;
       border-radius: 12px;
       background: var(--chart-panel);
       border: 1px solid var(--hairline);
       overflow: hidden;
-    }
-
-    .sbi-canvas-wrap--tall {
-      height: 380px;
     }
 
     .sbi-canvas-wrap canvas {
@@ -289,16 +336,16 @@
     .sbi-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.9rem 1.25rem;
+      gap: 0.55rem 1.1rem;
       margin-top: 0.7rem;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--ink-soft);
     }
 
     .sbi-legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.38rem;
     }
 
     .sbi-swatch {
@@ -306,6 +353,10 @@
       height: 11px;
       border-radius: 3px;
       flex-shrink: 0;
+    }
+
+    .sbi-swatch--circle {
+      border-radius: 999px;
     }
 
     .sbi-status {
@@ -322,15 +373,15 @@
       display: none;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
+      .sbi-explainer {
+        grid-template-columns: 1fr;
+      }
       .sbi-metrics {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .sbi-grid {
         grid-template-columns: 1fr;
-      }
-      .sbi-card-wide {
-        grid-column: auto;
       }
     }
 
@@ -339,7 +390,7 @@
         padding-block: 1rem 2.5rem;
       }
       .sbi-metrics {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .sbi-controls {
         flex-direction: column;
@@ -360,9 +411,8 @@
         width: 100%;
         flex-direction: column;
       }
-      .sbi-canvas-wrap,
-      .sbi-canvas-wrap--tall {
-        height: 300px;
+      .sbi-canvas-wrap {
+        height: 310px;
       }
     }
   </style>
@@ -379,12 +429,36 @@
       <h1 class="sbi-title">Neural SBI Explorer &mdash; Real LIGO &amp; SXS Priors</h1>
       <p class="sbi-subtitle">
         Coherent H1+L1 ringdown parameter estimation using <strong>OT-CFM</strong> (Optimal-Transport Conditional Flow Matching)
-        and <strong>DINGO-IS</strong> importance sampling, comparing agnostic and SXS numerical-relativity priors.
+        and <strong>DINGO-IS</strong> importance sampling, comparing agnostic and SXS numerical-relativity priors on real LIGO strain and full-NR injections.
       </p>
     </header>
 
+    <section class="sbi-explainer" aria-label="How Neural Ringdown SBI Works">
+      <div class="sbi-step">
+        <span class="sbi-step-num">1</span>
+        <div class="sbi-step-body">
+          <h3>Whiten H1+L1</h3>
+          <p>Empirical Welch PSD &rarr; Toeplitz Cholesky whitener (<em>Isi &amp; Farr</em>) produces uncorrelated time-domain ringdown data.</p>
+        </div>
+      </div>
+      <div class="sbi-step">
+        <span class="sbi-step-num">2</span>
+        <div class="sbi-step-body">
+          <h3>Flow Match + Reweight</h3>
+          <p id="step2-copy"><strong>OT-CFM</strong> trains on 3.07M sims in &lt;10 s on RTX 5080; <strong>DINGO-IS</strong> reweights samples for exact posteriors &amp; evidence.</p>
+        </div>
+      </div>
+      <div class="sbi-step">
+        <span class="sbi-step-num">3</span>
+        <div class="sbi-step-body">
+          <h3>SXS Source-Factor Prior</h3>
+          <p>Conditions the overtone ratio C<sub>221</sub>/C<sub>220</sub> on 472 SXS binaries via the factorized model (C = E &times; T).</p>
+        </div>
+      </div>
+    </section>
+
     <div class="sbi-status" id="sbi-status" role="status" aria-live="polite">
-      Loading <code>../data/sbi_explorer.json</code>&hellip;
+      Loading SBI explorer dataset&hellip;
     </div>
 
     <section class="sbi-controls" aria-label="Explorer controls">
@@ -395,37 +469,37 @@
       </div>
       <div class="sbi-control-group" role="group" aria-label="Prior selector">
         <span class="sbi-control-label">Prior</span>
-        <button type="button" class="sbi-btn is-active" data-prior="agnostic">FMPE-Agnostic</button>
+        <button type="button" class="sbi-btn" data-prior="agnostic">FMPE-Agnostic</button>
         <button type="button" class="sbi-btn" data-prior="sxs_alpha1">FMPE-SXS (&alpha;=1)</button>
-        <button type="button" class="sbi-btn" data-prior="both">Compare Both</button>
+        <button type="button" class="sbi-btn is-active" data-prior="both">Compare Both</button>
       </div>
     </section>
 
     <section class="sbi-metrics" aria-label="Summary metrics">
       <div class="sbi-metric-card">
-        <div class="sbi-metric-label">M_f (det)</div>
+        <div class="sbi-metric-label">M<sub>f</sub> (det)</div>
         <div class="sbi-metric-value" id="metric-mf">&mdash;</div>
-        <div class="sbi-metric-sub" id="metric-mf-sub">Median &plusmn; 68% CI</div>
+        <div class="sbi-metric-sub" id="metric-mf-sub">Mean &plusmn; 1&sigma; (M<sub>&odot;</sub>)</div>
       </div>
       <div class="sbi-metric-card">
-        <div class="sbi-metric-label">&chi;_f</div>
+        <div class="sbi-metric-label">&chi;<sub>f</sub></div>
         <div class="sbi-metric-value" id="metric-chif">&mdash;</div>
-        <div class="sbi-metric-sub" id="metric-chif-sub">Remnant spin</div>
+        <div class="sbi-metric-sub" id="metric-chif-sub">Remnant dimensionless spin</div>
       </div>
       <div class="sbi-metric-card">
         <div class="sbi-metric-label">90% Area</div>
         <div class="sbi-metric-value" id="metric-area90">&mdash;</div>
-        <div class="sbi-metric-sub" id="metric-area90-sub">M_f &times; &chi;_f credible region</div>
+        <div class="sbi-metric-sub" id="metric-area90-sub">M<sub>f</sub> &times; &chi;<sub>f</sub> credible area</div>
       </div>
       <div class="sbi-metric-card">
         <div class="sbi-metric-label">DINGO-IS ESS</div>
         <div class="sbi-metric-value" id="metric-ess">&mdash;</div>
-        <div class="sbi-metric-sub" id="metric-ess-sub">Effective sample size</div>
+        <div class="sbi-metric-sub" id="metric-ess-sub">Effective sample size &amp; eff.</div>
       </div>
       <div class="sbi-metric-card">
-        <div class="sbi-metric-label">ln B (221/220)</div>
+        <div class="sbi-metric-label">ln B<sub>221/220</sub></div>
         <div class="sbi-metric-value" id="metric-lnb">&mdash;</div>
-        <div class="sbi-metric-sub" id="metric-lnb-sub">Overtone Bayes factor</div>
+        <div class="sbi-metric-sub" id="metric-lnb-sub">Overtone evidence ratio</div>
       </div>
     </section>
 
@@ -433,25 +507,25 @@
       <article class="sbi-card">
         <div class="sbi-card-head">
           <div>
-            <h2 class="sbi-card-title">(M_f, &chi;_f) Posterior Scatter &amp; LVK Reference</h2>
-            <p class="sbi-card-note">Translucent posterior samples with LVK / true NR reference marker.</p>
+            <h2 class="sbi-card-title">Corner (M<sub>f</sub>, &chi;<sub>f</sub>) Posterior</h2>
+            <p class="sbi-card-note">Filled 68% &amp; 90% covariance ellipses, samples, 1D marginals, and LVK/NR reference.</p>
           </div>
         </div>
         <div class="sbi-canvas-wrap">
-          <canvas id="sbi-post-canvas" aria-label="Posterior scatter plot of final mass and spin"></canvas>
+          <canvas id="sbi-post-canvas" aria-label="Corner-style posterior plot of final mass and spin"></canvas>
         </div>
         <div class="sbi-legend">
-          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>FMPE-Agnostic</span>
-          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>FMPE-SXS (&alpha;=1)</span>
-          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#a97b1f;"></span>LVK / True NR</span>
+          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>FMPE-Agnostic (68% / 90%)</span>
+          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>FMPE-SXS (&alpha;=1, 68% / 90%)</span>
+          <span class="sbi-legend-item"><span class="sbi-swatch sbi-swatch--circle" style="background:#a97b1f;"></span>LVK / True NR</span>
         </div>
       </article>
 
       <article class="sbi-card">
         <div class="sbi-card-head">
           <div>
-            <h2 class="sbi-card-title">Whitened H1 &amp; L1 Time-Domain Strain + 90% Band</h2>
-            <p class="sbi-card-note">Stacked H1 (top) and L1 (bottom) data, median reconstruction, and 90% credible band.</p>
+            <h2 class="sbi-card-title">Whitened H1 &amp; L1 Strain + 90% Band</h2>
+            <p class="sbi-card-note">Stacked H1 (top) and L1 (bottom) data with posterior predictive median and 90% credible band.</p>
           </div>
         </div>
         <div class="sbi-canvas-wrap">
@@ -459,29 +533,51 @@
         </div>
         <div class="sbi-legend">
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#756a5a;"></span>Whitened data</span>
-          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>Median / 90% band (Agnostic)</span>
-          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>Median / 90% band (SXS &alpha;=1)</span>
+          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>Agnostic median / 90%</span>
+          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>SXS (&alpha;=1) median / 90%</span>
         </div>
       </article>
 
-      <article class="sbi-card sbi-card-wide">
+      <article class="sbi-card">
         <div class="sbi-card-head">
           <div>
             <h2 class="sbi-card-title">Phase 2 Full-NR Benchmarks</h2>
-            <p class="sbi-card-note" id="bench-note">Bias z-scores across start-time offsets t&#8320;/M_f with 1&sigma; reference line.</p>
+            <p class="sbi-card-note" id="bench-note">Median bias z-scores across start-time offsets t<sub>0</sub>/M<sub>f</sub> with shaded &lt;1&sigma; band.</p>
           </div>
           <div class="sbi-tabs" role="tablist" aria-label="Benchmark view">
-            <button type="button" class="sbi-tab-btn is-active" role="tab" aria-selected="true" data-bench="t0_bias">t&#8320; Bias Scan</button>
+            <button type="button" class="sbi-tab-btn is-active" role="tab" aria-selected="true" data-bench="t0_bias">t<sub>0</sub> Bias Scan</button>
             <button type="button" class="sbi-tab-btn" role="tab" aria-selected="false" data-bench="prior_gain">Prior Gain vs SNR</button>
+            <button type="button" class="sbi-tab-btn" role="tab" aria-selected="false" data-bench="aligned_vs_prec">Aligned vs Prec.</button>
           </div>
         </div>
-        <div class="sbi-canvas-wrap sbi-canvas-wrap--tall">
+        <div class="sbi-canvas-wrap">
           <canvas id="sbi-bench-canvas" aria-label="Phase 2 full-NR benchmark chart"></canvas>
         </div>
         <div class="sbi-legend" id="bench-legend">
-          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>|z(M_f)|</span>
-          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>|z(&chi;_f)|</span>
-          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#a97b1f;"></span>1&sigma; threshold</span>
+          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>|z<sub>M</sub>|</span>
+          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>|z<sub>&chi;</sub>|</span>
+          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#3f7a5e;"></span>&lt;1&sigma; unbiased zone</span>
+        </div>
+      </article>
+
+      <article class="sbi-card">
+        <div class="sbi-card-head">
+          <div>
+            <h2 class="sbi-card-title">Diagnostics</h2>
+            <p class="sbi-card-note" id="diag-note">KS p-values from simulation-based P&ndash;P calibration across all 6 ringdown parameters.</p>
+          </div>
+          <div class="sbi-tabs" role="tablist" aria-label="Diagnostics view">
+            <button type="button" class="sbi-tab-btn is-active" role="tab" aria-selected="true" data-diag="pp_cal">P&ndash;P Calibration</button>
+            <button type="button" class="sbi-tab-btn" role="tab" aria-selected="false" data-diag="asd">LIGO H1/L1 ASD</button>
+          </div>
+        </div>
+        <div class="sbi-canvas-wrap">
+          <canvas id="sbi-diag-canvas" aria-label="SBI calibration and detector ASD diagnostics"></canvas>
+        </div>
+        <div class="sbi-legend" id="diag-legend">
+          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#3f7a5e;"></span>Pass (p &ge; 0.05)</span>
+          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>Fail (p &lt; 0.05)</span>
+          <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#a97b1f;"></span>p = 0.05 threshold</span>
         </div>
       </article>
     </section>
