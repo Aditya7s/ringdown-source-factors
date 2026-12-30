@@ -1107,9 +1107,9 @@ sup sup {
 
   .nav-row1-inner .button--small,
   .nav-row1-inner .theme-toggle {
-    min-height: 34px;
-    padding: 0.28rem 0.58rem;
-    font-size: 0.78rem;
+    min-height: 42px;
+    padding: 0.36rem 0.72rem;
+    font-size: 0.80rem;
   }
 
   .nav-row1-inner .nav-utility {
@@ -1121,6 +1121,17 @@ sup sup {
   .nav-links {
     justify-content: center;
     flex-wrap: wrap;
+  }
+
+  @media (max-width: 430px) {
+    .nav-links {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   .nav-links a {

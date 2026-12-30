@@ -248,6 +248,7 @@ body.rd-lightbox-open {
   font-size: 0.95rem;
   font-weight: 700;
   padding: 0.55rem 1.05rem;
+  min-height: 44px;
   border-radius: 999px;
   border: 1px solid var(--rd-border);
   background: var(--card, rgba(255, 255, 255, 0.06));

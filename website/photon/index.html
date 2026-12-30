@@ -39,6 +39,7 @@
     width: 100%;
     height: 100%;
     display: block;
+    touch-action: none;
   }
   .overlay { position: absolute; z-index: 3; }
   .title-panel {
@@ -236,6 +237,14 @@
     .back-link { top: 12px; right: 12px; }
     #photon-readout, #photon-spin-val { white-space: normal; }
     .title-panel { max-width: calc(100vw - 170px); }
+    button, select { min-height: 44px; }
+    .title-panel p {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    html.embedded .title-panel { max-width: calc(100% - 2rem); }
   }
 </style>
 </head>

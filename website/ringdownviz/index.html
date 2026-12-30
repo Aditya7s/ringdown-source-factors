@@ -195,6 +195,14 @@
     .honest-note { position: static; width: auto; margin-top: 8px; box-shadow: none; }
     .back-link { top: 12px; right: 12px; }
     #ringdown-readout { white-space: normal; }
+    button, select { min-height: 44px; }
+    .title-panel p {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    html.embedded .title-panel { max-width: calc(100% - 2rem); }
   }
 </style>
 </head>
