@@ -1103,6 +1103,13 @@
 
     var themeBtn = document.getElementById('sbi-theme-toggle');
     if (themeBtn) {
+      function syncThemeBtn() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = isDark ? 'Light mode' : 'Dark mode';
+        themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      syncThemeBtn();
       themeBtn.addEventListener('click', function () {
         var root = document.documentElement;
         var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -1112,6 +1119,7 @@
           root.removeAttribute('data-theme');
         }
         try { localStorage.setItem('ringdown-theme', next); } catch (e) { /* ignore */ }
+        syncThemeBtn();
         renderAll();
       });
     }
