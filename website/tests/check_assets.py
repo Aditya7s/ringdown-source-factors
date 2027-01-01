@@ -1,12 +1,19 @@
 #!/usr/bin/env python
-"""Website asset/contract checker (independent of subagent internals).
+"""Zero-token automated QA gate for the ringdown-source-factors website.
 
-Verifies: contract DOM ids present in index.html; local src/href targets
-exist; JSON files parse; media.json asset paths exist; JS files pass
-node --check (if node available). Exit 1 on any failure.
-Run: python tests/check_assets.py   (from anywhere)
+Verifies 6 dimensions before push/merge (exits 1 on any failure):
+  1. Website & routing (DOM IDs, local links, media, vercel.json iframe safety)
+  2. Graphs & data schema (all JSONs parse, sbi_explorer.json schema + finite cov)
+  3. JS syntax (node --check across main site, all 9 showcases, and sbi/)
+  4. Theme & visual consistency (monograph.css load order, 2px radius standard,
+     custom range sliders, literal chart aliases, dynamic theme toggle labels)
+  5. Text & math hygiene (no leaked local paths, dev jargon, or broken exponents)
+  6. Mobile guardrails (viewport meta, touch-action: none, .sbi-topbar wrap, @media)
+
+Run: python website/tests/check_assets.py
 """
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -15,7 +22,20 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
+REPO = SITE.parent
 fails = []
+
+SHOWCASES = [
+    ("binary", "binary-shader.js"),
+    ("photon", "photon-viz.js"),
+    ("ringdownviz", "ringdownviz.js"),
+    ("horizonsviz", "horizonsviz.js"),
+    ("excitationviz", "excitationviz.js"),
+    ("nonlinearviz", "nonlinearviz.js"),
+    ("foundationsviz", "foundationsviz.js"),
+    ("surrogatesviz", "surrogatesviz.js"),
+    ("mergersync", "mergersync.js"),
+]
 
 
 def check(name, cond, detail=""):
@@ -25,6 +45,11 @@ def check(name, cond, detail=""):
 
 
 html = (SITE / "index.html").read_text(encoding="utf-8")
+monograph_css = (SITE / "css" / "monograph.css").read_text(encoding="utf-8")
+sbi_html = (SITE / "sbi" / "index.html").read_text(encoding="utf-8")
+guide_html = (SITE / "sbi" / "guide.html").read_text(encoding="utf-8")
+
+# --- 1. Website & Routing ---
 REQUIRED_IDS = [
     "bh-canvas", "bh-spin", "bh-tilt", "bh-speed", "bh-pause",
     "overtone-canvas", "ov-n", "ov-n-val", "ov-t0", "ov-t0-val", "ov-stats",
@@ -34,24 +59,33 @@ REQUIRED_IDS = [
 for rid in REQUIRED_IDS:
     check(f"id #{rid} present", f'id="{rid}"' in html)
 
-# local references exist (skip http/mailto/# and ../references links which
-# point outside website/ but inside project — still checked relative to SITE)
 refs = re.findall(r'(?:src|href)="([^"]+)"', html)
 missing = []
 for ref in refs:
     if ref.startswith(("http://", "https://", "mailto:", "#", "data:")):
         continue
     path_part = ref.split("#")[0].split("?")[0]
-    target = (SITE / path_part).resolve()
-    if path_part and not target.exists():
+    if path_part and not (SITE / path_part).resolve().exists():
         missing.append(ref)
 check("all local src/href targets exist", not missing, f"missing={missing}")
 
+vercel_cfg = REPO / "vercel.json"
+if vercel_cfg.exists():
+    vc = json.loads(vercel_cfg.read_text(encoding="utf-8"))
+    check("vercel.json targets website/", vc.get("outputDirectory") == "website")
+    check("vercel.json does not break iframe paths (no cleanUrls/trailingSlash)",
+          vc.get("cleanUrls") is not True and vc.get("trailingSlash") is not False)
+
+for sub, _ in SHOWCASES:
+    check(f"showcase {sub}/index.html present", (SITE / sub / "index.html").exists())
+check("sbi/index.html present", (SITE / "sbi" / "index.html").exists())
+check("sbi/guide.html present", (SITE / "sbi" / "guide.html").exists())
+
+# --- 2. Graphs & Data Schema ---
 for jf in ["waveform", "coeffs", "mismatch", "qnm_spectrum", "factorization",
-           "media", "papers"]:
+           "media", "papers", "sbi_phase2", "sbi_explorer"]:
     p = SITE / "data" / f"{jf}.json"
-    ok = p.exists()
-    detail = ""
+    ok, detail = p.exists(), ""
     if ok:
         try:
             json.loads(p.read_text(encoding="utf-8"))
@@ -64,37 +98,74 @@ if media_p.exists():
     media = json.loads(media_p.read_text(encoding="utf-8"))
     miss = [m["src"] for m in media if not (SITE / m["src"]).exists()]
     miss_mp4 = [m["mp4"] for m in media if m.get("mp4") and not (SITE / m["mp4"]).exists()]
-    check("media.json assets exist", not miss and len(media) >= 6,
-          f"n={len(media)} missing={miss}")
+    check("media.json assets exist", not miss and len(media) >= 6, f"n={len(media)} missing={miss}")
     check("media.json mp4 assets exist", not miss_mp4 and sum(1 for m in media if m.get("mp4")) >= 30,
           f"mp4_missing={miss_mp4}")
 
+sbi_exp = json.loads((SITE / "data" / "sbi_explorer.json").read_text(encoding="utf-8"))
+for ev in ("gw150914", "gw250114_nr", "o5_high_snr", "precessing_nr"):
+    ev_obj = sbi_exp.get("events", {}).get(ev, {})
+    priors = ev_obj.get("priors", {})
+    ok = True
+    for pk in ("agnostic", "sxs_alpha1"):
+        pobj = priors.get(pk, {})
+        cov = pobj.get("cov_m_chi", [])
+        pts = pobj.get("samples_m_chi", [])
+        if not pts or len(cov) != 2 or not all(math.isfinite(x) for row in cov for x in row):
+            ok = False
+    check(f"sbi_explorer event '{ev}' schema+finite cov", ok)
+
+# --- 3. JS Syntax ---
 node = shutil.which("node")
 if node:
-    for js in ["hero/blackhole.js", "js/core.js", "js/charts.js", "js/tabcharts.js",
-               "js/gallery.js", "js/lightbox.js", "js/tabs.js", "js/runtime-config.js",
-               "js/supabase-bridge.js", "nonlinearviz/nonlinearviz.js"]:
+    js_files = [
+        "hero/blackhole.js", "js/core.js", "js/charts.js", "js/tabcharts.js",
+        "js/gallery.js", "js/lightbox.js", "js/tabs.js", "js/runtime-config.js",
+        "js/supabase-bridge.js", "sbi/sbi-explorer.js",
+    ] + [f"{sub}/{jsf}" for sub, jsf in SHOWCASES]
+    for js in js_files:
         p = SITE / js
-        r = subprocess.run([node, "--check", str(p)], capture_output=True, text=True) \
-            if p.exists() else None
-        check(f"node --check {js}", bool(r and r.returncode == 0),
-              (r.stderr.strip()[:200] if r else "missing"))
+        r = subprocess.run([node, "--check", str(p)], capture_output=True, text=True) if p.exists() else None
+        check(f"node --check {js}", bool(r and r.returncode == 0), r.stderr.strip()[:200] if r else "missing")
 else:
     print("SKIP node --check (node not on PATH)")
 
-# Validate Vercel deployment config parses cleanly
-vercel_cfg = SITE.parent / "vercel.json"
-if vercel_cfg.exists():
-    try:
-        vc = json.loads(vercel_cfg.read_text(encoding="utf-8"))
-        check("vercel.json parses and targets website/", vc.get("outputDirectory") == "website")
-    except Exception as e:
-        check("vercel.json parses", False, str(e))
+# --- 4. Theme & Visual Consistency ---
+check("monograph.css loaded after animations.css in index.html",
+      html.find("css/animations.css") < html.find("css/monograph.css"))
+check("monograph.css loaded after </style> in sbi/index.html",
+      sbi_html.find("</style>") < sbi_html.find("css/monograph.css"))
+check("monograph.css loaded after </style> in sbi/guide.html",
+      guide_html.find("</style>") < guide_html.find("css/monograph.css"))
+check("monograph.css styles custom range track+thumb",
+      "::-webkit-slider-runnable-track" in monograph_css and "::-moz-range-track" in monograph_css)
 
-# Validate all showcase subpage index.html files exist
-for sub in ["binary", "photon", "ringdownviz", "horizonsviz", "excitationviz",
-            "nonlinearviz", "foundationsviz", "surrogatesviz", "mergersync"]:
-    check(f"showcase {sub}/index.html present", (SITE / sub / "index.html").exists())
+for alias in ("--text", "--foreground", "--muted-text", "--grid", "--axis", "--chart-panel"):
+    bad = re.findall(rf"{alias}\s*:\s*var\(", monograph_css)
+    check(f"monograph.css alias {alias} is literal (no var())", not bad)
+
+for label, content in [("sbi/index.html", sbi_html), ("sbi/guide.html", guide_html)]:
+    # Allow 999px only on circular plot swatch classes
+    stripped = re.sub(r"\.(?:sbi-)?swatch--circle\s*\{[^}]*\}", "", content)
+    bad_r = re.findall(r"border-radius\s*:\s*(?:999px|1[248]px|20px)", stripped)
+    check(f"{label} uses unified 2px border-radius", not bad_r, f"found={bad_r[:5]}")
+    check(f"{label} theme button is not static 'Theme'", ">Theme</button>" not in content)
+
+# --- 5. Text & Math Hygiene ---
+FORBIDDEN = [r"D:\\.sxs", "docs/03c", "URL: ?t=0.5&still=1", "r\u2212\u00b3/\u00b2", "|h<sub>22|</sub>"]
+for token in FORBIDDEN:
+    check(f"index.html free of '{token}'", token not in html)
+
+# --- 6. Mobile Guardrails ---
+for name, content in [("index.html", html), ("sbi/index.html", sbi_html), ("sbi/guide.html", guide_html)]:
+    check(f"{name} has viewport meta", 'name="viewport"' in content)
+check("sbi/index.html .sbi-topbar wraps on mobile",
+      bool(re.search(r"\.sbi-topbar\s*\{[^}]*flex-wrap\s*:\s*wrap", sbi_html, re.S)))
+check("monograph.css has @media (max-width: 720px)", "@media (max-width: 720px)" in monograph_css)
+for sub, _ in SHOWCASES:
+    sh = (SITE / sub / "index.html").read_text(encoding="utf-8")
+    check(f"showcase {sub} has viewport + touch-action: none",
+          'name="viewport"' in sh and "touch-action: none" in sh)
 
 print(f"\n{'ALL PASS' if not fails else str(len(fails)) + ' FAILURES: ' + str(fails)}")
 sys.exit(1 if fails else 0)

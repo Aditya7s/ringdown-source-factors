@@ -411,10 +411,10 @@ select {
    -------------------------------------------------------------------------- */
 .sbi-card,
 .sbi-step,
-.sbi-metric,
+.sbi-metric-card,
 .sbi-insight,
 .sbi-btn,
-.sbi-tab,
+.sbi-tab-btn,
 .sbi-theme-btn {
   border-radius: 2px;
   box-shadow: none;
@@ -426,19 +426,19 @@ select {
   gap: 0;
 }
 
-.sbi-metrics .sbi-metric {
+.sbi-metrics .sbi-metric-card {
   border: none;
   border-right: 1px solid var(--border);
   border-radius: 0;
   background: transparent;
 }
 
-.sbi-metrics .sbi-metric:last-child {
+.sbi-metrics .sbi-metric-card:last-child {
   border-right: none;
 }
 
 .sbi-btn.is-active,
-.sbi-tab.is-active {
+.sbi-tab-btn.is-active {
   background: var(--ink);
   color: var(--on-ink);
   border-color: var(--ink);
@@ -468,18 +468,29 @@ select {
 
   .tablist [role="tab"] {
     padding: 0.5rem 0.6rem;
+    min-height: 44px;
+  }
+
+  .nav-sbi-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  input[type="range"] {
+    height: 40px;
   }
 
   .sbi-metrics {
     grid-template-columns: 1fr;
   }
 
-  .sbi-metrics .sbi-metric {
+  .sbi-metrics .sbi-metric-card {
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
 
-  .sbi-metrics .sbi-metric:last-child {
+  .sbi-metrics .sbi-metric-card:last-child {
     border-bottom: none;
   }
 }

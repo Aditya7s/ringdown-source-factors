@@ -1,0 +1,23 @@
+name: Site QA Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run zero-token site QA gate
+        run: python website/tests/check_assets.py
+      - name: Run core physics math tests
+        run: node website/tests/test_core.js
