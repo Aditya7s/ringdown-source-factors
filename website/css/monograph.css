@@ -1,0 +1,408 @@
+/* ==========================================================================
+   monograph.css
+   "LIGO Observatory Monograph / Archival Scientific Plate" visual layer.
+   Layers cleanly on top of style.css and animations.css with zero JS changes.
+   Preserves all DOM IDs and keeps literal color aliases (no var() inside
+   chart-read color tokens).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Color & Typography Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Archival Paper (Light Theme) */
+  --bg: #f5f2ea;
+  --bg-2: #ede8dc;
+  --bg-footer: #e7e1d3;
+  --card: #fbf9f3;
+  --card-bg: #fbf9f3;
+  --glass-bg: #fbf9f3;
+
+  --ink: #141311;
+  --ink-soft: #3a352e;
+  --muted: #675f53;
+  --on-ink: #f5f2ea;
+
+  --accent: #c23b1a;
+  --accent-2: #d64924;
+  --sky: #1c4b82;
+  --cyan: #1c4b82;
+
+  /* Literal color aliases for chart/canvas readers */
+  --text: #141311;
+  --foreground: #141311;
+  --muted-text: #675f53;
+  --secondary-text: #675f53;
+
+  --border: rgba(20, 19, 17, 0.16);
+  --border-strong: rgba(20, 19, 17, 0.34);
+  --hairline: rgba(20, 19, 17, 0.10);
+  --grid: rgba(20, 19, 17, 0.12);
+  --axis: rgba(20, 19, 17, 0.42);
+  --chart-panel: rgba(251, 249, 243, 0.96);
+  --nav-bg: rgba(245, 242, 234, 0.94);
+
+  --shadow-warm: none;
+  --radius: 2px;
+
+  --serif: "Newsreader", Georgia, "Iowan Old Style", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+html[data-theme="dark"] {
+  /* Observatory Control Room (Dark Theme) */
+  --bg: #0a0c10;
+  --bg-2: #11141b;
+  --bg-footer: #07090d;
+  --card: #131720;
+  --card-bg: #131720;
+  --glass-bg: #131720;
+
+  --ink: #ece8df;
+  --ink-soft: #c5ccd8;
+  --muted: #8b95a6;
+  --on-ink: #0a0c10;
+
+  --accent: #e6a645;
+  --accent-2: #f0b75e;
+  --sky: #58bce0;
+  --cyan: #58bce0;
+
+  /* Literal color aliases for chart/canvas readers */
+  --text: #ece8df;
+  --foreground: #ece8df;
+  --muted-text: #8b95a6;
+  --secondary-text: #8b95a6;
+
+  --border: rgba(218, 226, 238, 0.14);
+  --border-strong: rgba(218, 226, 238, 0.28);
+  --hairline: rgba(218, 226, 238, 0.08);
+  --grid: rgba(218, 226, 238, 0.11);
+  --axis: rgba(218, 226, 238, 0.36);
+  --chart-panel: rgba(19, 23, 32, 0.96);
+  --nav-bg: rgba(10, 12, 16, 0.94);
+
+  --shadow-warm: none;
+}
+
+/* Base surface & typographic polish */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+/* --------------------------------------------------------------------------
+   2. Masthead & Numbered Chapter Index
+   -------------------------------------------------------------------------- */
+.site-nav {
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 3px 0 0 var(--bg), 0 4px 0 0 var(--border);
+}
+
+.brand {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-meta {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin-left: 0.65rem;
+  border-left: 1px solid var(--border-strong);
+  padding-left: 0.65rem;
+}
+
+.nav-links a {
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+
+.nav-sbi-link {
+  border: 1px solid var(--accent) !important;
+  border-radius: 2px !important;
+  color: var(--accent) !important;
+  padding: 0.25rem 0.6rem !important;
+  font-family: var(--mono);
+  font-size: 0.78rem !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-sbi-link:hover,
+.nav-sbi-link:focus-visible {
+  background: var(--accent);
+  color: var(--bg) !important;
+  border-bottom-color: var(--accent) !important;
+}
+
+.button,
+.button--small,
+.theme-toggle {
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+}
+
+.button:hover,
+.button--small:hover,
+.theme-toggle:hover {
+  border-color: var(--ink);
+}
+
+/* Numbered Chapter Tabs */
+.tablist {
+  counter-reset: chapter;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tablist [role="tab"] {
+  border: none;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 0.6rem 0.85rem;
+  color: var(--muted);
+  box-shadow: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tablist [role="tab"]:not(.tab--utility)::before {
+  counter-increment: chapter;
+  content: counter(chapter, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-right: 0.45rem;
+  opacity: 0.85;
+}
+
+.tablist [role="tab"]:hover {
+  color: var(--ink);
+  background: transparent;
+}
+
+.tablist [role="tab"][aria-selected="true"] {
+  background: transparent;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+.tablist [role="tab"][aria-selected="true"]::before {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. Editorial Hero & Ruled Newspaper Ledger
+   -------------------------------------------------------------------------- */
+.hero-content {
+  border-top: 2px solid var(--ink);
+  padding-top: 1.5rem;
+}
+
+.hero h1,
+.hero-title {
+  font-family: var(--serif);
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.hero-plate {
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  box-shadow: none;
+}
+
+/* 5-column ruled newspaper ledger */
+.stats-row {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--border-strong);
+  gap: 0;
+  padding: 0;
+}
+
+.stats-row .stat.card {
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  padding: 1.25rem 1rem;
+  box-shadow: none;
+}
+
+.stats-row .stat.card:last-child {
+  border-right: none;
+}
+
+.stats-row .stat-value,
+.stats-row .stat strong,
+.stats-row .stat .value {
+  font-family: var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   4. Drop-Cap, Sharp Plates & Booktabs Tables
+   -------------------------------------------------------------------------- */
+#story .section-lede::first-letter {
+  float: left;
+  font-family: var(--serif);
+  font-size: 3.4em;
+  line-height: 0.85;
+  padding-right: 0.14em;
+  padding-top: 0.06em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.card,
+.chart-card,
+.binary-card,
+.paper-card,
+.gallery-card,
+.data-card,
+.hero-controls {
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: none;
+}
+
+.chart-caption,
+.note {
+  border-left: 2px solid var(--accent);
+  padding-left: 0.9rem;
+}
+
+/* Academic booktabs table styling */
+.factor-table {
+  border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.factor-table thead th {
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.factor-table tbody td {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.factor-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Precision square-edged range slider thumbs */
+input[type="range"]::-webkit-slider-thumb {
+  border-radius: 1px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  border-radius: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Neural SBI Explorer (/sbi/index.html) Overrides
+   -------------------------------------------------------------------------- */
+.sbi-card,
+.sbi-step,
+.sbi-metric,
+.sbi-insight,
+.sbi-btn,
+.sbi-tab,
+.sbi-theme-btn {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.sbi-metrics {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--border-strong);
+  gap: 0;
+}
+
+.sbi-metrics .sbi-metric {
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.sbi-metrics .sbi-metric:last-child {
+  border-right: none;
+}
+
+.sbi-btn.is-active,
+.sbi-tab.is-active {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   6. Responsive Adjustments (<= 720px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .brand-meta {
+    display: none;
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-row .stat.card {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0.75rem;
+  }
+
+  .stats-row .stat.card:last-child {
+    border-bottom: none;
+  }
+
+  .tablist [role="tab"] {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .sbi-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .sbi-metrics .sbi-metric {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sbi-metrics .sbi-metric:last-child {
+    border-bottom: none;
+  }
+}
