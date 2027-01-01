@@ -824,7 +824,7 @@
 
     host.appendChild(makeEl('p',
       'margin:0 0 8px;font-size:13px;color:' + cols.muted + ';',
-      'Ratios at t0 = 0, a = 0.6921 (log scale): C_n/C_0 from the stage-1 fit, ' +
+      'Ratios at t0 = 0, a = 0.6921 (log scale): C_n/C_0 from the BBH:0305 fit, ' +
       'E_n/E_0 from Oshita (2021) Table IV QNEF ratios, T_n = C_n/E_n.'));
 
     var legend = makeEl('div', 'display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;font-size:12px;');

@@ -155,6 +155,7 @@ for label, content in [("sbi/index.html", sbi_html), ("sbi/guide.html", guide_ht
 FORBIDDEN = [
     r"D:\\.sxs", "docs/03c", "URL: ?t=0.5&still=1", "r\u2212\u00b3/\u00b2", "|h<sub>22|</sub>",
     "no external CDNs", "python -m http.server", "stage-05", "InconsistentVersionWarning",
+    "Provenance: <code>data/",
 ]
 for token in FORBIDDEN:
     check(f"index.html free of '{token}'", token not in html)
