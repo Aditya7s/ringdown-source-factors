@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Method &amp; Visual Guide — Neural SBI Ringdown Explorer</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ringdown-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) { /* ignore storage errors */ }
+    })();
+  </script>
+  <style>
+    html {
+      scroll-padding-top: 84px;
+    }
+
+    .guide-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .guide-nav-inner {
+      width: min(100% - 2.5rem, 960px);
+      margin-inline: auto;
+      min-height: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      padding-block: 0.5rem;
+    }
+
+    .guide-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .guide-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--sky);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .guide-pill-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .guide-theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .guide-theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .guide-shell {
+      width: min(100% - 2.5rem, 960px);
+      margin-inline: auto;
+      padding-block: 2rem 4.5rem;
+    }
+
+    .guide-hero {
+      max-width: 68ch;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+
+    .guide-kicker {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin: 0 0 0.4rem;
+    }
+
+    .guide-title {
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 0 0 0.75rem;
+    }
+
+    .guide-lead {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    /* Quick Jump / Table of Contents */
+    .guide-toc {
+      max-width: 68ch;
+      padding: 1.1rem 1.3rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow-warm);
+      margin-bottom: 2.5rem;
+    }
+
+    .guide-toc-title {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 0.65rem;
+    }
+
+    .guide-toc ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem 1.4rem;
+    }
+
+    .guide-toc li {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .guide-toc a {
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .guide-toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Main reading prose */
+    .guide-section {
+      max-width: 68ch;
+      margin-bottom: 3rem;
+    }
+
+    .guide-section--wide {
+      max-width: 100%;
+    }
+
+    .guide-section--wide > .guide-prose {
+      max-width: 68ch;
+    }
+
+    .section-num {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .guide-section h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.38rem, 2.4vw, 1.72rem);
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 0 0 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .guide-section h3 {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .guide-section p {
+      margin: 0 0 1rem;
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--ink-soft);
+    }
+
+    .guide-section ul,
+    .guide-section ol {
+      margin: 0 0 1.15rem;
+      padding-left: 1.35rem;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1.68;
+    }
+
+    .guide-section li {
+      margin-bottom: 0.45rem;
+    }
+
+    .guide-section strong {
+      color: var(--ink);
+    }
+
+    /* Equation display blocks */
+    .eq-block {
+      margin: 1.15rem 0 1.25rem;
+      padding: 0.95rem 1.25rem;
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 12px 12px 0;
+      background: var(--card);
+      box-shadow: var(--shadow-warm);
+      overflow-x: auto;
+    }
+
+    .eq-main {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .eq-caption {
+      margin-top: 0.4rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Callout boxes */
+    .callout {
+      margin: 1.2rem 0 1.35rem;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      border: 1px solid var(--tint-sky-strong);
+      background: var(--tint-sky);
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: var(--ink-soft);
+    }
+
+    .callout--accent {
+      border-color: var(--tint-clay-strong);
+      background: var(--tint-clay);
+    }
+
+    .callout-title {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.35rem;
+    }
+
+    .callout--accent .callout-title {
+      color: var(--accent);
+    }
+
+    /* Inline pipeline strip */
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin: 1.15rem 0 1.35rem;
+    }
+
+    .pipeline-step {
+      padding: 0.8rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .pipeline-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .pipeline-step strong {
+      display: block;
+      font-size: 0.88rem;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+
+    .pipeline-step span {
+      display: block;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* Key stats row */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.15rem 0 1.35rem;
+    }
+
+    .stat-box {
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    /* Visual guide cards (Section 5) */
+    .chart-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 2rem;
+    }
+
+    .chart-card {
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .chart-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 0.5rem;
+    }
+
+    .chart-card-num {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--sky);
+    }
+
+    .chart-card h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .chart-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: var(--ink-soft);
+    }
+
+    .chart-card ul {
+      margin: 0.2rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .chart-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .chart-card-cue {
+      margin-top: auto;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.85rem;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .chart-card-cue strong {
+      color: var(--green-bright);
+    }
+
+    /* Swatch indicators matching Explorer */
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      vertical-align: -1px;
+      margin-right: 0.25rem;
+    }
+
+    .swatch--circle {
+      border-radius: 999px;
+    }
+
+    /* Events summary table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow-warm);
+      margin-top: 1rem;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .guide-table th,
+    .guide-table td {
+      padding: 0.75rem 0.95rem;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+
+    .guide-table th {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--bg-2);
+    }
+
+    .guide-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .guide-table td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .guide-footer {
+      max-width: 68ch;
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .guide-nav-inner,
+      .guide-shell {
+        width: min(100% - 1.5rem, 960px);
+      }
+      .guide-toc ol,
+      .pipeline-steps,
+      .stat-strip,
+      .chart-cards {
+        grid-template-columns: 1fr;
+      }
+      .eq-main {
+        font-size: 1rem;
+        white-space: normal;
+      }
+      .guide-table td:first-child {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide content</a>
+
+  <nav class="guide-nav" aria-label="Guide navigation">
+    <div class="guide-nav-inner">
+      <div class="guide-nav-links">
+        <a class="guide-pill-link" href="index.html">&larr; Back to Interactive Explorer</a>
+        <a class="guide-pill-link" href="../index.html#tab-detector">&larr; Main Ringdown Site</a>
+      </div>
+      <button type="button" class="guide-theme-btn" id="guide-theme-toggle" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button>
+    </div>
+  </nav>
+
+  <main id="main-content" class="guide-shell">
+    <header class="guide-hero">
+      <p class="guide-kicker">Project B &middot; Method &amp; Visual Guide</p>
+      <h1 class="guide-title">How Neural Ringdown SBI Works</h1>
+      <p class="guide-lead">
+        A companion technical guide to the <strong>Project B Neural SBI Explorer</strong>. This page explains the
+        black-hole spectroscopy problem, the Isi &amp; Farr time-domain likelihood, how Optimal-Transport Flow Matching
+        and DINGO-IS importance sampling recover exact posteriors and evidences in seconds, how SXS source-factor
+        priors break overtone degeneracies, and how to read every chart in the interactive dashboard.
+      </p>
+    </header>
+
+    <nav class="guide-toc" aria-label="Quick Jump">
+      <p class="guide-toc-title">Quick Jump</p>
+      <ol>
+        <li><a href="#sec-spectroscopy">Black-Hole Ringdown Spectroscopy</a></li>
+        <li><a href="#sec-whitening">Time-Domain Whitening &amp; H1+L1 Likelihood</a></li>
+        <li><a href="#sec-fmpe-dingo">Flow Matching (FMPE) + DINGO-IS Reweighting</a></li>
+        <li><a href="#sec-sxs-prior">Merger-Informed SXS Source-Factor Priors</a></li>
+        <li><a href="#sec-visual-guide">Plot-by-Plot Visual Guide</a></li>
+        <li><a href="#sec-events-table">Summary of the 4 Explorer Events</a></li>
+      </ol>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section id="sec-spectroscopy" class="guide-section">
+      <span class="section-num">Section 01</span>
+      <h2>The Physics Task: Black-Hole Ringdown Spectroscopy</h2>
+      <p>
+        When two black holes merge, the newly formed remnant is initially distorted and radiates away its asymmetries
+        as a superposition of damped sinusoids called <strong>quasinormal modes (QNMs)</strong>. For the dominant
+        quadrupolar harmonic (ℓ = 2, m = 2), the post-merger complex strain after start time t<sub>0</sub> is modeled as
+      </p>
+
+      <div class="eq-block">
+        <div class="eq-main">
+          h(t) = &sum;<sub>n</sub> C<sub>22n</sub> e<sup>&minus;i&omega;<sub>22n</sub>(t &minus; t<sub>0</sub>)</sup>,
+          &emsp; &omega;<sub>22n</sub>(M<sub>f</sub>, &chi;<sub>f</sub>) = 2&pi; f<sub>22n</sub> &minus; i / &tau;<sub>22n</sub>
+        </div>
+        <div class="eq-caption">
+          Complex amplitudes C<sub>22n</sub> = A<sub>22n</sub> e<sup>i&phi;<sub>22n</sub></sup> encode how strongly the
+          merger excited each overtone n, while the complex frequencies &omega;<sub>22n</sub> depend solely on the
+          remnant&rsquo;s detector-frame mass M<sub>f</sub> and dimensionless spin &chi;<sub>f</sub>.
+        </div>
+      </div>
+
+      <p>
+        By the <strong>No-Hair Theorem</strong> of general relativity, an astrophysical Kerr black hole is completely
+        characterized by just two numbers: M<sub>f</sub> and &chi;<sub>f</sub>. Measuring two or more QNM frequencies
+        and damping times independently therefore provides a direct test of the Kerr metric&mdash;black-hole
+        spectroscopy.
+      </p>
+
+      <p>
+        In practice, however, the overtones decay dramatically faster than the fundamental mode. For a GW150914-like
+        remnant (BBH:0305 spin &chi;<sub>f</sub> &approx; 0.69), the fundamental mode (2,2,0) rings with a damping time
+        of <strong>&tau;<sub>220</sub> &approx; 12.3 M<sub>f</sub></strong>, whereas the first overtone (2,2,1) decays
+        roughly <strong>3&times; faster</strong> at <strong>&tau;<sub>221</sub> &approx; 4.1 M<sub>f</sub></strong>.
+        Because (2,2,1) only contributes appreciable power during the first few milliseconds after merger, its
+        amplitude and phase are strongly degenerate with shifts in (M<sub>f</sub>, &chi;<sub>f</sub>): a slightly
+        lower remnant spin can mimic a stronger overtone, inflating the 2D credible contour at realistic LIGO
+        signal-to-noise ratios (SNR &approx; 15&ndash;35).
+      </p>
+
+      <p>
+        To quantify whether a ringdown signal genuinely requires an overtone rather than a single damped sinusoid,
+        Bayesian model selection compares the marginal likelihoods (evidences) of the two-mode and one-mode hypotheses
+        via the log Bayes factor:
+      </p>
+
+      <div class="eq-block">
+        <div class="eq-main">
+          ln B<sub>221/220</sub> = ln Z(220 + 221) &minus; ln Z(220)
+        </div>
+        <div class="eq-caption">
+          Positive values favor the presence of the (2,2,1) overtone; values near zero or negative indicate that the
+          extra overtone parameters are not justified by the data (Occam penalty).
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-whitening" class="guide-section">
+      <span class="section-num">Section 02</span>
+      <h2>Time-Domain Whitening (Isi &amp; Farr 2021) &amp; Coherent H1+L1 Likelihood</h2>
+      <p>
+        Standard gravitational-wave parameter estimation works in the Fourier domain, assuming periodic, stationary
+        stretches of data. That approximation <strong>breaks down for ringdown spectroscopy</strong>: the ringdown
+        model is only valid strictly for t &ge; t<sub>0</sub>, yet immediately before t<sub>0</sub> sits the loudest
+        part of the entire waveform&mdash;the inspiral and merger peak. Applying an FFT or a tapered window around
+        t<sub>0</sub> leaks pre-merger power into the ringdown band or distorts the exact early milliseconds where
+        the fast-damping (2,2,1) overtone lives.
+      </p>
+
+      <p>
+        Following <strong>Isi &amp; Farr (2021)</strong>, the Explorer evaluates the exact Gaussian likelihood directly
+        in the time domain on a sharp post-merger slice starting at t<sub>0</sub>, whitening the colored detector noise
+        through four linear-algebraic steps:
+      </p>
+
+      <div class="pipeline-steps" aria-label="Time-domain whitening pipeline">
+        <div class="pipeline-step">
+          <span class="pipeline-tag">Step 1</span>
+          <strong>Off-source Welch PSD</strong>
+          <span>Estimate one-sided noise spectrum S<sub>n</sub>(f) from quiet data surrounding the event.</span>
+        </div>
+        <div class="pipeline-step">
+          <span class="pipeline-tag">Step 2</span>
+          <strong>Toeplitz Covariance</strong>
+          <span>Wiener&ndash;Khinchin cosine transform of S<sub>n</sub>(f) gives C<sub>ij</sub> = &rho;(|t<sub>i</sub> &minus; t<sub>j</sub>|).</span>
+        </div>
+        <div class="pipeline-step">
+          <span class="pipeline-tag">Step 3</span>
+          <strong>Cholesky Factor</strong>
+          <span>Factor the symmetric positive-definite matrix as C = L L<sup>T</sup> via lower-triangular L.</span>
+        </div>
+        <div class="pipeline-step">
+          <span class="pipeline-tag">Step 4</span>
+          <strong>Whiten Data</strong>
+          <span>Solve d&#771; = L<sup>&minus;1</sup> d so colored noise transforms into i.i.d. N(0, I).</span>
+        </div>
+      </div>
+
+      <p>
+        Because L is lower-triangular, the inverse solve d&#771; = L<sup>&minus;1</sup> d is strictly causal: sample i
+        depends only on samples j &le; i inside the post-merger window, with zero contamination from t &lt; t<sub>0</sub>.
+        Applying the identical whitener L<sup>&minus;1</sup> to the model template h(&theta;) reduces the time-domain
+        log-likelihood to a simple Euclidean inner product in whitened space.
+      </p>
+
+      <p>
+        For a multi-detector network, the noise in LIGO Hanford (H1) and LIGO Livingston (L1) is independent, so the
+        <strong>coherent H1+L1 log-likelihood</strong> sums cleanly across detectors while enforcing a shared sky
+        arrival time and relative polarization projection:
+      </p>
+
+      <div class="eq-block">
+        <div class="eq-main">
+          ln L(&theta;) = &sum;<sub>k &isin; {H1, L1}</sub> ln L<sub>k</sub>(&theta;),
+          &emsp; ln L<sub>k</sub>(&theta;) = &minus;&frac12; &Vert; d&#771;<sub>k</sub> &minus; h&#771;<sub>k</sub>(&theta;) &Vert;<sup>2</sup> + const.
+        </div>
+        <div class="eq-caption">
+          For real GW150914 strain, H1 is aligned at its exact +6.84 ms light-travel delay after L1 with the relative
+          antenna-pattern sign flip (+1 / &minus;1), and the analysis slice starts +2.0 ms post-merger to isolate clean
+          quasinormal decay.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-fmpe-dingo" class="guide-section">
+      <span class="section-num">Section 03</span>
+      <h2>Optimal-Transport Flow Matching (FMPE) + DINGO-IS Exact Reweighting</h2>
+      <p>
+        Conventional Markov-Chain Monte Carlo samplers (such as <code>pyring</code> or <code>ringdown</code>) evaluate
+        the Cholesky-whitened likelihood sequentially millions of times per event, requiring hours of CPU time for a
+        single two-mode analysis&mdash;and making large population studies or start-time scans across hundreds of
+        numerical-relativity waveforms prohibitively slow.
+      </p>
+      <p>
+        <strong>Amortized Simulation-Based Inference (SBI)</strong> flips the workflow. Using
+        <strong>Optimal-Transport Conditional Flow Matching (OT-CFM / FMPE)</strong>, a neural network learns a
+        time-dependent velocity field v<sub>&phi;</sub>(t, z | d&#771;) that transports samples from a standard
+        Gaussian base distribution z<sub>0</sub> ~ N(0, I) along straight probability paths to the approximate
+        posterior z<sub>1</sub> ~ q<sub>&phi;</sub>(z | d&#771;) conditioned on the whitened H1+L1 strain:
+      </p>
+
+      <div class="eq-block">
+        <div class="eq-main">
+          dz / dt = v<sub>&phi;</sub>(t, z | d&#771;), &emsp; z(0) ~ N(0, I) &rarr; z(1) ~ q<sub>&phi;</sub>(z | d&#771;)
+        </div>
+        <div class="eq-caption">
+          At inference time, integrating the learned ODE from t = 0 to t = 1 generates thousands of posterior proposals
+          in a fraction of a second for any new event.
+        </div>
+      </div>
+
+      <div class="stat-strip" aria-label="Verified training and validation benchmarks">
+        <div class="stat-box">
+          <div class="stat-val">3,072,000 sims</div>
+          <div class="stat-lbl">Coherent H1+L1 training waveforms generated on the fly per model</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">~8.2&ndash;9.4 s</div>
+          <div class="stat-lbl">Wall-clock training time on RTX 5080 (1.69M-param FiLM ResNet)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">|&Delta; ln Z| = 0.037</div>
+          <div class="stat-lbl">Agreement with exact 2D deterministic grid on real GW150914</div>
+        </div>
+      </div>
+
+      <h3>The Scientific Safeguard: DINGO-IS Neural Importance Sampling</h3>
+      <p>
+        A pure neural posterior approximation q<sub>&phi;</sub>(&theta; | d&#771;) can drift slightly on out-of-distribution
+        real detector noise or subtle waveform systematics. To guarantee mathematically exact Bayesian inference, every
+        proposal &theta;<sub>i</sub> ~ q<sub>&phi;</sub>(&theta; | d&#771;) is reweighted against the exact time-domain
+        likelihood and prior via <strong>DINGO-IS</strong> importance sampling:
+      </p>
+
+      <div class="eq-block">
+        <div class="eq-main">
+          w<sub>i</sub> = [ L(d&#771; | &theta;<sub>i</sub>) &pi;(&theta;<sub>i</sub>) ] / q<sub>&phi;</sub>(&theta;<sub>i</sub> | d&#771;),
+          &emsp; Z&#770; = (1 / N) &sum;<sub>i=1</sub><sup>N</sup> w<sub>i</sub>
+        </div>
+        <div class="eq-caption">
+          The proposal density ln q<sub>&phi;</sub>(&theta;<sub>i</sub> | d&#771;) is computed via exact autograd ODE
+          divergence combined with analytic change-of-variables Jacobians, yielding unbiased posterior expectations and
+          exact marginal likelihood ln Z&#770;.
+        </div>
+      </div>
+
+      <p>
+        On real GW150914 H1+L1 strain, DINGO-IS reproduces the exact 2D deterministic grid evidence to within
+        <strong>|&Delta;| = 0.037 nats</strong> (<strong>&minus;144.515</strong> vs <strong>&minus;144.552</strong>),
+        confirming that both the neural density evaluation and the time-domain likelihood match exact integration.
+      </p>
+
+      <div class="callout">
+        <span class="callout-title">Built-in Trust Meter: Kish Effective Sample Size (ESS)</span>
+        <p style="margin:0;">
+          From the importance weights we compute Kish&rsquo;s effective sample size,
+          <strong>ESS = (&sum;<sub>i</sub> w<sub>i</sub>)<sup>2</sup> / &sum;<sub>i</sub> w<sub>i</sub><sup>2</sup></strong>.
+          A high ESS (and high sampling efficiency ESS / N) proves that the neural flow closely tracks the true
+          posterior, so weighted estimates have low Monte Carlo variance. Conversely, a drop in ESS acts as an
+          automatic diagnostic alarm flagging real-data systematics&mdash;such as a slight t<sub>0</sub> misalignment,
+          non-Gaussian noise glitches, or unmodeled pre-merger contamination.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-sxs-prior" class="guide-section">
+      <span class="section-num">Section 04</span>
+      <h2>Merger-Informed SXS Source-Factor Priors (C = E &times; T)</h2>
+      <p>
+        In standard agnostic ringdown inference (Phase 1), the complex overtone amplitude C<sub>221</sub> is allowed to
+        roam freely over a wide box or uniform disk, even into regions of parameter space that no astrophysical binary
+        black hole merger can ever produce. That unphysical freedom feeds the overtone&ndash;spin degeneracy and widens
+        the (M<sub>f</sub>, &chi;<sub>f</sub>) posterior.
+      </p>
+      <p>
+        Directly connecting to Aditya&rsquo;s UT Austin thesis factorization of ringdown amplitudes, each mode
+        amplitude separates into a remnant-dependent excitation factor E<sub>22n</sub> and a progenitor-dependent
+        source factor T<sub>22n</sub>:
+      </p>
+
+      <div class="eq-block">
+        <div class="eq-main">
+          C<sub>22n</sub> = E<sub>22n</sub>(&chi;<sub>f</sub>) &times; T<sub>22n</sub>(&xi;; t<sub>0</sub>),
+          &emsp; r(&chi;<sub>f</sub>) &equiv; C<sub>221</sub> / C<sub>220</sub>
+        </div>
+        <div class="eq-caption">
+          Instead of letting (2,2,1) float blindly, the SXS prior conditions the complex overtone ratio r on the
+          remnant spin &chi;<sub>f</sub> using numerical-relativity mergers.
+        </div>
+      </div>
+
+      <p>
+        We extract <strong>590 paired binary black hole simulations</strong> from the 596-simulation SXS catalog,
+        fitting the spin-conditioned ratio manifold on <strong>472 SXS training simulations</strong> while holding out
+        <strong>118 full-NR test waveforms</strong> for out-of-sample benchmarking. At start time
+        <strong>t<sub>0</sub> = 3 M<sub>f</sub></strong>, the intrinsic scatter of the complex ratio around the SXS
+        manifold is remarkably tight:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Measured manifold scatter (t<sub>0</sub> = 3 M<sub>f</sub>):</strong>
+          &sigma;<sub>re</sub> = <strong>0.265</strong> (real part of r) and
+          &sigma;<sub>im</sub> = <strong>0.068</strong> (imaginary part of r).
+        </li>
+        <li>
+          <strong>Controlled broadening knob &alpha; &isin; [1, 5]:</strong>
+          scales the conditional standard deviations (&alpha;&sigma;<sub>re</sub>, &alpha;&sigma;<sub>im</sub>) so we
+          can interpolate smoothly from a strict GR merger prior (<strong>&alpha; = 1</strong>), through a relaxed
+          consistency prior (<strong>&alpha; = 3</strong>), all the way to the uninformative agnostic baseline
+          (Phase 1).
+        </li>
+        <li>
+          <strong>Exact change-of-variables Jacobian:</strong>
+          transforming from ratio coordinates (r<sub>re</sub>, r<sub>im</sub>) to Cartesian overtone coordinates
+          (x<sub>1</sub>, y<sub>1</sub>) = (Re C<sub>221</sub>, Im C<sub>221</sub>) introduces the analytic Jacobian
+          <strong>|det &part;(x<sub>1</sub>, y<sub>1</sub>) / &part;(r<sub>re</sub>, r<sub>im</sub>)| = |c<sub>0</sub>|<sup>2</sup></strong>
+          (regularized with a numerical floor &epsilon; = 10<sup>&minus;6</sup>). Keeping this factor exact ensures
+          proper log-density evaluation in DINGO-IS and invertible normalizing-flow transforms.
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-visual-guide" class="guide-section guide-section--wide">
+      <div class="guide-prose">
+        <span class="section-num">Section 05</span>
+        <h2>Plot-by-Plot Guide: How to Read Every Visual in the Explorer</h2>
+        <p>
+          The <a href="index.html">Interactive Neural SBI Explorer</a> presents four synchronized canvases alongside
+          five summary KPI cards. Use this reference to interpret what each visual displays, what a healthy result
+          looks like, and what physical or statistical failure modes to watch for.
+        </p>
+      </div>
+
+      <div class="chart-cards">
+        <!-- Chart 1 -->
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h3>1. Corner-Style (M<sub>f</sub>, &chi;<sub>f</sub>) Posterior</h3>
+            <span class="chart-card-num">Inference</span>
+          </div>
+          <p>
+            Displays the joint 2D posterior over detector-frame remnant mass M<sub>f</sub> and spin &chi;<sub>f</sub>,
+            paired with top and right 1D marginal histograms. Filled inner ellipses mark <strong>68% (1&sigma;)</strong>
+            credible regions, dashed outer ellipses mark <strong>90%</strong> regions, translucent dots show weighted
+            posterior draws, and the <span class="swatch swatch--circle" style="background:#a97b1f;"></span><strong>gold star</strong>
+            marks the LVK or true NR remnant.
+          </p>
+          <p>
+            Compare <span class="swatch" style="background:#4f6d8f;"></span><strong>FMPE-Agnostic</strong> against
+            <span class="swatch" style="background:#c75b39;"></span><strong>FMPE-SXS (&alpha; = 1)</strong> directly
+            to see how strongly the merger-informed prior breaks the overtone&ndash;spin degeneracy.
+          </p>
+          <div class="chart-card-cue">
+            <strong>What &ldquo;good&rdquo; looks like:</strong> A compact ellipse tightly centered over the gold
+            reference star&mdash;smaller area means higher precision, and overlap with the star confirms unbiased
+            recovery.
+          </div>
+        </article>
+
+        <!-- Chart 2 -->
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h3>2. Whitened H1 &amp; L1 Strain + 90% Band</h3>
+            <span class="chart-card-num">Time Domain</span>
+          </div>
+          <p>
+            Stacks the whitened Hanford (H1, top) and Livingston (L1, bottom) time series in the
+            <strong>0&ndash;25 ms</strong> zoom window (expandable to 0&ndash;50 ms), overlaid with the posterior
+            predictive median waveform and shaded <strong>90% credible band</strong>.
+          </p>
+          <p>
+            Because both data and model are whitened by L<sup>&minus;1</sup>, residuals outside the signal envelope
+            should look like unit-variance white Gaussian noise across both detectors simultaneously.
+          </p>
+          <div class="chart-card-cue">
+            <strong>What &ldquo;good&rdquo; looks like:</strong> The damped post-merger oscillation sits cleanly
+            inside the shaded 90% band; any coherent wiggle protruding outside signals unmodeled physics, pre-merger
+            leakage, or a start-time mismatch.
+          </div>
+        </article>
+
+        <!-- Chart 3 -->
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h3>3. Phase 2 Full-NR Benchmarks</h3>
+            <span class="chart-card-num">Validation</span>
+          </div>
+          <p>Three switchable tabs summarize out-of-sample tests on the 118 held-out full numerical-relativity waveforms:</p>
+          <ul>
+            <li>
+              <strong>t<sub>0</sub> Bias Scan (SNR = 35):</strong> Tracks median bias |z<sub>M</sub>| and
+              |z<sub>&chi;</sub>| across start-time offsets. The green &lt;1&sigma; band marks the unbiased sweet spot:
+              |z<sub>M</sub>| drops from <strong>2.31</strong> at t<sub>0</sub> = 0 (nonlinear merger contamination) to
+              <strong>0.84</strong> at t<sub>0</sub> = 3 M<sub>f</sub> and <strong>0.28</strong> at
+              t<sub>0</sub> = 8 M<sub>f</sub>, before rising back to <strong>1.78</strong> at
+              t<sub>0</sub> = 15 M<sub>f</sub> as the signal fades into noise.
+            </li>
+            <li>
+              <strong>Prior Gain vs SNR:</strong> Shows how much the SXS (&alpha; = 1) prior shrinks the 90%
+              (M<sub>f</sub>, &chi;<sub>f</sub>) credible area relative to the agnostic prior:
+              <strong>3.2&times; at SNR 15</strong>, <strong>2.3&times; at SNR 25</strong>,
+              <strong>1.7&times; at SNR 35</strong>, and <strong>1.4&times; at SNR 50</strong>.
+            </li>
+            <li>
+              <strong>Aligned vs Precessing:</strong> Aligned-spin NR injections are unbiased
+              (|z<sub>M</sub>| = <strong>0.683</strong>, |z<sub>&chi;</sub>| = <strong>0.231</strong>), whereas strongly
+              precessing NR systems (|&chi;<sub>&perp;</sub>| &gt; 0.30) shift under an aligned-spin prior
+              (|z<sub>M</sub>| = <strong>1.189</strong>, mean z<sub>M</sub> = <strong>4.265</strong>)&mdash;proving why
+              precession-aware source-factor priors are the next frontier.
+            </li>
+          </ul>
+          <div class="chart-card-cue">
+            <strong>Why it matters:</strong> Separates genuine statistical gain from systematic bias so prior
+            tightening is never mistaken for overconfidence.
+          </div>
+        </article>
+
+        <!-- Chart 4 -->
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h3>4. Diagnostics (P&ndash;P Calibration &amp; LIGO ASD)</h3>
+            <span class="chart-card-num">Trust Checks</span>
+          </div>
+          <p>Two switchable tabs verify both the neural sampler and the physical detector noise model:</p>
+          <ul>
+            <li>
+              <strong>P&ndash;P Calibration (100 injections):</strong> Reports Kolmogorov&ndash;Smirnov p-values across
+              all 6 ringdown parameters. Bars rising above the <strong>p = 0.05</strong> threshold confirm that the
+              flow-matching posteriors are statistically well-calibrated (all 6 parameters pass cleanly with
+              <strong>p &isin; [0.13, 0.75]</strong>).
+            </li>
+            <li>
+              <strong>LIGO H1/L1 Empirical ASD:</strong> Plots the log&ndash;log amplitude spectral density
+              &radic;S<sub>n</sub>(f) from <strong>20&ndash;1800 Hz</strong> used to build the Toeplitz whitener, with
+              GW150914&rsquo;s fundamental ringdown frequency <strong>f<sub>220</sub> &approx; 251 Hz</strong> marked
+              right inside LIGO&rsquo;s most sensitive bucket.
+            </li>
+          </ul>
+          <div class="chart-card-cue">
+            <strong>What &ldquo;good&rdquo; looks like:</strong> All 6 P&ndash;P bars green above p = 0.05, and a
+            smooth detector noise floor with sharp violin/calibration lines faithfully captured by the empirical ASD.
+          </div>
+        </article>
+      </div>
+
+      <div id="sec-events-table" class="guide-prose" style="margin-top:2rem;">
+        <h3>Summary of the 4 Explorer Events</h3>
+        <p>
+          Switch between these four curated events in the Explorer toolbar to see how SNR, real detector noise, and
+          spin precession govern the interplay between the likelihood and the SXS prior.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Explorer Event</th>
+              <th>Data Type &amp; SNR</th>
+              <th>Physical Regime</th>
+              <th>Key Takeaway in the Explorer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GW250114 NR SNR 35</td>
+              <td>Full-NR injection, SNR 35</td>
+              <td>Aligned-spin loud O4-class ringdown</td>
+              <td>
+                Headline demonstration: FMPE-SXS (&alpha; = 1) visibly tightens the 90% (M<sub>f</sub>, &chi;<sub>f</sub>)
+                credible area while remaining squarely centered on the true NR remnant.
+              </td>
+            </tr>
+            <tr>
+              <td>High-SNR O5 SNR 60</td>
+              <td>Full-NR injection, SNR 60</td>
+              <td>Next-generation high-precision spectroscopy</td>
+              <td>
+                Likelihood-dominated regime: both Agnostic and SXS posteriors collapse tightly onto the true remnant,
+                showing prior convergence as SNR grows.
+              </td>
+            </tr>
+            <tr>
+              <td>Precessing NR SNR 35</td>
+              <td>Full-NR injection, SNR 35</td>
+              <td>Strong spin precession (|&chi;<sub>&perp;</sub>| &gt; 0.30)</td>
+              <td>
+                Controlled stress test: misaligned spins alter overtone excitation relative to an aligned-spin SXS
+                manifold, illustrating detectable prior-mismatch bias.
+              </td>
+            </tr>
+            <tr>
+              <td>Real GW150914 H1+L1</td>
+              <td>Open GWOSC O1 strain</td>
+              <td>First BBH detection (+6.84 ms H1&ndash;L1 delay, +2.0 ms slice)</td>
+              <td>
+                End-to-end real-data validation: coherent H1+L1 time-domain inference with DINGO-IS evidence verified to
+                |&Delta;| = 0.037 nats against an exact 2D grid.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="guide-footer">
+      <span>Project B &middot; Neural Ringdown SBI (<code>ringdown-sbi</code>)</span>
+      <a href="index.html">Open the Interactive Explorer &rarr;</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('guide-theme-toggle');
+      if (!btn) return;
+
+      function syncButton() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? 'Light mode' : 'Dark mode';
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      }
+
+      syncButton();
+
+      btn.addEventListener('click', function () {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem('ringdown-theme', 'light'); } catch (e) { /* ignore */ }
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('ringdown-theme', 'dark'); } catch (e) { /* ignore */ }
+        }
+        syncButton();
+      });
+    })();
+  </script>
+</body>
+</html>

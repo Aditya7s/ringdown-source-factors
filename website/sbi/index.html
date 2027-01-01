@@ -432,7 +432,10 @@
   <main class="container sbi-page">
     <div class="sbi-topbar">
       <a class="sbi-back-link" href="../index.html#tab-detector">&larr; Back to Ringdown site</a>
-      <button type="button" class="sbi-theme-btn" id="sbi-theme-toggle" aria-label="Toggle color theme">Theme</button>
+      <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+        <a class="sbi-back-link" href="guide.html">Method &amp; Visual Guide &rarr;</a>
+        <button type="button" class="sbi-theme-btn" id="sbi-theme-toggle" aria-label="Toggle color theme">Theme</button>
+      </div>
     </div>
 
     <header class="sbi-header">
@@ -534,6 +537,7 @@
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>FMPE-SXS (&alpha;=1, 68% / 90%)</span>
           <span class="sbi-legend-item"><span class="sbi-swatch sbi-swatch--circle" style="background:#a97b1f;"></span>LVK / True NR</span>
         </div>
+        <p class="sbi-card-note" style="margin-top:0.55rem;"><strong>How to read this:</strong> Smaller ellipses mean a tighter mass/spin measurement; an unbiased result keeps the gold reference star inside the 68%/90% contours. <a href="guide.html#reading-visuals">Learn more &rarr;</a></p>
       </article>
 
       <article class="sbi-card">
@@ -555,6 +559,7 @@
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>Agnostic median / 90%</span>
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>SXS (&alpha;=1) median / 90%</span>
         </div>
+        <p class="sbi-card-note" style="margin-top:0.55rem;"><strong>How to read this:</strong> A good ringdown fit tracks the decaying oscillation while keeping noise scatter inside the shaded 90% credible band.</p>
       </article>
 
       <article class="sbi-card">
@@ -577,6 +582,7 @@
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>|z<sub>&chi;</sub>|</span>
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#3f7a5e;"></span>&lt;1&sigma; unbiased zone</span>
         </div>
+        <p class="sbi-card-note" style="margin-top:0.55rem;"><strong>How to read this:</strong> Points inside the green &lt;1&sigma; zone show where the 2-mode model recovers full NR waveforms without systematic bias.</p>
       </article>
 
       <article class="sbi-card">
@@ -598,6 +604,7 @@
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>Fail (p &lt; 0.05)</span>
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#a97b1f;"></span>p = 0.05 threshold</span>
         </div>
+        <p class="sbi-card-note" style="margin-top:0.55rem;"><strong>How to read this:</strong> Bars above p = 0.05 confirm calibrated posteriors across synthetic injections; on the ASD tab, GW150914&rsquo;s 251 Hz tone sits inside LIGO&rsquo;s sensitivity bucket.</p>
       </article>
     </section>
   </main>
