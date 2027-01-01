@@ -197,6 +197,11 @@ body {
   opacity: 0.85;
 }
 
+.tablist .tab-divider,
+.tablist .tab--utility {
+  display: none !important;
+}
+
 .tablist [role="tab"]:hover {
   color: var(--ink);
   background: transparent;
