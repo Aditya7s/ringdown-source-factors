@@ -1,0 +1,273 @@
+/* ==========================================================================
+   project-page.css
+   Shared Observatory Monograph layout & instrumentation styles for all three
+   companion research pages:
+     - SXS Source Factors         (projects/sxs-source-factors.html)
+     - Neural Ringdown SBI        (sbi/index.html & sbi/guide.html)
+     - Kerr Excitation (kerr-qnef) (projects/kerr-qnef.html)
+
+   Driven exclusively by tokens.css so editing one variable updates every
+   research page identically.
+   ========================================================================== */
+
+.proj-page,
+.sbi-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+/* ---- Top Cross-Project Navigation Bar ---- */
+.proj-topbar,
+.sbi-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.proj-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.proj-link,
+.sbi-back-link,
+.proj-theme-btn,
+.sbi-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.42rem 0.78rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.proj-link:hover,
+.sbi-back-link:hover,
+.proj-theme-btn:hover,
+.sbi-theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.proj-link.is-current,
+.sbi-back-link.is-current {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+}
+
+/* ---- Hero Header ---- */
+.proj-header,
+.sbi-header {
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.proj-kicker,
+.sbi-kicker,
+.guide-kicker {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.4rem;
+}
+
+.proj-title,
+.sbi-title {
+  font-family: var(--serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+  line-height: 1.14;
+  margin: 0 0 0.55rem;
+  color: var(--ink);
+}
+
+.proj-subtitle,
+.sbi-subtitle {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  max-width: 78ch;
+}
+
+/* ---- 3-Step Pipeline Strip ---- */
+.proj-steps,
+.sbi-explainer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 0 0 1.35rem;
+}
+
+.proj-step,
+.sbi-step {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: none;
+}
+
+.proj-step-num,
+.sbi-step-num {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-top: 0.1rem;
+}
+
+.proj-step h3,
+.sbi-step-body h3 {
+  font-family: var(--serif);
+  font-size: 1.0rem;
+  line-height: 1.25;
+  margin: 0 0 0.22rem;
+  color: var(--ink);
+}
+
+.proj-step p,
+.sbi-step-body p {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---- Unified Segmented KPI Instrumentation Strip ---- */
+.proj-metrics,
+.sbi-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--card);
+  margin-bottom: 1.5rem;
+}
+
+.proj-metric,
+.sbi-metric-card {
+  padding: 0.85rem 1rem;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.proj-metric:last-child,
+.sbi-metric-card:last-child {
+  border-right: none;
+}
+
+.proj-metric-label,
+.sbi-metric-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.proj-metric-value,
+.sbi-metric-value {
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin: 0.22rem 0 0.12rem;
+}
+
+.proj-metric-sub,
+.sbi-metric-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* ---- Chart Cards & Active Controls ---- */
+.proj-card,
+.sbi-card {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: none;
+}
+
+.proj-tab-btn,
+.sbi-tab-btn,
+.sbi-btn {
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink-soft);
+}
+
+.proj-tab-btn.is-active,
+.sbi-tab-btn.is-active,
+.sbi-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .proj-metrics,
+  .sbi-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .proj-metric,
+  .sbi-metric-card {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 780px) {
+  .proj-steps,
+  .sbi-explainer {
+    grid-template-columns: 1fr;
+  }
+}

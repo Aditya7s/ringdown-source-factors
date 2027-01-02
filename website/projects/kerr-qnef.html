@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>kerr-qnef &mdash; Pure-Python Kerr Excitation &amp; Greybody Factors (Project C)</title>
+  <title>Kerr Excitation (kerr-qnef) &mdash; Pure-Python MST &amp; Greybody Factors</title>
   <meta name="description" content="Pure-Python Mano-Suzuki-Takasugi (MST) implementation for Kerr quasinormal-mode excitation factors, ordinary n=8 branch handling, 4-convention unification, and real-frequency greybody factors.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +69,7 @@
     }
   </style>
   <link rel="stylesheet" href="../css/monograph.css">
+  <link rel="stylesheet" href="../css/project-page.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -76,16 +77,16 @@
     <nav class="proj-topbar" aria-label="Project navigation">
       <div class="proj-nav-links">
         <a class="proj-link" href="../index.html#research-projects">&larr; Ringdown Monograph</a>
-        <a class="proj-link" href="sxs-source-factors.html">Project A: SXS Catalog</a>
-        <a class="proj-link" href="../sbi/index.html">Project B: Neural SBI</a>
-        <a class="proj-link is-current" href="kerr-qnef.html" aria-current="page">Project C: kerr-qnef</a>
+        <a class="proj-link" href="sxs-source-factors.html">SXS Source Factors</a>
+        <a class="proj-link" href="../sbi/index.html">Neural Ringdown SBI</a>
+        <a class="proj-link is-current" href="kerr-qnef.html" aria-current="page">Kerr Excitation (kerr-qnef)</a>
       </div>
       <button type="button" class="proj-theme-btn" id="proj-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
     </nav>
 
     <header class="proj-header">
-      <p class="proj-kicker">Project C &middot; kerr-qnef &middot; JOSS Track</p>
-      <h1 class="proj-title">kerr-qnef &mdash; Pure-Python Kerr Excitation &amp; Greybody Factors</h1>
+      <p class="proj-kicker">Open-Source Toolkit &middot; kerr-qnef &middot; JOSS Track</p>
+      <h1 class="proj-title">Kerr Excitation (<code>kerr-qnef</code>) &amp; Greybody Factors</h1>
       <p class="proj-subtitle">
         A pip-installable pure-Python toolkit for computing Kerr black-hole <strong>quasinormal-mode excitation factors (QNEF)</strong> via the <strong>Mano&ndash;Suzuki&ndash;Takasugi (MST)</strong> analytic formalism. Designed for submission to the <strong>Journal of Open Source Software (JOSS)</strong>, it replaces fragile Mathematica notebooks with isolated arbitrary-precision arithmetic, unified <strong>Zhang&ndash;Berti&ndash;Cardoso (ZB)</strong> and <strong>Oshita (O)</strong> conventions, fast <strong>Piecewise Cubic Hermite Interpolating Polynomial (PCHIP)</strong> spin lookups, and real-frequency greybody factors with exact flux conservation.
       </p>
@@ -161,7 +162,7 @@
           <span class="proj-legend-item"><span class="proj-swatch" style="background:#c75b39;"></span>|E<sub>221</sub>/E<sub>220</sub>|<sup>(ZB)</sup> / C<sub>n</sub>/C<sub>0</sub></span>
           <span class="proj-legend-item"><span class="proj-swatch" style="background:#a97b1f;"></span>BBH:0305 (a=0.692) / n=8</span>
         </div>
-        <p class="proj-card-note" id="pc-exc-caption" style="margin-top:0.6rem;">As Kerr spin increases, the overtone excitation ratio |<em>E</em><sub>221</sub>/<em>E</em><sub>220</sub>| climbs sharply in both Oshita and Zhang&ndash;Berti&ndash;Cardoso conventions, driving the steep spin dependence removed by Project A&rsquo;s <em>C = E &times; T</em> factorization.</p>
+        <p class="proj-card-note" id="pc-exc-caption" style="margin-top:0.6rem;">As Kerr spin increases, the overtone excitation ratio |<em>E</em><sub>221</sub>/<em>E</em><sub>220</sub>| climbs sharply in both Oshita and Zhang&ndash;Berti&ndash;Cardoso conventions, driving the steep spin dependence removed by the SXS Source Factors <em>C = E &times; T</em> factorization.</p>
       </article>
 
       <article class="proj-card">
@@ -199,7 +200,7 @@ gb    = greybody_factor(s=-2, l=2, m=2, a=0.7, omega_real=0.55)
 assert abs(gb["flux_sum"] - 1.0) &lt; 1e-12</pre>
       <p style="margin-bottom:0;">
         <a class="button button--small" href="https://github.com/Aditya7s/kerr-qnef" target="_blank" rel="noopener noreferrer">View kerr-qnef on GitHub &rarr;</a>
-        <a class="button button--small" href="sxs-source-factors.html" style="margin-left:0.5rem;">See Applied in Project A &rarr;</a>
+        <a class="button button--small" href="sxs-source-factors.html" style="margin-left:0.5rem;">See Applied in SXS Source Factors &rarr;</a>
       </p>
     </section>
   </main>

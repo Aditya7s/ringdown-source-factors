@@ -165,6 +165,19 @@ for proj_page in ("projects/sxs-source-factors.html", "projects/kerr-qnef.html")
           pp.find("</style>") < pp.find("../css/monograph.css"))
     check(f"{proj_page} theme button is not static 'Theme'", ">Theme</button>" not in pp)
     check(f"{proj_page} has viewport meta", 'name="viewport"' in pp)
+project_page_css = (SITE / "css" / "project-page.css").read_text(encoding="utf-8")
+check("project-page.css exists and styles unified KPI strip", ".proj-metrics" in project_page_css and ".sbi-metrics" in project_page_css)
+for pp_rel in ("projects/sxs-source-factors.html", "projects/kerr-qnef.html", "sbi/index.html", "sbi/guide.html"):
+    ppt = (SITE / pp_rel).read_text(encoding="utf-8")
+    check(f"{pp_rel} loads project-page.css after monograph.css",
+          ppt.find("css/monograph.css") < ppt.find("css/project-page.css"))
+old_labels = []
+for rel_l in ("index.html", "sbi/index.html", "sbi/guide.html", "projects/sxs-source-factors.html", "projects/kerr-qnef.html", "projects/project-a.js", "projects/project-c.js"):
+    lt = (SITE / rel_l).read_text(encoding="utf-8")
+    for lbl in ("Project A", "Project B", "Project C"):
+        if lbl in lt:
+            old_labels.append(f"{rel_l}: {lbl}")
+check("all pages free of generic Project A/B/C labels", not old_labels, str(old_labels))
 for data_f in ("data/project_a_sxs.json", "data/project_c_qnef.json"):
     try:
         json.loads((SITE / data_f).read_text(encoding="utf-8"))

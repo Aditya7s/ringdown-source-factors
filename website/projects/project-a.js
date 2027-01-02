@@ -1,4 +1,4 @@
-/* project-a.js — interactive Canvas2D charts for Project A (sxs-source-factors) */
+/* project-a.js — interactive Canvas2D charts for SXS Source Factors (sxs-source-factors) */
 (function () {
   'use strict';
 

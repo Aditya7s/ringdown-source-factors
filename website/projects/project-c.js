@@ -1,4 +1,4 @@
-/* project-c.js — interactive Canvas2D charts for Project C (kerr-qnef) */
+/* project-c.js — interactive Canvas2D charts for Kerr Excitation (kerr-qnef) */
 (function () {
   'use strict';
 
