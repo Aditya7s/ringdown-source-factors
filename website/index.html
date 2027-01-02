@@ -46,7 +46,8 @@
           <li><a href="#tab-animations">Animations</a></li>
           <li><a href="#tab-papers">Papers</a></li>
           <li><a href="#tab-data">Data</a></li>
-          <li><a class="nav-sbi-link" href="sbi/index.html">Neural SBI</a></li>
+          <li><a href="#research-projects">Projects</a></li>
+          <li><a class="nav-sbi-link" href="sbi/index.html" title="Neural Simulation-Based Inference (SBI) Explorer">Neural SBI</a></li>
         </ul>
       </nav>
       <button class="button button--small" id="share-view-btn" type="button" title="Copy a permalink to the current explorer state">Share view</button>
@@ -207,6 +208,42 @@
             <span class="stat-label">remnant spin <span class="math-var math-unit">χ<sub>f</sub></span> of BBH:0305</span>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="research-projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <p class="section-kicker">Open-source research portfolio</p>
+        <h2 id="projects-heading">Three companion research tracks</h2>
+        <p class="section-lede">
+          Beyond the SXS:BBH:0305 honors thesis monograph, this site houses dedicated interactive pages for three active computational general-relativity projects covering <strong>Simulating eXtreme Spacetimes (SXS)</strong> catalog analysis, <strong>Neural Simulation-Based Inference (SBI)</strong> on real LIGO strain, and pure-Python <strong>Quasinormal-Mode Excitation Factors (QNEF)</strong>.
+        </p>
+        <div class="story-grid" style="margin-top:1.25rem;">
+          <article class="card">
+            <div class="eyebrow">Project A &middot; sxs-source-factors</div>
+            <h3>603-Waveform Source-Factor Catalog</h3>
+            <p>
+              Rotates 590 SXS v2 and 13 high-mass-ratio (<em>q</em> = 3.5&ndash;9.5) waveforms into the remnant-spin frame, collapsing aligned-spin overtone scatter <strong>3.0&times;</strong> and cutting Gaussian-process out-of-distribution extrapolation error by <strong>30.1%</strong>.
+            </p>
+            <p><a class="button button--small" href="projects/sxs-source-factors.html">Open Project A Page &rarr;</a></p>
+          </article>
+          <article class="card">
+            <div class="eyebrow">Project B &middot; ringdown-sbi</div>
+            <h3>Neural SBI Explorer (Real LIGO)</h3>
+            <p>
+              Amortizes the causal Isi&ndash;Farr time-domain likelihood with Optimal-Transport Conditional Flow Matching and importance sampling on real <code>GW150914</code> and <code>GW250114</code> strain, matching <code>dynesty</code> at a <strong>4.3&times;</strong> speedup.
+            </p>
+            <p><a class="button button--small" href="sbi/index.html">Open Neural SBI Explorer &rarr;</a></p>
+          </article>
+          <article class="card">
+            <div class="eyebrow">Project C &middot; kerr-qnef</div>
+            <h3>Kerr Excitation &amp; Greybody Toolkit</h3>
+            <p>
+              Pure-Python Mano&ndash;Suzuki&ndash;Takasugi (MST) engine with isolated precision arithmetic, ordinary <em>n</em> = 8 branch resolution, 4-convention conversions, and real-frequency greybody superradiance (<em>&Gamma; + R = 1</em>).
+            </p>
+            <p><a class="button button--small" href="projects/kerr-qnef.html">Open Project C Page &rarr;</a></p>
+          </article>
+        </div>
       </div>
     </section>
     </section><!-- /#panel-overview -->
@@ -587,21 +624,12 @@
           (known <span class="math-var">E</span> by construction) to better than 10%.
         </div>
 
+        <p class="note" style="margin-top:1.25rem;">
+          <strong>Companion toolkit (Project C):</strong> Explore the full background, spin-sweep excitation curves, ordinary <em>n</em> = 8 branch, and Kerr greybody superradiance on the dedicated <a href="projects/kerr-qnef.html"><code>kerr-qnef</code> page &rarr;</a>
+        </p>
         <div class="tab-papers-wrap">
           <h3 class="tab-papers-title">Key papers in this field</h3>
           <div class="tab-papers" data-field="excitation"></div>
-        </div>
-          
-        <div class="card" id="project-c-kerr-qnef" style="margin-top:1.5rem;">
-          <div class="eyebrow">Open-Source Toolkit &middot; Project C</div>
-          <h3><code>kerr-qnef</code> &mdash; Pure-Python MST Excitation &amp; Greybody Factors</h3>
-          <p>
-            Kerr excitation factors <em>E<sub>&#8467;mn</sub></em>(<em>a</em>) are the residues of the Teukolsky radial Green&rsquo;s function at each quasinormal frequency <em>&omega;<sub>&#8467;mn</sub></em>. In the Mano&ndash;Suzuki&ndash;Takasugi (MST) analytic formalism, <em>E<sub>&#8467;mn</sub></em> = <em>B</em><sub>out</sub> / [2<em>&omega;<sub>&#8467;mn</sub></em> (&part;<em>B</em><sub>in</sub> / &part;<em>&omega;</em>)], where the asymptotic amplitudes <em>B</em><sub>in</sub> and <em>B</em><sub>out</sub> are matched via hypergeometric and Coulomb-wave series parameterized by the renormalized angular momentum <em>&nu;</em>(<em>&omega;</em>). Because those series are sensitive to branch cuts and spin-dependent root tracking, catalog-scale sweeps historically depended on closed-source Mathematica notebooks that bottlenecked automated Python pipelines.
-          </p>
-          <p>
-            <code>kerr-qnef</code> provides a standalone, pip-installable pure-Python MST engine with isolated arbitrary-precision arithmetic (zero global <code>mpmath</code> state mutation), arbitrary spin weight <code>(s, l, m, n)</code>, persistent disk caching of slow <em>&nu;</em>(<em>&omega;</em>) continuations, and 4th-order centered Richardson derivatives for &part;<em>B</em><sub>in</sub>/&part;<em>&omega;</em>. It explicitly resolves the ordinary <code>n = 8</code> overtone branch (<code>&omega;<sub>228</sub>(0.7) = 0.425259 &minus; 1.485146i</code>, <code>|E<sub>228</sub>| = 1.48 / 1.92</code>) separately from the algebraically special pole, implements exact 4-convention conversions (<code>E<sup>(ZB)</sup> &harr; E<sup>(O)</sup> &harr; B<sub>Teuk</sub></code>), and computes real-<em>&omega;</em> Kerr greybody factors verifying exact flux conservation (&Gamma; + <em>R</em> = 1), including superradiant amplification for 0 &lt; <em>&omega;</em> &lt; <em>m</em>&Omega;<sub><em>H</em></sub>.
-          </p>
-          <p><a class="button button--small" href="https://github.com/Aditya7s/kerr-qnef" target="_blank" rel="noopener noreferrer">View kerr-qnef on GitHub &rarr;</a></p>
         </div>
 </section>
 
@@ -1197,25 +1225,13 @@
               <p style="margin-top: 0.75rem;"><a class="button button--small" href="sbi/index.html">Open Interactive Neural SBI Explorer &rarr;</a></p>
             </div>
 
+            <p class="note" style="margin-top:1.25rem;">
+              <strong>Companion pipeline (Project B):</strong> Explore real <code>GW150914</code> and <code>GW250114</code> posteriors, whitening diagnostics, and full numerical-relativity benchmarks in the dedicated <a href="sbi/index.html">Neural Simulation-Based Inference (SBI) Explorer &rarr;</a>
+            </p>
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>
               <div class="tab-papers" data-field="detector"></div>
             </div>
-          
-        <div class="card" id="project-b-repo-card" style="margin-top:1.5rem;">
-          <div class="eyebrow">Open-Source Pipeline &middot; Project B</div>
-          <h3><code>ringdown-sbi</code> &mdash; Real GW150914 &amp; GW250114 Inference</h3>
-          <p>
-            Black-hole spectroscopy tests the Kerr no-hair theorem by measuring multiple damped quasinormal modes in post-merger gravitational-wave strain. Because the ringdown begins abruptly at merger (<em>t</em> &ge; <em>t</em><sub>0</sub>), standard frequency-domain FFT windowing mixes loud inspiral power into the post-peak segment. The causal time-domain framework (Isi &amp; Farr) instead evaluates the Gaussian likelihood directly in the time domain using the Toeplitz autocovariance matrix <em>C<sub>ij</sub></em> = <em>&rho;</em>(|<em>t<sub>i</sub></em> &minus; <em>t<sub>j</sub></em>|) estimated from stationary off-source detector data, eliminating window leakage&mdash;provided the autocovariance is estimated over long frames (4096&nbsp;s) at a matched sampling rate (2048&nbsp;Hz) without hard spectral truncation.
-          </p>
-          <p>
-            <code>ringdown-sbi</code> amortizes this exact coherent H1+L1 time-domain likelihood using Optimal-Transport Conditional Flow Matching (OT-CFM) with a phase-preserving <code>DilatedResNetContextEncoder</code>, followed by <code>DINGO-IS</code> importance sampling against the exact likelihood to guarantee asymptotically unbiased posteriors and Bayesian evidences (ln&nbsp;<em>Z</em>). After passing a 200-window off-source whiteness gate on both H1 and L1, the pipeline matches <code>dynesty</code> nested sampling on real GWOSC O1 (<code>GW150914</code>: <code>|&Delta; log Z| = 0.33</code>&nbsp;nats) and O4b (<code>GW250114</code>: <code>|&Delta; log Z| = 0.72</code>&nbsp;nats) strain at a 4.3&times; speedup, and extends to a real-data quadratic (220&times;220) mode scan on GW250114.
-          </p>
-          <p>
-            <a class="button button--small" href="sbi/index.html">Open Neural SBI Explorer &rarr;</a>
-            <a class="button button--small" href="https://github.com/Aditya7s/ringdown-sbi" target="_blank" rel="noopener noreferrer" style="margin-left:0.5rem;">View ringdown-sbi on GitHub &rarr;</a>
-          </p>
-        </div>
 </section>
 
           <section class="tab-panel" role="tabpanel" id="panel-foundations" aria-labelledby="tab-foundations" tabindex="0" hidden>
@@ -1580,22 +1596,13 @@
               work; extrapolated waveforms need the frame corrections stated.
             </p>
 
+            <p class="note" style="margin-top:1.25rem;">
+              <strong>Companion catalog study (Project A):</strong> Explore the interactive 603-waveform factorization scatter and 2&times;2 surrogate extrapolation benchmark on the dedicated <a href="projects/sxs-source-factors.html"><code>sxs-source-factors</code> page &rarr;</a>
+            </p>
             <div class="tab-papers-wrap">
               <h3 class="tab-papers-title">Key papers in this field</h3>
               <div class="tab-papers" data-field="surrogates"></div>
             </div>
-          
-        <div class="card" id="project-a-repo-card" style="margin-top:1.5rem;">
-          <div class="eyebrow">Catalog Study &middot; Project A</div>
-          <h3><code>sxs-source-factors</code> &mdash; 603-Waveform Factorization &amp; OOD Extrapolation</h3>
-          <p>
-            Under the factorization <em>C<sub>&#8467;mn</sub></em>(<em>&xi;</em>; <em>t</em><sub>0</sub>) = <em>E<sub>&#8467;mn</sub></em>(<em>&chi;<sub>f</sub></em>) &times; <em>T<sub>&#8467;mn</sub></em>(<em>&xi;</em>; <em>t</em><sub>0</sub>), an observed ringdown mode amplitude is the product of an intrinsic Kerr excitability <em>E<sub>&#8467;mn</sub></em>(<em>&chi;<sub>f</sub></em>)&mdash;determined solely by the remnant spin&mdash;and a binary-dependent source factor <em>T<sub>&#8467;mn</sub></em>(<em>&xi;</em>; <em>t</em><sub>0</sub>) encoding the merger dynamics. Measuring <em>T<sub>&#8467;mn</sub></em> cleanly across a catalog requires removing two major systematics: frame misalignment in precessing mergers, which mixes (<em>&#8467;</em> = 2, <em>m</em>) harmonics unless the waveform is rotated into the remnant-spin <em>&chi;&#770;<sub>f</sub></em> frame via exact analytical <code>l = 2</code> Wigner-<em>D</em> matrices, and discrete-grid peak-time jitter (~0.5&nbsp;<em>M</em>), which corrupts overtone amplitudes unless <em>t</em><sub>peak</sub> is localized via cubic-spline interpolation of the total <em>&#8467;</em> = 2 radiation norm.
-          </p>
-          <p>
-            Across 603 numerical-relativity waveforms (590 SXS v2 binaries plus 13 controlled non-spinning <code>q = 3.5&ndash;9.5</code> SpEC runs, with well-conditioned Vandermonde matrix <code>&kappa;(A) = 4.33&ndash;4.39</code>), dividing out <code>kerr-qnef</code>&rsquo;s <em>E</em><sub>221</sub>/<em>E</em><sub>220</sub> collapses aligned-spin overtone ratio scatter by <strong>3.0&times;</strong> (CV <code>0.0400 &rarr; 0.0132</code>, IQR <code>[0.2642, 0.2682]</code>). In a controlled <code>2&times;2</code> surrogate benchmark trained on <code>q &le; 3</code>, predicting the smooth source factor <em>T</em> rather than raw <em>C</em> cuts Gaussian-process out-of-distribution mass-ratio extrapolation error (<code>q = 3.5 &rarr; 9.5</code>) by <strong>30.1%</strong> (MAE <code>0.2872 &rarr; 0.2008</code>, median relative error <code>38.85% &rarr; 26.91%</code>).
-          </p>
-          <p><a class="button button--small" href="https://github.com/Aditya7s/sxs-source-factors" target="_blank" rel="noopener noreferrer">View sxs-source-factors on GitHub &rarr;</a></p>
-        </div>
 </section>
 
           <section class="tab-panel" role="tabpanel" id="panel-animations" aria-labelledby="tab-animations" tabindex="0" hidden>

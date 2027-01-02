@@ -157,8 +157,25 @@ for sub, _ in SHOWCASES:
           sh.find("</style>") < sh.find("../css/showcase-ui.css"))
     check(f"showcase {sub} loads showcase-theme.js",
           "../js/showcase-theme.js" in sh)
-check("showcase-ui.css defines light theme HUD",
-      'html[data-theme="light"]' in showcase_ui_css and "--text: var(--hud-ink)" in showcase_ui_css)
+check("showcase-ui.css locks dark observatory backdrop",
+      "--ink: #070a11;" in showcase_ui_css and "background: #070a11 !important;" in showcase_ui_css)
+for proj_page in ("projects/sxs-source-factors.html", "projects/kerr-qnef.html"):
+    pp = (SITE / proj_page).read_text(encoding="utf-8")
+    check(f"{proj_page} exists and loads monograph.css after </style>",
+          pp.find("</style>") < pp.find("../css/monograph.css"))
+    check(f"{proj_page} theme button is not static 'Theme'", ">Theme</button>" not in pp)
+    check(f"{proj_page} has viewport meta", 'name="viewport"' in pp)
+for data_f in ("data/project_a_sxs.json", "data/project_c_qnef.json"):
+    try:
+        json.loads((SITE / data_f).read_text(encoding="utf-8"))
+        check(f"{data_f} exists+parses", True)
+    except Exception as exc:
+        check(f"{data_f} exists+parses", False, str(exc))
+_nb = shutil.which("node")
+if _nb:
+    for js_extra in ("js/showcase-theme.js", "projects/project-a.js", "projects/project-c.js"):
+        r = subprocess.run([_nb, "--check", str(SITE / js_extra)], capture_output=True, text=True)
+        check(f"node --check {js_extra}", r.returncode == 0, r.stderr.strip())
 check("showcase-ui.css bounds .honest-note popover",
       "overflow-y: auto" in showcase_ui_css and "max-height:" in showcase_ui_css)
 for pop_sub in ("excitationviz", "surrogatesviz"):
@@ -166,7 +183,7 @@ for pop_sub in ("excitationviz", "surrogatesviz"):
     check(f"showcase {pop_sub} sets data-popover=left", 'data-popover="left"' in psh)
 # Every external anchor in HTML must open in a new tab with noopener noreferrer
 ext_bad = []
-for rel_p in ["index.html", "sbi/index.html", "sbi/guide.html"] + [f"{s}/index.html" for s, _ in SHOWCASES]:
+for rel_p in ["index.html", "sbi/index.html", "sbi/guide.html", "projects/sxs-source-factors.html", "projects/kerr-qnef.html"] + [f"{s}/index.html" for s, _ in SHOWCASES]:
     txt = (SITE / rel_p).read_text(encoding="utf-8")
     for m in re.finditer(r'<a\b[^>]*href=["\']https?://[^"\']+["\'][^>]*>', txt, re.I):
         tag = m.group(0)

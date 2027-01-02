@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SXS Source-Factor Catalog &amp; OOD Extrapolation &mdash; Project A</title>
+  <meta name="description" content="603-waveform numerical-relativity study factoring ringdown amplitudes into Kerr excitation factors and binary source factors, collapsing aligned-spin scatter and improving out-of-distribution mass-ratio extrapolation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ringdown-theme');
+        var t = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .proj-page { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+    .proj-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border); }
+    .proj-nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .proj-link, .proj-theme-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.72rem; border-radius: 2px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink-soft); font-family: var(--mono);
+      font-size: 0.75rem; text-decoration: none; cursor: pointer; letter-spacing: 0.03em;
+    }
+    .proj-link:hover, .proj-theme-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .proj-link.is-current { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+    .proj-header { margin-bottom: 1.5rem; }
+    .proj-kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.4rem; }
+    .proj-title { font-family: var(--serif); font-size: clamp(1.85rem, 3.6vw, 2.65rem); line-height: 1.12; margin: 0 0 0.65rem; color: var(--ink); }
+    .proj-subtitle { font-size: 1rem; line-height: 1.62; color: var(--ink-soft); max-width: 78ch; margin: 0; }
+    .proj-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem; margin: 1.5rem 0; }
+    .proj-step { display: flex; gap: 0.75rem; padding: 0.95rem 1rem; border: 1px solid var(--border); border-radius: 2px; background: var(--card); }
+    .proj-step-num { flex: 0 0 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--accent); border-radius: 2px; color: var(--accent); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; }
+    .proj-step h3 { font-family: var(--serif); font-size: 1.02rem; margin: 0 0 0.25rem; color: var(--ink); }
+    .proj-step p { font-size: 0.86rem; line-height: 1.48; margin: 0; color: var(--muted); }
+    .proj-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+    .proj-metric { padding: 0.9rem 1rem; border: 1px solid var(--border); border-radius: 2px; background: var(--card); }
+    .proj-metric-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .proj-metric-value { font-family: var(--serif); font-size: 1.55rem; font-weight: 600; color: var(--ink); margin: 0.15rem 0; }
+    .proj-metric-sub { font-size: 0.76rem; color: var(--muted); }
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .proj-card { padding: 1.15rem 1.2rem; border: 1px solid var(--border); border-radius: 2px; background: var(--card); }
+    .proj-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.75rem; }
+    .proj-card-title { font-family: var(--serif); font-size: 1.22rem; margin: 0 0 0.2rem; color: var(--ink); }
+    .proj-card-note { font-size: 0.84rem; line-height: 1.52; color: var(--muted); margin: 0; }
+    .proj-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .proj-tab-btn { padding: 0.28rem 0.6rem; border-radius: 2px; border: 1px solid var(--border); background: var(--bg); color: var(--ink-soft); font-family: var(--mono); font-size: 0.72rem; cursor: pointer; }
+    .proj-tab-btn.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
+    .proj-canvas-wrap { position: relative; width: 100%; height: 340px; border: 1px solid var(--border); border-radius: 2px; background: var(--chart-panel); }
+    .proj-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+    .proj-legend { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.6rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .proj-legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .proj-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    .proj-prose { padding: 1.25rem 1.35rem; border: 1px solid var(--border); border-radius: 2px; background: var(--card); }
+    .proj-prose h2 { font-family: var(--serif); font-size: 1.38rem; margin: 0 0 0.55rem; color: var(--ink); }
+    .proj-prose p { font-size: 0.94rem; line-height: 1.65; color: var(--ink-soft); margin: 0 0 0.8rem; max-width: 82ch; }
+    @media (max-width: 720px) {
+      .proj-grid { grid-template-columns: 1fr; }
+      .proj-canvas-wrap { height: 290px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/monograph.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="proj-page">
+    <nav class="proj-topbar" aria-label="Project navigation">
+      <div class="proj-nav-links">
+        <a class="proj-link" href="../index.html#research-projects">&larr; Ringdown Monograph</a>
+        <a class="proj-link is-current" href="sxs-source-factors.html" aria-current="page">Project A: SXS Catalog</a>
+        <a class="proj-link" href="../sbi/index.html">Project B: Neural SBI</a>
+        <a class="proj-link" href="kerr-qnef.html">Project C: kerr-qnef</a>
+      </div>
+      <button type="button" class="proj-theme-btn" id="proj-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
+    </nav>
+
+    <header class="proj-header">
+      <p class="proj-kicker">Project A &middot; sxs-source-factors</p>
+      <h1 class="proj-title">SXS Source-Factor Catalog &amp; OOD Extrapolation</h1>
+      <p class="proj-subtitle">
+        A 603-waveform <strong>numerical relativity (NR)</strong> study of <strong>binary black hole (BBH)</strong> ringdowns combining 590 simulations from the <strong>Simulating eXtreme Spacetimes (SXS)</strong> v2 catalog with 13 controlled high-mass-ratio runs from the <strong>Spectral Einstein Code (SpEC)</strong>. By dividing each fitted <strong>quasinormal mode (QNM)</strong> amplitude by the intrinsic Kerr excitation factor computed in <code>kerr-qnef</code> (<em>C = E &times; T</em>), the study isolates the smooth merger source factor <em>T</em>, collapses aligned-spin scatter (measured by <strong>coefficient of variation (CV)</strong> and <strong>interquartile range (IQR)</strong>), and improves <strong>out-of-distribution (OOD)</strong> <strong>Gaussian Process (GP)</strong> extrapolation in <strong>mean absolute error (MAE)</strong>.
+      </p>
+    </header>
+
+    <section class="proj-steps" aria-label="Analysis pipeline">
+      <div class="proj-step">
+        <span class="proj-step-num">1</span>
+        <div>
+          <h3>Remnant-Frame Rotation</h3>
+          <p>Exact analytical &ell;=2 Wigner-<em>D</em> matrices rotate each waveform into the final remnant-spin &chi;&#770;<sub>f</sub> frame, removing precessing mode mixing.</p>
+        </div>
+      </div>
+      <div class="proj-step">
+        <span class="proj-step-num">2</span>
+        <div>
+          <h3>Spline Peak &amp; QNM Fit</h3>
+          <p>Cubic-spline localization of the &ell;=2 radiation norm eliminates 0.5&nbsp;M grid jitter; two-mode Vandermonde condition numbers stay at &kappa;(A) = 4.33&ndash;4.39.</p>
+        </div>
+      </div>
+      <div class="proj-step">
+        <span class="proj-step-num">3</span>
+        <div>
+          <h3>C = E &times; T Factorization</h3>
+          <p>Removing <em>E</em><sub>221</sub>/<em>E</em><sub>220</sub> collapses aligned-spin scatter 3.0&times; and cuts GP OOD mass-ratio extrapolation error (<em>q</em> = 3.5&ndash;9.5) by 30.1%.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-metrics" aria-label="Headline results">
+      <div class="proj-metric">
+        <div class="proj-metric-label">NR Waveforms</div>
+        <div class="proj-metric-value">603</div>
+        <div class="proj-metric-sub">590 SXS v2 + 13 SpEC (q=3.5&ndash;9.5)</div>
+      </div>
+      <div class="proj-metric">
+        <div class="proj-metric-label">Aligned CV Collapse</div>
+        <div class="proj-metric-value">3.0&times;</div>
+        <div class="proj-metric-sub">0.0400 (raw C) &rarr; 0.0132 (T)</div>
+      </div>
+      <div class="proj-metric">
+        <div class="proj-metric-label">Median |T<sub>221</sub>/T<sub>220</sub>|</div>
+        <div class="proj-metric-value">0.2663</div>
+        <div class="proj-metric-sub">Aligned IQR [0.2642, 0.2682]</div>
+      </div>
+      <div class="proj-metric">
+        <div class="proj-metric-label">GP OOD MAE Gain</div>
+        <div class="proj-metric-value">&minus;30.1%</div>
+        <div class="proj-metric-sub">0.2872 &rarr; 0.2008 (q=3.5&ndash;9.5)</div>
+      </div>
+      <div class="proj-metric">
+        <div class="proj-metric-label">Median &kappa;(A)</div>
+        <div class="proj-metric-value">4.37</div>
+        <div class="proj-metric-sub">0 NaN / Inf across 603 fits</div>
+      </div>
+    </section>
+
+    <section class="proj-grid">
+      <article class="proj-card">
+        <div class="proj-card-head">
+          <div>
+            <h2 class="proj-card-title">Catalog Factorization Across Remnant Spin &chi;<sub>f</sub></h2>
+            <p class="proj-card-note" id="pa-scatter-note">Real 603-waveform comparison of raw |C<sub>221</sub>/C<sub>220</sub>| vs factorized |T<sub>221</sub>/T<sub>220</sub>|.</p>
+          </div>
+          <div class="proj-tabs" role="group" aria-label="Ratio mode">
+            <button type="button" class="proj-tab-btn is-active" data-pa-mode="t_ratio">Factorized T</button>
+            <button type="button" class="proj-tab-btn" data-pa-mode="c_ratio">Raw C</button>
+            <button type="button" class="proj-tab-btn" data-pa-mode="both">Overlay Both</button>
+          </div>
+        </div>
+        <div class="proj-tabs" role="group" aria-label="Subpopulation filter" style="margin-bottom:0.65rem;">
+          <button type="button" class="proj-tab-btn is-active" data-pa-group="all">All (603)</button>
+          <button type="button" class="proj-tab-btn" data-pa-group="aligned">Aligned SXS (158)</button>
+          <button type="button" class="proj-tab-btn" data-pa-group="precessing">Precessing SXS (432)</button>
+          <button type="button" class="proj-tab-btn" data-pa-group="ood">OOD High-q (13)</button>
+        </div>
+        <div class="proj-canvas-wrap"><canvas id="pa-scatter-canvas" aria-label="Scatter plot of C and T ratios across remnant spin"></canvas></div>
+        <div class="proj-legend">
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#4f6d8f;"></span>Aligned SXS</span>
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#8b95a6;"></span>Precessing SXS</span>
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#c75b39;"></span>OOD High-q (3.5&ndash;9.5)</span>
+        </div>
+        <p class="proj-card-note" id="pa-scatter-caption" style="margin-top:0.6rem;">Dividing out the steep spin dependence of the Kerr excitation ratio <em>E</em><sub>221</sub>/<em>E</em><sub>220</sub> flattens aligned-spin binaries onto a tight horizontal manifold around |<em>T</em><sub>221</sub>/<em>T</em><sub>220</sub>| &approx; 0.266 (CV = 0.0132).</p>
+      </article>
+
+      <article class="proj-card">
+        <div class="proj-card-head">
+          <div>
+            <h2 class="proj-card-title">2&times;2 Surrogate Extrapolation Benchmark</h2>
+            <p class="proj-card-note">Trained on 472 SXS binaries (<em>q</em> &le; 3); evaluated on ID (<em>n</em> = 118) vs OOD (<em>q</em> = 3.5&ndash;9.5, <em>n</em> = 13).</p>
+          </div>
+          <div class="proj-tabs" role="group" aria-label="Benchmark split">
+            <button type="button" class="proj-tab-btn is-active" data-pa-split="ood_q35_q95">OOD (q=3.5&ndash;9.5)</button>
+            <button type="button" class="proj-tab-btn" data-pa-split="id_test">ID (q&le;3)</button>
+          </div>
+        </div>
+        <div class="proj-canvas-wrap"><canvas id="pa-bench-canvas" aria-label="2x2 surrogate benchmark bar chart"></canvas></div>
+        <div class="proj-legend">
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#4f6d8f;"></span>Raw Target (C)</span>
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#c75b39;"></span>Factorized Target (T)</span>
+        </div>
+        <p class="proj-card-note" id="pa-bench-caption" style="margin-top:0.6rem;">When extrapolating beyond the training mass-ratio ceiling (<em>q</em> &le; 3 &rarr; 3.5&ndash;9.5), predicting the smooth factorized source factor <em>T</em> cuts Gaussian-process MAE by 30.1% (0.2872 &rarr; 0.2008; median relative error 38.85% &rarr; 26.91%).</p>
+      </article>
+    </section>
+
+    <section class="proj-prose">
+      <h2>Background, Factorization Physics &amp; Memory Systematics</h2>
+      <p>
+        In black-hole perturbation theory, the post-merger amplitude of each quasinormal mode decomposes as <em>C<sub>&#8467;mn</sub></em>(<em>&xi;</em>; <em>t</em><sub>0</sub>) = <em>E<sub>&#8467;mn</sub></em>(<em>&chi;<sub>f</sub></em>) &times; <em>T<sub>&#8467;mn</sub></em>(<em>&xi;</em>; <em>t</em><sub>0</sub>). Because the intrinsic excitation factor <em>E<sub>&#8467;mn</sub></em> depends solely on the remnant Kerr spin and grows sharply with <em>&chi;<sub>f</sub></em> for higher overtones, raw fitted amplitudes conflate universal Kerr physics with merger-specific dynamics. Factoring out <em>E</em> isolates the binary&rsquo;s true physical source factor <em>T</em>.
+      </p>
+      <p>
+        All 590 SXS v2 waveforms use memory-free center-of-mass (CoM) extrapolation; cross-checking against SXS v3 superrest-frame references documents a residual memory offset of 1.18 &times; 10<sup>&minus;4</sup> in the (2,2) strain and up to 1.23&times; amplitude drift when unaligned frames are compared. Rotating into the &chi;&#770;<sub>f</sub> frame and removing discrete peak jitter ensures every fitted ratio reflects genuine merger physics.
+      </p>
+      <p style="margin-bottom:0;">
+        <a class="button button--small" href="https://github.com/Aditya7s/sxs-source-factors" target="_blank" rel="noopener noreferrer">View sxs-source-factors on GitHub &rarr;</a>
+        <a class="button button--small" href="../sbi/index.html" style="margin-left:0.5rem;">See Prior in Neural SBI Explorer &rarr;</a>
+      </p>
+    </section>
+  </main>
+  <script src="project-a.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kerr-qnef &mdash; Pure-Python Kerr Excitation &amp; Greybody Factors (Project C)</title>
+  <meta name="description" content="Pure-Python Mano-Suzuki-Takasugi (MST) implementation for Kerr quasinormal-mode excitation factors, ordinary n=8 branch handling, 4-convention unification, and real-frequency greybody factors.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ringdown-theme');
+        var t = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .proj-page { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+    .proj-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border); }
+    .proj-nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .proj-link, .proj-theme-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.72rem; border-radius: 2px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink-soft); font-family: var(--mono);
+      font-size: 0.75rem; text-decoration: none; cursor: pointer; letter-spacing: 0.03em;
+    }
+    .proj-link:hover, .proj-theme-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .proj-link.is-current { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+    .proj-header { margin-bottom: 1.5rem; }
+    .proj-kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.4rem; }
+    .proj-title { font-family: var(--serif); font-size: clamp(1.85rem, 3.6vw, 2.65rem); line-height: 1.12; margin: 0 0 0.65rem; color: var(--ink); }
+    .proj-subtitle { font-size: 1rem; line-height: 1.62; color: var(--ink-soft); max-width: 78ch; margin: 0; }
+    .proj-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem; margin: 1.5rem 0; }
+    .proj-step { display: flex; gap: 0.75rem; padding: 0.95rem 1rem; border: 1px solid var(--border); border-radius: 2px; background: var(--card); }
+    .proj-step-num { flex: 0 0 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--accent); border-radius: 2px; color: var(--accent); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; }
+    .proj-step h3 { font-family: var(--serif); font-size: 1.02rem; margin: 0 0 0.25rem; color: var(--ink); }
+    .proj-step p { font-size: 0.86rem; line-height: 1.48; margin: 0; color: var(--muted); }
+    .proj-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+    .proj-metric { padding: 0.9rem 1rem; border: 1px solid var(--border); border-radius: 2px; background: var(--card); }
+    .proj-metric-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .proj-metric-value { font-family: var(--serif); font-size: 1.55rem; font-weight: 600; color: var(--ink); margin: 0.15rem 0; }
+    .proj-metric-sub { font-size: 0.76rem; color: var(--muted); }
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .proj-card { padding: 1.15rem 1.2rem; border: 1px solid var(--border); border-radius: 2px; background: var(--card); }
+    .proj-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.75rem; }
+    .proj-card-title { font-family: var(--serif); font-size: 1.22rem; margin: 0 0 0.2rem; color: var(--ink); }
+    .proj-card-note { font-size: 0.84rem; line-height: 1.52; color: var(--muted); margin: 0; }
+    .proj-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .proj-tab-btn { padding: 0.28rem 0.6rem; border-radius: 2px; border: 1px solid var(--border); background: var(--bg); color: var(--ink-soft); font-family: var(--mono); font-size: 0.72rem; cursor: pointer; }
+    .proj-tab-btn.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
+    .proj-canvas-wrap { position: relative; width: 100%; height: 340px; border: 1px solid var(--border); border-radius: 2px; background: var(--chart-panel); }
+    .proj-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+    .proj-legend { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.6rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .proj-legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .proj-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    .proj-prose { padding: 1.25rem 1.35rem; border: 1px solid var(--border); border-radius: 2px; background: var(--card); }
+    .proj-prose h2 { font-family: var(--serif); font-size: 1.38rem; margin: 0 0 0.55rem; color: var(--ink); }
+    .proj-prose p { font-size: 0.94rem; line-height: 1.65; color: var(--ink-soft); margin: 0 0 0.8rem; max-width: 82ch; }
+    .proj-code { padding: 0.85rem 1rem; border: 1px solid var(--border); border-radius: 2px; background: var(--bg); font-family: var(--mono); font-size: 0.8rem; line-height: 1.5; overflow-x: auto; margin: 0.85rem 0 1rem; color: var(--ink); }
+    @media (max-width: 720px) {
+      .proj-grid { grid-template-columns: 1fr; }
+      .proj-canvas-wrap { height: 290px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/monograph.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="proj-page">
+    <nav class="proj-topbar" aria-label="Project navigation">
+      <div class="proj-nav-links">
+        <a class="proj-link" href="../index.html#research-projects">&larr; Ringdown Monograph</a>
+        <a class="proj-link" href="sxs-source-factors.html">Project A: SXS Catalog</a>
+        <a class="proj-link" href="../sbi/index.html">Project B: Neural SBI</a>
+        <a class="proj-link is-current" href="kerr-qnef.html" aria-current="page">Project C: kerr-qnef</a>
+      </div>
+      <button type="button" class="proj-theme-btn" id="proj-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
+    </nav>
+
+    <header class="proj-header">
+      <p class="proj-kicker">Project C &middot; kerr-qnef &middot; JOSS Track</p>
+      <h1 class="proj-title">kerr-qnef &mdash; Pure-Python Kerr Excitation &amp; Greybody Factors</h1>
+      <p class="proj-subtitle">
+        A pip-installable pure-Python toolkit for computing Kerr black-hole <strong>quasinormal-mode excitation factors (QNEF)</strong> via the <strong>Mano&ndash;Suzuki&ndash;Takasugi (MST)</strong> analytic formalism. Designed for submission to the <strong>Journal of Open Source Software (JOSS)</strong>, it replaces fragile Mathematica notebooks with isolated arbitrary-precision arithmetic, unified <strong>Zhang&ndash;Berti&ndash;Cardoso (ZB)</strong> and <strong>Oshita (O)</strong> conventions, fast <strong>Piecewise Cubic Hermite Interpolating Polynomial (PCHIP)</strong> spin lookups, and real-frequency greybody factors with exact flux conservation.
+      </p>
+    </header>
+
+    <section class="proj-steps" aria-label="Toolkit architecture">
+      <div class="proj-step">
+        <span class="proj-step-num">1</span>
+        <div>
+          <h3>MST Asymptotic Matching</h3>
+          <p>Isolated <code>mpmath.workdps</code> hypergeometric and Coulomb-wave series compute <em>B</em><sub>in</sub>, <em>B</em><sub>out</sub>, and <em>B</em><sub>trans</sub> with persistent disk caching of &nu;(&omega;) continuations.</p>
+        </div>
+      </div>
+      <div class="proj-step">
+        <span class="proj-step-num">2</span>
+        <div>
+          <h3>Ordinary n = 8 &amp; 4 Conventions</h3>
+          <p>4th-order Richardson derivatives for &part;<em>B</em><sub>in</sub>/&part;&omega; isolate the ordinary <em>n</em>=8 branch from the algebraically special pole and convert cleanly between <em>E</em><sup>(ZB)</sup>, <em>E</em><sup>(O)</sup>, and <em>B</em><sub>Teuk</sub>.</p>
+        </div>
+      </div>
+      <div class="proj-step">
+        <span class="proj-step-num">3</span>
+        <div>
+          <h3>Greybody &amp; Superradiance</h3>
+          <p>Evaluates transmission probability &Gamma;<sub>&#8467;m</sub>(&omega;, <em>a</em>) and reflectivity <em>R</em> = 1 &minus; &Gamma; across real frequencies, capturing superradiant amplification for 0 &lt; &omega; &lt; <em>m</em>&Omega;<sub><em>H</em></sub>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-metrics" aria-label="Toolkit metrics">
+      <div class="proj-metric">
+        <div class="proj-metric-label">MST Agreement</div>
+        <div class="proj-metric-value">0.08%</div>
+        <div class="proj-metric-sub">vs Mathematica MST reference</div>
+      </div>
+      <div class="proj-metric">
+        <div class="proj-metric-label">Ordinary n = 8</div>
+        <div class="proj-metric-value">1.48 / 1.92</div>
+        <div class="proj-metric-sub">|E<sub>228</sub><sup>(O)</sup>| / |E<sub>228</sub><sup>(ZB)</sup>| at a=0.7</div>
+      </div>
+      <div class="proj-metric">
+        <div class="proj-metric-label">Conventions</div>
+        <div class="proj-metric-value">4</div>
+        <div class="proj-metric-sub">ZB, Oshita, B<sub>Teuk</sub>, normalized</div>
+      </div>
+      <div class="proj-metric">
+        <div class="proj-metric-label">Flux Conservation</div>
+        <div class="proj-metric-value">&Gamma; + R = 1</div>
+        <div class="proj-metric-sub">Exact across superradiant band</div>
+      </div>
+      <div class="proj-metric">
+        <div class="proj-metric-label">PCHIP Lookup</div>
+        <div class="proj-metric-value">&lt;0.1 ms</div>
+        <div class="proj-metric-sub">Used live by Projects A &amp; B</div>
+      </div>
+    </section>
+
+    <section class="proj-grid">
+      <article class="proj-card">
+        <div class="proj-card-head">
+          <div>
+            <h2 class="proj-card-title">Excitation Factors Across Spin &amp; Overtone</h2>
+            <p class="proj-card-note" id="pc-exc-note">Kerr |E<sub>22n</sub>(a)| ratio and BBH:0305 overtone ladder (n = 0..8).</p>
+          </div>
+          <div class="proj-tabs" role="group" aria-label="Excitation view">
+            <button type="button" class="proj-tab-btn is-active" data-pc-view="spin">Spin Sweep</button>
+            <button type="button" class="proj-tab-btn" data-pc-view="ladder">Mode Ladder</button>
+          </div>
+        </div>
+        <div class="proj-canvas-wrap"><canvas id="pc-exc-canvas" aria-label="Kerr excitation factor spin sweep and mode ladder"></canvas></div>
+        <div class="proj-legend">
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#4f6d8f;"></span>|E<sub>221</sub>/E<sub>220</sub>|<sup>(O)</sup> / E<sub>n</sub>/E<sub>0</sub></span>
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#c75b39;"></span>|E<sub>221</sub>/E<sub>220</sub>|<sup>(ZB)</sup> / C<sub>n</sub>/C<sub>0</sub></span>
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#a97b1f;"></span>BBH:0305 (a=0.692) / n=8</span>
+        </div>
+        <p class="proj-card-note" id="pc-exc-caption" style="margin-top:0.6rem;">As Kerr spin increases, the overtone excitation ratio |<em>E</em><sub>221</sub>/<em>E</em><sub>220</sub>| climbs sharply in both Oshita and Zhang&ndash;Berti&ndash;Cardoso conventions, driving the steep spin dependence removed by Project A&rsquo;s <em>C = E &times; T</em> factorization.</p>
+      </article>
+
+      <article class="proj-card">
+        <div class="proj-card-head">
+          <div>
+            <h2 class="proj-card-title">Kerr Greybody Factors &amp; Superradiance</h2>
+            <p class="proj-card-note">Real-frequency transmission &Gamma;<sub>22</sub>(&omega;, a) and reflectivity R = 1 &minus; &Gamma;.</p>
+          </div>
+          <div class="proj-tabs" role="group" aria-label="Spin selector">
+            <button type="button" class="proj-tab-btn" data-pc-spin="0.0">a = 0.0</button>
+            <button type="button" class="proj-tab-btn is-active" data-pc-spin="0.7">a = 0.7</button>
+            <button type="button" class="proj-tab-btn" data-pc-spin="0.9">a = 0.9</button>
+          </div>
+        </div>
+        <div class="proj-canvas-wrap"><canvas id="pc-gb-canvas" aria-label="Kerr greybody transmission and reflectivity chart"></canvas></div>
+        <div class="proj-legend">
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#4f6d8f;"></span>Transmission &Gamma;(&omega;)</span>
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#c75b39;"></span>Reflectivity R(&omega;)</span>
+          <span class="proj-legend-item"><span class="proj-swatch" style="background:#a97b1f;"></span>Superradiant band (0 &lt; &omega; &lt; 2&Omega;<sub>H</sub>)</span>
+        </div>
+        <p class="proj-card-note" id="pc-gb-caption" style="margin-top:0.6rem;">Below the superradiant threshold &omega; &lt; <em>m</em>&Omega;<sub><em>H</em></sub>, incoming gravitational waves extract rotational energy from the Kerr ergoregion: transmission becomes negative (&Gamma; &lt; 0) and reflectivity exceeds unity (<em>R</em> &gt; 1), while exact flux conservation &Gamma; + <em>R</em> = 1 holds everywhere.</p>
+      </article>
+    </section>
+
+    <section class="proj-prose">
+      <h2>Background, MST Green&rsquo;s-Function Residues &amp; Quickstart</h2>
+      <p>
+        In black-hole perturbation theory, excitation factors <em>E<sub>&#8467;mn</sub></em>(<em>a</em>) are the residues of the Teukolsky radial Green&rsquo;s function at each complex quasinormal frequency <em>&omega;<sub>&#8467;mn</sub></em>: <em>E<sub>&#8467;mn</sub></em> = <em>B</em><sub>out</sub> / [2<em>&omega;<sub>&#8467;mn</sub></em> (&part;<em>B</em><sub>in</sub> / &part;<em>&omega;</em>)]. The Mano&ndash;Suzuki&ndash;Takasugi method expresses the radial solution analytically in matching series of hypergeometric and Coulomb wavefunctions, allowing arbitrary-precision evaluation without integrating stiff differential equations to spatial infinity.
+      </p>
+      <pre class="proj-code">from kerr_qnef.interpolator import excitation_ratio_221_220
+from kerr_qnef.greybody import greybody_factor
+
+ratio = excitation_ratio_221_220(0.6921, convention="O")   # &lt;0.1 ms PCHIP lookup
+gb    = greybody_factor(s=-2, l=2, m=2, a=0.7, omega_real=0.55)
+assert abs(gb["flux_sum"] - 1.0) &lt; 1e-12</pre>
+      <p style="margin-bottom:0;">
+        <a class="button button--small" href="https://github.com/Aditya7s/kerr-qnef" target="_blank" rel="noopener noreferrer">View kerr-qnef on GitHub &rarr;</a>
+        <a class="button button--small" href="sxs-source-factors.html" style="margin-left:0.5rem;">See Applied in Project A &rarr;</a>
+      </p>
+    </section>
+  </main>
+  <script src="project-c.js"></script>
+</body>
+</html>

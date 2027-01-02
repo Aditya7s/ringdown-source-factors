@@ -12,8 +12,9 @@
    ========================================================================== */
 
 :root,
-html[data-theme="dark"] {
-  --ink: var(--hud-ink);
+html[data-theme="dark"],
+html[data-theme="light"] {
+  --ink: #070a11;
   --text: var(--hud-ink);
   --muted: var(--hud-muted);
   --accent: var(--hud-accent);
@@ -34,29 +35,9 @@ html[data-theme="dark"] {
   --hud-btn-h: var(--hud-btn-hover);
 }
 
-html[data-theme="light"] {
-  --ink: var(--hud-light-ink);
-  --text: var(--hud-light-ink);
-  --muted: var(--hud-light-muted);
-  --accent: var(--hud-light-accent);
-  --accent2: var(--hud-light-sky);
-  --sky: var(--hud-light-sky);
-  --panel: var(--hud-light-bg);
-  --panel-edge: var(--hud-light-border);
-
-  --hud-surface: var(--hud-light-bg);
-  --hud-surface-solid: var(--hud-light-bg-solid);
-  --hud-bdr: var(--hud-light-border);
-  --hud-bdr-strong: var(--hud-light-border-strong);
-  --hud-fg: var(--hud-light-ink);
-  --hud-fg-muted: var(--hud-light-muted);
-  --hud-act: var(--hud-light-accent);
-  --hud-act-ink: var(--hud-light-accent-ink);
-  --hud-btn: var(--hud-light-btn-bg);
-  --hud-btn-h: var(--hud-light-btn-hover);
-}
-
+html,
 body {
+  background: #070a11 !important;
   font-family: var(--sans);
   color: var(--hud-fg);
 }

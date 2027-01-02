@@ -102,10 +102,11 @@
     t = clamp(t, 0, 1);
     var om0 = 1.00;                                    /* calm 0.159 turn/s at 14M */
     var sepFloor = 3.85;
-    var omPeak = om0 * Math.pow(14.0 / sepFloor, 2.15);/* 16.05 rad/s = 2.55 turn/s */
+    var omPeak = 9.10;                                 /* smooth 1.45 turn/s peak (~9x speedup) */
     if (t <= 0.635) {
       var sepEff = clamp(sepAt(t), sepFloor, 14.0);
-      return om0 * Math.pow(14.0 / sepEff, 2.15);
+      var raw = om0 * Math.pow(14.0 / sepEff, 1.71);
+      return Math.min(raw, omPeak);
     }
     /* Taper smoothly to 0 by t = 0.80 so the remnant settles quietly */
     return omPeak * (1 - smoothstep(0.635, 0.80, t));
@@ -260,7 +261,7 @@
 
     /* photon-ring (closest-approach) radii per centre; the remnant's
        radius oscillates in ringdown via ringOsc */
-    var photon1 = (3.0 - 0.25 * a1) * m1 * (1 + 0.065 * ringOsc);
+    var photon1 = (3.0 - 0.25 * a1) * m1 * (1 + 0.038 * ringOsc);
     var photon2 = (3.0 - 0.25 * A2) * m2;
 
     /* Tidal elongation + lagged axes (pure functions of t). axis12 is the
@@ -280,7 +281,7 @@
     var eps1 = tidalEpsAt(M1, M2, sep, blend);
     var eps2 = tidalEpsAt(M2, M1, sep, blend);
 
-    var camDist = clamp(9.5 + sep * 0.72, 15.5, 20);
+    var camDist = clamp(15.2 + sep * 0.25, 15.5, 18.7);
     /* loop crossfade: fade out at the end; fade in from a 25% floor so a
        still at exactly t=0 is dimmed but never black (and no flash cut) */
     var fadeIn = 0.25 + 0.75 * smoothstep(0.0, 0.016, t);
@@ -518,20 +519,20 @@
     '  if (captured) { glow *= 0.02; }',
     '  else if (timeoutDark) { glow *= 0.05; }',
     '  col += vec3(1.05, 0.96, 0.80) * glow * 0.014',
-    '         * max(1.0 + 0.50 * uRingOsc, 0.30);',
+    '         * max(1.0 + 0.20 * uRingOsc, 0.65);',
     '  /* merger flash halo around the coalescence point; suppressed for',
     '     captured rays so the merged shadow stays black */',
     '  float flashGlow = uFlash * exp(-minOrigin * minOrigin / 7.0);',
     '  if (captured) flashGlow *= 0.01;',
     '  else if (timeoutDark) flashGlow *= 0.15;',
-    '  col += vec3(1.15, 0.95, 0.70) * flashGlow * 0.22 * (0.25 + 0.75 * trans);',
+    '  col += vec3(1.15, 0.95, 0.70) * flashGlow * 0.13 * (0.25 + 0.75 * trans);',
     '  /* photon rings per centre: white/amber lensed-starlight accents',
     '     (remnant ring radius+brightness oscillate in ringdown) */',
     '  float w1 = 0.13 * uM1 + 0.015;',
     '  float ringD1 = (minD1 - uPhoton1) / w1;',
     '  float ring1 = exp(-ringD1 * ringD1);',
     '  col += vec3(1.10, 0.96, 0.76) * ring1 * 0.65 * trans',
-    '         * max(1.0 + 0.70 * uRingOsc, 0.25);',
+    '         * max(1.0 + 0.28 * uRingOsc, 0.55);',
     '  if (uM2 > 0.02) {',
     '    float w2 = 0.13 * uM2 + 0.015;',
     '    float ringD2 = (minD2 - uPhoton2) / w2;',

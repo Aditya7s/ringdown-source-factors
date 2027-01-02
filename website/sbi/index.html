@@ -437,9 +437,14 @@
   <link rel="stylesheet" href="../css/monograph.css">
 </head>
 <body>
-  <main class="container sbi-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="container sbi-page">
     <div class="sbi-topbar">
-      <a class="sbi-back-link" href="../index.html#tab-detector">&larr; Back to Ringdown site</a>
+      <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+        <a class="sbi-back-link" href="../index.html#research-projects">&larr; Ringdown Monograph</a>
+        <a class="sbi-back-link" href="../projects/sxs-source-factors.html">Project A: SXS Catalog</a>
+        <a class="sbi-back-link" href="../projects/kerr-qnef.html">Project C: kerr-qnef</a>
+      </div>
       <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
         <a class="sbi-back-link" href="guide.html">Method &amp; Visual Guide &rarr;</a>
         <button type="button" class="sbi-theme-btn" id="sbi-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
@@ -448,10 +453,9 @@
 
     <header class="sbi-header">
       <p class="sbi-kicker">Project B &middot; ringdown-sbi</p>
-      <h1 class="sbi-title">Neural SBI Explorer &mdash; Real LIGO &amp; SXS Priors</h1>
+      <h1 class="sbi-title">Neural Simulation-Based Inference (SBI) Explorer</h1>
       <p class="sbi-subtitle">
-        Coherent H1+L1 ringdown parameter estimation using <strong>OT-CFM</strong> (Optimal-Transport Conditional Flow Matching)
-        and <strong>DINGO-IS</strong> importance sampling, comparing agnostic and SXS numerical-relativity priors on real LIGO strain and full-NR injections.
+        Coherent LIGO Hanford (H1) + Livingston (L1) ringdown parameter estimation using <strong>Optimal-Transport Conditional Flow Matching (OT-CFM)</strong>, <strong>Flow Matching Posterior Estimation (FMPE)</strong>, and <strong>Deep Inference for Gravitational-wave Observations &mdash; Importance Sampling (DINGO-IS)</strong>. Compares agnostic and <strong>Simulating eXtreme Spacetimes (SXS)</strong> <strong>numerical relativity (NR)</strong> priors on real LIGO strain and full-NR injections, tracking <strong>Effective Sample Size (ESS)</strong> after whitening with an empirical <strong>Power Spectral Density (PSD)</strong> and <strong>Autocorrelation Function (ACF)</strong>.
       </p>
     </header>
 
