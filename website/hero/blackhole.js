@@ -8,7 +8,7 @@
  *   Per-pixel ray marching of an approximate null geodesic in a
  *   Schwarzschild-like field (M = 1 units, horizon at r = 2, photon
  *   sphere at r = 3). The trajectory is integrated with the standard
- *   geodesic equation  d2p/dlambda2 = -1.5 * |p x v|^2 * p / |p|^5
+ *   geodesic equation  d2p/dlambda2 = -3.0 * |p x v|^2 * p / |p|^5
  *   using a symplectic (semi-implicit Euler) step whose size shrinks
  *   towards the hole. Because the rays genuinely bend, the far side
  *   of the accretion disk is imaged above and below the shadow (the
@@ -225,7 +225,7 @@
     '  float edgeOut = 1.0 - smoothstep(uDiskOuter * 0.55,',
     '                                   uDiskOuter * (1.02 + 0.28 * detail), r);',
     '  float density = edgeIn * edgeOut * (0.22 + 1.05 * smoothstep(0.22, 0.85, n));',
-    '  float alpha = clamp(density * 1.45, 0.0, 0.96);',
+    '  float alpha = clamp(density * 1.75, 0.0, 0.99);',
     '  /* temperature gradient: white-amber inside -> orange -> dull red */',
     '  float t = clamp((r - uDiskInner) / max(uDiskOuter - uDiskInner, 0.001), 0.0, 1.0);',
     '  vec3 hot  = vec3(1.35, 1.08, 0.72);',
@@ -283,24 +283,25 @@
     '  bool captured = false;',
     '  bool escaped = false;',
     '',
+    '  vec3 hv0 = cross(p, v);',
+    '  float h2 = dot(hv0, hv0);',
+    '',
     '  for (int i = 0; i < 160; i++) {',
     '    if (i >= uSteps) break; /* MAX_STEPS=160; tier budgets 128/112/96/80 */',
     '    float r2 = dot(p, p);',
     '    float r = sqrt(r2);',
     '    minR = min(minR, r);',
-    '    if (r < 2.03) { captured = true; break; }',
-    '    if (r > max(27.0, uCamDist + 10.0) && i > 2) { escaped = true; break; }',
-    '    vec3 hv = cross(p, v);',
-    '    float h2 = dot(hv, hv);',
-    '    /* Radius-aware step cap: ds <= 0.040*r near the photon sphere',
-    '       (0.08 at the horizon, ~0.12 at r=3 -- a step cannot jump',
+    '    if (r < 2.05) { captured = true; break; }',
+    '    if (r > max(32.0, uCamDist + 10.0) && i > 2) { escaped = true; break; }',
+    '    /* Radius-aware step cap: ds <= 0.035*r near the photon sphere',
+    '       (0.07 at the horizon, ~0.105 at r=3 -- a step cannot jump',
     '       across the capture region or the segment where lensed',
-    '       back-disk crossings occur), relaxing to 0.090*r by r=8',
+    '       back-disk crossings occur), relaxing to 0.095*r by r=9',
     '       where gravity is weak so the inbound leg stays cheap',
     '       enough for every tier budget to reach the back disk. */',
-    '    float prox = smoothstep(3.0, 8.0, r);',
-    '    float ds = clamp(mix(0.040, 0.090, prox) * r, 0.06, 1.9);',
-    '    vec3 accel = -1.5 * h2 * p / (r2 * r2 * max(r, 0.001));',
+    '    float prox = smoothstep(3.0, 9.0, r);',
+    '    float ds = clamp(mix(0.035, 0.095, prox) * r, 0.05, 2.1);',
+    '    vec3 accel = -3.0 * h2 * p / (r2 * r2 * max(r, 0.001));',
     '    v += accel * ds;',
     '    prevP = p;',
     '    p += v * ds;',
@@ -345,9 +346,11 @@
     '  /* explicit thin photon ring from closest approach (near-critical',
     '     rays from either side of the capture boundary); occluded by',
     '     any opaque disk crossings via trans */',
-    '  float ringD = (minR - uPhotonR) / 0.10;',
+    '  float ringD = (minR - uPhotonR) / 0.12;',
     '  float ring = exp(-ringD * ringD);',
-    '  col += vec3(0.82, 0.90, 1.08) * ring * 0.32 * trans;',
+    '  if (!captured) {',
+    '    col += vec3(0.82, 0.90, 1.08) * ring * 0.26 * trans;',
+    '  }',
     '',
     '  float vig = 1.0 - 0.45 * dot(vUv - 0.5, vUv - 0.5);',
     '  col *= clamp(vig, 0.65, 1.0);',
@@ -526,7 +529,7 @@
     try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
     if (!ctx) return null;
 
-    /* Deterministic starfield so frames don't shimmer. */
+    /* Deterministic starfield & plasma filaments so frames never shimmer. */
     var seed = 123456789;
     function rnd() {
       seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -534,23 +537,22 @@
     }
     var stars = [];
     var i;
-    for (i = 0; i < 180; i++) {
+    for (i = 0; i < 190; i++) {
       stars.push({
-        x: rnd(), y: rnd(), r: 0.5 + rnd() * 1.3,
-        ph: rnd() * 6.283, warm: rnd() > 0.75
+        x: rnd(), y: rnd(), r: 0.45 + rnd() * 1.25,
+        ph: rnd() * 6.283, warm: rnd() > 0.76
       });
     }
-    var knots = [];
-    for (i = 0; i < 26; i++) {
-      knots.push({ f: 0.15 + rnd() * 0.85, a0: rnd() * 6.283, sz: 1 + rnd() * 2.2 });
-    }
-
-    function bandColor(t, alpha) {
-      /* t: 0 inner (pale) -> 1 outer (deep red-orange) */
-      var rC = Math.round(lerp(255, 150, t));
-      var gC = Math.round(lerp(214, 74, t));
-      var bC = Math.round(lerp(150, 22, t));
-      return 'rgba(' + rC + ',' + gC + ',' + bC + ',' + alpha + ')';
+    var filaments = [];
+    for (i = 0; i < 72; i++) {
+      var rf = Math.pow(rnd(), 0.78);
+      filaments.push({
+        f: rf,
+        a0: rnd() * 6.2832,
+        len: 0.35 + rnd() * 1.25,
+        w: 0.7 + rnd() * 2.1,
+        br: 0.25 + rnd() * 0.75
+      });
     }
 
     return {
@@ -559,141 +561,194 @@
         var W = canvas.width, H = canvas.height;
         if (!W || !H) return;
         var S = Math.min(W, H);
-        var cx = W * 0.5, cy = H * 0.52;
+        var cx = W * 0.5, cy = H * 0.51;
         var elev = state.elevation;
         var sinE = Math.abs(Math.sin(elev));
+        var isLow = !!(derived && derived.steps && derived.steps <= 80);
 
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.globalCompositeOperation = 'source-over';
         ctx.globalAlpha = 1;
         ctx.shadowBlur = 0;
 
-        /* background */
+        /* Deep space backdrop matching WebGL */
         var bg = ctx.createLinearGradient(0, 0, 0, H);
-        bg.addColorStop(0, '#060b18');
-        bg.addColorStop(0.5, '#0a1120');
-        bg.addColorStop(1, '#04060d');
+        bg.addColorStop(0, '#04060c');
+        bg.addColorStop(0.5, '#090d18');
+        bg.addColorStop(1, '#04050a');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
-        /* stars */
+        /* Starfield */
         for (var s = 0; s < stars.length; s++) {
           var st = stars[s];
-          var tw = 0.55 + 0.45 * Math.sin(state.time * 0.7 + st.ph);
+          var tw = 0.55 + 0.45 * Math.sin(state.time * 0.65 + st.ph);
           ctx.fillStyle = st.warm
-            ? 'rgba(255,232,200,' + (0.75 * tw).toFixed(3) + ')'
-            : 'rgba(195,220,255,' + (0.75 * tw).toFixed(3) + ')';
+            ? 'rgba(255,232,200,' + (0.72 * tw).toFixed(3) + ')'
+            : 'rgba(195,220,255,' + (0.72 * tw).toFixed(3) + ')';
           ctx.beginPath();
-          ctx.arc(st.x * W, st.y * H, st.r * (S / 900 + 0.4) + 0.4, 0, 6.2832);
+          ctx.arc(st.x * W, st.y * H, st.r * (S / 960 + 0.35), 0, 6.2832);
           ctx.fill();
         }
 
-        var shadowR = S * 0.155 * (1.04 - 0.10 * state.spin);
-        var outerRx = S * 0.47;
-        var outerRyBack = Math.max(S * 0.20, shadowR * 1.35);
-        var outerRyFront = Math.max(
-          outerRx * Math.max(sinE, 0.16) * 0.62 + S * 0.012,
-          shadowR * 0.92);
+        var shadowR = S * 0.148 * (1.03 - 0.09 * state.spin);
         var innerRx = shadowR * 1.12;
-        var innerRyBack = shadowR * 1.28;
-        var innerRyFront = Math.max(shadowR * 0.60, S * 0.02);
+        var outerRx = S * 0.48;
+        var outerRyFront = Math.max(outerRx * Math.max(sinE, 0.14) * 0.68, shadowR * 0.78);
+        var innerRyFront = Math.max(shadowR * Math.max(sinE, 0.14) * 0.90, shadowR * 0.24);
+        var upperRy = shadowR * 1.62;
+        var lowerRy = shadowR * (1.18 + 0.22 * (1 - sinE));
 
-        function arcBand(rx, ry, a0, a1, width, style, blur, blurCol) {
+        /* Ambient warm corona */
+        var corona = ctx.createRadialGradient(cx, cy, shadowR * 0.75, cx, cy, outerRx * 1.12);
+        corona.addColorStop(0, 'rgba(255,165,75,0.24)');
+        corona.addColorStop(0.32, 'rgba(215,96,32,0.10)');
+        corona.addColorStop(0.68, 'rgba(120,40,12,0.03)');
+        corona.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = corona;
+        ctx.fillRect(0, 0, W, H);
+
+        /* Relativistic Doppler gradient: bright left (approaching) -> dim right (receding) */
+        var dop = ctx.createLinearGradient(cx - outerRx, 0, cx + outerRx, 0);
+        dop.addColorStop(0.0, 'rgba(255,244,218,0.92)');
+        dop.addColorStop(0.24, 'rgba(255,208,132,0.94)');
+        dop.addColorStop(0.50, 'rgba(232,126,46,0.88)');
+        dop.addColorStop(0.78, 'rgba(168,66,24,0.72)');
+        dop.addColorStop(1.0, 'rgba(92,28,10,0.22)');
+
+        var dopSoft = ctx.createLinearGradient(cx - outerRx * 0.85, 0, cx + outerRx * 0.85, 0);
+        dopSoft.addColorStop(0.0, 'rgba(255,232,188,0.0)');
+        dopSoft.addColorStop(0.22, 'rgba(255,212,140,0.85)');
+        dopSoft.addColorStop(0.52, 'rgba(232,122,42,0.72)');
+        dopSoft.addColorStop(0.82, 'rgba(160,60,22,0.52)');
+        dopSoft.addColorStop(1.0, 'rgba(92,28,10,0.0)');
+
+        /* Seamless upper lensed arch (radial-gradient feathered ring, zero flat cut) */
+        ctx.save();
+        var archGrad = ctx.createRadialGradient(cx, cy, shadowR * 0.96, cx, cy, upperRy * 1.18);
+        archGrad.addColorStop(0.0, 'rgba(255,220,160,0.0)');
+        archGrad.addColorStop(0.14, 'rgba(255,218,150,0.86)');
+        archGrad.addColorStop(0.36, 'rgba(236,128,46,0.68)');
+        archGrad.addColorStop(0.68, 'rgba(160,62,22,0.26)');
+        archGrad.addColorStop(1.0, 'rgba(0,0,0,0.0)');
+        ctx.translate(cx, cy);
+        ctx.scale(1.16, 1.0);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, upperRy * 1.08, upperRy * 1.08, 0, Math.PI * 0.92, Math.PI * 2.08);
+        ctx.fillStyle = archGrad;
+        ctx.fill();
+        ctx.restore();
+
+        /* Subtle lower secondary lensed arch beneath the shadow */
+        ctx.save();
+        var lowGrad = ctx.createRadialGradient(cx, cy, shadowR * 0.98, cx, cy, lowerRy * 1.16);
+        lowGrad.addColorStop(0.0, 'rgba(255,212,145,0.0)');
+        lowGrad.addColorStop(0.18, 'rgba(255,204,132,0.60)');
+        lowGrad.addColorStop(0.48, 'rgba(210,98,34,0.34)');
+        lowGrad.addColorStop(1.0, 'rgba(0,0,0,0.0)');
+        ctx.translate(cx, cy);
+        ctx.scale(1.08, 1.0);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, lowerRy * 1.06, lowerRy * 1.06, 0, Math.PI * 0.06, Math.PI * 0.94);
+        ctx.fillStyle = lowGrad;
+        ctx.fill();
+        ctx.restore();
+
+        /* Smooth upper/lower arch filaments (feathered with alpha tapering at flanks) */
+        var archSteps = isLow ? 10 : 18;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.lineCap = 'round';
+        for (var b = 0; b < archSteps; b++) {
+          var tb = b / (archSteps - 1);
+          var arx = lerp(shadowR * 1.07, outerRx * 0.72, tb);
+          var ary = lerp(shadowR * 1.08, upperRy * 1.02, tb);
+          ctx.globalAlpha = (1 - tb) * (1 - tb) * 0.13 + 0.025;
+          ctx.strokeStyle = dopSoft;
+          ctx.lineWidth = Math.max(1.2, S * lerp(0.022, 0.008, tb));
           ctx.beginPath();
-          ctx.ellipse(cx, cy, rx, ry, 0, a0, a1);
-          ctx.lineWidth = Math.max(1, width);
-          ctx.strokeStyle = style;
-          ctx.shadowBlur = blur || 0;
-          ctx.shadowColor = blurCol || 'rgba(0,0,0,0)';
+          ctx.ellipse(cx, cy, arx, ary, 0, Math.PI * 1.05, Math.PI * 1.95);
           ctx.stroke();
-          ctx.shadowBlur = 0;
         }
+        ctx.restore();
 
-        /* faint outer glow */
-        var glowG = ctx.createRadialGradient(cx, cy, shadowR * 0.6, cx, cy, outerRx * 1.15);
-        glowG.addColorStop(0, 'rgba(255,150,50,0.16)');
-        glowG.addColorStop(0.4, 'rgba(220,90,25,0.07)');
-        glowG.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = glowG;
-        ctx.fillRect(cx - outerRx * 1.2, cy - outerRx * 1.2,
-          outerRx * 2.4, outerRx * 2.4);
-
-        /* back (lensed) disk arcs — drawn first, shadow covers middle */
-        /* Low tier (steps<=80): halve arc bands (2D fallback cheap win). */
-        var bands = (derived && derived.steps && derived.steps <= 80) ? 8 : 16, b;
-        for (b = 0; b < bands; b++) {
-          var tb = b / (bands - 1);
-          arcBand(
-            lerp(innerRx, outerRx * 0.96, tb),
-            lerp(innerRyBack, outerRyBack, tb),
-            Math.PI, 2 * Math.PI,
-            S * (0.050 - 0.028 * tb),
-            bandColor(tb, 0.42 - 0.20 * tb),
-            S * 0.02, 'rgba(255,140,40,0.55)');
-        }
-
-        /* shadow */
-        var shG = ctx.createRadialGradient(cx, cy, shadowR * 0.55, cx, cy, shadowR * 1.02);
+        /* Black hole shadow with tight dark edge */
+        var shG = ctx.createRadialGradient(cx, cy, shadowR * 0.65, cx, cy, shadowR * 1.04);
         shG.addColorStop(0, '#000000');
-        shG.addColorStop(0.88, '#000000');
-        shG.addColorStop(1, 'rgba(0,0,0,0.65)');
+        shG.addColorStop(0.90, '#000000');
+        shG.addColorStop(1, 'rgba(0,0,0,0.82)');
         ctx.fillStyle = shG;
         ctx.beginPath();
-        ctx.arc(cx, cy, shadowR * 1.02, 0, 6.2832);
+        ctx.arc(cx, cy, shadowR * 1.04, 0, 6.2832);
         ctx.fill();
 
-        /* photon ring */
+        /* Crisp pale cyan-white photon ring hugging the true shadow boundary */
+        ctx.save();
         ctx.beginPath();
-        ctx.arc(cx, cy, shadowR * 1.09, 0, 6.2832);
-        ctx.lineWidth = Math.max(1.2, S * 0.006);
-        ctx.strokeStyle = 'rgba(205,232,255,0.95)';
-        ctx.shadowBlur = S * 0.025;
-        ctx.shadowColor = 'rgba(150,210,255,0.9)';
+        ctx.arc(cx, cy, shadowR * 1.06, 0, 6.2832);
+        ctx.lineWidth = Math.max(1.1, S * 0.0045);
+        ctx.strokeStyle = 'rgba(208,228,255,0.82)';
+        ctx.shadowBlur = S * 0.018;
+        ctx.shadowColor = 'rgba(155,205,255,0.75)';
         ctx.stroke();
         ctx.shadowBlur = 0;
+        ctx.restore();
+
+        /* Seamless front accretion disk: smooth feathered elliptical glow + striations */
+        ctx.save();
         ctx.beginPath();
-        ctx.arc(cx, cy, shadowR * 1.16, 0, 6.2832);
-        ctx.lineWidth = Math.max(1, S * 0.012);
-        ctx.strokeStyle = 'rgba(255,170,80,0.28)';
-        ctx.stroke();
+        ctx.ellipse(cx, cy, outerRx, outerRyFront, 0, -Math.PI * 0.08, Math.PI * 1.08);
+        ctx.ellipse(cx, cy, innerRx * 0.96, innerRyFront * 0.96, 0, Math.PI * 1.08, -Math.PI * 0.08, true);
+        ctx.closePath();
+        ctx.fillStyle = dop;
+        ctx.globalAlpha = 0.28;
+        ctx.fill();
+        ctx.restore();
 
-        /* front disk arcs with horizontal Doppler gradient:
-           approaching (right) side bright/white, receding (left) dim red */
-        var dop = ctx.createLinearGradient(cx - outerRx, 0, cx + outerRx, 0);
-        dop.addColorStop(0, 'rgba(150,55,25,0.85)');
-        dop.addColorStop(0.45, 'rgba(235,120,35,0.95)');
-        dop.addColorStop(0.8, 'rgba(255,190,100,0.98)');
-        dop.addColorStop(1, 'rgba(255,225,170,1)');
-        for (b = 0; b < bands; b++) {
-          var tf = b / (bands - 1);
-          arcBand(
-            lerp(innerRx, outerRx, tf),
-            lerp(innerRyFront, outerRyFront, tf),
-            0, Math.PI,
-            S * (0.052 - 0.030 * tf),
-            dop,
-            S * 0.018, 'rgba(255,150,50,0.5)');
-        }
-
-        /* bright knots orbiting along the front and back arcs (skipped at Low) */
-        var knotCount = (derived && derived.steps && derived.steps <= 80) ? 0 : knots.length;
-        for (var k = 0; k < knotCount; k++) {
-          var kn = knots[k];
-          var ang = kn.a0 + state.time * (0.55 / (0.35 + kn.f)) * (0.6 + 0.4 * state.spin);
-          var rxk = lerp(innerRx, outerRx, kn.f);
-          var front = Math.sin(ang) >= 0;
-          var ryk = front
-            ? lerp(innerRyFront, outerRyFront, kn.f)
-            : lerp(innerRyBack, outerRyBack, kn.f);
-          var px = cx + rxk * Math.cos(ang);
-          var py = cy + ryk * Math.sin(ang);
-          var ds = 0.45 + 0.55 * (px - (cx - outerRx)) / Math.max(2 * outerRx, 1);
-          ctx.fillStyle = 'rgba(255,' + Math.round(150 + 80 * ds) + ',90,' +
-            (0.16 + 0.42 * ds).toFixed(3) + ')';
+        var frontSteps = isLow ? 12 : 24;
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (var fb = 0; fb < frontSteps; fb++) {
+          var tf = fb / (frontSteps - 1);
+          var frx = lerp(innerRx, outerRx, tf);
+          var fry = lerp(innerRyFront, outerRyFront, tf);
+          ctx.globalAlpha = (0.34 - 0.26 * tf) * (fb === 0 ? 1.35 : 1.0);
+          ctx.strokeStyle = dopSoft;
+          ctx.lineWidth = Math.max(1.5, S * lerp(0.032, 0.010, tf));
           ctx.beginPath();
-          ctx.arc(px, py, kn.sz * (S / 900 + 0.5) * 0.75 + 0.4, 0, 6.2832);
-          ctx.fill();
+          ctx.ellipse(cx, cy, frx, fry, 0, Math.PI * 0.02, Math.PI * 0.98);
+          ctx.stroke();
         }
+        ctx.restore();
+
+        /* Differentially rotating Keplerian plasma filaments (Doppler boosted left) */
+        var filCount = isLow ? 28 : filaments.length;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.lineCap = 'round';
+        for (var k = 0; k < filCount; k++) {
+          var fl = filaments[k];
+          var omega = 0.55 / Math.pow(0.28 + fl.f, 1.5);
+          var ang = fl.a0 - state.time * omega * (0.65 + 0.45 * state.spin);
+          var aStart = ang;
+          var aEnd = ang + fl.len * 0.55;
+          var mid = 0.5 * (aStart + aEnd);
+          var sinMid = Math.sin(mid);
+          if (sinMid < -0.15) continue; // draw front hemisphere filaments seamlessly
+          var rxk = lerp(innerRx * 1.02, outerRx * 0.96, fl.f);
+          var ryk = lerp(innerRyFront * 1.02, outerRyFront * 0.96, fl.f);
+          var mx = cx + rxk * Math.cos(mid);
+          var boost = clamp(0.32 + 0.72 * ((cx + outerRx * 0.65 - mx) / (outerRx * 1.3)), 0.12, 1.0);
+          var fade = clamp((1 - fl.f * 0.72) * fl.br * boost * clamp(sinMid + 0.25, 0, 1), 0, 0.65);
+          if (fade < 0.02) continue;
+          ctx.strokeStyle = 'rgba(255,' + Math.round(lerp(130, 232, boost)) + ',' +
+            Math.round(lerp(56, 175, boost)) + ',' + fade.toFixed(3) + ')';
+          ctx.lineWidth = fl.w * (S / 850 + 0.4);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rxk, ryk, 0, aStart, aEnd);
+          ctx.stroke();
+        }
+        ctx.restore();
       }
     };
   }
@@ -745,9 +800,9 @@
       var q = currentQuality();
       return {
         diskInner: diskInner,
-        diskOuter: Math.max(10.5, diskInner + 5.6),
-        photonR: 3.0 - 0.18 * state.spin,
-        camDist: aspect < 0.75 ? 30 : (aspect < 1.05 ? 22.5 : 19),
+        diskOuter: Math.max(12.0, diskInner + 7.0),
+        photonR: 3.02,
+        camDist: aspect < 0.75 ? 36 : (aspect < 1.05 ? 28 : 24),
         steps: q.steps,
         detail: q.detail
       };
