@@ -591,7 +591,16 @@
           <h3 class="tab-papers-title">Key papers in this field</h3>
           <div class="tab-papers" data-field="excitation"></div>
         </div>
-          </section>
+          
+        <div class="card" id="project-c-kerr-qnef" style="margin-top:1.5rem;">
+          <div class="eyebrow">Open-Source Toolkit &middot; Project C</div>
+          <h3><code>kerr-qnef</code> &mdash; Pure-Python MST Excitation &amp; Greybody Factors</h3>
+          <p>
+            Standalone pip-installable implementation of the Mano&ndash;Suzuki&ndash;Takasugi (MST) analytic formalism with zero global <code>mpmath</code> state mutation, arbitrary spin weight <code>(s, l, m, n)</code>, disk caching, 4th-order centered Richardson derivatives, explicit ordinary-branch <code>n = 8</code> handling (<code>&omega;<sub>228</sub>(0.7) = 0.425259 &minus; 1.485146i</code>, <code>|E<sub>228</sub>| = 1.48 / 1.92</code>), 4-convention conversions (<code>E<sup>(ZB)</sup> &harr; E<sup>(O)</sup> &harr; B<sub>Teuk</sub></code>), and real-&omega; greybody factors with exact flux conservation (&Gamma; + R = 1) including superradiance.
+          </p>
+          <p><a class="button button--small" href="https://github.com/Aditya7s/kerr-qnef" target="_blank" rel="noopener">View kerr-qnef on GitHub &rarr;</a></p>
+        </div>
+</section>
 
           <section class="tab-panel" role="tabpanel" id="panel-nonlinear" aria-labelledby="tab-nonlinear" tabindex="0" hidden>
             <p class="section-kicker">Nonlinear ringdown</p>
@@ -1189,7 +1198,19 @@
               <h3 class="tab-papers-title">Key papers in this field</h3>
               <div class="tab-papers" data-field="detector"></div>
             </div>
-          </section>
+          
+        <div class="card" id="project-b-repo-card" style="margin-top:1.5rem;">
+          <div class="eyebrow">Open-Source Pipeline &middot; Project B</div>
+          <h3><code>ringdown-sbi</code> &mdash; Real GW150914 &amp; GW250114 Inference</h3>
+          <p>
+            Coherent H1+L1 inference using 4096&nbsp;s GWOSC strain decimated to 2048&nbsp;Hz, causal Isi&ndash;Farr ACF whitening (200-window gate PASS on H1 &amp; L1), phase-preserving <code>DilatedResNetContextEncoder</code> OT-CFM flow matching, and <code>DINGO-IS</code> reweighting verified against <code>dynesty</code> (GW150914: <code>|&Delta; log Z| = 0.33</code> nats; GW250114: <code>|&Delta; log Z| = 0.72</code> nats; 4.3&times; speedup).
+          </p>
+          <p>
+            <a class="button button--small" href="sbi/index.html">Open Neural SBI Explorer &rarr;</a>
+            <a class="button button--small" href="https://github.com/Aditya7s/ringdown-sbi" target="_blank" rel="noopener" style="margin-left:0.5rem;">View ringdown-sbi on GitHub &rarr;</a>
+          </p>
+        </div>
+</section>
 
           <section class="tab-panel" role="tabpanel" id="panel-foundations" aria-labelledby="tab-foundations" tabindex="0" hidden>
             <p class="section-kicker">Perturbation foundations</p>
@@ -1557,7 +1578,16 @@
               <h3 class="tab-papers-title">Key papers in this field</h3>
               <div class="tab-papers" data-field="surrogates"></div>
             </div>
-          </section>
+          
+        <div class="card" id="project-a-repo-card" style="margin-top:1.5rem;">
+          <div class="eyebrow">Catalog Study &middot; Project A</div>
+          <h3><code>sxs-source-factors</code> &mdash; 603-Waveform Factorization &amp; OOD Extrapolation</h3>
+          <p>
+            Rotates 590 SXS v2 waveforms plus 13 non-spinning <code>q = 3.5&ndash;9.5</code> SpEC runs into the remnant-spin <code>&chi;&#770;<sub>f</sub></code> frame via exact analytical <code>l = 2</code> Wigner-<em>D</em> matrices and spline radiation-norm peak alignment (<code>&kappa;(A) = 4.33&ndash;4.39</code>). Dividing out <code>kerr-qnef</code> <code>E<sub>221</sub>/E<sub>220</sub></code> collapses aligned-spin ratio scatter by <strong>3.0&times;</strong> (CV <code>0.0400 &rarr; 0.0132</code>) and cuts Gaussian-process OOD mass-ratio extrapolation error (<code>q = 3.5 &rarr; 9.5</code>) by <strong>30.1%</strong> (MAE <code>0.2872 &rarr; 0.2008</code>).
+          </p>
+          <p><a class="button button--small" href="https://github.com/Aditya7s/sxs-source-factors" target="_blank" rel="noopener">View sxs-source-factors on GitHub &rarr;</a></p>
+        </div>
+</section>
 
           <section class="tab-panel" role="tabpanel" id="panel-animations" aria-labelledby="tab-animations" tabindex="0" hidden>
             <span id="gallery" class="anchor-span" aria-hidden="true"></span>
