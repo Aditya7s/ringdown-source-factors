@@ -130,7 +130,14 @@ if node:
 else:
     print("SKIP node --check (node not on PATH)")
 
-# --- 4. Theme & Visual Consistency ---
+# --- 4. Theme & Visual Consistency (Single-Source Tokens) ---
+tokens_css = (SITE / "css" / "tokens.css").read_text(encoding="utf-8")
+showcase_ui_css = (SITE / "css" / "showcase-ui.css").read_text(encoding="utf-8")
+check("tokens.css defines --radius", "--radius:" in tokens_css)
+check("monograph.css imports tokens.css", 'tokens.css' in monograph_css)
+check("showcase-ui.css imports tokens.css", 'tokens.css' in showcase_ui_css)
+check("showcase-ui.css styles custom range track+thumb",
+      "::-webkit-slider-runnable-track" in showcase_ui_css and "::-moz-range-track" in showcase_ui_css)
 check("monograph.css loaded after animations.css in index.html",
       html.find("css/animations.css") < html.find("css/monograph.css"))
 check("monograph.css loaded after </style> in sbi/index.html",
@@ -141,8 +148,13 @@ check("monograph.css styles custom range track+thumb",
       "::-webkit-slider-runnable-track" in monograph_css and "::-moz-range-track" in monograph_css)
 
 for alias in ("--text", "--foreground", "--muted-text", "--grid", "--axis", "--chart-panel"):
-    bad = re.findall(rf"{alias}\s*:\s*var\(", monograph_css)
-    check(f"monograph.css alias {alias} is literal (no var())", not bad)
+    bad = re.findall(rf"{alias}\s*:\s*var\(", tokens_css)
+    check(f"tokens.css alias {alias} is literal (no var())", not bad)
+
+for sub, _ in SHOWCASES:
+    sh = (SITE / sub / "index.html").read_text(encoding="utf-8")
+    check(f"showcase {sub} links showcase-ui.css after </style>",
+          sh.find("</style>") < sh.find("../css/showcase-ui.css"))
 
 for label, content in [("sbi/index.html", sbi_html), ("sbi/guide.html", guide_html)]:
     # Allow 999px only on circular plot swatch classes

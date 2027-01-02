@@ -1,90 +1,12 @@
+@import url("tokens.css");
+
 /* ==========================================================================
    monograph.css
    "LIGO Observatory Monograph / Archival Scientific Plate" visual layer.
    Layers cleanly on top of style.css and animations.css with zero JS changes.
-   Preserves all DOM IDs and keeps literal color aliases (no var() inside
-   chart-read color tokens).
+   All design tokens (colors, typography, radii, slider geometry) are defined
+   in tokens.css as the single source of truth.
    ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Color & Typography Tokens
-   -------------------------------------------------------------------------- */
-:root {
-  /* Archival Paper (Light Theme) */
-  --bg: #f5f2ea;
-  --bg-2: #ede8dc;
-  --bg-footer: #e7e1d3;
-  --card: #fbf9f3;
-  --card-bg: #fbf9f3;
-  --glass-bg: #fbf9f3;
-
-  --ink: #141311;
-  --ink-soft: #3a352e;
-  --muted: #675f53;
-  --on-ink: #f5f2ea;
-
-  --accent: #c23b1a;
-  --accent-2: #d64924;
-  --sky: #1c4b82;
-  --cyan: #1c4b82;
-
-  /* Literal color aliases for chart/canvas readers */
-  --text: #141311;
-  --foreground: #141311;
-  --muted-text: #675f53;
-  --secondary-text: #675f53;
-
-  --border: rgba(20, 19, 17, 0.16);
-  --border-strong: rgba(20, 19, 17, 0.34);
-  --hairline: rgba(20, 19, 17, 0.10);
-  --grid: rgba(20, 19, 17, 0.12);
-  --axis: rgba(20, 19, 17, 0.42);
-  --chart-panel: rgba(251, 249, 243, 0.96);
-  --nav-bg: rgba(245, 242, 234, 0.94);
-
-  --shadow-warm: none;
-  --radius: 2px;
-
-  --serif: "Newsreader", Georgia, "Iowan Old Style", serif;
-  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-}
-
-html[data-theme="dark"] {
-  /* Observatory Control Room (Dark Theme) */
-  --bg: #0a0c10;
-  --bg-2: #11141b;
-  --bg-footer: #07090d;
-  --card: #131720;
-  --card-bg: #131720;
-  --glass-bg: #131720;
-
-  --ink: #ece8df;
-  --ink-soft: #c5ccd8;
-  --muted: #8b95a6;
-  --on-ink: #0a0c10;
-
-  --accent: #e6a645;
-  --accent-2: #f0b75e;
-  --sky: #58bce0;
-  --cyan: #58bce0;
-
-  /* Literal color aliases for chart/canvas readers */
-  --text: #ece8df;
-  --foreground: #ece8df;
-  --muted-text: #8b95a6;
-  --secondary-text: #8b95a6;
-
-  --border: rgba(218, 226, 238, 0.14);
-  --border-strong: rgba(218, 226, 238, 0.28);
-  --hairline: rgba(218, 226, 238, 0.08);
-  --grid: rgba(218, 226, 238, 0.11);
-  --axis: rgba(218, 226, 238, 0.36);
-  --chart-panel: rgba(19, 23, 32, 0.96);
-  --nav-bg: rgba(10, 12, 16, 0.94);
-
-  --shadow-warm: none;
-}
 
 /* Base surface & typographic polish */
 body {

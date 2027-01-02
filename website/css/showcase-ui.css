@@ -1,0 +1,229 @@
+@import url("tokens.css");
+
+/* ==========================================================================
+   showcase-ui.css
+   Single shared HUD stylesheet for all 9 interactive showcase pages
+   (binary, photon, ringdownviz, horizonsviz, excitationviz, nonlinearviz,
+    foundationsviz, surrogatesviz, mergersync).
+   Driven exclusively by tokens.css so editing one variable updates all
+   showcases together.
+   ========================================================================== */
+
+body {
+  font-family: var(--sans);
+  color: var(--hud-ink);
+}
+
+.title-panel h1,
+header.top h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--hud-ink);
+}
+
+.title-panel p,
+header.top p {
+  font-family: var(--sans);
+  color: var(--hud-muted);
+}
+
+.stage-kicker,
+.hint,
+.tag,
+.chip,
+.transport,
+select,
+button,
+.back-link,
+.scrub-label,
+.colorbar-ticks,
+.colorbar-title {
+  font-family: var(--mono);
+}
+
+/* Panels & containers: unified architectural radius + dark glass */
+.stage-bar,
+.transport,
+.title-panel,
+.facts-panel,
+.gl-fallback-msg,
+.panel,
+.map-bar,
+.colorbar,
+.about-details {
+  border-radius: var(--radius-panel) !important;
+}
+
+.stage-bar,
+.transport,
+.facts-panel,
+.gl-fallback-msg,
+.panel,
+.map-bar,
+.colorbar {
+  background: var(--hud-bg) !important;
+  border: 1px solid var(--hud-border) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none !important;
+}
+
+/* Showcases that put a card backing behind their title block */
+.title-panel[style*="background"],
+.title-panel.has-bg {
+  background: var(--hud-bg) !important;
+  border: 1px solid var(--hud-border) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Stage pill: crisp uppercase monospace, zero italic pill styling */
+.stage-pill {
+  border-radius: var(--radius-control) !important;
+  background: rgba(230, 166, 69, 0.10) !important;
+  border: 1px solid var(--hud-border-strong) !important;
+  color: var(--hud-accent) !important;
+  font-family: var(--mono) !important;
+  font-style: normal !important;
+  font-size: 0.70rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stage-pill em,
+.stage-pill i,
+.stage-pill strong {
+  font-style: normal !important;
+}
+
+.stage-sep {
+  color: var(--hud-border-strong) !important;
+}
+
+/* Controls: unified buttons, selects, tags, chips, back link */
+.back-link,
+.chip,
+.tag,
+button,
+select {
+  border-radius: var(--radius-control) !important;
+  background: var(--hud-btn-bg) !important;
+  border: 1px solid var(--hud-border-strong) !important;
+  color: var(--hud-ink) !important;
+  font-family: var(--mono) !important;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  box-shadow: none !important;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.back-link:hover,
+button:hover,
+select:hover {
+  background: var(--hud-btn-hover) !important;
+  border-color: var(--hud-accent) !important;
+}
+
+button:focus-visible,
+select:focus-visible,
+.back-link:focus-visible,
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--hud-accent);
+  outline-offset: 2px;
+}
+
+/* Active / primary button states */
+button.is-active,
+button.primary,
+button.active,
+.view-btn.is-active,
+.nonlinear-mode-btn.is-active,
+button[aria-pressed="true"] {
+  background: var(--hud-accent) !important;
+  border-color: var(--hud-accent) !important;
+  color: var(--hud-accent-ink) !important;
+  font-weight: 600 !important;
+}
+
+/* About details disclosure */
+.about-details {
+  border-color: var(--hud-border) !important;
+  background: var(--hud-bg-solid);
+}
+
+.about-details summary {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--hud-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Hairline range sliders matching monograph.css */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 22px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: var(--slider-track-h);
+  background: var(--hud-border-strong);
+  border-radius: 0;
+  border: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  margin-top: calc((var(--slider-track-h) - var(--slider-thumb-size)) / 2);
+  background: var(--hud-accent);
+  border: 1px solid var(--hud-accent-ink);
+  border-radius: var(--slider-thumb-radius);
+  box-shadow: none;
+}
+
+input[type="range"]::-moz-range-track {
+  height: var(--slider-track-h);
+  background: var(--hud-border-strong);
+  border-radius: 0;
+  border: 0;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  background: var(--hud-accent);
+  border: 1px solid var(--hud-accent-ink);
+  border-radius: var(--slider-thumb-radius);
+  box-shadow: none;
+}
+
+/* Responsive tightening for mobile viewports */
+@media (max-width: 720px) {
+  .bottom-stack {
+    gap: 6px;
+  }
+  .stage-bar,
+  .transport {
+    padding: 8px 10px !important;
+  }
+  .transport-row {
+    gap: 6px !important;
+  }
+  .title-panel h1 {
+    font-size: 1.25rem !important;
+  }
+  .facts-panel {
+    font-size: 0.68rem !important;
+    padding: 6px 8px !important;
+  }
+  button,
+  select {
+    font-size: 0.70rem !important;
+    padding: 4px 8px !important;
+  }
+}

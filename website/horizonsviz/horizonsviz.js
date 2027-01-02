@@ -108,13 +108,13 @@
   var CHI_F = 0.6920851868170271;
   var KAPPA_HAT = 0.2096;              /* kappa-hat(chi_f) ~ 0.20960, horizons.json grid */
   var TAU220_MF = 12.33;               /* real (2,2,0) damping time, Mf units */
-  var KOMEGA = 14.0;                   /* visual Omega = KOMEGA * sep^-3/2 (rad/s), tapered in merger */
+  var KOMEGA = 28.0;                   /* visual Omega = KOMEGA * sep^-3/2 (rad/s), chirped into touch */
   var PHI0 = 2.00;                     /* orbital phase at t=0 (retuned after the chirp retiming:
                                           pair axis side-on near t=0.20/0.45/0.62, readable at 0.09/0.50/0.54) */
   var T_TOUCH0 = 0.35, T_MERGE0 = 0.55, T_MERGE1 = 0.70;
   var TAU_VIS = 0.10;                  /* settling e-folding, in t units (visual) */
   var PERIOD_VIS = 0.075;              /* settling period, in t units (visual) */
-  var TIDE_K = 10.0;                   /* normalisation of the Newtonian tidal scaling eps_raw */
+  var TIDE_K = 7.5;                    /* normalisation of the Newtonian tidal scaling eps_raw */
   var TIDE_CAP = 0.34;                 /* soft-cap asymptote for eps (saturates near touch) */
   var TIDE_SHIFT = 0.35;               /* teardrop bias: ellipsoid centre shifted this * eps * r
                                           toward the companion (shader uses the same fraction) */
@@ -158,12 +158,11 @@
   }
   function omegaSecAt(t) {
     if (t >= T_MERGE1) return 0;
-    var sepEff = clamp(sepAt(Math.min(t, T_MERGE1)), 1.9, 7.2);
+    var sepEff = clamp(sepAt(Math.min(t, T_MERGE1)), 1.48, 7.2);
     var base = KOMEGA * Math.pow(sepEff, -1.5);
     /* taper orbital spin-out through the early merger so the peanut
-       axis does not whirl as the centres coincide (phase frozen by
-       t=0.64, well before the remnant settles) */
-    return base * (1 - smoothstep(T_MERGE0, 0.64, t));
+       axis does not whirl as the centres coincide */
+    return base * (1 - smoothstep(T_MERGE0, 0.65, t));
   }
   function mergeBlendAt(t) {
     return smoothstep(T_MERGE0, T_MERGE1, t);
@@ -191,7 +190,7 @@
      separate settling wobble). */
   function tidalEpsAt(selfR, selfFrac, compFrac, sep, blend) {
     var dEff = Math.max(sep, R1 + R2);
-    var raw = TIDE_K * (compFrac / selfFrac) * Math.pow(selfR / dEff, 3);
+    var raw = TIDE_K * (compFrac / selfFrac) * Math.pow(selfR / dEff, 3.5);
     var capped = TIDE_CAP * raw / (TIDE_CAP + raw);
     return capped * (1 - clamp(blend, 0, 1));
   }
@@ -499,8 +498,8 @@
     '    float diff = max(dot(N, L), 0.0);',
     '    float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);',
     '    float fresSharp = pow(1.0 - max(dot(N, V), 0.0), 6.0);',
-    '    /* near-black body, faint key light so the form reads */',
-    '    col = vec3(0.010, 0.014, 0.020) + diff * vec3(0.026, 0.034, 0.046);',
+    '    /* deep obsidian black hole cores */',
+    '    col = vec3(0.0004, 0.0006, 0.0012) + diff * vec3(0.0020, 0.0028, 0.0042);',
     '    /* latitude/longitude grid: direction from the nearer centre,',
     '       blended toward the origin through the merger so the grid',
     '       stretches across the neck instead of tearing at a seam (the',
@@ -548,13 +547,32 @@
     '    float latLine = gridLine(latCoord, 0.02, 0.13);',
     '    float equator = smoothstep(0.10, 0.02, abs(lg.y));',
     '    float grid = max(max(lonLine, latLine) * 0.85, equator * 0.55);',
-    '    col += vec3(0.36, 0.55, 0.85) * grid * (0.13 + 0.30 * diff + 0.18 * fres);',
-    '    /* amber photon-ring rim (Fresnel edge) */',
-    '    col += vec3(1.0, 0.55, 0.22) * fres * 0.75;',
-    '    col += vec3(1.0, 0.72, 0.42) * fresSharp * 0.85;',
+    '    col += vec3(0.38, 0.60, 0.90) * grid * (0.018 + 0.045 * fres + 0.06 * uMergeGlow);',
+    '    /* crisp warm-gold/white photon-ring limb */',
+    '    float fresCore = pow(1.0 - max(dot(N, V), 0.0), 5.5);',
+    '    col += vec3(1.0, 0.62, 0.28) * fres * 0.30;',
+    '    col += vec3(1.0, 0.82, 0.56) * fresCore * 0.95;',
     '    /* faint warm light on the neck while the common horizon forms */',
-    '    col += vec3(1.0, 0.60, 0.26) * uMergeGlow * 0.10',
+    '    col += vec3(1.0, 0.60, 0.26) * uMergeGlow * 0.14',
     '         * exp(-dot(hitP, hitP) * 0.45) * (0.35 + 0.65 * diff);',
+    '  }',
+    '',
+    '  /* Retarded two-armed spiral gravitational-wave emission in the equatorial plane */',
+    '  if (abs(rd.y) > 0.0001) {',
+    '    float tp = -camPos.y / rd.y;',
+    '    if (tp > 0.0 && (!hit || tp < tN)) {',
+    '      vec3 hp = camPos + rd * tp;',
+    '      float rho = length(hp.xz);',
+    '      float rippleAmp = 0.26 + 1.35 * uMergeGlow;',
+    '      float rippleK = 0.95 + 1.45 * uMergeGlow;',
+    '      if (rho > 1.3 && rho < 22.0) {',
+    '        float th = atan(hp.z, hp.x);',
+    '        float sp = 2.0 * th + rippleK * rho - 2.0 * uPhase;',
+    '        float crest = pow(max(cos(sp), 0.0), 3.0);',
+    '        float decay = exp(-rho * 0.16) * smoothstep(1.5, 3.2, rho);',
+    '        col += vec3(0.46, 0.68, 1.04) * crest * decay * rippleAmp * 0.14;',
+    '      }',
+    '    }',
     '  }',
     '',
     '  float vig = 1.0 - 0.45 * dot(vUv - 0.5, vUv - 0.5);',
