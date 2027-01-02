@@ -668,6 +668,7 @@
   function renderBenchmarks() {
     var noteEl = document.getElementById('bench-note');
     var legendEl = document.getElementById('bench-legend');
+    var capEl = document.getElementById('bench-caption');
 
     if (state.benchTab === 't0_bias') {
       noteEl.innerHTML = 'Median bias z-scores across start-time offsets t<sub>0</sub>/M<sub>f</sub> with shaded &lt;1&sigma; unbiased band.';
@@ -675,18 +676,27 @@
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>|z<sub>M</sub>|</span>' +
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>|z<sub>&chi;</sub>|</span>' +
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#3f7a5e;"></span>&lt;1&sigma; unbiased zone</span>';
+      if (capEl) {
+        capEl.innerHTML = 'On full numerical-relativity <em>h</em><sub>22</sub>(<em>t</em>) injections, start times <em>t</em><sub>0</sub> &lt; 3&nbsp;<em>M<sub>f</sub></em> suffer systematic pull from unmodeled higher overtones (<em>n</em> &ge; 2), prompt response, and nonlinearities. Between 3 and 8&nbsp;<em>M<sub>f</sub></em>, median |<em>z<sub>M</sub></em>| and |<em>z<sub>&chi;</sub></em>| settle inside the unbiased &lt;1&sigma; window; beyond <em>t</em><sub>0</sub> &ge; 15&nbsp;<em>M<sub>f</sub></em>, exponential damping erodes overtone SNR.';
+      }
     } else if (state.benchTab === 'prior_gain') {
       noteEl.innerHTML = '90% credible area (Area90) vs SNR comparing Agnostic, SXS (&alpha;=3), and SXS (&alpha;=1) priors with tightening ratio badges.';
       legendEl.innerHTML =
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>Agnostic</span>' +
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#5f7161;"></span>SXS (&alpha;=3)</span>' +
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>SXS (&alpha;=1)</span>';
+      if (capEl) {
+        capEl.innerHTML = 'Conditioning the overtone ratio <em>C</em><sub>221</sub>/<em>C</em><sub>220</sub> on the SXS factorization <em>C</em> = <em>E</em> &times; <em>T</em> breaks the amplitude&ndash;spin degeneracy at low-to-moderate SNR, shrinking the 90% credible area by up to 3.2&times; at SNR&nbsp;15 under &alpha;&nbsp;=&nbsp;1 while the relaxed &alpha;&nbsp;=&nbsp;3 prior interpolates smoothly. At high SNR (&ge;50), the likelihood dominates and all three priors converge.';
+      }
     } else {
       noteEl.innerHTML = 'Grouped comparison of median |z<sub>M</sub>| and |z<sub>&chi;</sub>| between aligned-spin and precessing NR binaries.';
       legendEl.innerHTML =
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>|z<sub>M</sub>|</span>' +
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>|z<sub>&chi;</sub>|</span>' +
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#a97b1f;"></span>1&sigma; line</span>';
+      if (capEl) {
+        capEl.innerHTML = 'A source-factor prior calibrated exclusively on aligned-spin binaries remains unbiased on aligned mergers (|<em>z<sub>M</sub></em>| &lt; 1), but induces systematic remnant-mass bias on strongly precessing binaries whose (<em>&#8467;</em>&nbsp;=&nbsp;2,&nbsp;<em>m</em>) modes mix across frames&mdash;motivating remnant-frame (<em>&chi;&#770;<sub>f</sub></em>) two-component priors.';
+      }
     }
 
     if (!state.data) {
@@ -830,6 +840,7 @@
   function renderDiagnostics() {
     var noteEl = document.getElementById('diag-note');
     var legendEl = document.getElementById('diag-legend');
+    var capEl = document.getElementById('diag-caption');
 
     if (state.diagTab === 'pp_cal') {
       noteEl.innerHTML = 'KS p-values from simulation-based P&ndash;P calibration across all 6 ringdown parameters.';
@@ -837,12 +848,18 @@
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#3f7a5e;"></span>Pass (p &ge; 0.05)</span>' +
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>Fail (p &lt; 0.05)</span>' +
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#a97b1f;"></span>p = 0.05 threshold</span>';
+      if (capEl) {
+        capEl.innerHTML = 'Simulation-based rank-uniformity calibration tests whether true parameter ranks across synthetic injections are distributed uniformly on [0, 1]. Kolmogorov&ndash;Smirnov <em>p</em> &ge; 0.05 across all six parameters (<em>M<sub>f</sub></em>, <em>&chi;<sub>f</sub></em>, <em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>, <em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>) confirms that the OT-CFM neural proposal is unbiased prior to <code>DINGO-IS</code> reweighting.';
+      }
     } else {
       noteEl.innerHTML = 'Log-log LIGO H1/L1 Amplitude Spectral Density (20&ndash;1800 Hz) with fundamental mode f<sub>220</sub> reference.';
       legendEl.innerHTML =
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>H1 ASD</span>' +
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>L1 ASD</span>' +
         '<span class="sbi-legend-item"><span class="sbi-swatch" style="background:#a97b1f;"></span>f<sub>220</sub> &approx; 251 Hz</span>';
+      if (capEl) {
+        capEl.innerHTML = 'Empirical off-source H1/L1 Amplitude Spectral Densities (ASD(<em>f</em>) = &radic;<em>S<sub>n</sub></em>(<em>f</em>)) characterize detector noise across frequency. Seismic motion dominates below 30&nbsp;Hz, narrow suspension-violin and calibration lines punctuate the mid-band, and the fundamental ringdown tones (<em>f</em><sub>220</sub> &approx; 251&nbsp;Hz for GW150914; &approx; 270&nbsp;Hz for GW250114) fall squarely inside LIGO&rsquo;s most sensitive quantum-shot and thermal bucket.';
+      }
     }
 
     if (!state.data) {

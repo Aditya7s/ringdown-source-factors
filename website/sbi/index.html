@@ -546,7 +546,7 @@
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>FMPE-SXS (&alpha;=1, 68% / 90%)</span>
           <span class="sbi-legend-item"><span class="sbi-swatch sbi-swatch--circle" style="background:#a97b1f;"></span>LVK / True NR</span>
         </div>
-        <p class="sbi-card-note" style="margin-top:0.55rem;"><strong>How to read this:</strong> Smaller ellipses mean a tighter mass/spin measurement; an unbiased result keeps the gold reference star inside the 68%/90% contours. <a href="guide.html#reading-visuals">Learn more &rarr;</a></p>
+        <p class="sbi-card-note" id="post-caption" style="margin-top:0.55rem;">The fundamental mode frequency <em>f</em><sub>220</sub>(<em>M<sub>f</sub></em>, <em>&chi;<sub>f</sub></em>) constrains a narrow diagonal degeneracy ridge in the mass&ndash;spin plane, while the damping time <em>&tau;</em><sub>220</sub> and (2,2,1) overtone break it. Tighter 68%/90% ellipses indicate stronger spectroscopic information; consistency with the gold reference marker verifies unbiased remnant recovery. <a href="guide.html#sec-visual-guide">Methodology &rarr;</a></p>
       </article>
 
       <article class="sbi-card">
@@ -568,7 +568,7 @@
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#4f6d8f;"></span>Agnostic median / 90%</span>
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>SXS (&alpha;=1) median / 90%</span>
         </div>
-        <p class="sbi-card-note" style="margin-top:0.55rem;"><strong>How to read this:</strong> A good ringdown fit tracks the decaying oscillation while keeping noise scatter inside the shaded 90% credible band.</p>
+        <p class="sbi-card-note" id="wave-caption" style="margin-top:0.55rem;">Multiplying raw H1/L1 strain by <em>L</em><sup>&minus;1</sup>&mdash;the Cholesky factor of the off-source Toeplitz autocovariance matrix <em>C</em> = <em>LL<sup>T</sup></em>&mdash;maps colored detector noise into unit-variance white Gaussian residuals. A faithful damped-sinusoid model tracks the coherent post-peak ringdown envelope while leaving stationary noise scatter distributed within the 90% posterior predictive band.</p>
       </article>
 
       <article class="sbi-card">
@@ -591,7 +591,7 @@
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>|z<sub>&chi;</sub>|</span>
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#3f7a5e;"></span>&lt;1&sigma; unbiased zone</span>
         </div>
-        <p class="sbi-card-note" style="margin-top:0.55rem;"><strong>How to read this:</strong> Points inside the green &lt;1&sigma; zone show where the 2-mode model recovers full NR waveforms without systematic bias.</p>
+        <p class="sbi-card-note" id="bench-caption" style="margin-top:0.55rem;">On full numerical-relativity <em>h</em><sub>22</sub>(<em>t</em>) injections, start times <em>t</em><sub>0</sub> &lt; 3&nbsp;<em>M<sub>f</sub></em> suffer systematic pull from unmodeled higher overtones (<em>n</em> &ge; 2), prompt response, and nonlinearities. Between 3 and 8&nbsp;<em>M<sub>f</sub></em>, median |<em>z<sub>M</sub></em>| and |<em>z<sub>&chi;</sub></em>| settle inside the unbiased &lt;1&sigma; window; beyond <em>t</em><sub>0</sub> &ge; 15&nbsp;<em>M<sub>f</sub></em>, exponential damping erodes overtone SNR.</p>
       </article>
 
       <article class="sbi-card">
@@ -613,7 +613,7 @@
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#c75b39;"></span>Fail (p &lt; 0.05)</span>
           <span class="sbi-legend-item"><span class="sbi-swatch" style="background:#a97b1f;"></span>p = 0.05 threshold</span>
         </div>
-        <p class="sbi-card-note" style="margin-top:0.55rem;"><strong>How to read this:</strong> Bars above p = 0.05 confirm calibrated posteriors across synthetic injections; on the ASD tab, GW150914&rsquo;s 251 Hz tone sits inside LIGO&rsquo;s sensitivity bucket.</p>
+        <p class="sbi-card-note" id="diag-caption" style="margin-top:0.55rem;">Simulation-based rank-uniformity calibration tests whether true parameter ranks across synthetic injections are distributed uniformly on [0, 1]. Kolmogorov&ndash;Smirnov <em>p</em> &ge; 0.05 across all six parameters (<em>M<sub>f</sub></em>, <em>&chi;<sub>f</sub></em>, <em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>, <em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>) confirms that the OT-CFM neural proposal is unbiased prior to <code>DINGO-IS</code> reweighting.</p>
       </article>
     </section>
   </main>
