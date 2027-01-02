@@ -271,3 +271,54 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Spacious Projects Grid & Cards (used on hub & Overview) ---- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.35rem;
+}
+
+.projects-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.65rem !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: none;
+}
+
+.projects-card .eyebrow {
+  margin: 0 0 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.projects-card h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.projects-card p {
+  margin: 0 0 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.projects-card-actions {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}

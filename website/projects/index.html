@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Projects &mdash; Black-Hole Ringdown &amp; Gravitational Waves</title>
+  <meta name="description" content="Hub for three interconnected computational general-relativity projects: SXS Source Factors, Neural Ringdown SBI, and Kerr Excitation (kerr-qnef).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ringdown-theme');
+        var t = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/monograph.css">
+  <link rel="stylesheet" href="../css/project-page.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="proj-page">
+    <nav class="proj-topbar" aria-label="Project navigation">
+      <div class="proj-nav-links">
+        <a class="proj-link" href="../index.html">&larr; Ringdown Monograph</a>
+        <a class="proj-link is-current" href="index.html" aria-current="page">All Projects</a>
+        <a class="proj-link" href="sxs-source-factors.html">SXS Source Factors</a>
+        <a class="proj-link" href="../sbi/index.html">Neural Ringdown SBI</a>
+        <a class="proj-link" href="kerr-qnef.html">Kerr Excitation (kerr-qnef)</a>
+      </div>
+      <button type="button" class="proj-theme-btn" id="proj-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
+    </nav>
+
+    <header class="proj-header">
+      <p class="proj-kicker">Open-Source Research Portfolio</p>
+      <h1 class="proj-title">Gravitational-Wave Ringdown Research Projects</h1>
+      <p class="proj-subtitle">
+        Three interconnected open-source tracks extending the SXS:BBH:0305 honors thesis into catalog-scale <strong>numerical relativity (NR)</strong>, real-data <strong>Simulation-Based Inference (SBI)</strong> on LIGO strain, and analytic <strong>quasinormal mode (QNM)</strong> perturbation theory. Together, they connect the <strong>Mano&ndash;Suzuki&ndash;Takasugi (MST)</strong> formalism to the <strong>Simulating eXtreme Spacetimes (SXS)</strong> catalog and <strong>out-of-distribution (OOD)</strong> generalization.
+      </p>
+    </header>
+
+    <section class="proj-steps" aria-label="How the three tracks connect">
+      <div class="proj-step">
+        <span class="proj-step-num">1</span>
+        <div>
+          <h3>Compute Intrinsic Physics</h3>
+          <p><code>kerr-qnef</code> evaluates analytic MST excitation factors <em>E<sub>&#8467;mn</sub></em>(<em>a</em>) and real-frequency greybody factors in pure Python.</p>
+        </div>
+      </div>
+      <div class="proj-step">
+        <span class="proj-step-num">2</span>
+        <div>
+          <h3>Extract Merger Source Factors</h3>
+          <p><code>sxs-source-factors</code> rotates 603 NR waveforms into the remnant-spin frame and divides out <em>E</em> to isolate the smooth merger factor <em>T</em>.</p>
+        </div>
+      </div>
+      <div class="proj-step">
+        <span class="proj-step-num">3</span>
+        <div>
+          <h3>Infer Real LIGO Events</h3>
+          <p><code>ringdown-sbi</code> feeds merger-informed priors into flow-matching Neural SBI on real <code>GW150914</code> and <code>GW250114</code> detector strain.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-grid" aria-label="Project directory">
+      <article class="projects-card">
+        <div class="eyebrow">Catalog Study &middot; sxs-source-factors</div>
+        <h3>SXS Source Factors (603 Waveforms)</h3>
+        <p>
+          Rotates 590 SXS v2 binaries and 13 controlled high-mass-ratio (<em>q</em> = 3.5&ndash;9.5) SpEC runs into the remnant-spin frame with spline peak localization. Dividing out <em>E</em><sub>221</sub>/<em>E</em><sub>220</sub> collapses aligned-spin overtone scatter <strong>3.0&times;</strong> and cuts Gaussian-process OOD extrapolation error by <strong>30.1%</strong>.
+        </p>
+        <div class="projects-card-actions">
+          <a class="button button--small" href="sxs-source-factors.html">Open SXS Source Factors &rarr;</a>
+          <a class="button button--small" href="https://github.com/Aditya7s/sxs-source-factors" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+        </div>
+      </article>
+
+      <article class="projects-card">
+        <div class="eyebrow">Inference Pipeline &middot; ringdown-sbi</div>
+        <h3>Neural Ringdown SBI (Real LIGO)</h3>
+        <p>
+          Amortizes the causal Isi&ndash;Farr time-domain likelihood using Optimal-Transport Conditional Flow Matching and <code>DINGO-IS</code> importance sampling on real <code>GW150914</code> and <code>GW250114</code> strain, matching <code>dynesty</code> nested sampling at a <strong>4.3&times;</strong> speedup.
+        </p>
+        <div class="projects-card-actions">
+          <a class="button button--small" href="../sbi/index.html">Open Neural Ringdown SBI &rarr;</a>
+          <a class="button button--small" href="https://github.com/Aditya7s/ringdown-sbi" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+        </div>
+      </article>
+
+      <article class="projects-card">
+        <div class="eyebrow">Open-Source Toolkit &middot; kerr-qnef</div>
+        <h3>Kerr Excitation (<code>kerr-qnef</code>)</h3>
+        <p>
+          Standalone pure-Python MST engine with isolated arbitrary-precision arithmetic, ordinary <em>n</em> = 8 branch resolution (|<em>E</em><sub>228</sub>| = 1.48 / 1.92), 4-convention unification, and real-frequency greybody factors with exact flux conservation (<em>&Gamma; + R = 1</em>).
+        </p>
+        <div class="projects-card-actions">
+          <a class="button button--small" href="kerr-qnef.html">Open Kerr Excitation &rarr;</a>
+          <a class="button button--small" href="https://github.com/Aditya7s/kerr-qnef" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var THEME_KEY = 'ringdown-theme';
+      var btn = document.getElementById('proj-theme-toggle');
+      function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+      function sync() {
+        if (!btn) return;
+        var dark = isDark();
+        btn.textContent = dark ? 'Light mode' : 'Dark mode';
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = isDark() ? 'light' : 'dark';
+          if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+          else document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+          sync();
+        });
+      }
+      window.addEventListener('storage', function (ev) {
+        if (ev && ev.key === THEME_KEY) {
+          if (ev.newValue === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+          else document.documentElement.removeAttribute('data-theme');
+          sync();
+        }
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>
