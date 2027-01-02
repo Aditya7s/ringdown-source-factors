@@ -7,25 +7,91 @@
     foundationsviz, surrogatesviz, mergersync).
    Driven exclusively by tokens.css so editing one variable updates all
    showcases together.
+   Default = Dark Observatory HUD; respects html[data-theme="light"] via
+   showcase-theme.js while keeping floating canvas titles legible over space.
    ========================================================================== */
+
+:root,
+html[data-theme="dark"] {
+  --ink: var(--hud-ink);
+  --text: var(--hud-ink);
+  --muted: var(--hud-muted);
+  --accent: var(--hud-accent);
+  --accent2: var(--hud-sky);
+  --sky: var(--hud-sky);
+  --panel: var(--hud-bg);
+  --panel-edge: var(--hud-border);
+
+  --hud-surface: var(--hud-bg);
+  --hud-surface-solid: var(--hud-bg-solid);
+  --hud-bdr: var(--hud-border);
+  --hud-bdr-strong: var(--hud-border-strong);
+  --hud-fg: var(--hud-ink);
+  --hud-fg-muted: var(--hud-muted);
+  --hud-act: var(--hud-accent);
+  --hud-act-ink: var(--hud-accent-ink);
+  --hud-btn: var(--hud-btn-bg);
+  --hud-btn-h: var(--hud-btn-hover);
+}
+
+html[data-theme="light"] {
+  --ink: var(--hud-light-ink);
+  --text: var(--hud-light-ink);
+  --muted: var(--hud-light-muted);
+  --accent: var(--hud-light-accent);
+  --accent2: var(--hud-light-sky);
+  --sky: var(--hud-light-sky);
+  --panel: var(--hud-light-bg);
+  --panel-edge: var(--hud-light-border);
+
+  --hud-surface: var(--hud-light-bg);
+  --hud-surface-solid: var(--hud-light-bg-solid);
+  --hud-bdr: var(--hud-light-border);
+  --hud-bdr-strong: var(--hud-light-border-strong);
+  --hud-fg: var(--hud-light-ink);
+  --hud-fg-muted: var(--hud-light-muted);
+  --hud-act: var(--hud-light-accent);
+  --hud-act-ink: var(--hud-light-accent-ink);
+  --hud-btn: var(--hud-light-btn-bg);
+  --hud-btn-h: var(--hud-light-btn-hover);
+}
 
 body {
   font-family: var(--sans);
-  color: var(--hud-ink);
+  color: var(--hud-fg);
 }
 
-.title-panel h1,
+/* Floating titles over dark space stay crisp in both themes */
+.title-panel h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #ece8df;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
+}
+
+.title-panel p {
+  font-family: var(--sans);
+  color: #b2bccd;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
+}
+
+.surr-label,
+.surr-label.axis {
+  color: #dce4f2;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
 header.top h1 {
   font-family: var(--serif);
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: var(--hud-ink);
+  color: var(--hud-fg);
 }
 
-.title-panel p,
 header.top p {
   font-family: var(--sans);
-  color: var(--hud-muted);
+  color: var(--hud-fg-muted);
 }
 
 .stage-kicker,
@@ -42,7 +108,45 @@ button,
   font-family: var(--mono);
 }
 
-/* Panels & containers: unified architectural radius + dark glass */
+/* Explicit high-contrast inner HUD text */
+.stage-text,
+[id$="-stage-text"],
+.facts-panel b,
+.readouts strong,
+.colorbar-title,
+.map-bar strong,
+.gl-fallback-msg strong,
+.about-details strong,
+.honest-note strong {
+  color: var(--hud-fg) !important;
+}
+
+.stage-sep,
+.hint,
+.scrub-label,
+.schematic-disclaimer,
+.facts-panel,
+.readouts,
+.colorbar-ticks,
+.map-bar,
+.panel-caption,
+.gl-fallback-msg,
+.honest-note,
+.about-details p,
+[id$="-readout"] {
+  color: var(--hud-fg-muted) !important;
+}
+
+.honest-note .sky {
+  color: var(--sky) !important;
+}
+
+[id$="-stage-name"],
+.ro-gold strong {
+  color: var(--hud-act) !important;
+}
+
+/* Panels & containers: unified architectural radius */
 .stage-bar,
 .transport,
 .title-panel,
@@ -51,7 +155,8 @@ button,
 .panel,
 .map-bar,
 .colorbar,
-.about-details {
+.about-details,
+.honest-note {
   border-radius: var(--radius-panel) !important;
 }
 
@@ -62,27 +167,73 @@ button,
 .panel,
 .map-bar,
 .colorbar {
-  background: var(--hud-bg) !important;
-  border: 1px solid var(--hud-border) !important;
+  background: var(--hud-surface) !important;
+  border: 1px solid var(--hud-bdr) !important;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: none !important;
 }
 
-/* Showcases that put a card backing behind their title block */
-.title-panel[style*="background"],
-.title-panel.has-bg {
-  background: var(--hud-bg) !important;
-  border: 1px solid var(--hud-border) !important;
-  backdrop-filter: blur(8px);
+/* Bottom stack always floats above canvas overlays & ladder panels */
+.bottom-stack {
+  z-index: 40 !important;
 }
 
-/* Stage pill: crisp uppercase monospace, zero italic pill styling */
+/* Opaque, bounded, scrollable popover drawer */
+.honest-note {
+  background: var(--hud-surface-solid) !important;
+  border: 1px solid var(--hud-bdr-strong) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  max-height: min(230px, 46vh) !important;
+  overflow-y: auto !important;
+  z-index: 60 !important;
+  padding: 12px 14px !important;
+}
+
+/* Showcases with right-side panels open popover on the left */
+html[data-popover="left"] .honest-note {
+  left: 0 !important;
+  right: auto !important;
+}
+
+.about-details[open] summary::after {
+  content: " \25BE";
+}
+
+.about-details {
+  border-color: var(--hud-bdr) !important;
+  background: var(--hud-surface-solid);
+}
+
+.about-details summary {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--hud-fg-muted);
+  letter-spacing: 0.04em;
+}
+
+.about-details summary:hover {
+  color: var(--hud-fg) !important;
+}
+
+/* mergersync document-flow details padding */
+.wrap .about-details {
+  padding: 0.65rem 0.9rem;
+}
+
+/* nonlinearviz facts-panel safety inside short embedded iframes */
+html.embedded .facts-panel {
+  top: 148px;
+  max-height: calc(100vh - 280px);
+  overflow-y: auto;
+}
+
+/* Stage pill: crisp uppercase monospace */
 .stage-pill {
   border-radius: var(--radius-control) !important;
-  background: rgba(230, 166, 69, 0.10) !important;
-  border: 1px solid var(--hud-border-strong) !important;
-  color: var(--hud-accent) !important;
+  background: rgba(230, 166, 69, 0.12) !important;
+  border: 1px solid var(--hud-bdr-strong) !important;
+  color: var(--hud-act) !important;
   font-family: var(--mono) !important;
   font-style: normal !important;
   font-size: 0.70rem !important;
@@ -97,7 +248,7 @@ button,
 }
 
 .stage-sep {
-  color: var(--hud-border-strong) !important;
+  color: var(--hud-bdr-strong) !important;
 }
 
 /* Controls: unified buttons, selects, tags, chips, back link */
@@ -107,9 +258,9 @@ button,
 button,
 select {
   border-radius: var(--radius-control) !important;
-  background: var(--hud-btn-bg) !important;
-  border: 1px solid var(--hud-border-strong) !important;
-  color: var(--hud-ink) !important;
+  background: var(--hud-btn) !important;
+  border: 1px solid var(--hud-bdr-strong) !important;
+  color: var(--hud-fg) !important;
   font-family: var(--mono) !important;
   font-size: 0.76rem;
   letter-spacing: 0.03em;
@@ -120,42 +271,28 @@ select {
 .back-link:hover,
 button:hover,
 select:hover {
-  background: var(--hud-btn-hover) !important;
-  border-color: var(--hud-accent) !important;
+  background: var(--hud-btn-h) !important;
+  border-color: var(--hud-act) !important;
 }
 
 button:focus-visible,
 select:focus-visible,
 .back-link:focus-visible,
 input[type="range"]:focus-visible {
-  outline: 2px solid var(--hud-accent);
+  outline: 2px solid var(--hud-act);
   outline-offset: 2px;
 }
 
-/* Active / primary button states */
+/* Active / primary button states (excludes aria-pressed play/pause) */
 button.is-active,
 button.primary,
 button.active,
 .view-btn.is-active,
-.nonlinear-mode-btn.is-active,
-button[aria-pressed="true"] {
-  background: var(--hud-accent) !important;
-  border-color: var(--hud-accent) !important;
-  color: var(--hud-accent-ink) !important;
+.nonlinear-mode-btn.is-active {
+  background: var(--hud-act) !important;
+  border-color: var(--hud-act) !important;
+  color: var(--hud-act-ink) !important;
   font-weight: 600 !important;
-}
-
-/* About details disclosure */
-.about-details {
-  border-color: var(--hud-border) !important;
-  background: var(--hud-bg-solid);
-}
-
-.about-details summary {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  color: var(--hud-muted);
-  letter-spacing: 0.04em;
 }
 
 /* Hairline range sliders matching monograph.css */
@@ -169,7 +306,7 @@ input[type="range"] {
 
 input[type="range"]::-webkit-slider-runnable-track {
   height: var(--slider-track-h);
-  background: var(--hud-border-strong);
+  background: var(--hud-bdr-strong);
   border-radius: 0;
   border: 0;
 }
@@ -180,15 +317,15 @@ input[type="range"]::-webkit-slider-thumb {
   width: var(--slider-thumb-size);
   height: var(--slider-thumb-size);
   margin-top: calc((var(--slider-track-h) - var(--slider-thumb-size)) / 2);
-  background: var(--hud-accent);
-  border: 1px solid var(--hud-accent-ink);
+  background: var(--hud-act);
+  border: 1px solid var(--hud-act-ink);
   border-radius: var(--slider-thumb-radius);
   box-shadow: none;
 }
 
 input[type="range"]::-moz-range-track {
   height: var(--slider-track-h);
-  background: var(--hud-border-strong);
+  background: var(--hud-bdr-strong);
   border-radius: 0;
   border: 0;
 }
@@ -196,8 +333,8 @@ input[type="range"]::-moz-range-track {
 input[type="range"]::-moz-range-thumb {
   width: var(--slider-thumb-size);
   height: var(--slider-thumb-size);
-  background: var(--hud-accent);
-  border: 1px solid var(--hud-accent-ink);
+  background: var(--hud-act);
+  border: 1px solid var(--hud-act-ink);
   border-radius: var(--slider-thumb-radius);
   box-shadow: none;
 }

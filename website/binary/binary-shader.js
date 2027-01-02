@@ -89,26 +89,26 @@
     t = clamp(t, 0, 1);
     if (t <= T_INSP_END) {
       var s = t / T_INSP_END;
-      return 14.0 - 9.4 * Math.pow(s, 2.15);
+      return 14.0 - 9.8 * Math.pow(s, 1.9);            /* 14.0M -> 4.2M */
     }
     if (t < T_MERGE_END) {
-      /* steep post-Newtonian plunge from 4.6M through coalescence to 0 */
       var u = (t - T_INSP_END) / (T_MERGE_END - T_INSP_END);
-      var g = 0.25 * u + 2.50 * u * u - 1.75 * u * u * u;
-      return Math.max(0, 4.6 * (1 - g));
+      var g = 0.429 * u + 2.142 * u * u - 1.571 * u * u * u;
+      return Math.max(0, 4.2 * (1 - g));
     }
     return 0;
   }
   function omegaSecAt(t) {
     t = clamp(t, 0, 1);
-    var omegaPeak = KOMEGA * Math.pow(2.05, -1.5);
-    if (t <= T_COAL) {
-      var sepEff = clamp(sepAt(t), 2.05, 14.0);
-      return KOMEGA * Math.pow(sepEff, -1.5);
+    var om0 = 1.00;                                    /* calm 0.159 turn/s at 14M */
+    var sepFloor = 3.85;
+    var omPeak = om0 * Math.pow(14.0 / sepFloor, 2.15);/* 16.05 rad/s = 2.55 turn/s */
+    if (t <= 0.635) {
+      var sepEff = clamp(sepAt(t), sepFloor, 14.0);
+      return om0 * Math.pow(14.0 / sepEff, 2.15);
     }
-    /* Smoothly relax from plunge chirp peak to Kerr remnant (2,2,0) rate */
-    var omegaRd = 13.5;
-    return lerp(omegaPeak, omegaRd, smoothstep(T_COAL, T_MERGE_END + 0.03, t));
+    /* Taper smoothly to 0 by t = 0.80 so the remnant settles quietly */
+    return omPeak * (1 - smoothstep(0.635, 0.80, t));
   }
   function mergeBlendAt(t) {
     return smoothstep(T_INSP_END, T_MERGE_END, t);
@@ -121,21 +121,22 @@
   function ringOscAt(t) {
     if (t < T_MERGE_END) return 0;
     var dt = t - T_MERGE_END;
-    return Math.exp(-dt / 0.085) * Math.cos(2 * Math.PI * dt / 0.042);
+    return Math.exp(-dt / 0.038) * (1 - smoothstep(0.79, 0.85, t))
+         * Math.cos(2 * Math.PI * dt / 0.042);
   }
   function rippleAmpAt(t) {
-    var a;
-    if (t < 0.30) a = lerp(0.28, 0.45, smoothstep(0.0, 0.30, t));
-    else if (t < T_INSP_END) a = lerp(0.45, 1.05, smoothstep(0.30, T_INSP_END, t));
-    else if (t < T_MERGE_END) a = lerp(1.05, 2.15, smoothstep(T_INSP_END, T_COAL, t));
-    else a = 2.15 * Math.exp(-(t - T_MERGE_END) / 0.11) + 0.05;
-    return a;
+    t = clamp(t, 0, 1);
+    if (t < 0.30) return lerp(0.18, 0.32, smoothstep(0.0, 0.30, t));
+    if (t < T_INSP_END) return lerp(0.32, 0.78, smoothstep(0.30, T_INSP_END, t));
+    if (t < T_COAL) return lerp(0.78, 1.08, smoothstep(T_INSP_END, T_COAL, t));
+    /* Zero floor + smooth cutoff: STRICTLY 0.000 for t >= 0.83 */
+    return 1.08 * Math.exp(-(t - T_COAL) / 0.042) * (1 - smoothstep(0.76, 0.83, t));
   }
   function rippleKAt(t) {
-    var ratio = omegaSecAt(t) / (KOMEGA * Math.pow(14, -1.5));
-    var k = 0.62 * Math.pow(Math.max(ratio, 1), 0.72);
-    if (t >= T_MERGE_END) k = lerp(k, 2.5, smoothstep(T_MERGE_END, T_MERGE_END + 0.04, t));
-    return clamp(k, 0.62, 3.4);
+    var ratio = Math.max(omegaSecAt(Math.min(t, T_COAL)) / 1.00, 1);
+    var k = 0.48 * Math.pow(ratio, 0.42);
+    if (t >= T_COAL) k = lerp(k, 1.35, smoothstep(T_COAL, 0.78, t));
+    return clamp(k, 0.48, 1.55);
   }
   /* Schematic tidal elongation profile eps_bar(d), mean over the two holes,
      normalised to ~0.02 at 14M, ~0.10 at 6M, ~0.32 at 4.2M (deep plunge),
@@ -488,20 +489,15 @@
     '    if (prevP.y * p.y < 0.0) {',
     '      float tt2 = prevP.y / (prevP.y - p.y);',
     '      vec3 hit = mix(prevP, p, tt2);',
-    '      /* True retarded outgoing quadrupole spiral: crests propagate',
-    '         outward (+rho) as uWavePhase increases and trail behind',
-    '         the rotating pair. */',
+    '      /* Clean, understated retarded quadrupole spiral: decays strictly',
+    '         to zero after merger so the settled Kerr remnant stays quiet. */',
     '      float rho = length(hit.xz);',
-    '      if (uRippleAmp > 0.003 && rho > 0.5 && rho < 36.0) {',
+    '      if (uRippleAmp > 0.003 && rho > 0.8 && rho < 26.0) {',
     '        float theta = atan(hit.z, hit.x);',
-    '        float kEff = uRippleK * (1.0 + 0.18 * exp(-rho * 0.10));',
-    '        float spPhase = 2.0 * theta + kEff * rho - uWavePhase;',
-    '        float crest = pow(max(cos(spPhase), 0.0), 2.6);',
-    '        float fineCrest = pow(max(cos(spPhase), 0.0), 8.0);',
-    '        float decay = exp(-rho * 0.095) * smoothstep(0.7, 2.6, rho);',
-    '        vec3 strainTint = mix(vec3(0.46, 0.66, 1.02), vec3(0.92, 0.84, 1.05), fineCrest);',
-    '        vec3 rippleCol = strainTint * (0.65 * crest + 0.55 * fineCrest)',
-    '                       * uRippleAmp * decay * 0.135;',
+    '        float spPhase = 2.0 * theta + uRippleK * rho - uWavePhase;',
+    '        float crest = pow(max(cos(spPhase), 0.0), 3.0);',
+    '        float decay = exp(-rho * 0.135) * smoothstep(1.0, 3.0, rho);',
+    '        vec3 rippleCol = vec3(0.55, 0.72, 1.00) * crest * uRippleAmp * decay * 0.065;',
     '        accCol += trans * rippleCol;',
     '      }',
     '    }',

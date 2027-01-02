@@ -387,6 +387,14 @@
       try { window.localStorage.setItem(THEME_KEY, t); } catch (e) { /* private mode */ }
     }
     syncThemeToggle();
+    try {
+      var frames = document.querySelectorAll('iframe');
+      for (var i = 0; i < frames.length; i++) {
+        if (frames[i].contentWindow) {
+          frames[i].contentWindow.postMessage({ type: 'rd-theme', theme: t }, '*');
+        }
+      }
+    } catch (e0) { /* best-effort */ }
     if (opts && opts.redraw === false) return t;
     try {
       window.dispatchEvent(new CustomEvent('rd-theme-change', { detail: { theme: t } }));
@@ -459,7 +467,7 @@
           var a = document.createElement('a');
           a.href = String(href);
           a.target = '_blank';
-          a.rel = 'noopener';
+          a.rel = 'noopener noreferrer';
           a.textContent = String(paper.title);
           if (paper.arxiv) a.setAttribute('aria-label', String(paper.title) + ' (arXiv:' + String(paper.arxiv) + ')');
           li.appendChild(a);

@@ -39,7 +39,7 @@
   --on-ink: #f5f2ea;
 
   --accent: #c23b1a;
-  --accent-2: #d64924;
+  --accent-2: #b83718;
   --sky: #1c4b82;
   --cyan: #1c4b82;
 
@@ -59,19 +59,32 @@
 
   --shadow-warm: none;
 
-  /* ---- Unified Showcase Observatory HUD Tokens ---- */
+  /* ---- Unified Showcase Observatory HUD Tokens (Dark) ---- */
   --hud-bg: rgba(11, 14, 20, 0.86);
   --hud-bg-solid: #0f131b;
   --hud-border: rgba(218, 226, 238, 0.16);
-  --hud-border-strong: rgba(218, 226, 238, 0.30);
+  --hud-border-strong: rgba(218, 226, 238, 0.36);
   --hud-ink: #ece8df;
-  --hud-muted: #96a0b2;
+  --hud-muted: #b2bccd;
   --hud-accent: #e6a645;
   --hud-accent-2: #f0b75e;
   --hud-accent-ink: #0a0c10;
   --hud-sky: #58bce0;
   --hud-btn-bg: rgba(19, 23, 32, 0.90);
   --hud-btn-hover: rgba(30, 36, 48, 0.96);
+
+  /* ---- Unified Showcase Observatory HUD Tokens (Light) ---- */
+  --hud-light-bg: rgba(247, 244, 236, 0.94);
+  --hud-light-bg-solid: #f7f4ec;
+  --hud-light-border: rgba(20, 19, 17, 0.20);
+  --hud-light-border-strong: rgba(20, 19, 17, 0.38);
+  --hud-light-ink: #141311;
+  --hud-light-muted: #524a40;
+  --hud-light-accent: #b83718;
+  --hud-light-accent-ink: #fbf9f3;
+  --hud-light-sky: #1c4b82;
+  --hud-light-btn-bg: rgba(251, 249, 243, 0.95);
+  --hud-light-btn-hover: #ede8dc;
 }
 
 html[data-theme="dark"] {
@@ -100,7 +113,7 @@ html[data-theme="dark"] {
   --secondary-text: #8b95a6;
 
   --border: rgba(218, 226, 238, 0.14);
-  --border-strong: rgba(218, 226, 238, 0.28);
+  --border-strong: rgba(218, 226, 238, 0.36);
   --hairline: rgba(218, 226, 238, 0.08);
   --grid: rgba(218, 226, 238, 0.11);
   --axis: rgba(218, 226, 238, 0.36);

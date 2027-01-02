@@ -202,12 +202,12 @@
   var STAGES = [
     { key: 'approach', name: 'Approach', t0: 0.00, t1: 0.15,
       text: 'A perturbation wavefront speeds in from the left and reaches the remnant stand-in at t≈0.15 — ' +
-            'the merger that populates the tones C_n.' },
+            'the merger that populates the tones C\u2099.' },
     { key: 'ringing', name: 'Ringing', t0: 0.15, t1: 0.55,
       text: 'Glow follows |&Sigma; C<sub>n</sub> e<sup>&minus;i&omega;<sub>n</sub>&tau;</sup>| (stage-1 BBH:0305 fit): overtones beat, then decay ' +
             '(&tau;<sub>221</sub> &asymp; 4.08 M<sub>f</sub>) leaving the fundamental.' },
     { key: 'ladder', name: 'Ladder C = E × T', t0: 0.55, t1: 1.01,
-      text: 'C_n = E_n × T_n: E (gold) is universal Kerr; T (sky) is this merger’s source factor, ' +
+      text: 'C\u2099 = E\u2099 \u00d7 T\u2099: E (gold) is universal Kerr; T (sky) is this merger\u2019s source factor, ' +
             'O(1) — the ×35 peak at n=4 is mostly E.' }
   ];
   function stageAt(t) {

@@ -224,7 +224,7 @@
         var a = document.createElement('a');
         a.href = String(href);
         a.target = '_blank';
-        a.rel = 'noopener';
+        a.rel = 'noopener noreferrer';
         a.textContent = item.arxiv ? 'arXiv:' + String(item.arxiv)
           : (item.doi ? 'DOI:' + String(item.doi) : String(href));
         article.appendChild(a);

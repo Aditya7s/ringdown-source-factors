@@ -158,11 +158,23 @@
   }
   function omegaSecAt(t) {
     if (t >= T_MERGE1) return 0;
-    var sepEff = clamp(sepAt(Math.min(t, T_MERGE1)), 1.48, 7.2);
-    var base = KOMEGA * Math.pow(sepEff, -1.5);
-    /* taper orbital spin-out through the early merger so the peanut
-       axis does not whirl as the centres coincide */
+    var sepEff = clamp(sepAt(Math.min(t, T_MERGE1)), 1.85, 7.2);
+    var base = 1.15 * Math.pow(7.2 / sepEff, 1.80);    /* 0.183 turn/s -> 2.113 turn/s @ 1.85M */
     return base * (1 - smoothstep(T_MERGE0, 0.65, t));
+  }
+  function rippleAmpAt(t) {
+    t = clamp(t, 0, 1);
+    if (t < 0.35) return lerp(0.14, 0.28, smoothstep(0.0, 0.35, t));
+    if (t < T_MERGE0) return lerp(0.28, 0.72, smoothstep(0.35, T_MERGE0, t));
+    if (t < 0.62) return lerp(0.72, 1.00, smoothstep(T_MERGE0, 0.62, t));
+    /* Zero floor + smooth cutoff: STRICTLY 0.000 for t >= 0.83 */
+    return 1.00 * Math.exp(-(t - 0.62) / 0.048) * (1 - smoothstep(0.76, 0.83, t));
+  }
+  function rippleKAt(t) {
+    var ratio = Math.max(omegaSecAt(Math.min(t, T_MERGE0)) / 1.15, 1);
+    var k = 0.55 * Math.pow(ratio, 0.36);
+    if (t >= T_MERGE0) k = lerp(k, 1.35, smoothstep(T_MERGE0, 0.72, t));
+    return clamp(k, 0.55, 1.45);
   }
   function mergeBlendAt(t) {
     return smoothstep(T_MERGE0, T_MERGE1, t);
@@ -215,7 +227,8 @@
   function ringOscAt(t) {
     if (t < T_MERGE1) return 0;
     var dt = t - T_MERGE1;
-    return Math.exp(-dt / TAU_VIS) * Math.cos(2 * Math.PI * dt / PERIOD_VIS);
+    return Math.exp(-dt / 0.045) * (1 - smoothstep(0.79, 0.85, t))
+         * Math.cos(2 * Math.PI * dt / PERIOD_VIS);
   }
   /* Schematic area: monotonic Ai -> Af across the merger only. */
   function areaAt(t) {
@@ -339,6 +352,7 @@
       camDist: camDist,
       azimuthBase: azimuthBaseAt(t), elevationBase: elevationBaseAt(t),
       mergeGlow: Math.sin(Math.PI * clamp(blend, 0, 1)),
+      rippleAmp: rippleAmpAt(t), rippleK: rippleKAt(t),
       fade: fade, stage: stageAt(t)
     };
   }
@@ -377,6 +391,8 @@
     'uniform float uPhase;',
     'uniform float uBlend;',
     'uniform float uMergeGlow;',
+    'uniform float uRippleAmp;',
+    'uniform float uRippleK;',
     'uniform float uFade;',
     'varying vec2 vUv;',
     '',
@@ -547,7 +563,7 @@
     '    float latLine = gridLine(latCoord, 0.02, 0.13);',
     '    float equator = smoothstep(0.10, 0.02, abs(lg.y));',
     '    float grid = max(max(lonLine, latLine) * 0.85, equator * 0.55);',
-    '    col += vec3(0.38, 0.60, 0.90) * grid * (0.018 + 0.045 * fres + 0.06 * uMergeGlow);',
+    '    col += vec3(0.38, 0.60, 0.90) * grid * (0.032 + 0.065 * fres + 0.08 * uMergeGlow);',
     '    /* crisp warm-gold/white photon-ring limb */',
     '    float fresCore = pow(1.0 - max(dot(N, V), 0.0), 5.5);',
     '    col += vec3(1.0, 0.62, 0.28) * fres * 0.30;',
@@ -557,20 +573,18 @@
     '         * exp(-dot(hitP, hitP) * 0.45) * (0.35 + 0.65 * diff);',
     '  }',
     '',
-    '  /* Retarded two-armed spiral gravitational-wave emission in the equatorial plane */',
-    '  if (abs(rd.y) > 0.0001) {',
+    '  /* Retarded two-armed spiral gravitational-wave emission (fades cleanly to zero by t=0.83) */',
+    '  if (uRippleAmp > 0.003 && abs(rd.y) > 0.0001) {',
     '    float tp = -camPos.y / rd.y;',
     '    if (tp > 0.0 && (!hit || tp < tN)) {',
     '      vec3 hp = camPos + rd * tp;',
     '      float rho = length(hp.xz);',
-    '      float rippleAmp = 0.26 + 1.35 * uMergeGlow;',
-    '      float rippleK = 0.95 + 1.45 * uMergeGlow;',
-    '      if (rho > 1.3 && rho < 22.0) {',
+    '      if (rho > 1.5 && rho < 16.0) {',
     '        float th = atan(hp.z, hp.x);',
-    '        float sp = 2.0 * th + rippleK * rho - 2.0 * uPhase;',
+    '        float sp = 2.0 * th + uRippleK * rho - 2.0 * uPhase;',
     '        float crest = pow(max(cos(sp), 0.0), 3.0);',
-    '        float decay = exp(-rho * 0.16) * smoothstep(1.5, 3.2, rho);',
-    '        col += vec3(0.46, 0.68, 1.04) * crest * decay * rippleAmp * 0.14;',
+    '        float decay = exp(-rho * 0.22) * smoothstep(1.8, 3.6, rho);',
+    '        col += vec3(0.55, 0.72, 1.00) * crest * decay * uRippleAmp * 0.065;',
     '      }',
     '    }',
     '  }',
@@ -634,7 +648,7 @@
       U = {};
       var names = ['uRes', 'uAzimuth', 'uElevation', 'uCamDist',
         'uC1', 'uC2', 'uAxis', 'uEps1', 'uEps2', 'uR1', 'uR2', 'uK', 'uWobble', 'uPhase', 'uBlend',
-        'uMergeGlow', 'uFade'];
+        'uMergeGlow', 'uRippleAmp', 'uRippleK', 'uFade'];
       for (var i = 0; i < names.length; i++) {
         U[names[i]] = gl.getUniformLocation(program, names[i]);
       }
@@ -675,6 +689,8 @@
         gl.uniform1f(U.uPhase, st.phi);
         gl.uniform1f(U.uBlend, st.blend);
         gl.uniform1f(U.uMergeGlow, st.mergeGlow);
+        gl.uniform1f(U.uRippleAmp, st.rippleAmp);
+        gl.uniform1f(U.uRippleK, st.rippleK);
         gl.uniform1f(U.uFade, st.fade);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.disableVertexAttribArray(U.aPos);

@@ -155,6 +155,24 @@ for sub, _ in SHOWCASES:
     sh = (SITE / sub / "index.html").read_text(encoding="utf-8")
     check(f"showcase {sub} links showcase-ui.css after </style>",
           sh.find("</style>") < sh.find("../css/showcase-ui.css"))
+    check(f"showcase {sub} loads showcase-theme.js",
+          "../js/showcase-theme.js" in sh)
+check("showcase-ui.css defines light theme HUD",
+      'html[data-theme="light"]' in showcase_ui_css and "--text: var(--hud-ink)" in showcase_ui_css)
+check("showcase-ui.css bounds .honest-note popover",
+      "overflow-y: auto" in showcase_ui_css and "max-height:" in showcase_ui_css)
+for pop_sub in ("excitationviz", "surrogatesviz"):
+    psh = (SITE / pop_sub / "index.html").read_text(encoding="utf-8")
+    check(f"showcase {pop_sub} sets data-popover=left", 'data-popover="left"' in psh)
+# Every external anchor in HTML must open in a new tab with noopener noreferrer
+ext_bad = []
+for rel_p in ["index.html", "sbi/index.html", "sbi/guide.html"] + [f"{s}/index.html" for s, _ in SHOWCASES]:
+    txt = (SITE / rel_p).read_text(encoding="utf-8")
+    for m in re.finditer(r'<a\b[^>]*href=["\']https?://[^"\']+["\'][^>]*>', txt, re.I):
+        tag = m.group(0)
+        if 'target="_blank"' not in tag or 'noopener' not in tag or 'noreferrer' not in tag:
+            ext_bad.append(f"{rel_p}: {tag[:80]}")
+check("all external <a> links use target=_blank rel=noopener noreferrer", not ext_bad, str(ext_bad[:4]))
 
 for label, content in [("sbi/index.html", sbi_html), ("sbi/guide.html", guide_html)]:
     # Allow 999px only on circular plot swatch classes

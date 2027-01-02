@@ -31,7 +31,7 @@
   var EVENT_INSIGHTS = {
     gw150914: 'Real 4096 s GWOSC O1 strain (2048 Hz matched ACF whitening, 200-window gate PASS) aligned at +6.84 ms H1\u2013L1 delay. DilatedResNet FMPE + DINGO-IS matches dynesty within |\u0394 log Z| = 0.33 nats at 4.3\u00d7 speedup.',
     gw250114_real: 'Real 4096 s GWOSC O4b GW250114 strain (2048 Hz matched ACF whitening) aligned at +2.44 ms H1\u2013L1 delay. DilatedResNet FMPE + DINGO-IS matches dynesty within |\u0394 log Z| = 0.72 nats; (2,2,1) peaks at t\u2080 = \u22121 ms (ln B = +2.26) and quadratic (220\u00d7220) peaks at t\u2080 = 0 ms.',
-    gw250114_nr: 'Full numerical-relativity GW250114-class injection at SNR 35: conditioning the overtone ratio on SXS source factors (FMPE-SXS) visibly tightens the 90% (M\u1da0, \u03c7\u1da0) credible area.',
+    gw250114_nr: 'Full numerical-relativity GW250114-class injection at SNR 35: conditioning the overtone ratio on SXS source factors (FMPE-SXS) visibly tightens the 90% (Mf, \u03c7f) credible area.',
     o5_high_snr: 'Next-generation O5 high-SNR injection (SNR 60): the likelihood dominates both priors, collapsing Agnostic and SXS posteriors tightly onto the true remnant.',
     precessing_nr: 'Precessing NR injection at SNR 35: strong spin precession shifts the effective overtone excitation relative to an aligned-spin SXS prior, highlighting prior-mismatch bias.'
   };
@@ -471,7 +471,7 @@
     ctx.rotate(-Math.PI / 2);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillText('\u03c7\u1da0 (remnant spin)', 0, 0);
+    ctx.fillText('\u03c7f (remnant spin)', 0, 0);
     ctx.restore();
   }
 
@@ -730,7 +730,7 @@
       ctx.fillStyle = 'rgba(63, 122, 94, 0.14)';
       ctx.fillRect(ml, yOne, pw, (mt + ph) - yOne);
 
-      drawAxes(ctx, pal, ml, mt, pw, ph, minX, maxX, 0, maxY, 't\u2080 / M\u1da0', 'Median |z-score|', 0, 2);
+      drawAxes(ctx, pal, ml, mt, pw, ph, minX, maxX, 0, maxY, 't\u2080 / Mf', 'Median |z-score|', 0, 2);
 
       ctx.save();
       ctx.setLineDash([5, 4]);
@@ -882,8 +882,8 @@
       }
       var keys = Object.keys(pp.ks_pvalues);
       var labels = {
-        M_f_det: 'M\u1da0',
-        chi_f: '\u03c7\u1da0',
+        M_f_det: 'Mf',
+        chi_f: '\u03c7f',
         x_0: 'x\u2080',
         y_0: 'y\u2080',
         x_1: 'x\u2081',
